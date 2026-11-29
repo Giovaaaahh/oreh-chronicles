@@ -16891,14 +16891,16 @@ const lvStat = (h, k, lv, evo = 0) => { const a = h.lv1?.[k] ?? 0, b = h.lv100?.
 /** Round 43 · the stat a hero's 3rd and 6th copy may add (Dalila, Iris, Albert, Ektor). */
 const copyStat = (h, n) => (n >= 3 ? h.copies?.c3?.stat ?? 0 : 0) + (n >= 6 ? h.copies?.c6?.stat ?? 0 : 0);
 /* ══════════ Round 151 · the stats rework (the user, 29 Nov 2026, after trying lab 151: «Le stats mi piacciono così, procediamo …
- * bruciatura ecc non toccarle»). Every hero: HP ×0.35, ATK and DEF ×0.1, and an SR hero ×1.15 on all three («potenziare leggermente gli
- * SR … circa del 15%»). Every enemy and boss as it is made: HP ×0.35, ATK and DEF ×0.2. DEF weighs as it did («sistema allora questa
+ * bruciatura ecc non toccarle»). Every hero: HP ×0.315 (first ×0.35), ATK and DEF ×0.1, and an SR hero ×1.15 on all three («potenziare leggermente gli
+ * SR … circa del 15%»). Every enemy and boss as it is made: HP ×0.315, ATK ×0.22 (first 0.35 and 0.2), DEF ×0.2. DEF weighs as it did («sistema allora questa
  * cosa della difesa»): the guard reads a DEF back at its old size. Burn, Poison and every other share of max HP are untouched.
  * The heroes' sheets, the Team page, the gear and tempering previews and the Archive show the new numbers («nel menu dove il player
  * guarda tutti i personaggi … devono esserci le nuove stats»); the Database keeps the old ones in its fields and shows the new beside
  * them («solo io da database devo avere stats vecchie e nuove»). The Arena keeps its own numbers: its duels are made from
  * baseStatsRaw151 (arena_rules already cut them, and both phones must count alike). ══════════ */
-const STAT151 = { hero: { hp: 0.35, atk: 0.1, def: 0.1 }, foe: { hp: 0.35, atk: 0.2, def: 0.2 }, sr: 1.15 };
+// the same day, a second touch (the user: «abbassa gli Hp generali di un altro 10%. Alza l'attacco dei nemici di un ulteriore 10%»,
+// read as 10% of the numbers of the first touch, the user's pick): HP 0.35 → 0.315 for everyone, an enemy's ATK 0.2 → 0.22
+const STAT151 = { hero: { hp: 0.315, atk: 0.1, def: 0.1 }, foe: { hp: 0.315, atk: 0.22, def: 0.2 }, sr: 1.15 };
 /** A hero's factor for one stat (crit and the rest stay as they are). */
 const heroK151 = (h, k) => (STAT151.hero[k] ?? 1) * (k in STAT151.hero && h && baseRarity(h) === "SR" ? STAT151.sr : 1);
 const foeK151 = (k) => STAT151.foe[k] ?? 1;
@@ -16927,7 +16929,7 @@ const baseStatsRaw151 = (h, prog = progOf(h.id)) => {
   const sa = (k) => 1 + (zsHas(prog, k) ? SA_UP : 0), ev = prog.evo ? 1 : 0;
   return { atk: Math.round(lvStat(h, "atk", prog.lv, ev) * up * sa("atk") * (h.id === "johta" && (prog.cons ?? 0) >= 6 ? 1.5 : 1)), def: Math.round(lvStat(h, "def", prog.lv, ev) * up * sa("def")), hp: Math.round(lvStat(h, "hp", prog.lv, ev) * up * sa("hp")), crit: Math.round((lvStat(h, "crit", prog.lv, ev) + AWAKEN_CRIT[prog.stars]) * 10) / 10 };
 };
-/** Round 151: a hero's numbers as the game now uses them (HP ×0.35, ATK and DEF ×0.1, an SR hero ×1.15 on all three). */
+/** Round 151: a hero's numbers as the game now uses them (HP ×0.315, ATK and DEF ×0.1, an SR hero ×1.15 on all three). */
 const baseStats = (h, prog = progOf(h.id)) => heroScale151(h, baseStatsRaw151(h, prog));
 const saveGear = () => { if (isAdmin()) { try { localStorage.setItem(GEAR_KEY, JSON.stringify(LOADOUT)); } catch { /* the gear lasts this visit */ } } else savePlayer(); };
 /** Admin wears the demo armoury; a Player starts with nothing on (the relic is hers to switch on). */
@@ -17898,7 +17900,7 @@ const FOE_K = [[1, 2.4, 3], [5, 3.52, 2.28], [10, 3.84, 2.04], [25, 4.08, 1.86],
 const foeK = (lv) => { let a = FOE_K[0]; for (const b of FOE_K) { if (lv <= b[0]) { const t = b[0] === a[0] ? 0 : (lv - a[0]) / (b[0] - a[0]); return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; } a = b; } return [a[1], a[2]]; };
 /** An enemy kind's stat at a level: Lv 1 to 100 as drawn, then on to three times at 200. */
 const foeLv = (kind, key, lv) => { const a = kind.lv1[key], b = kind.lv100[key]; return lv <= 100 ? a + ((b - a) * (lv - 1)) / 99 : b * (1 + (2 * (lv - 100)) / 100); };
-/** Round 151: every enemy and boss as it is made: HP ×0.35, ATK and DEF ×0.2. */
+/** Round 151: every enemy and boss as it is made: HP ×0.315, ATK ×0.22, DEF ×0.2. */
 const spawnFoe = (token, level = 1) => foeScale151(spawnFoeRaw151(token, level));
 const spawnFoeRaw151 = (token, level = 1) => {
   const [kindId, rarity = "N"] = token.split(":"), kind = FOE_KINDS[kindId], k = kind.fixed ? 1 : FOE_RARITY[rarity] ?? 1;
@@ -36556,7 +36558,7 @@ const numField = ({ label, value, min = 0, max = 1e9, step = null, onInput, cls 
     const nid = `${id}n`, toNew = (v) => Math.round((+v || 0) * now151), toOld = (v) => clamp(Math.round((+v || 0) / now151), min, max);
     const row = qs(".g-num-row", w), pair = mk("div", "g-num-pair151");
     pair.innerHTML = `<div class="g-num-col151"><span class="g-num-cap151">Vecchia</span></div>
-      <div class="g-num-col151 is-new"><label class="g-num-cap151" for="${nid}" title="Il numero che il gioco mostra dal round 151. Eroi: HP ×0,35, ATK e DEF ×0,1, e gli SR il 15% in più. Nemici e boss: HP ×0,35, ATK e DEF ×0,2. Scrivi qui o nel campo vecchio: l'altro si aggiorna da solo.">Nuova, nel gioco</label>
+      <div class="g-num-col151 is-new"><label class="g-num-cap151" for="${nid}" title="Il numero che il gioco mostra dal round 151. Eroi: HP ×0,315, ATK e DEF ×0,1, e gli SR il 15% in più. Nemici e boss: HP ×0,315, ATK ×0,22, DEF ×0,2. Scrivi qui o nel campo vecchio: l'altro si aggiorna da solo.">Nuova, nel gioco</label>
       <div class="g-num-row"><button type="button" class="g-num-b" data-n="-1" aria-label="Meno ${label} nuova">${ic("minus")}</button>
       <input id="${nid}" type="number" inputmode="numeric" min="0" value="${toNew(inp.value)}"><button type="button" class="g-num-b" data-n="1" aria-label="Più ${label} nuova">${ic("plus")}</button></div></div>`;
     pair.firstElementChild.append(row);
@@ -44117,9 +44119,14 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-11-29-stats151b", date: "29 November", title: "Less HP, harder hits", heroes: [], items: [
+      { t: "10% less HP for everyone", s: "Every hero, enemy and boss has 10% less HP than after this afternoon's update. Fights end a little sooner.", ic: "team" },
+      { t: "Enemies hit 10% harder", s: "Every enemy and boss has 10% more ATK than this afternoon. Their DEF is the same, and so are Burn and Poison.", ic: "boss" },
+      { t: "Missed the first note?", s: "Today every number went down: heroes have 90% less ATK and DEF, enemies 78% less ATK and 80% less DEF, everyone about 69% less HP, and SR heroes 15% more on top. Nothing you own was lost.", ic: "bolt" },
+    ] },
     { id: "2026-11-29-stats151", date: "29 November", title: "New stats for everyone", heroes: ["ymir", "lilith"], items: [
-      { t: "Smaller numbers, nothing lost", s: "Every hero now has 90% less ATK and DEF and 65% less HP. Your heroes, levels, stars and gear are all as they were.", ic: "team" },
-      { t: "Enemies went down too", s: "Every enemy and boss has 65% less HP and 80% less ATK and DEF. You are not weaker: the bars are smaller, and so are the hits.", ic: "boss" },
+      { t: "Smaller numbers, nothing lost", s: "Every hero now has 90% less ATK and DEF and about 69% less HP. Your heroes, levels, stars and gear are all as they were.", ic: "team" },
+      { t: "Enemies went down too", s: "Every enemy and boss has about 69% less HP, 78% less ATK and 80% less DEF. You are not weaker: the bars are smaller, and so are the hits.", ic: "boss" },
       { t: "Fights last a little longer", s: "Your heroes take more blows before they fall, and so do your enemies. Look at how much of a bar a blow takes, not at the number.", ic: "bolt" },
       { t: "DEF works as before", s: "DEF stops the same share of every blow as it did.", ic: "bolt" },
       { t: "SR heroes are stronger", s: "Every SR hero has 15% more HP, ATK and DEF on top of the change: Ymir, Lilith, Dalila, Nana and the rest are worth a place in your team.", pic: "art/ymir.webp" },
@@ -53793,7 +53800,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-11-29-1628";
+const BUILD = "2026-11-29-1801";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
