@@ -19555,7 +19555,7 @@ FOE_KINDS.naeris = { name: "Naeris of the Moon", tribe: "The Old Grove", attr: "
   // 1 Silver Mist, 2 Midnight Rite
   pics147: { 1: { art: FOE_ART("challenge-naeris-skill-1"), focus: [0.64, 0.29], face: [0.5, 0.17, 0.78, 0.38] }, 2: { art: FOE_ART("challenge-naeris-skill-2"), focus: [0.56, 0.19], face: [0.42, 0.07, 0.7, 0.28] } } };
 BOSSES.push({ id: "stag", name: "The Elder Stag", token: "stag:UR", waves: [["aelin:UR", "stag:UR", "naeris:UR"]], shards: [4, 6], gems: 10, level: 100,
-  note: "Two elf twins guard the sleeping stag. Hit them Fire, then Water, then Grass, then Fire again: each right card moves the order on at once, and it stays where it is from one turn to the next. A wrong element does nothing and their next attack is three times as hard; Light and Dark always land. Fell one and the other raises them in 2 turns. When both are down the stag wakes: kill it in 4 turns, or it puts your whole team to sleep forever." });
+  note: "Two elf twins guard the sleeping stag. Hit them Fire, then Water, then Grass, then Fire again: each right card moves the order on at once, and it stays where it is from one turn to the next. A wrong element does nothing and their next attack is three times as hard; Light and Dark always land. Fell one and the other raises them after 2 of your turns. When both are down the stag wakes: kill it in 4 turns, or it puts your whole team to sleep forever." });
 /** Its gifts until the Database says otherwise: those of The Pale Reflection, as the fire boss's. */
 CH112_DEF["bm-stag"] = { on: false, until: null, rw: {
   easy: { first: { gems: 30, items: { dust: 3000 } }, every: { items: { dust: 500 } } },
@@ -28570,7 +28570,9 @@ void main() {
      which a twin took a blow of the element it asks for. Light and Dark (and Oreh's Null) always land and never move it on. A blow of
      another element does nothing (none of what the card puts on the twin either) and, in your turn, that twin's next attack is ×3 (it
      does not add up: ×3 at most); a counter of yours in the enemy's turn only does nothing. Twin Souls: a twin who falls is raised by the
-     other after 2 turns with half the HP, unless both are down. Both down for good: the stag wakes and can be hurt; if it still stands
+     other after 2 turns of yours with half the HP, unless both are down (round 152, the user: «respawnano dopo 2 turni...ma del
+     player, NON in generale»: the turn it fell in does not count, the next two of yours do, and it rises as the enemy turn after
+     the second ends). Both down for good: the stag wakes and can be hurt; if it still stands
      after 4 turns of yours (counted from the turn after it woke), Eternal Slumber: every hero falls asleep, the bench too, and the fight
      is lost. Their ultimates every fourth turn of theirs, said the turn before; the skills every other turn.
      Aelin: Sunlit Blade (2 blows of 120% on two heroes), Noon Verdict (210% on every hero); the stag's gift Summer Antlers: her attacks
@@ -28599,10 +28601,10 @@ void main() {
     const s = F.foes.find((x) => FOE_KINDS[x.kind]?.stag147), a = twin147("sun"), n = twin147("moon");
     if (!s || !a || !n) return;
     F.tw147 = { stag: s.uid, need: 0, ok: false, awake: false, left: TW147.wake, woke: 0, slept: false, hitBy: null };
-    for (const e of [a, n]) Object.assign(e, { t147: 0, ultNext147: false, triple147: false, mist147: false, down147: 0 });
+    for (const e of [a, n]) Object.assign(e, { t147: 0, ultNext147: false, triple147: false, mist147: false, down147: 0, wait147: false, downAt147: 0 });
     logIt("state", "The Elder Stag sleeps", "while a twin stands it takes no damage, and it never attacks: its gifts are on its twins");
     logIt("state", "The element order", "it starts on Fire: a Fire card on a twin moves it to Water, a Water card to Grass, a Grass card to Fire again, at once · it stays where it is from one turn to the next · another element does nothing and that twin's next attack is ×3 · Light and Dark always land and the order waits");
-    logIt("state", "Twin Souls", `a twin who falls is raised by the other after ${TW147.rise} turns with half the HP, unless both are down`);
+    logIt("state", "Twin Souls", `a twin who falls is raised by the other after ${TW147.rise} turns of yours with half the HP, unless both are down`);
     logIt("state", "The stag's gifts", `Summer Antlers on Aelin: ${a.hits ?? 1} attacks a turn, ATK +35% every 3rd turn · Winter Antlers on Naeris: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin`);
     setTimeout(() => { try { paintFoes(); } catch { /* the fight is gone */ } }, 0);
   };
@@ -28676,21 +28678,22 @@ void main() {
     if (!REDUCED && p && q) foeEl(n)?.animate([{ transform: "none" }, { transform: `translate(${(q.cx - p.x) * 0.18}px, ${(q.cy - p.y) * 0.18}px)`, offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(0.2, 0, 0, 1)" });
     await hit147(n, h, { pct: TW147.counter, label: "Winter Antlers counter" });
   };
-  /** A twin falls: the other raises them in 2 turns; both down, no one raises anyone and the stag wakes. */
+  /** A twin falls: the other raises them after 2 turns of yours; both down, no one raises anyone and the stag wakes. */
   const fell147 = (e) => {
     const P = F.tw147;
     if (!P || !isTwin147(e)) return;
     Object.assign(e, { triple147: false, mist147: false, ultNext147: false });
     const o = other147(e);
     if (o && !o.dead) {
-      e.down147 = TW147.rise;
-      logIt("foe", `Twin Souls: ${o.name} will raise ${e.name}`, `in ${TW147.rise} turns, with half ${pr147(e).her} HP · bring ${o.name} down before then`);
-      toast(`${e.name} falls. Twin Souls: ${o.name} raises ${pr147(e).him} in ${TW147.rise} turns, unless ${pr147(o).she} falls too`);
+      // round 152: the count is in turns of yours, from the first that begins after the fall
+      Object.assign(e, { down147: TW147.rise, wait147: true, downAt147: F.turn ?? 0 });
+      logIt("foe", `Twin Souls: ${o.name} will raise ${e.name}`, `after ${TW147.rise} turns of yours, with half ${pr147(e).her} HP · bring ${o.name} down before then`);
+      toast(`${e.name} falls. Twin Souls: ${o.name} raises ${pr147(e).him} after ${TW147.rise} of your turns, unless ${pr147(o).she} falls too`);
       setTimeout(() => { try { paintFoes(); } catch { /* the fight is gone */ } }, 0);
       return;
     }
-    if (o) o.down147 = 0;
-    e.down147 = 0;
+    if (o) Object.assign(o, { down147: 0, wait147: false });
+    Object.assign(e, { down147: 0, wait147: false });
     wake147();
   };
   /** Both twins down for good: the stag wakes, and its 4 turns begin with your next. */
@@ -28710,14 +28713,15 @@ void main() {
     P.say = null;
     await banner("the elder stag wakes", "is-enemy");
   };
-  /** The end of the enemy turn: a fallen twin's count runs down, and the other raises them. */
+  /** The end of the enemy turn: a fallen twin whose count of your turns is over is raised by the other. */
   const rise147 = async () => {
     if (!F.tw147) return;
     for (const e of F.foes) {
-      if (!isTwin147(e) || !e.dead || !(e.down147 > 0)) continue;
+      if (!isTwin147(e) || !e.dead || !e.wait147) continue;
       const o = other147(e);
-      if (!o || o.dead) { e.down147 = 0; continue; }
-      if (--e.down147 > 0) continue;
+      if (!o || o.dead) { Object.assign(e, { down147: 0, wait147: false }); continue; }
+      if (e.down147 > 0) continue;
+      e.wait147 = false;
       Object.assign(e, { dead: false, hp: Math.max(1, Math.round(e.max / 2)), rage: false, stun: false, frozen: 0, petrify: 0, time: 0, poison: 0, bleed: 0, burn: null, bruise: null, mark: 0, weaken: 0, flame: 0, sword: 0, sun: null, death: 0, reoMark: 0, sink: 0, defDown: null, hpDown: null, triple147: false, mist147: false, ultNext147: false });
       // risen on the eve of an ultimate: it is said now, as always the turn before
       if (((e.t147 ?? 0) + 1) % TW147.ultEvery === 0) e.ultNext147 = true;
@@ -28745,7 +28749,7 @@ void main() {
     logIt("state", `The order moves on: ${elName147(need147())}`, `${elName147(was)} landed on a twin`);
     paintFoes();
   };
-  /** The end of your cards: the order stays where it is; awake, the stag's count runs down. */
+  /** The end of your cards: the order stays where it is; awake, the stag's count runs down; a fallen twin's count too. */
   const end147 = () => {
     const P = F.tw147;
     if (!P) return;
@@ -28756,6 +28760,12 @@ void main() {
     if (P.awake && F.turn > P.woke && !stag147()?.dead) {
       P.left = Math.max(0, P.left - 1);
       logIt("foe", "The Elder Stag: Eternal Slumber gathers", P.left ? `${P.left} turn${P.left === 1 ? "" : "s"} of yours left` : "its spell is ready: it falls on your team now");
+    }
+    // round 152: a fallen twin counts your turns, not the enemy's; the turn it fell in is not one of them
+    for (const e of F.foes) {
+      if (!isTwin147(e) || !e.dead || !e.wait147 || !(e.down147 > 0) || (F.turn ?? 0) <= (e.downAt147 ?? 0)) continue;
+      e.down147 -= 1;
+      logIt("foe", `Twin Souls: ${e.name}`, e.down147 ? `rises after ${e.down147} more turn${e.down147 === 1 ? "" : "s"} of yours` : `${other147(e)?.name ?? "the other twin"} raises ${pr147(e).him} at the end of this enemy turn`);
     }
     paintFoes();
   };
@@ -28933,9 +28943,9 @@ void main() {
   /** Their files: their rules. */
   const kit147 = (e) => {
     const K = FOE_KINDS[e.kind], order = "<b>The element order</b>: it starts on Fire; a card that lands the element asked moves it on at once, Fire, then Water, then Grass, then Fire again, and it stays where it is from one turn to the next; a blow of another element does nothing and that twin's next attack is ×3; Light and Dark always land and the order waits.";
-    if (K?.stag147) return `<b>Asleep</b> between its twins: while one stands it takes no damage, and it never attacks. ${order} <b>Twin Souls</b>: a twin who falls is raised by the other after ${TW147.rise} turns with half the HP, unless both are down. When both are down it wakes: bring it down within ${TW147.wake} turns of yours, or <b>Eternal Slumber</b> puts your whole team to sleep, the bench too.`;
-    if (K?.tw147 === "sun") return `${order} <b>Sunlit Blade</b>, every other turn: 2 blows of ${TW147.blade}% ATK on two heroes. <b>Noon Verdict</b>, her ultimate every fourth turn, said the turn before: ${TW147.noon}% ATK on every hero. <b>Summer Antlers</b>, the stag's gift: ${e.hits ?? 2} attacks a turn, and every 3rd turn ATK +35% for that turn. <b>Twin Souls</b>: if she falls, Naeris raises her after ${TW147.rise} turns.`;
-    return `${order} <b>Silver Mist</b>, every other turn: his sister dodges the next blow. <b>Midnight Rite</b>, his ultimate every fourth turn, said the turn before: ${TW147.eclipse}% ATK on your strongest attack, no healing for 2 turns. <b>Winter Antlers</b>, the stag's gift: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin, ${TW147.counter}% ATK. <b>Twin Souls</b>: if he falls, Aelin raises him after ${TW147.rise} turns.`;
+    if (K?.stag147) return `<b>Asleep</b> between its twins: while one stands it takes no damage, and it never attacks. ${order} <b>Twin Souls</b>: a twin who falls is raised by the other after ${TW147.rise} turns of yours with half the HP, unless both are down. When both are down it wakes: bring it down within ${TW147.wake} turns of yours, or <b>Eternal Slumber</b> puts your whole team to sleep, the bench too.`;
+    if (K?.tw147 === "sun") return `${order} <b>Sunlit Blade</b>, every other turn: 2 blows of ${TW147.blade}% ATK on two heroes. <b>Noon Verdict</b>, her ultimate every fourth turn, said the turn before: ${TW147.noon}% ATK on every hero. <b>Summer Antlers</b>, the stag's gift: ${e.hits ?? 2} attacks a turn, and every 3rd turn ATK +35% for that turn. <b>Twin Souls</b>: if she falls, Naeris raises her after ${TW147.rise} turns of yours.`;
+    return `${order} <b>Silver Mist</b>, every other turn: his sister dodges the next blow. <b>Midnight Rite</b>, his ultimate every fourth turn, said the turn before: ${TW147.eclipse}% ATK on your strongest attack, no healing for 2 turns. <b>Winter Antlers</b>, the stag's gift: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin, ${TW147.counter}% ATK. <b>Twin Souls</b>: if he falls, Aelin raises him after ${TW147.rise} turns of yours.`;
   };
   /** On their buttons: the order on the stag (awake: its count), on a twin what comes next (×3, its ultimate, rising). */
   const tw147Paint = (e, node) => {
@@ -28958,17 +28968,17 @@ void main() {
       g.setAttribute("aria-label", P.awake ? `Eternal Slumber in ${left} turns` : `The element order: ${elName147(need147())} now${P.ok ? ", landed this turn" : ""}`);
       return;
     }
-    node.classList.toggle("is-down147", e.dead && e.down147 > 0);
+    node.classList.toggle("is-down147", e.dead && !!e.wait147);
     node.classList.toggle("is-x3147", !!e.triple147 && !e.dead);
     node.classList.toggle("is-ult147", !!e.ultNext147 && !e.dead);
-    const tags = e.dead ? (e.down147 > 0 ? [`rises in ${e.down147}`] : []) : [e.triple147 && "next attack ×3", e.ultNext147 && `next turn: ${K.tw147 === "sun" ? "Noon Verdict" : "Midnight Rite"}`, e.mist147 && "silver mist"].filter(Boolean);
+    const tags = e.dead ? (e.wait147 ? [e.down147 > 0 ? `rises in ${e.down147}` : "rises now"] : []) : [e.triple147 && "next attack ×3", e.ultNext147 && `next turn: ${K.tw147 === "sun" ? "Noon Verdict" : "Midnight Rite"}`, e.mist147 && "silver mist"].filter(Boolean);
     // on the PC over its plate and its chips (above its figure the left twin's tag went under the fight's title); on a phone above it
     const pl = g.pc ? $(".bt-plate2", node) : null;
     let t = $(".tw147-tag", node);
     if (pl && !t) { t = document.createElement("em"); t.className = "tw147-tag"; pl.append(t); }
     if (t) { t.textContent = pl ? tags.join(" · ") : ""; t.hidden = !pl || !tags.length; t.classList.toggle("is-hot", !!e.triple147 || !!e.ultNext147); }
     // (on a phone the long tags went off the screen's edges: the chips say the ×3 and the ultimate; the tag only a fallen twin's count)
-    if (!pl && e.dead && e.down147 > 0) node.dataset.mech62 = `rises in ${e.down147}`;
+    if (!pl && e.dead && e.wait147) node.dataset.mech62 = e.down147 > 0 ? `rises in ${e.down147}` : "rises now";
   };
   /** Their chips: the gifts, Twin Souls, the ×3, Silver Mist. */
   const chips147 = (e, s) => {
@@ -28981,7 +28991,7 @@ void main() {
     if (e.ultNext147) s.push(["clock", 1, `Next turn: ${K.tw147 === "sun" ? `Noon Verdict, ${TW147.noon}% ATK on every hero` : `Midnight Rite, ${TW147.eclipse}% ATK on your strongest attack`}`]);
     if (e.triple147) s.push(["fury", 3, "A wrong element hit: its next attack is ×3"]);
     if (e.mist147) s.push(["eye", 0, "Silver Mist: it dodges the next blow"]);
-    s.push(["heart", 0, `Twin Souls: if it falls, ${other147(e)?.name ?? "its twin"} raises it after ${TW147.rise} turns, unless both are down`]);
+    s.push(["heart", 0, `Twin Souls: if it falls, ${other147(e)?.name ?? "its twin"} raises it after ${TW147.rise} turns of yours, unless both are down`]);
   };
   /* ══ round 148 · the stag's gifts, drawn on the field. The user, 27 Nov: «Per il cervo ho solo 1 immagine, per i doni, fai senza un
      immagine, mettilo solo a schermo con degli effetti». Every 3rd turn (the 3rd, the 6th…) the stag's gifts glow: Summer Antlers on
@@ -53813,7 +53823,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-11-30-1417";
+const BUILD = "2026-11-30-1505";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
