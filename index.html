@@ -9963,6 +9963,182 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .g-num:not(.g-num--stat) .g-num-pair151 .g-num-b { width: 24px; flex: none; }
 .g-num:not(.g-num--stat) .g-num-pair151 .g-num-row input { padding: 0; letter-spacing: -0.01em; }
 .g-new151 { font-style: normal; color: var(--g-acc); }
+/* ══ round 154 · the Team pages on a PC, every hero first: A «Copertine» (lab 154, the user's pick) ══ */
+.t154 { --o: cubic-bezier(0.23, 1, 0.32, 1); --ink0: var(--raw-color-ink-950); --ink1: var(--raw-color-ink-900); --ink2: var(--raw-color-ink-800); --mut: var(--foreground-on-dark-muted); min-height: 0; color: var(--foreground-on-dark); }
+.t154-gv, .t154-team { display: flex; flex-direction: column; gap: 20px; padding-bottom: 12px; }
+.t154-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.t154-tools .tb2-chips { margin: 0; }
+.t154-count { display: flex; align-items: center; gap: 18px; margin: 0; color: var(--mut); font: 500 15px/1.2 var(--font-sans); }
+.t154-count > b { margin-right: -10px; color: var(--foreground-on-dark); font: 700 30px/1 var(--font-display); }
+.t154-count span { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground-on-dark); }
+.t154-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tw, 200px), 1fr)); gap: var(--gy, 22px) var(--gx, 18px); align-content: start; perspective: 1400px; }
+.t154-li, .t154-tw { position: relative; min-width: 0; }
+.t154-t { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; color: inherit; font: inherit; text-align: left; background: none; cursor: pointer; transition: transform 260ms var(--o), opacity 260ms var(--o), filter 260ms var(--o); }
+.t154-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
+.t154-t:active { transform: scale(0.97); }
+.t154-cap { display: grid; gap: 4px; padding-top: 10px; min-width: 0; }
+.t154-nm { overflow: hidden; font: 700 17px/1.05 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.t154-ln { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.t154-ln b { font: 700 19px/1 var(--font-display); }
+.t154-ln small { color: var(--mut); font-size: 12.5px; }
+.t154-ln em { margin-left: auto; font-style: normal; font: 700 11.5px/1 var(--font-sans); color: var(--accent); }
+.t154-tag { padding: 3px 6px; color: var(--ink0) !important; background: var(--accent); }
+.t154-sub { color: var(--mut); font-size: 12.5px; }
+.t154-bar { position: relative; display: block; height: 5px; background: var(--ink2); overflow: hidden; }
+.t154-bar::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f)); background: var(--hc); }
+.t154-pips { display: flex; gap: 3px; height: 7px; }
+.t154-pips i { flex: 1; background: var(--ink2); }
+.t154-pips i.is-on { background: var(--hc); }
+.t154-pips.is-star i.is-on { background: var(--rarity-ssr-light); }
+.t154-pips.is-item i.is-on { background: var(--sc); }
+.t154-dot { position: absolute; top: 10px; right: 10px; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); animation: t154-ping 1.9s var(--o) infinite; }
+.t154-dot.is-key { position: static; flex: none; }
+@keyframes t154-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); } }
+.t154-info { position: absolute; top: 8px; left: 8px; z-index: 4; width: 32px; height: 32px; border: 0; border-radius: 50%; color: var(--foreground-on-dark); font: 700 15px/1 var(--font-display); background: rgb(9 10 11 / 0.72); cursor: pointer; opacity: 0; transition: opacity 200ms; }
+.t154-tw:hover .t154-info, .t154-info:focus-visible { opacity: 1; }
+
+/* the field on the Team tab */
+.t154-field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 28px minmax(0, 0.8fr); gap: 16px; }
+.t154-div { align-self: stretch; justify-self: center; width: 2px; background: var(--ink2); }
+.t154-pl { position: relative; display: flex; flex-direction: column; min-width: 0; height: clamp(240px, 30vh, 380px); padding: 12px; background: var(--ink1); cursor: pointer; transition: background-color 200ms, box-shadow 200ms; }
+.t154-pl.is-target { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent); animation: t154-call 1.4s ease-in-out infinite; }
+@keyframes t154-call { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent); } }
+.t154-pl.is-over { background: color-mix(in srgb, var(--accent) 14%, var(--ink1)); }
+.t154-pl:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.t154-pf { position: relative; flex: 1; min-height: 0; }
+.t154-plc { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 8px 0 0; }
+.t154-plc b { overflow: hidden; font: 700 18px/1 var(--font-display); text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
+.t154-plc small { flex: none; color: var(--mut); font-size: 12.5px; }
+.t154-pe { flex: 1; display: grid; place-content: center; justify-items: center; gap: 4px; color: var(--mut); text-align: center; }
+.t154-pe b { font: 700 46px/1 var(--font-display); color: var(--foreground-on-dark); opacity: 0.5; }
+.t154-pe span { font: 600 15px/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; }
+.t154-pf .t154-cv { position: absolute; inset: 0; display: grid; place-items: center; container-type: size; }
+.t154-pf .t154-cv .card { font-size: min(7.1cqh, 10cqw); }
+
+/* a hero's page */
+/* (on a short screen her page still fits it: only the column of details scrolls, never the page under the menu) */
+.gm[data-device="pc"] [data-gm-sub="team"]:not([hidden]):has(.t154-hv) { grid-template-rows: auto minmax(0, 1fr); }
+.gm[data-device="pc"] [data-gm-sub="team"] > .tb3:not([hidden]):has(.t154-hv) { min-height: 0; }
+.gm[data-device="pc"] [data-gm-sub="team"]:has(.t154) { overflow-x: clip; }
+.t154-hv { position: relative; overflow: clip; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 52px; row-gap: 14px; }
+.t154-nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; z-index: 3; }
+.t154-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 10px; padding: 0 16px 0 12px; border: 0; color: var(--foreground-on-dark); font: 700 15px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink1); cursor: pointer; transition: background-color 180ms, transform 120ms; }
+.t154-back span { font-size: 20px; transition: transform 220ms var(--o); }
+.t154-back:hover span { transform: translateX(-4px); }
+.t154-back:hover, .t154-arw:hover { background: var(--ink2); }
+.t154-back:active, .t154-arw:active { transform: scale(0.96); }
+.t154-pos { margin-left: auto; color: var(--mut); font: 500 14px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.t154-arw { width: 44px; height: 44px; border: 0; color: var(--foreground-on-dark); font: 400 28px/1 var(--font-sans); background: var(--ink1); cursor: pointer; transition: background-color 180ms, transform 120ms; }
+.t154-back:focus-visible, .t154-arw:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.t154-fig { grid-row: 2; position: relative; min-height: 0; }
+.t154-panel { grid-row: 2; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 18px 0; scrollbar-width: thin; }
+.t154-body { display: flex; flex-direction: column; gap: 18px; margin-top: 18px; }
+.t154-head { display: grid; gap: 6px; }
+.t154-kind { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; font: 700 13px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.t154-kind > span:last-child { color: var(--mut); }
+.t154-name { display: flex; flex-wrap: wrap; margin: 0; overflow: hidden; font: 700 clamp(48px, 5.4vw, 104px)/0.92 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; perspective: 600px; }
+.t154-name span { display: inline-block; transform-origin: 50% 100%; }
+.t154-epi { margin: 0; color: var(--hc); font: 700 17px/1.2 var(--font-display); letter-spacing: 0.05em; text-transform: uppercase; filter: brightness(1.25); }
+.t154-blk { margin: 0; }
+.t154-giant { display: flex; align-items: baseline; gap: 14px; margin: 0; font: 700 clamp(72px, 7vw, 132px)/0.85 var(--font-display); font-variant-numeric: tabular-nums; }
+.t154-giant i { font-style: normal; font-size: 0.45em; color: var(--mut); }
+.t154-giant .is-up { color: var(--accent); }
+.t154-giant small { color: var(--mut); font-size: 0.3em; font-weight: 500; }
+.t154-xp { position: relative; height: 10px; margin-top: 14px; background: var(--ink2); overflow: hidden; }
+.t154-xp i { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f)); background: linear-gradient(90deg, var(--hc), var(--accent)); transition: transform 600ms var(--o); }
+.t154-note { margin: 8px 0 0; color: var(--mut); font-size: 14.5px; }
+.t154-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.t154-stats.is-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.t154-stats > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 8px; padding: 14px 16px; background: var(--ink1); }
+.t154-stats small { width: 100%; color: var(--mut); font: 700 12.5px/1 var(--font-display); letter-spacing: 0.1em; }
+.t154-stats b { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.t154-stats i { font-style: normal; color: var(--mut); }
+.t154-stats .is-up { color: var(--accent); font-size: 24px; }
+.t154-pots { display: grid; gap: 8px; }
+.t154-pot { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 10px 12px; background: var(--ink1); box-shadow: inset 3px 0 0 var(--c); }
+.t154-pot .pot64 { width: 52px; height: 52px; object-fit: contain; }
+.t154-pot b { display: block; font: 700 17px/1.1 var(--font-display); text-transform: uppercase; }
+.t154-pot small { color: var(--mut); font-size: 13px; }
+.t154-step button { width: 44px; height: 44px; }
+.t154-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.t154-acts .gm-btn { margin: 0; }
+.t154-go { min-width: 220px; justify-content: center; }
+.t154-capl { color: var(--mut); font-size: 13.5px; }
+.t154-say { padding: 14px 16px; color: var(--foreground-on-dark); background: var(--ink1); box-shadow: inset 3px 0 0 var(--hc); }
+.t154 .t154-stars { font-size: 30px; }
+.t154-vs { display: grid; grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr); align-items: stretch; }
+.t154-vs-arrow { align-self: center; justify-self: center; font-style: normal; font-size: 28px; color: var(--accent); }
+.t154-vs-c { display: grid; gap: 6px; padding: 16px; background: var(--ink1); }
+.t154-vs-c h4 { margin: 0 0 4px; font: 700 16px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; }
+.t154-vs-c > div { display: flex; justify-content: space-between; align-items: baseline; }
+.t154-vs-c small { color: var(--mut); font: 700 12.5px/1 var(--font-display); letter-spacing: 0.1em; }
+.t154-vs-c b { font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.t154-vs-c .is-up b { color: var(--accent); }
+.t154-vs-c p { margin: 6px 0 0; color: var(--mut); font-size: 13px; }
+.t154-vs-c.is-next { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+.t154-forge:empty { display: none; }
+.t154-k { margin: 0 0 8px; font: 700 14px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--mut); }
+
+/* items */
+.t154-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.t154-slot { display: grid; grid-template-columns: 56px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 72px; padding: 8px 10px; border: 0; color: inherit; font: inherit; text-align: left; background: var(--ink1); box-shadow: inset 0 -3px 0 color-mix(in srgb, var(--sc) 55%, transparent); cursor: pointer; transition: background-color 180ms, transform 120ms; }
+.t154-slot:hover { background: var(--ink2); }
+.t154-slot:active { transform: scale(0.97); }
+.t154-slot.is-on { box-shadow: inset 0 0 0 2px var(--sc); }
+.t154-slot .it { width: 56px; height: 56px; }
+.t154-slot-e { display: grid; place-items: center; width: 56px; height: 56px; color: var(--sc); font: 700 26px/1 var(--font-display); background: var(--ink0); }
+.t154-slot b { display: block; font: 700 15px/1.1 var(--font-display); text-transform: uppercase; }
+.t154-slot small { color: var(--mut); font-size: 12.5px; }
+.t154-bag-l { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 300px; overflow-y: auto; }
+.t154-item { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 58px; padding: 6px 10px; border: 0; color: inherit; font: inherit; text-align: left; background: var(--ink1); cursor: pointer; transition: background-color 160ms; }
+.t154-item:hover:not(:disabled) { background: var(--ink2); }
+.t154-item:disabled { opacity: 0.45; cursor: not-allowed; }
+.t154-item.is-on { box-shadow: inset 0 0 0 2px var(--accent); }
+.t154-item .it { width: 44px; height: 44px; }
+.t154-item b { display: block; font: 600 14px/1.15 var(--font-sans); }
+.t154-item small { color: var(--mut); font-size: 12.5px; }
+.t154-item em { font-style: normal; font: 700 13px/1 var(--font-display); }
+.t154-item em.is-up { color: var(--accent); }
+.t154-item em.is-down { color: var(--attr-fire); }
+.t154-relic { display: grid; gap: 2px; width: 100%; min-height: 64px; padding: 10px 14px; border: 0; color: inherit; font: inherit; text-align: left; background: var(--ink1); box-shadow: inset 3px 0 0 var(--rarity-ssr); cursor: pointer; }
+.t154-relic small { color: var(--rarity-ssr-light); font: 700 12px/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+.t154-relic b { font: 700 18px/1.1 var(--font-display); }
+.t154-relic span { color: var(--mut); font-size: 13px; }
+.t154-relic.is-on { background: color-mix(in srgb, var(--rarity-ssr) 14%, var(--ink1)); }
+.t154-mirror { margin: 0 !important; }
+
+/* the wall of cards; the chosen one comes out big, her page slides out of it */
+.t154 { --tw: 172px; --gx: 20px; --gy: 26px; }
+.t154 .t154-t .t154-cv { display: block; container-type: inline-size; }
+.t154 .t154-t .t154-cv .card { font-size: 10cqi; transition: transform 320ms var(--o), filter 320ms var(--o); }
+.t154 .t154-t:hover .t154-cv .card { transform: translateY(-10px); filter: brightness(1.12); }
+.t154 .t154-grid:has(.t154-t:hover) .t154-t:not(:hover) { opacity: 0.55; }
+.t154 .t154-cap { padding: 10px 2px 0; }
+.t154 .t154-t.is-sel .card, .t154 .tb2-c.is-sel { outline: none; }
+.t154 .t154-t.is-sel .t154-cv { outline: 3px solid var(--rarity-ssr-light); outline-offset: 4px; }
+.t154 .t154-t.is-in .t154-nm::after { content: ""; display: inline-block; width: 8px; height: 8px; margin-left: 6px; vertical-align: middle; background: var(--accent); }
+.t154-hv { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.t154 .t154-fig { display: grid; place-items: center; z-index: 2; }
+.t154 .t154-fig .t154-cv { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; place-items: center; container-type: size; }
+.t154 .t154-fig .t154-cv .card { font-size: min(6.6cqh, 9.2cqw); }
+.t154 .t154-panel { position: relative; z-index: 1; padding: 22px 28px 22px 30px; background: var(--ink1); box-shadow: inset 4px 0 0 var(--hc); }
+.t154 .t154-head, .t154 .t154-body { max-width: 1080px; }
+.t154 .t154-name span { transform-origin: 50% 100%; }
+.t154 .t154-stats > div, .t154 .t154-pot, .t154 .t154-vs-c, .t154 .t154-slot, .t154 .t154-item, .t154 .t154-relic, .t154 .t154-say { background: var(--ink0); }
+/* Copies «la scaletta»: the six copies as a tracklist */
+.t154-track { display: grid; gap: 4px; padding: 0; list-style: none; }
+.t154-track li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 14px; min-height: 58px; padding: 8px 14px; background: var(--ink0); transition: background-color 200ms; }
+.t154-track li > b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font: 700 18px/1 var(--font-display); background: var(--ink2); color: var(--mut); }
+.t154-track li em { display: block; font-style: normal; font: 700 16px/1.15 var(--font-display); text-transform: uppercase; }
+.t154-track li small { color: var(--mut); font-size: 13px; }
+.t154-track li > i { font-style: normal; font: 700 15px/1 var(--font-display); color: var(--mut); }
+.t154-track li.is-on > b { color: var(--ink0); background: var(--hc); }
+.t154-track li.is-on > i { color: var(--foreground-on-dark); }
+.t154-track li.is-held { box-shadow: inset 0 0 0 1px var(--accent); }
+.t154-track li.is-held > b { color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--accent); animation: t154-held 1.6s ease-in-out infinite; }
+.t154-track li.is-mile em { color: var(--rarity-ssr-light); }
+.t154-track li.is-mile.is-on { background: color-mix(in srgb, var(--rarity-ssr) 12%, var(--ink0)); }
+@keyframes t154-held { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
 </style>
 </head>
 <body>
@@ -41393,7 +41569,7 @@ const initGame = () => {
   // the test copies only (window.__T): the teams' insides
   if (window.__T) window.__T.teams120 = { teams: teams120, at: teamAt120, use: useTeam120, add: addTeam120, drop: dropTeam120, name: nameTeam120, slots: slots120, put: putTeam120, label: teamLabel120, shown: () => tbTeam120(), view: (i) => { tb.team = i; tb.naming = null; renderTeam(); } };
   const renderTeam = () => {
-    if (pc77()) return team77();
+    if (pc77()) return T154.team();
     const sl = slotsNow(), list = ownedSorted85().filter((h) => tb.filter === "all" || h.attr === tb.filter || h.attr2 === tb.filter);
     const place = (k) => {
       const id = sl[k], bench = k === 3, h = id && heroineById(id);
@@ -41752,7 +41928,7 @@ const initGame = () => {
     bank: () => (isAdmin() ? "Admin: every hero has all six copies." : "a copy comes from pulling a hero you already have, or from a Mirror Shard · combine it, or turn it into a coin for the Coin Shop · with all six in, a copy is a coin at once"),
   };
   const copiesView = COPIES.mount(tb3Host, copiesApi, "sky", "column");
-  const renderCopies = () => (pc77() ? copies77() : copiesView.paint());
+  const renderCopies = () => (pc77() ? T154.tab() : copiesView.paint());
   let grow = null;
   const renderTabs = () => {
     for (const b of $$("[data-tb-tab]", stage)) b.setAttribute("aria-selected", String(b.dataset.tbTab === tb.tab));
@@ -41766,7 +41942,7 @@ const initGame = () => {
   };
   /** Items · every heroine you own, her six slots and what they add; a tap opens her file at her items. */
   const renderItems = () => {
-    if (pc77()) return items77();
+    if (pc77()) return T154.tab();
     const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
     const bank = isAdmin() ? "Admin: 999 of every item, to put on as many heroes as you like."
       : `you hold <b>${held}</b> item${held === 1 ? "" : "s"} · the gold shop's chests and the story give them up to SSR; the Coin Shop, Challenge Mode and the Labyrinth up to UR and LR`;
@@ -41802,7 +41978,7 @@ const initGame = () => {
       <div class="tb3-who"><b>${h.name}</b>${info}</div>${act}${open ? trainPanel(h) : ""}</div>`;
   };
   const renderGrow = () => {
-    if (pc77()) return grow77();
+    if (pc77()) return T154.tab();
     const p = PLAYER.player;
     const bank = isAdmin() ? (tb.tab === "training" ? "Admin: heroes are at Lv 100 with 7 stars; super awakened, a rarity up and 20% stronger at Lv 100. Switch to Player in your profile to train." : `Admin: super awaken any hero for free (rarity up, +20% at Lv 100, 3 Z Stars), or bring her back to test. <span class="tb48-all"><button class="gm-btn gm-btn--gold evo42" type="button" data-tb-aevo-all="1">super awaken everyone</button><button class="gm-btn evo42 is-back" type="button" data-tb-aevo-all="0">everyone back</button></span>`)
       : tb.tab === "training" ? `you have <b>${p.items.s}</b> Potion S · <b>${p.items.m}</b> Potion M · <b>${p.items.l}</b> Potion L · the cap: <b>${capSays()}</b>`
@@ -42055,6 +42231,296 @@ const initGame = () => {
     if (training) renderTraining();
   };
 
+  /* ══ round 154 · the Team pages on a PC, every hero first (the user, 1 Dec 2026: «fammi una schermata che prima mi faccia vedere
+   *  tutti i personaggi, con righe e colonne non tutti su un unica riga kilometrica. lo stesso vale per TUTTI gli altri menu del tasto
+   *  "Team" … Il menu delle copie, una volta cliccata la carta, il menù rifammelo», from motionsites.ai; lab 154, the user's pick
+   *  A «Copertine», PC only). Training, Awakening, Copies and Items open on a wall of the game's real cards, in rows and columns, each
+   *  with what that tab says about the hero (a cyan dot: something to do now); a card flies out big and the hero's page slides out
+   *  from behind it, like a record out of its sleeve; «all heroes», the one before and the next (← → and Esc too). Copies: «la
+   *  scaletta», the six copies as a tracklist. The Team tab: the field on top, every hero under it. Every button is the game's own
+   *  (the same data-… taps and checks as round 77); the phone keeps its pages. ══ */
+  const T154 = (() => {
+    const S = { open: null, filter: "all", cons: {}, lv: {}, back: null, from: null, dir: 0, team: null, key: "" };
+    const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+    const his = (h) => (h.gender === "m" ? "his" : "her");
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const TAB = { training: "Training", awaken: "Awakening", copies: "Copies", items: "Items" };
+    const heroes = () => ownedSorted85().filter((h) => S.filter === "all" || h.attr === S.filter || h.attr2 === S.filter);
+    const card = (h) => `<span class="t154-cv">${makeCard(h, { label: false }).outerHTML}</span>`;
+    const letters = (t) => `<h3 class="t154-name" aria-label="${esc(t)}">${[...t].map((c) => `<span aria-hidden="true">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</h3>`;
+    const rar = (h) => `<span class="tier-${RARITY_LEVEL[h.rarity]}"><span class="tier-text">${lrTxt(h.rarity)}</span></span>`;
+    const head = (h) => `<div class="t154-head" data-t154-in><p class="t154-kind">${rar(h)}<span style="color:${attrColour(h.attr)}">${attrName(h)}</span><span>${h.role}</span></p>${letters(h.name)}<p class="t154-epi">${esc(h.epithet)}</p></div>`;
+
+    /* ── what each tab says about a hero, under her card ── */
+    const pips = (n, of, cls = "") => `<span class="t154-pips${cls}" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "is-on" : ""}"></i>`).join("")}</span>`;
+    const says = (h) => {
+      const p = progOf(h.id), adm = isAdmin();
+      if (tb.tab === "training") {
+        const top = lvTop(h.id), cap = p.lv >= top, f = cap ? 1 : p.xp / XP_NEED(p.lv);
+        return { line: `<b>Lv ${p.lv}</b><small>/ ${top}</small>`, bar: f, ready: !adm && !cap && ["s", "m", "l"].some((k) => haveOf(k, h.id) > 0), say: cap ? (top < LV_MAX ? "at the cap" : "max level") : `${Math.round(f * 100)}% to Lv ${p.lv + 1}` };
+      }
+      if (tb.tab === "awaken") {
+        const n = p.stars ?? 0, need = starNeed(n), ok = !adm && n < starTop() && (PLAYER.player.items?.[need] ?? 0) > 0;
+        return { line: `<b>${n}</b><small>of ${STAR_MAX} stars</small>${p.evo ? '<em class="t154-tag">Z</em>' : ""}`, pips: pips(n, STAR_MAX, " is-star"), ready: ok, say: n >= STAR_MAX ? "fully awakened" : ok ? `awaken with 1 ${STAR_WORD[need]}` : `next: 1 ${STAR_WORD[need]}` };
+      }
+      if (tb.tab === "copies") {
+        const c = adm ? COPY_MAX : p.cons ?? 0, w = adm ? 0 : p.held ?? 0;
+        return { line: `<b>${c}</b><small>/ ${COPY_MAX} copies</small>${w && c < COPY_MAX ? `<em class="t154-tag">+${w}</em>` : ""}`, pips: pips(c, COPY_MAX), ready: w > 0 && c < COPY_MAX, say: c >= COPY_MAX ? "all six" : w ? `${w} waiting to combine` : `+${copyPct(h, c)}% now` };
+      }
+      const l = loadout(h.id), worn = ITEM_SLOTS.filter((x) => l[x.id]).length;
+      return { line: `<b>${worn}</b><small>of 6 items</small>${l.relic ? '<em class="t154-tag">relic</em>' : ""}`, pips: `<span class="t154-pips is-item" aria-hidden="true">${ITEM_SLOTS.map((x) => `<i class="${l[x.id] ? "is-on" : ""}" style="--sc:${ITEM_STAT[x.stat].c}"></i>`).join("")}</span>`, ready: false, say: worn ? `${worn} worn` : "nothing on" };
+    };
+
+    /* ── a hero in the grid: her card, and what the tab says ── */
+    const tile = (h, i, team = false) => {
+      const t = team ? null : says(h), inT = team && slotsNow().includes(h.id), p = progOf(h.id), style = `--hc:${attrColour(h.attr)}`;
+      const cap = team
+        ? `<span class="t154-cap"><b class="t154-nm">${esc(h.name)}</b><span class="t154-ln"><b>Lv ${p.lv}</b>${p.stars ? `<small>${p.stars}★</small>` : ""}${inT ? '<em class="t154-tag">in the team</em>' : ""}</span></span>`
+        : `<span class="t154-cap"><b class="t154-nm">${esc(h.name)}</b><span class="t154-ln">${t.line}</span>${t.bar != null ? `<i class="t154-bar" style="--f:${t.bar.toFixed(3)}"></i>` : t.pips}<small class="t154-sub">${t.say}</small></span>`;
+      // on the Team tab her info button sits beside the card, not in it: a press on the card picks or drags her
+      if (team) return `<div class="t154-tw" style="${style}"><div class="t154-t tb2-c${tb.sel === h.id ? " is-sel" : ""}${inT ? " is-in" : ""}" data-tb-id="${h.id}" role="button" tabindex="0" aria-label="${esc(h.name)}, lv ${p.lv}, ${h.rarity} ${ATTRIBUTES[h.attr].label}${inT ? ", in the team" : ""}">${card(h)}${cap}</div><button class="t154-info" type="button" data-tb-info="${h.id}" aria-label="Everything about ${esc(h.name)}">i</button></div>`;
+      return `<div class="t154-li"><button type="button" class="t154-t" data-t154-open="${h.id}" style="${style}" aria-label="${esc(h.name)}: ${TAB[tb.tab]}, ${t.say}">${card(h)}${cap}${t.ready ? '<i class="t154-dot" aria-hidden="true"></i>' : ""}</button></div>`;
+    };
+    const chips = (team) => [["all", "all", "var(--accent)"], ...Object.entries(ATTRIBUTES).map(([k, a]) => [k, a.label, `var(${a.token})`])].map(([k, l, c]) => `<button type="button" ${team ? "data-tb-filter" : "data-t154-filter"}="${k}" aria-pressed="${(team ? tb.filter : S.filter) === k}" style="--chip:${c}">${l}</button>`).join("");
+    const READY = { training: "can level up now", awaken: "can awaken now", copies: "have copies to combine" };
+    const grid = () => {
+      const list = heroes(), n = list.filter((h) => says(h).ready).length;
+      return `<div class="t154 t154-gv" data-tab="${tb.tab}">
+        <div class="t154-tools"><p class="t154-count"><b>${ownedHeroines().length}</b> heroes${READY[tb.tab] && n ? `<span><i class="t154-dot is-key" aria-hidden="true"></i>${n} ${READY[tb.tab]}</span>` : ""}</p>
+          <div class="tb2-chips t154-chips" role="group" aria-label="Filter by element">${chips(false)}</div>${sortBar85()}</div>
+        <div class="t154-grid">${list.map((h, i) => tile(h, i)).join("") || '<p class="gm-sub-lede">No hero of this element yet.</p>'}</div></div>`;
+    };
+    const team = () => {
+      const sl = slotsNow();
+      const place = (k) => {
+        const id = sl[k], bench = k === 3, h = id && heroineById(id);
+        return `<div class="t154-pl${bench ? " is-bench" : ""}${tb.sel && tb.sel !== id ? " is-target" : ""}" data-tb-slot="${k}" role="button" tabindex="0" aria-label="${bench ? "Bench" : `Field place ${k + 1}`}${h ? `: ${esc(h.name)}` : ", empty"}"${h ? ` style="--hc:${attrColour(h.attr)}"` : ""}>
+          ${h ? `<div class="tb2-c t154-pf${tb.sel === id ? " is-sel" : ""}" data-tb-id="${id}">${card(h)}</div><p class="t154-plc"><b>${esc(h.name)}</b><small>${bench ? "bench" : `field ${k + 1}`} · Lv ${progOf(id).lv}</small></p>`
+          : `<div class="t154-pe"><b>+</b><span>${bench ? "bench" : `field ${k + 1}`}</span><small>${tb.sel ? "tap to put the chosen hero here" : "pick a hero, then tap here"}</small></div>`}</div>`;
+      };
+      const list = ownedSorted85().filter((h) => tb.filter === "all" || h.attr === tb.filter || h.attr2 === tb.filter);
+      return `<div class="t154 t154-team" data-tab="team">${teamRail120()}
+        <div class="t154-field">${place(0)}${place(1)}${place(2)}<i class="t154-div" aria-hidden="true"></i>${place(3)}</div>
+        <div class="t154-tools"><p class="t154-count"><b>${ownedHeroines().length}</b> heroes${tb.sel ? `<span>${esc(heroineById(tb.sel)?.name)} chosen: tap a place above</span>` : ""}</p><div class="tb2-chips t154-chips" role="group" aria-label="Filter by element">${chips(true)}</div>${sortBar85()}</div>
+        <div class="t154-grid">${list.map((h, i) => tile(h, i, true)).join("") || '<p class="gm-sub-lede">No hero of this element yet.</p>'}</div></div>`;
+    };
+
+    /* ── a hero's page, in each tab ── */
+    const stat = (k, v, then) => `<div><small>${k.toUpperCase()}</small><b data-t154-tick="${Math.round(v)}">${fmt(v)}</b>${then != null && Math.round(then) !== Math.round(v) ? `<i>→</i><b class="is-up">${fmt(then)}</b>` : ""}</div>`;
+    const training = (h) => {
+      const p = progOf(h.id), top = lvTop(h.id), adm = isAdmin(), capped = p.lv >= top;
+      if (!adm && !capped && (!grow || tb.focus !== h.id)) { tb.focus = h.id; grow = { s: 0, m: 0, l: 0 }; }
+      if (adm || capped) grow = null;
+      const use = grow ?? { s: 0, m: 0, l: 0 }, after = grow ? trainResult(h.id, use) : p, any = Object.values(use).some(Boolean);
+      const now = statsOf(h, lineupIds()), then = after.lv !== p.lv ? with77(h.id, { lv: after.lv, xp: after.xp }, () => statsOf(h, lineupIds())) : null;
+      const f = after.lv >= top ? 1 : after.xp / XP_NEED(after.lv);
+      const pots = trainItems.map(([k, name, c]) => `<div class="t154-pot" style="--c:${c}">${POT64(k)}<span><b>${name}</b><small>${fmt(POTIONS[k].xp)} XP · you have ${haveOf(k, h.id)}</small></span>
+        <div class="tr-step t154-step"><button type="button" data-tg-step="${k}:-1" aria-label="One ${name} less"${use[k] ? "" : " disabled"}>−</button><b>${use[k]}</b><button type="button" data-tg-step="${k}:1" aria-label="One ${name} more"${use[k] < haveOf(k, h.id) && after.lv < top ? "" : " disabled"}>+</button></div></div>`).join("");
+      const say = adm ? "Admin: heroes are at Lv 100 with 7 stars. Switch to Player in your profile to train." : capped ? (top < LV_MAX ? `${h.name} is at the cap: ${capSays()}.` : `${h.name} is at the highest level.`) : "";
+      return `<div class="t154-blk" data-t154-in><p class="t154-giant"><b data-t154-lv data-t154-tick="${p.lv}">${p.lv}</b>${after.lv !== p.lv ? `<i>→</i><b class="is-up">${after.lv}</b>` : ""}<small>/ ${top}</small></p>
+          <div class="t154-xp" role="img" aria-label="${Math.round(f * 100)}% of the way to the next level"><i style="--f:${f.toFixed(3)}"></i></div>
+          <p class="t154-note">${after.lv >= top ? (top < LV_MAX ? "the cap" : "max level") : `${fmt(after.xp)} / ${fmt(XP_NEED(after.lv))} XP to Lv ${after.lv + 1}`}</p></div>
+        <div class="t154-blk t154-stats" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, now[k], then?.[k])).join("")}</div>
+        ${say ? `<p class="t154-blk t154-say" data-t154-in>${say}</p>` : `<div class="t154-blk t154-pots" data-t154-in>${pots}</div>
+        <div class="t154-blk t154-acts" data-t154-in><button class="gm-btn gm-btn--ghost" type="button" data-tg-fill>fill</button><button class="gm-btn t154-go" type="button" data-tg-ok${any ? "" : " disabled"}>${any ? `train to Lv ${after.lv}` : "choose the potions"}</button></div>`}
+        <p class="t154-blk t154-capl" data-t154-in>the cap: <b>${capSays()}</b></p>`;
+    };
+    const awaken = (h) => {
+      const p = progOf(h.id), adm = isAdmin(), n = p.stars, top = starTop(), next = n < STAR_MAX ? n + 1 : null;
+      const now = statsOf(h, lineupIds()), then = next && !adm ? with77(h.id, { stars: next }, () => statsOf(h, lineupIds())) : null;
+      const act = evoAct(h, p, "tb") ?? (adm ? "" : `<button class="gm-btn gm-btn--gold t154-go" type="button" data-tb-awaken="${h.id}"${n >= top ? " disabled" : ""}>${n >= top ? (top < STAR_MAX ? "stars at the cap" : "fully awakened") : `awaken · 1 ${STAR_WORD[starNeed(n)]}`}</button>`);
+      const col = (title, s, foot, cls = "", was = null) => `<div class="t154-vs-c${cls}"><h4>${title}</h4>${["atk", "def", "hp"].map((k) => `<div class="${was && s[k] > was[k] ? "is-up" : ""}"><small>${k.toUpperCase()}</small><b>${fmt(s[k])}</b></div>`).join("")}<div class="${was && s.crit > was.crit ? "is-up" : ""}"><small>CRIT</small><b>${s.crit}%</b></div><p>${foot}</p></div>`;
+      const right = then ? col(`${next} star${next === 1 ? "" : "s"}`, then, `+${Math.round(AWAKEN[next] * 100)}% every stat · +${AWAKEN_CRIT[next]}% crit`, " is-next", now)
+        : `<div class="t154-vs-c is-done"><h4>${n >= STAR_MAX ? "all seven stars" : "the next star"}</h4><p>${adm ? "The Admin's heroes have all seven stars." : n >= STAR_MAX ? (p.evo ? "Super awakened: the Z Stars raise HP, ATK and DEF 30% each." : "Super awakening comes next: Lv 100, seven stars and a Black Dragon Heart.") : "Beat the next region's boss to raise the cap."}</p></div>`;
+      const admin = adm ? `<p class="t154-say">Admin: super awaken any hero for free (Lv 200, rarity up, 3 Z Stars), or bring them back to test.</p><span class="tb48-all"><button class="gm-btn gm-btn--gold evo42" type="button" data-tb-aevo-all="1">super awaken everyone</button><button class="gm-btn evo42 is-back" type="button" data-tb-aevo-all="0">everyone back</button></span>` : "";
+      return `<div class="t154-blk" data-t154-in><div class="lv1-stars t154-stars" data-s1-of="${h.id}">${forged(n)}${p.evo ? saRow(p.sa ?? 0) : ""}</div><p class="t154-note">${n} of ${STAR_MAX} · +${Math.round(AWAKEN[n] * 100)}% every stat now</p></div>
+        <div class="t154-blk t154-vs" data-t154-in>${col(`now · ${n} star${n === 1 ? "" : "s"}`, now, `+${Math.round(AWAKEN[n] * 100)}% every stat · +${AWAKEN_CRIT[n]}% crit`)}<i class="t154-vs-arrow" aria-hidden="true">→</i>${right}</div>
+        <div class="t154-blk t154-acts" data-t154-in>${act}</div>
+        <div class="t154-blk t154-forge" data-t154-in>${admin || forgeHTML()}</div>
+        <p class="t154-blk t154-capl" data-t154-in>the cap: <b>${capSays()}</b></p>`;
+    };
+    /** Copies «la scaletta»: how many are in, then the six as a tracklist (what each gives, the 3rd and 6th their own perks). */
+    const copies = (h) => {
+      const adm = isAdmin(), p = progOf(h.id), cons = adm ? COPY_MAX : p.cons ?? 0, held = adm ? 0 : p.held ?? 0, rate = +(COPY_RATE[h.rarity] ?? 0).toFixed(2);
+      const can = held && cons < COPY_MAX && !adm, mir = adm ? null : copiesApi.mirrors();
+      const step = (i) => {
+        const mile = i === 2 || i === 5, perk = mile ? h.copies?.[i === 2 ? "c3" : "c6"] : null, state = i < cons ? "on" : i < cons + held ? "held" : "off";
+        const title = perk ? perk.name : mile ? (i === 2 ? "Second passive" : "New effect") : `+${rate}% HP, ATK and DEF`, text = perk ? perk.effect : mile ? "Coming soon." : `All three of ${his(h)} numbers, ${rate}% more.`;
+        return `<li class="is-${state}${mile ? " is-mile" : ""}" data-p77-hx="${i}"><b>${i + 1}</b><span><em>${esc(title)}</em><small>${esc(text)}</small></span><i>${mile ? (state === "on" ? "unlocked" : "perk") : `+${copyPct(h, i + 1)}%`}</i></li>`;
+      };
+      const wait = adm ? "Admin: every hero has all six copies." : cons >= COPY_MAX ? "All six combined: a new copy burns into gold." : held ? `${held} cop${held === 1 ? "y" : "ies"} waiting: combine to add the next one` : "No copy waiting. Summon this hero again to get one.";
+      const mirror = adm ? "" : `<button class="gm-btn cp-mirror t154-mirror" type="button" data-p77-mirror="${h.id}"${mir > 0 && cons + held < COPY_MAX ? "" : " disabled"}><img src="art/items/mirror-shard.webp" alt="" draggable="false"><span>use a Mirror Shard<small>${mir} held · from Boss mode</small></span></button>`;
+      return `<div class="t154-blk" data-t154-in><p class="t154-giant"><b data-t154-tick="${cons}">${cons}</b><small>/ ${COPY_MAX} copies</small></p><p class="t154-note">${cons ? `+${copyPct(h, cons)}% HP, ATK and DEF now` : "no copies combined yet"}</p></div>
+        <ol class="t154-blk t154-track" data-t154-in>${Array.from({ length: COPY_MAX }, (_, i) => step(i)).join("")}</ol>
+        <p class="t154-blk t154-note" data-t154-in>${wait}</p>
+        <div class="t154-blk t154-acts" data-t154-in><button class="gm-btn t154-go" type="button" data-p77-combine="${h.id}"${can ? "" : " disabled"}>${cons >= COPY_MAX ? "complete" : can ? `combine copy ${cons + 1}` : "combine"}</button>${mirror}</div>`;
+    };
+    const items = (h) => {
+      P77.sel = h.id;
+      const l = loadout(h.id), s = statsOf(h, lineupIds()), base = baseStats(h);
+      if (!ITEM_SLOTS.some((x) => x.id === P77.slot)) P77.slot = (ITEM_SLOTS.find((x) => !l[x.id]) ?? ITEM_SLOTS[0]).id;
+      const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), st = ITEM_STAT[sl.stat], now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
+      const slot = (x) => { const it = ITEM_BY_ID[l[x.id]], xs = ITEM_STAT[x.stat]; return `<button type="button" class="t154-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs.c}" aria-pressed="${x.id === sl.id}" aria-label="${xs.label} ${x.n}, ${x.type}: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : '<span class="t154-slot-e">+</span>'}<span><b>${x.type}</b><small>${it ? `+${it.pct}% ${xs.label}` : `${xs.label} ${x.n} · empty`}</small></span></button>`; };
+      const bag = list.map((it) => {
+        const isOn = now?.id === it.id, free = itemFree(it.id, h.id), add = itemAdd(it, base[sl.stat]), d = add - (now ? itemAdd(now, base[sl.stat]) : 0);
+        return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${st.label} · +${fmt(add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : d ? `<em class="${d > 0 ? "is-up" : "is-down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))}</em>` : ""}</button>`;
+      }).join("");
+      const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
+      const relic = h.relic ? `<button type="button" class="t154-relic${l.relic ? " is-on" : ""}" data-p77-relic aria-pressed="${!!l.relic}"><small>sacred relic</small><b>${esc(h.relic.name)}</b><span>${l.relic ? "equipped" : "tap to equip"}</span></button>` : "";
+      return `<div class="t154-blk t154-stats is-four" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, s[k])).join("")}<div><small>CRIT</small><b>${s.crit}%</b></div></div>
+        <div class="t154-blk t154-slots" data-t154-in>${ITEM_SLOTS.map(slot).join("")}</div>
+        ${relic ? `<div class="t154-blk" data-t154-in>${relic}</div>` : ""}
+        <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${st.label} ${sl.n} · ${sl.type} <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || `<p class="t154-note">No ${sl.type} yet: the ${st.label} chests in the shop give one, and so do the chests in the story.</p>`}</div>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-p77-item="">take it off</button>' : ""}</div>`;
+    };
+    const page = (h) => {
+      const all = heroes().length ? heroes() : ownedSorted85(), k = Math.max(0, all.findIndex((x) => x.id === h.id));
+      const body = tb.tab === "training" ? training(h) : tb.tab === "awaken" ? awaken(h) : tb.tab === "copies" ? copies(h) : items(h);
+      return `<div class="t154 t154-hv" data-tab="${tb.tab}" style="--hc:${attrColour(h.attr)}">
+        <nav class="t154-nav" aria-label="Heroes"><button type="button" class="t154-back" data-t154-back><span aria-hidden="true">←</span>all heroes</button>
+          <span class="t154-pos">${k + 1} of ${all.length}</span><button type="button" class="t154-arw" data-t154-step="-1" aria-label="The hero before">‹</button><button type="button" class="t154-arw" data-t154-step="1" aria-label="The next hero">›</button></nav>
+        <div class="t154-fig" data-t154-fig="${h.id}">${card(h)}</div>
+        <section class="t154-panel" aria-label="${esc(h.name)}, ${TAB[tb.tab]}">${head(h)}<div class="t154-body">${body}</div></section></div>`;
+    };
+
+    /* ── motion ── */
+    const tick = (root) => {
+      for (const b of $$("[data-t154-tick]", root)) {
+        const to = +b.dataset.t154Tick, from = Math.round(to * 0.35), t0 = performance.now(), d = 720;
+        if (!(to > 3)) continue;
+        const run = (t) => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); b.textContent = fmt(from + (to - from) * e); if (k < 1 && b.isConnected) requestAnimationFrame(run); };
+        requestAnimationFrame(run);
+      }
+    };
+    /** Her page's lines, one after the other, out of the card's side; her name letter by letter. */
+    const stagger = (root, base = 0) => {
+      $$("[data-t154-in]", root).forEach((b, i) => b.animate([{ opacity: 0, transform: "translateX(-28px)", clipPath: "inset(0 100% 0 0)" }, { opacity: 1, transform: "none", clipPath: "inset(0 0 0 0)" }], { duration: 520, delay: base + i * 55, easing: OUT, fill: "backwards" }));
+      $$(".t154-name span", root).forEach((sp, i) => sp.animate([{ opacity: 0, transform: "translateY(60%) rotateX(-70deg)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: base + 60 + i * 32, easing: OUT, fill: "backwards" }));
+    };
+    /** The wall fills in, row after row, like records filed on a shelf. */
+    const wallIn = (root, wave = true) => {
+      const g = $(".t154-grid", root), cols = g ? Math.max(1, getComputedStyle(g).gridTemplateColumns.split(" ").length) : 8;
+      $$(".t154-t", root).forEach((t, i) => t.animate([{ opacity: 0, transform: "translateY(36px) rotateX(-24deg) scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: wave ? Math.floor(i / cols) * 70 + (i % cols) * 28 : 0, easing: OUT, fill: "backwards" }));
+    };
+    const flipFrom = (el, from, dur = 640) => {
+      if (!el || !from) return;
+      const to = el.getBoundingClientRect();
+      if (!to.width || !to.height || !from.width) return;
+      el.animate([{ transformOrigin: "0 0", transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})` }, { transformOrigin: "0 0", transform: "none" }], { duration: dur, easing: OUT });
+    };
+    /** The big card breathes, and tilts under the mouse. */
+    const idle = (root) => {
+      const f = $(".t154-fig", root);
+      if (!f || f.dataset.t154Idle) return;
+      f.dataset.t154Idle = "1";
+      $(".t154-cv", f)?.animate([{ transform: "translateY(0) rotate(-0.4deg)" }, { transform: "translateY(-10px) rotate(0.4deg)" }], { duration: 3600, direction: "alternate", iterations: Infinity, easing: "ease-in-out" });
+      const c = $(".card", f);
+      if (c && FINE_POINTER) holoTilt(c, { max: 12, area: f });
+    };
+    /** From her card in the wall: it flies out big, and her page slides out from behind it. */
+    const openIn = (root, from) => {
+      flipFrom($(".t154-fig .t154-cv", root), from, 700);
+      $(".t154-panel", root)?.animate([{ transform: "translateX(-42%)", opacity: 0, clipPath: "inset(0 0 0 42%)" }, { transform: "none", opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 760, delay: 260, easing: OUT, fill: "backwards" });
+      stagger(root, 420);
+    };
+    /** Back to the wall: her card flies home. */
+    const backIn = (root, b) => {
+      const t = $(`[data-t154-open="${b.id}"]`, root);
+      wallIn(root, false);
+      if (!t) return;
+      t.scrollIntoView({ block: "nearest" });
+      flipFrom($(".t154-cv", t), b.card, 620);
+      t.focus({ preventScroll: true });
+    };
+    /** The one before or the next: her card turns in from that side. */
+    const stepIn = (root, dir) => {
+      $(".t154-fig .t154-cv", root)?.animate([{ opacity: 0, transform: `translateX(${dir * 70}px) rotateY(${dir * -28}deg)` }, { opacity: 1, transform: "none" }], { duration: 560, easing: OUT });
+      stagger(root, 120);
+    };
+
+    /* ── drawing a tab ── */
+    const paintTab = () => {
+      const h = S.open && owned(S.open) ? heroineById(S.open) : null;
+      if (!h) S.open = null;
+      const key = `${tb.tab}|${S.open ?? "grid"}`, same = key === S.key;
+      const oldFig = same && h ? $(".t154-fig", tb3Host) : null, scroll = tb3Host.closest(".gm-sub"), top = scroll?.scrollTop ?? 0;
+      tb3Host.innerHTML = h ? page(h) : grid();
+      // her card stays the same element while a number changes (no flash, its breathing goes on)
+      if (oldFig) $(".t154-fig", tb3Host)?.replaceWith(oldFig);
+      if (same && scroll) scroll.scrollTop = top;
+      const root = $(".t154", tb3Host);
+      if (!h && FINE_POINTER) for (const c of $$(".t154-cv .card", tb3Host)) holoTilt(c, { max: 10 });
+      S.key = key;
+      if (REDUCED) { S.from = null; S.dir = 0; S.back = null; return; }
+      if (h) {
+        if (!same) { if (S.from) openIn(root, S.from); else if (S.dir) stepIn(root, S.dir); else stagger(root, 80); tick(root); }
+        // a level gained or a copy combined: the number lands, the card lights up
+        const p = progOf(h.id);
+        if (tb.tab === "training" && S.lv[h.id] != null && p.lv > S.lv[h.id]) $("[data-t154-lv]", root)?.animate([{ transform: "scale(1.3)", color: "var(--accent)" }, { transform: "none" }], { duration: 700, easing: SPRING });
+        if (tb.tab === "copies" && S.cons[h.id] != null && (p.cons ?? 0) > S.cons[h.id]) {
+          $(`[data-p77-hx="${(p.cons ?? 1) - 1}"]`, root)?.animate([{ transform: "translateX(-40px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700, easing: SPRING });
+          $(".t154-fig .t154-cv", root)?.animate([{ filter: "brightness(1.7) drop-shadow(0 0 30px var(--hc))" }, { filter: "none" }], { duration: 900, easing: OUT });
+        }
+        S.lv[h.id] = p.lv; S.cons[h.id] = p.cons ?? 0;
+        idle(root);
+      } else if (!same || S.back) {
+        if (S.back) backIn(root, S.back); else wallIn(root);
+      }
+      S.from = null; S.dir = 0; S.back = null;
+    };
+    const paintTeam = () => {
+      const same = S.key === "team";
+      tbHost.innerHTML = team();
+      const root = $(".t154", tbHost);
+      if (FINE_POINTER) for (const c of $$(".t154-cv .card", tbHost)) holoTilt(c, { max: 10 });
+      if (!same && !REDUCED) { wallIn(root); $$(".t154-pl", root).forEach((pl, i) => pl.animate([{ opacity: 0, transform: "translateY(-18px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: i * 70, easing: OUT, fill: "backwards" })); }
+      // the one who just came onto the field drops into her place
+      const sl = slotsNow();
+      if (S.team && !REDUCED) sl.forEach((id, k) => { if (id && S.team[k] !== id) $(`[data-tb-slot="${k}"] .t154-pf`, root)?.animate([{ opacity: 0, transform: "translateY(40px) scale(0.92)" }, { opacity: 1, transform: "none" }], { duration: 520, easing: SPRING }); });
+      S.team = sl.slice();
+      S.key = "team";
+    };
+
+    /* ── taps ── */
+    const open = (id) => {
+      const t = $(`[data-t154-open="${id}"]`, tb3Host);
+      S.from = t ? $(".t154-cv", t)?.getBoundingClientRect() : null;
+      S.open = id; tb.focus = id; grow = null; P77.slot = null;
+      paintTab();
+      $(".t154-back", tb3Host)?.focus({ preventScroll: true });
+    };
+    const back = () => {
+      if (!S.open) return;
+      S.back = { id: S.open, card: $(".t154-fig .t154-cv", tb3Host)?.getBoundingClientRect() };
+      S.open = null; tb.focus = null; grow = null;
+      paintTab();
+    };
+    const step = (d) => {
+      const all = heroes().length ? heroes() : ownedSorted85(), k = all.findIndex((x) => x.id === S.open), nx = all[(k + d + all.length) % all.length];
+      if (!nx || nx.id === S.open) return;
+      S.dir = d; S.open = nx.id; tb.focus = nx.id; grow = null; P77.slot = null;
+      paintTab();
+    };
+    tb3Host.addEventListener("click", (e) => {
+      if (!pc77()) return;
+      const t = e.target, o = t.closest("[data-t154-open]");
+      if (o) { open(o.dataset.t154Open); return; }
+      if (t.closest("[data-t154-back]")) { back(); return; }
+      const s = t.closest("[data-t154-step]");
+      if (s) { step(+s.dataset.t154Step); return; }
+      const f = t.closest("[data-t154-filter]");
+      if (f) { S.filter = f.dataset.t154Filter; S.key = ""; paintTab(); }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (!pc77() || current !== "team" || tb.tab === "team" || !S.open || e.defaultPrevented) return;
+      // (not while something is open over the page: her sheet, a dialog, the patch notes; the site's menu waits hidden in the page)
+      if (e.target.closest?.("input, textarea, select") || $(".hs:not([hidden])", stage) || [...document.querySelectorAll(".nw66, [role='dialog'][aria-modal='true']")].some((d) => (d.checkVisibility ? d.checkVisibility() : !!d.offsetParent))) return;
+      if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); back(); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); step(e.key === "ArrowLeft" ? -1 : 1); }
+    }, true);
+    // coming to the Team page from elsewhere: every tab starts on the wall
+    addEventListener("hashchange", (e) => { if (!/#\/play\/team/.test(e.oldURL ?? "")) { S.open = null; S.key = ""; } });
+    return { tab: paintTab, team: paintTeam };
+  })();
   /** A page drawn for one device is drawn again when the game switches to the other. */
   const rerender77 = () => { if (current === "team") renderTabs(); else if (current === "file" && fileId) renderFile(); else if (current === "deep") renderUnder122(true); };
   /* the new pages' own taps: choose a hero, a slot, an item, the relic, combine a copy */
@@ -53826,7 +54292,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-11-30-1630";
+const BUILD = "2026-12-01-1211";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
