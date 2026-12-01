@@ -9971,7 +9971,15 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-count { display: flex; align-items: center; gap: 18px; margin: 0; color: var(--mut); font: 500 15px/1.2 var(--font-sans); }
 .t154-count > b { margin-right: -10px; color: var(--foreground-on-dark); font: 700 30px/1 var(--font-display); }
 .t154-count span { display: inline-flex; align-items: center; gap: 8px; color: var(--foreground-on-dark); }
-.t154-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tw, 200px), 1fr)); gap: var(--gy, 22px) var(--gx, 18px); align-content: start; perspective: 1400px; }
+.t154-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--tw, 200px), 1fr)); gap: var(--gy, 22px) var(--gx, 18px); align-content: start; }
+/* the wall's cards as the Archive's rows (round 86; the user: «Ottimizzalo come hai fatto banalmente per il menu degli archivi»): they
+   never tilt here, so each draws flat, in one piece, not as a stack of 3D layers; off the screen not drawn. Only the big card on a
+   hero's page tilts. */
+.t154-li .card, .t154-tw .card, .t154-pf .card { perspective: none; }
+.t154-li .card-tilt, .t154-tw .card-tilt, .t154-pf .card-tilt { transform-style: flat; }
+.t154-li .card-edge, .t154-tw .card-edge, .t154-pf .card-edge { display: none; }
+.t154-li .card-face, .t154-tw .card-face, .t154-pf .card-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+.t154-li.is-off .card, .t154-tw.is-off .card { visibility: hidden; }
 .t154-li, .t154-tw { position: relative; min-width: 0; }
 .t154-t { position: relative; display: flex; flex-direction: column; width: 100%; min-width: 0; margin: 0; padding: 0; border: 0; color: inherit; font: inherit; text-align: left; background: none; cursor: pointer; transition: transform 260ms var(--o), opacity 260ms var(--o), filter 260ms var(--o); }
 .t154-t:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
@@ -10019,12 +10027,17 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-pf .t154-cv .card { font-size: min(7.1cqh, 10cqw); }
 
 /* a hero's page */
-/* (on a short screen her page still fits it: only the column of details scrolls, never the page under the menu) */
-/* (classes set by team154.js, not :has(): a :has() here made the browser check the whole page each time a hero's page opened or closed) */
-.gm[data-device="pc"] [data-gm-sub="team"].t154-hero:not([hidden]) { grid-template-rows: auto minmax(0, 1fr); }
-.gm[data-device="pc"] [data-gm-sub="team"].t154-hero > .tb3:not([hidden]) { min-height: 0; }
-.gm[data-device="pc"] [data-gm-sub="team"] { overflow-x: clip; }
-.t154-hv { position: relative; overflow: clip; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 52px; row-gap: 14px; }
+/* a sheet over the wall (the user: «Se io sono su un personaggio e faccio per tornare all'elenco … va stra lento»): the wall stays laid
+   out under it, so going back costs nothing; team154.js gives the sheet the height the screen shows down to the menu (on a short screen
+   only its column of details scrolls) and holds the page still under it (t154-hero). The scrollbar keeps its room either way, so
+   holding the page still never changes its width (that would lay the wall out again). */
+.gm[data-device="pc"] [data-gm-sub="team"] { overflow-x: clip; scrollbar-gutter: stable; }
+.gm[data-device="pc"] [data-gm-sub="team"].t154-hero { overflow-y: hidden; }
+.gm[data-device="pc"] [data-gm-sub="team"] > .tb3 { position: relative; }
+/* (its cover reaches past its edges, sideways and down to the screen's foot, so nothing of the wall shows around it: the cards' glow,
+   the row under it) */
+.t154-hv { box-shadow: -32px 0 0 0 var(--surface-black), 32px 0 0 0 var(--surface-black), 0 60vh 0 32px var(--surface-black); }
+.t154-hv { position: absolute; left: 0; right: 0; top: 0; z-index: 5; background: var(--surface-black); overflow: clip; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 52px; row-gap: 14px; }
 .t154-nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; z-index: 3; }
 .t154-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 10px; padding: 0 16px 0 12px; border: 0; color: var(--foreground-on-dark); font: 700 15px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink1); cursor: pointer; transition: background-color 180ms, transform 120ms; }
 .t154-back span { font-size: 20px; transition: transform 220ms var(--o); }
@@ -10149,10 +10162,9 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-track li.is-mile em { color: var(--rarity-ssr-light); }
 .t154-track li.is-mile.is-on { background: color-mix(in srgb, var(--rarity-ssr) 12%, var(--ink0)); }
 @keyframes t154-held { 50% { opacity: 1; } }
-/* while a hero's page is open the wall waits above it, in the page but not drawn: content-visibility keeps its layout, so coming
-   back to it costs nothing (the user: «vedo che lagga un po sui nuovi menu»); its row takes no room */
-.t154-gv.is-away { content-visibility: hidden; pointer-events: none; }
-.gm[data-device="pc"] [data-gm-sub="team"] > .tb3.t154-away:not([hidden]) { grid-template-rows: 0 minmax(0, 1fr); }
+/* under the sheet the wall's cards hold their little lights still (only those few pieces change, not the whole wall): a hero's page
+   costs no more than it did; they move again as the sheet goes */
+.t154-gv.is-under .card i, .t154-gv.is-under .cx-eclipse::before, .t154-gv.is-under .cx-eclipse::after, .t154-gv.is-under .t154-dot::after { animation-play-state: paused; }
 </style>
 </head>
 <body>
@@ -42431,11 +42443,15 @@ const initGame = () => {
       $$("[data-t154-in]", root).forEach((b, i) => b.animate([{ opacity: 0, transform: "translateX(-28px)", clipPath: "inset(0 100% 0 0)" }, { opacity: 1, transform: "none", clipPath: "inset(0 0 0 0)" }], { duration: 520, delay: base + i * 55, easing: OUT, fill: "backwards" }));
       $$(".t154-name span", root).forEach((sp, i) => sp.animate([{ opacity: 0, transform: "translateY(60%) rotateX(-70deg)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: base + 60 + i * 32, easing: OUT, fill: "backwards" }));
     };
-    /** The wall fills in, row after row, like records filed on a shelf. */
-    const wallIn = (root, wave = true) => {
+    /** The wall fills in, row after row, like records filed on a shelf (flat: round 154's second touch, the user: «va ancora malissimo …
+     *  Ottimizzalo come hai fatto banalmente per il menu degli archivi»; the cards turning in 3D made each one a stack of layers). */
+    const wallIn = (root) => {
       const g = $(".t154-grid", root), cols = g ? Math.max(1, getComputedStyle(g).gridTemplateColumns.split(" ").length) : 8;
-      $$(".t154-t", root).forEach((t, i) => t.animate([{ opacity: 0, transform: "translateY(36px) rotateX(-24deg) scale(0.94)" }, { opacity: 1, transform: "none" }], { duration: 620, delay: wave ? Math.floor(i / cols) * 70 + (i % cols) * 28 : 0, easing: OUT, fill: "backwards" }));
+      $$(".t154-t", root).forEach((t, i) => t.animate([{ opacity: 0, transform: "translateY(28px) scale(0.96)" }, { opacity: 1, transform: "none" }], { duration: 560, delay: Math.floor(i / cols) * 70 + (i % cols) * 28, easing: OUT, fill: "backwards" }));
     };
+    /** The wall's cards off the screen are not drawn (as the Archive's rows): a watcher marks them. */
+    const off = typeof IntersectionObserver === "function" ? new IntersectionObserver((list) => { for (const it of list) it.target.classList.toggle("is-off", !it.isIntersecting); }, { rootMargin: "360px" }) : null;
+    const watch = (root) => { if (!off || !root) return; for (const li of $$(".t154-li, .t154-tw", root)) off.observe(li); };
     const flipFrom = (el, from, dur = 640) => {
       if (!el || !from) return;
       const to = el.getBoundingClientRect();
@@ -42457,10 +42473,10 @@ const initGame = () => {
       $(".t154-panel", root)?.animate([{ transform: "translateX(-42%)", opacity: 0, clipPath: "inset(0 0 0 42%)" }, { transform: "none", opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 760, delay: 260, easing: OUT, fill: "backwards" });
       stagger(root, 420);
     };
-    /** Back to the wall: her card flies home. */
+    /** Back to the wall: it comes up in one piece, and her card flies home. */
     const backIn = (root, b) => {
       const t = $(`[data-t154-open="${b.id}"]`, root);
-      wallIn(root, false);
+      $(".t154-grid", root)?.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: OUT });
       if (!t) return;
       t.scrollIntoView({ block: "nearest" });
       flipFrom($(".t154-cv", t), b.card, 620);
@@ -42481,25 +42497,33 @@ const initGame = () => {
       const scroll = tb3Host.closest(".gm-sub"), top = scroll?.scrollTop ?? 0;
       const hvOld = $(":scope > .t154-hv", tb3Host), wall = $(":scope > .t154-gv", tb3Host), oldFig = h && S.shown === h.id ? $(".t154-fig", hvOld ?? tb3Host) : null;
       const tpl = document.createElement("template");
-      // (the user: «vedo che lagga un po sui nuovi menu») while a hero's page is open the wall stays in the page, not drawn
-      // (content-visibility keeps its cards laid out, their tilt alive): back on it, it is simply shown again, and only the cards whose
-      // lines changed meanwhile (a level gained, a copy combined) are drawn again; built again only if the tab or the order changed
+      // (the user, going back from a hero to the wall: «va stra lento ed è tutto scattoso») a hero's page is
+      // laid over the wall like a sheet: the wall never leaves the page, nothing of it is styled or measured again; going back takes the
+      // sheet away and the wall is there as it was, only the lines under the cards that changed meanwhile drawn again (built again only
+      // if the order changed). The page under the sheet does not scroll.
       let kept = false;
-      // the page's rows for a hero's page (it fits the screen) or for the wall (it grows): classes, so nothing else is checked again
-      scroll?.classList.toggle("t154-hero", !!h);
-      tb3Host.classList.toggle("t154-away", !!(h && wall));
       if (h) {
+        // the sheet covers what the screen shows of the page under the tabs, down to the menu (measured before anything changes)
+        if (!hvOld && scroll) scroll.scrollTop = 0;
+        const sr = scroll?.getBoundingClientRect(), tr = tb3Host.getBoundingClientRect();
+        const tall = sr ? Math.max(420, Math.round(sr.top + scroll.clientHeight - parseFloat(getComputedStyle(scroll).paddingBottom || "0") - tr.top)) : 0;
         tpl.innerHTML = page(h);
         const hv = tpl.content.firstElementChild;
-        if (wall) wall.classList.add("is-away");
+        if (tall) hv.style.height = `${tall}px`;
+        scroll?.classList.add("t154-hero");
+        if (wall) { wall.setAttribute("aria-hidden", "true"); wall.classList.add("is-under"); }
         if (hvOld) hvOld.replaceWith(hv);
         else if (wall) tb3Host.append(hv);
         else tb3Host.replaceChildren(hv);
       } else {
         hvOld?.remove();
+        scroll?.classList.remove("t154-hero");
         const sig = wall ? wallSig() : null;
         if (wall && S.wallSig && sig.head === S.wallSig.head) {
-          wall.classList.remove("is-away");
+          // the cards' little lights move again once her card has flown home and nothing moves (as the Archive's rows wait, round 86)
+          wall.removeAttribute("aria-hidden");
+          clearTimeout(S.wake);
+          S.wake = setTimeout(() => { if (!$(":scope > .t154-hv", tb3Host)) wall.classList.remove("is-under"); }, REDUCED ? 0 : 900);
           wall.dataset.tab = tb.tab;
           const list = heroes(), lis = $$(".t154-li", wall);
           sig.tiles.forEach((t, i) => {
@@ -42510,8 +42534,7 @@ const initGame = () => {
               tpl.innerHTML = tile(h, i);
               const li = tpl.content.firstElementChild;
               lis[i].replaceWith(li);
-              const c = $(".t154-cv .card", li);
-              if (c && FINE_POINTER) holoTilt(c, { max: 10 });
+              off?.observe(li);
               return;
             }
             const st = says(h);
@@ -42532,7 +42555,7 @@ const initGame = () => {
       const root = $(h ? ":scope > .t154-hv" : ":scope > .t154-gv", tb3Host);
       if (!h && !kept) {
         S.wallSig = wallSig();
-        if (FINE_POINTER) for (const c of $$(".t154-cv .card", tb3Host)) holoTilt(c, { max: 10 });
+        watch(root);
       }
       S.key = key;
       S.shown = h ? h.id : null;
@@ -42555,10 +42578,11 @@ const initGame = () => {
     };
     const paintTeam = () => {
       const same = S.key === "team";
+      // (the sheet of a hero's page stays in Training's host, hidden with it: the page scrolls again on the Team tab)
       tbHost.closest(".gm-sub")?.classList.remove("t154-hero");
       tbHost.innerHTML = team();
       const root = $(".t154", tbHost);
-      if (FINE_POINTER) for (const c of $$(".t154-cv .card", tbHost)) holoTilt(c, { max: 10 });
+      watch(root);
       if (!same && !REDUCED) { wallIn(root); $$(".t154-pl", root).forEach((pl, i) => pl.animate([{ opacity: 0, transform: "translateY(-18px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: i * 70, easing: OUT, fill: "backwards" })); }
       // the one who just came onto the field drops into her place
       const sl = slotsNow();
@@ -42606,6 +42630,20 @@ const initGame = () => {
     }, true);
     // coming to the Team page from elsewhere: every tab starts on the wall
     addEventListener("hashchange", (e) => { if (!/#\/play\/team/.test(e.oldURL ?? "")) { S.open = null; S.key = ""; } });
+    // the page under the sheet holds still: overflow hidden still lets the browser scroll it to show a focused button, so it goes back up
+    tb3Host.closest(".gm-sub")?.addEventListener("scroll", (e) => { const sc = e.currentTarget; if (sc.classList.contains("t154-hero") && sc.scrollTop) sc.scrollTop = 0; }, { passive: true });
+    // the window resized with a hero's page open: the sheet takes the new height of the screen (the page under it scrolled back up)
+    let fitAt = 0;
+    addEventListener("resize", () => {
+      cancelAnimationFrame(fitAt);
+      fitAt = requestAnimationFrame(() => {
+        const hv = $(":scope > .t154-hv", tb3Host), sc = tb3Host.closest(".gm-sub");
+        if (!hv || !sc || !pc77() || tb3Host.hidden) return;
+        sc.scrollTop = 0;
+        const sr = sc.getBoundingClientRect(), tr = tb3Host.getBoundingClientRect();
+        hv.style.height = `${Math.max(420, Math.round(sr.top + sc.clientHeight - parseFloat(getComputedStyle(sc).paddingBottom || "0") - tr.top))}px`;
+      });
+    });
     return { tab: paintTab, team: paintTeam };
   })();
   /** A page drawn for one device is drawn again when the game switches to the other. */
@@ -54379,7 +54417,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-01-1307";
+const BUILD = "2026-12-01-1416";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
