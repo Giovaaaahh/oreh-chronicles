@@ -9991,9 +9991,11 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-pips i.is-on { background: var(--hc); }
 .t154-pips.is-star i.is-on { background: var(--rarity-ssr-light); }
 .t154-pips.is-item i.is-on { background: var(--sc); }
-.t154-dot { position: absolute; top: 10px; right: 10px; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); animation: t154-ping 1.9s var(--o) infinite; }
-.t154-dot.is-key { position: static; flex: none; }
-@keyframes t154-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 12px color-mix(in srgb, var(--accent) 0%, transparent); } }
+.t154-dot { position: absolute; top: 10px; right: 10px; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); }
+.t154-dot.is-key { position: relative; top: auto; right: auto; flex: none; }
+/* its ring grows and fades by transform and opacity alone (a box-shadow pulse made the browser paint it again every frame) */
+.t154-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--accent); opacity: 0.55; animation: t154-ping 1.9s var(--o) infinite; }
+@keyframes t154-ping { 0% { transform: scale(1); opacity: 0.55; } 70%, 100% { transform: scale(2.85); opacity: 0; } }
 .t154-info { position: absolute; top: 8px; left: 8px; z-index: 4; width: 32px; height: 32px; border: 0; border-radius: 50%; color: var(--foreground-on-dark); font: 700 15px/1 var(--font-display); background: rgb(9 10 11 / 0.72); cursor: pointer; opacity: 0; transition: opacity 200ms; }
 .t154-tw:hover .t154-info, .t154-info:focus-visible { opacity: 1; }
 
@@ -10001,8 +10003,9 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-field { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 28px minmax(0, 0.8fr); gap: 16px; }
 .t154-div { align-self: stretch; justify-self: center; width: 2px; background: var(--ink2); }
 .t154-pl { position: relative; display: flex; flex-direction: column; min-width: 0; height: clamp(240px, 30vh, 380px); padding: 12px; background: var(--ink1); cursor: pointer; transition: background-color 200ms, box-shadow 200ms; }
-.t154-pl.is-target { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent); animation: t154-call 1.4s ease-in-out infinite; }
-@keyframes t154-call { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent); } }
+.t154-pl.is-target { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 70%, transparent); }
+.t154-pl.is-target::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 2px var(--accent), 0 0 24px color-mix(in srgb, var(--accent) 25%, transparent); opacity: 0; animation: t154-call 1.4s ease-in-out infinite; }
+@keyframes t154-call { 50% { opacity: 1; } }
 .t154-pl.is-over { background: color-mix(in srgb, var(--accent) 14%, var(--ink1)); }
 .t154-pl:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .t154-pf { position: relative; flex: 1; min-height: 0; }
@@ -10017,9 +10020,10 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 
 /* a hero's page */
 /* (on a short screen her page still fits it: only the column of details scrolls, never the page under the menu) */
-.gm[data-device="pc"] [data-gm-sub="team"]:not([hidden]):has(.t154-hv) { grid-template-rows: auto minmax(0, 1fr); }
-.gm[data-device="pc"] [data-gm-sub="team"] > .tb3:not([hidden]):has(.t154-hv) { min-height: 0; }
-.gm[data-device="pc"] [data-gm-sub="team"]:has(.t154) { overflow-x: clip; }
+/* (classes set by team154.js, not :has(): a :has() here made the browser check the whole page each time a hero's page opened or closed) */
+.gm[data-device="pc"] [data-gm-sub="team"].t154-hero:not([hidden]) { grid-template-rows: auto minmax(0, 1fr); }
+.gm[data-device="pc"] [data-gm-sub="team"].t154-hero > .tb3:not([hidden]) { min-height: 0; }
+.gm[data-device="pc"] [data-gm-sub="team"] { overflow-x: clip; }
 .t154-hv { position: relative; overflow: clip; height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 52px; row-gap: 14px; }
 .t154-nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; z-index: 3; }
 .t154-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-right: 10px; padding: 0 16px 0 12px; border: 0; color: var(--foreground-on-dark); font: 700 15px/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; background: var(--ink1); cursor: pointer; transition: background-color 180ms, transform 120ms; }
@@ -10112,7 +10116,12 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154 .t154-t .t154-cv { display: block; container-type: inline-size; }
 .t154 .t154-t .t154-cv .card { font-size: 10cqi; transition: transform 320ms var(--o), filter 320ms var(--o); }
 .t154 .t154-t:hover .t154-cv .card { transform: translateY(-10px); filter: brightness(1.12); }
-.t154 .t154-grid:has(.t154-t:hover) .t154-t:not(:hover) { opacity: 0.55; }
+/* the others dim while one is under the mouse: the wall itself takes no pointer, its cards do, so it counts as hovered only over a card
+   (a :has() rule here made the browser check the whole wall at each move) */
+.t154 .t154-grid { pointer-events: none; }
+.t154 .t154-grid > * { pointer-events: auto; }
+.t154 .t154-grid:hover .t154-t { opacity: 0.55; }
+.t154 .t154-grid .t154-t:hover, .t154 .t154-grid .t154-t:focus-visible { opacity: 1; }
 .t154 .t154-cap { padding: 10px 2px 0; }
 .t154 .t154-t.is-sel .card, .t154 .tb2-c.is-sel { outline: none; }
 .t154 .t154-t.is-sel .t154-cv { outline: 3px solid var(--rarity-ssr-light); outline-offset: 4px; }
@@ -10135,10 +10144,15 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 .t154-track li.is-on > b { color: var(--ink0); background: var(--hc); }
 .t154-track li.is-on > i { color: var(--foreground-on-dark); }
 .t154-track li.is-held { box-shadow: inset 0 0 0 1px var(--accent); }
-.t154-track li.is-held > b { color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--accent); animation: t154-held 1.6s ease-in-out infinite; }
+.t154-track li.is-held > b { position: relative; color: var(--accent); background: transparent; box-shadow: inset 0 0 0 2px var(--accent); }
+.t154-track li.is-held > b::after { content: ""; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); opacity: 0; animation: t154-held 1.6s ease-in-out infinite; }
 .t154-track li.is-mile em { color: var(--rarity-ssr-light); }
 .t154-track li.is-mile.is-on { background: color-mix(in srgb, var(--rarity-ssr) 12%, var(--ink0)); }
-@keyframes t154-held { 50% { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); } }
+@keyframes t154-held { 50% { opacity: 1; } }
+/* while a hero's page is open the wall waits above it, in the page but not drawn: content-visibility keeps its layout, so coming
+   back to it costs nothing (the user: «vedo che lagga un po sui nuovi menu»); its row takes no room */
+.t154-gv.is-away { content-visibility: hidden; pointer-events: none; }
+.gm[data-device="pc"] [data-gm-sub="team"] > .tb3.t154-away:not([hidden]) { grid-template-rows: 0 minmax(0, 1fr); }
 </style>
 </head>
 <body>
@@ -13403,20 +13417,31 @@ CONFIG.TILT = { tension: 170, friction: 26 };
 const holoTilt = (card, { max = 12, area = card } = {}) => {
   const tilt = card.querySelector(".card-tilt");
   let rx = 0, ry = 0, gx = 50, gy = 50, on = 0;
-  const paint = () => {
+  // round 154: one paint a frame (the three springs used to paint it three times), the glare and foil found once, and the light's
+  // place (--mx, --my, --on) put only on what reads it (the holo and the eclipse): on the whole card it made the browser restyle every
+  // piece of it at each frame
+  const glares = [...card.querySelectorAll(".card-glare")], foils = [...card.querySelectorAll(".card-foil")];
+  const lit = [...card.querySelectorAll(".card-holo, .mc-holo, .cx-eclipse")];
+  if (!lit.length) lit.push(card);
+  let queued = false;
+  const draw = () => {
+    queued = false;
     tilt.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
-    card.style.setProperty("--mx", gx.toFixed(1));
-    card.style.setProperty("--my", gy.toFixed(1));
-    card.style.setProperty("--on", on.toFixed(3));
-    for (const glare of card.querySelectorAll(".card-glare")) {
+    for (const el of lit) {
+      el.style.setProperty("--mx", gx.toFixed(1));
+      el.style.setProperty("--my", gy.toFixed(1));
+      el.style.setProperty("--on", on.toFixed(3));
+    }
+    for (const glare of glares) {
       glare.style.opacity = String(on * 0.9);
       glare.style.backgroundPosition = `${gx}% ${gy}%`;
     }
-    for (const foil of card.querySelectorAll(".card-foil")) {
+    for (const foil of foils) {
       foil.style.opacity = String(0.25 + on * 0.55);
       foil.style.backgroundPosition = `${50 + (gx - 50) * 1.6}% ${50 + (gy - 50) * 1.6}%`;
     }
   };
+  const paint = () => { if (queued) return; queued = true; queueMicrotask(draw); };
   const sx = new Spring(0, (v) => { rx = v; paint(); });
   const sy = new Spring(0, (v) => { ry = v; paint(); });
   const sgx = new Spring(50, (v) => { gx = v; });
@@ -13424,8 +13449,12 @@ const holoTilt = (card, { max = 12, area = card } = {}) => {
   const son = new Spring(0, (v) => { on = v; paint(); });
   paint();
   if (!FINE_POINTER || REDUCED) return { reset() {} };
+  let box = null, boxAt = 0;
+  area.addEventListener("pointerenter", () => { box = null; });
   area.addEventListener("pointermove", (event) => {
-    const r = tilt.getBoundingClientRect();
+    const now = performance.now();
+    if (!box || now - boxAt > 200) { box = tilt.getBoundingClientRect(); boxAt = now; }
+    const r = box;
     const u = clamp01((event.clientX - r.left) / r.width);
     const v = clamp01((event.clientY - r.top) / r.height);
     sx.to((0.5 - v) * 2 * max, { config: CONFIG.TILT });
@@ -42240,7 +42269,7 @@ const initGame = () => {
    *  scaletta», the six copies as a tracklist. The Team tab: the field on top, every hero under it. Every button is the game's own
    *  (the same data-… taps and checks as round 77); the phone keeps its pages. ══ */
   const T154 = (() => {
-    const S = { open: null, filter: "all", cons: {}, lv: {}, back: null, from: null, dir: 0, team: null, key: "" };
+    const S = { open: null, filter: "all", cons: {}, lv: {}, back: null, from: null, dir: 0, team: null, key: "", shown: null, wallSig: null };
     const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
     const his = (h) => (h.gender === "m" ? "his" : "her");
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -42272,24 +42301,30 @@ const initGame = () => {
     };
 
     /* ── a hero in the grid: her card, and what the tab says ── */
+    /** Under her card on the wall: what this tab says about her. */
+    const capOf = (h, t) => `<span class="t154-cap"><b class="t154-nm">${esc(h.name)}</b><span class="t154-ln">${t.line}</span>${t.bar != null ? `<i class="t154-bar" style="--f:${t.bar.toFixed(3)}"></i>` : t.pips}<small class="t154-sub">${t.say}</small></span>`;
     const tile = (h, i, team = false) => {
       const t = team ? null : says(h), inT = team && slotsNow().includes(h.id), p = progOf(h.id), style = `--hc:${attrColour(h.attr)}`;
       const cap = team
         ? `<span class="t154-cap"><b class="t154-nm">${esc(h.name)}</b><span class="t154-ln"><b>Lv ${p.lv}</b>${p.stars ? `<small>${p.stars}★</small>` : ""}${inT ? '<em class="t154-tag">in the team</em>' : ""}</span></span>`
-        : `<span class="t154-cap"><b class="t154-nm">${esc(h.name)}</b><span class="t154-ln">${t.line}</span>${t.bar != null ? `<i class="t154-bar" style="--f:${t.bar.toFixed(3)}"></i>` : t.pips}<small class="t154-sub">${t.say}</small></span>`;
+        : capOf(h, t);
       // on the Team tab her info button sits beside the card, not in it: a press on the card picks or drags her
       if (team) return `<div class="t154-tw" style="${style}"><div class="t154-t tb2-c${tb.sel === h.id ? " is-sel" : ""}${inT ? " is-in" : ""}" data-tb-id="${h.id}" role="button" tabindex="0" aria-label="${esc(h.name)}, lv ${p.lv}, ${h.rarity} ${ATTRIBUTES[h.attr].label}${inT ? ", in the team" : ""}">${card(h)}${cap}</div><button class="t154-info" type="button" data-tb-info="${h.id}" aria-label="Everything about ${esc(h.name)}">i</button></div>`;
       return `<div class="t154-li"><button type="button" class="t154-t" data-t154-open="${h.id}" style="${style}" aria-label="${esc(h.name)}: ${TAB[tb.tab]}, ${t.say}">${card(h)}${cap}${t.ready ? '<i class="t154-dot" aria-hidden="true"></i>' : ""}</button></div>`;
     };
     const chips = (team) => [["all", "all", "var(--accent)"], ...Object.entries(ATTRIBUTES).map(([k, a]) => [k, a.label, `var(${a.token})`])].map(([k, l, c]) => `<button type="button" ${team ? "data-tb-filter" : "data-t154-filter"}="${k}" aria-pressed="${(team ? tb.filter : S.filter) === k}" style="--chip:${c}">${l}</button>`).join("");
     const READY = { training: "can level up now", awaken: "can awaken now", copies: "have copies to combine" };
+    const count = (list) => { const n = list.filter((h) => says(h).ready).length; return `<p class="t154-count"><b>${ownedHeroines().length}</b> heroes${READY[tb.tab] && n ? `<span><i class="t154-dot is-key" aria-hidden="true"></i>${n} ${READY[tb.tab]}</span>` : ""}</p>`; };
     const grid = () => {
-      const list = heroes(), n = list.filter((h) => says(h).ready).length;
+      const list = heroes();
       return `<div class="t154 t154-gv" data-tab="${tb.tab}">
-        <div class="t154-tools"><p class="t154-count"><b>${ownedHeroines().length}</b> heroes${READY[tb.tab] && n ? `<span><i class="t154-dot is-key" aria-hidden="true"></i>${n} ${READY[tb.tab]}</span>` : ""}</p>
+        <div class="t154-tools">${count(list)}
           <div class="tb2-chips t154-chips" role="group" aria-label="Filter by element">${chips(false)}</div>${sortBar85()}</div>
         <div class="t154-grid">${list.map((h, i) => tile(h, i)).join("") || '<p class="gm-sub-lede">No hero of this element yet.</p>'}</div></div>`;
     };
+    /** What the wall shows: its order (a wall kept aside comes back only in the same order) and each card's lines (the changed ones are
+     *  drawn again). */
+    const wallSig = () => { const list = heroes(); return { head: `${S.filter}|${list.map((h) => h.id).join(",")}`, faces: list.map((h) => `${h.rarity}|${h.form ?? ""}|${h.attr}`), tiles: list.map((h) => JSON.stringify(says(h))) }; };
     const team = () => {
       const sl = slotsNow();
       const place = (k) => {
@@ -42442,14 +42477,65 @@ const initGame = () => {
       const h = S.open && owned(S.open) ? heroineById(S.open) : null;
       if (!h) S.open = null;
       const key = `${tb.tab}|${S.open ?? "grid"}`, same = key === S.key;
-      const oldFig = same && h ? $(".t154-fig", tb3Host) : null, scroll = tb3Host.closest(".gm-sub"), top = scroll?.scrollTop ?? 0;
-      tb3Host.innerHTML = h ? page(h) : grid();
-      // her card stays the same element while a number changes (no flash, its breathing goes on)
+      // her card stays the same element while a number or the tab changes (no flash, its breathing goes on)
+      const scroll = tb3Host.closest(".gm-sub"), top = scroll?.scrollTop ?? 0;
+      const hvOld = $(":scope > .t154-hv", tb3Host), wall = $(":scope > .t154-gv", tb3Host), oldFig = h && S.shown === h.id ? $(".t154-fig", hvOld ?? tb3Host) : null;
+      const tpl = document.createElement("template");
+      // (the user: «vedo che lagga un po sui nuovi menu») while a hero's page is open the wall stays in the page, not drawn
+      // (content-visibility keeps its cards laid out, their tilt alive): back on it, it is simply shown again, and only the cards whose
+      // lines changed meanwhile (a level gained, a copy combined) are drawn again; built again only if the tab or the order changed
+      let kept = false;
+      // the page's rows for a hero's page (it fits the screen) or for the wall (it grows): classes, so nothing else is checked again
+      scroll?.classList.toggle("t154-hero", !!h);
+      tb3Host.classList.toggle("t154-away", !!(h && wall));
+      if (h) {
+        tpl.innerHTML = page(h);
+        const hv = tpl.content.firstElementChild;
+        if (wall) wall.classList.add("is-away");
+        if (hvOld) hvOld.replaceWith(hv);
+        else if (wall) tb3Host.append(hv);
+        else tb3Host.replaceChildren(hv);
+      } else {
+        hvOld?.remove();
+        const sig = wall ? wallSig() : null;
+        if (wall && S.wallSig && sig.head === S.wallSig.head) {
+          wall.classList.remove("is-away");
+          wall.dataset.tab = tb.tab;
+          const list = heroes(), lis = $$(".t154-li", wall);
+          sig.tiles.forEach((t, i) => {
+            if (!lis[i] || (t === S.wallSig.tiles[i] && sig.faces[i] === S.wallSig.faces[i])) return;
+            const h = list[i], b = $(".t154-t", lis[i]);
+            // her card changed (a rarity up): the whole tile again; else only her lines (another tab, a level gained), the card kept
+            if (sig.faces[i] !== S.wallSig.faces[i] || !b) {
+              tpl.innerHTML = tile(h, i);
+              const li = tpl.content.firstElementChild;
+              lis[i].replaceWith(li);
+              const c = $(".t154-cv .card", li);
+              if (c && FINE_POINTER) holoTilt(c, { max: 10 });
+              return;
+            }
+            const st = says(h);
+            tpl.innerHTML = capOf(h, st);
+            $(".t154-cap", b)?.replaceWith(tpl.content.firstElementChild);
+            $(".t154-dot", b)?.remove();
+            if (st.ready) b.insertAdjacentHTML("beforeend", '<i class="t154-dot" aria-hidden="true"></i>');
+            b.setAttribute("aria-label", `${h.name}: ${TAB[tb.tab]}, ${st.say}`);
+          });
+          tpl.innerHTML = count(list);
+          $(".t154-count", wall)?.replaceWith(tpl.content.firstElementChild);
+          S.wallSig = sig;
+          kept = true;
+        } else tb3Host.innerHTML = grid();
+      }
       if (oldFig) $(".t154-fig", tb3Host)?.replaceWith(oldFig);
       if (same && scroll) scroll.scrollTop = top;
-      const root = $(".t154", tb3Host);
-      if (!h && FINE_POINTER) for (const c of $$(".t154-cv .card", tb3Host)) holoTilt(c, { max: 10 });
+      const root = $(h ? ":scope > .t154-hv" : ":scope > .t154-gv", tb3Host);
+      if (!h && !kept) {
+        S.wallSig = wallSig();
+        if (FINE_POINTER) for (const c of $$(".t154-cv .card", tb3Host)) holoTilt(c, { max: 10 });
+      }
       S.key = key;
+      S.shown = h ? h.id : null;
       if (REDUCED) { S.from = null; S.dir = 0; S.back = null; return; }
       if (h) {
         if (!same) { if (S.from) openIn(root, S.from); else if (S.dir) stepIn(root, S.dir); else stagger(root, 80); tick(root); }
@@ -42469,6 +42555,7 @@ const initGame = () => {
     };
     const paintTeam = () => {
       const same = S.key === "team";
+      tbHost.closest(".gm-sub")?.classList.remove("t154-hero");
       tbHost.innerHTML = team();
       const root = $(".t154", tbHost);
       if (FINE_POINTER) for (const c of $$(".t154-cv .card", tbHost)) holoTilt(c, { max: 10 });
@@ -54292,7 +54379,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-01-1211";
+const BUILD = "2026-12-01-1307";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
