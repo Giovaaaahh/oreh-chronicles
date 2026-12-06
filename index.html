@@ -10165,6 +10165,220 @@ html.ios125 .gm-sub .card:not([data-sm] .card, .arc-d .card, [data-art-full] .ca
 /* under the sheet the wall's cards hold their little lights still (only those few pieces change, not the whole wall): a hero's page
    costs no more than it did; they move again as the sheet goes */
 .t154-gv.is-under .card i, .t154-gv.is-under .cx-eclipse::before, .t154-gv.is-under .cx-eclipse::after, .t154-gv.is-under .t154-dot::after { animation-play-state: paused; }
+/* ══ round 156 · the Events page, look C «Avvento» (lab 155, the user's pick): the stages are the doors of an Advent calendar over the event's picture, the boss the big door; the door's sheet and the host's stall under it ══ */
+.gm-sub--ev156 { --night: #0b1220; --night2: #121b2e; --night3: #1b2740; --lamp: #e7c27a; --lamp2: #f3dca8; --holly: #b8514a; --ice: #a9cde3; --o: cubic-bezier(0.23, 1, 0.32, 1);
+  container-type: inline-size; color: #f1f4f8; background: var(--night); padding-left: 48px; padding-right: 48px; scrollbar-width: thin; }
+.ev156 { margin-top: 18px; }
+.gm[data-device="pc"] .gm-sub--ev156 { padding-left: max(48px, calc((100% - 1880px) / 2)); padding-right: max(48px, calc((100% - 1880px) / 2)); }
+.ev156 h2, .ev156 h3, .ev156 p { margin: 0; }
+.ev156 * { box-sizing: border-box; }
+.ev156 button:focus-visible { outline: 2px solid var(--lamp); outline-offset: 3px; }
+.e156-cover-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; pointer-events: none; }
+.e156-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.e156-head { position: relative; display: grid; gap: 8px; }
+.e156-when { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 0; color: var(--lamp2); font: 700 14px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.e156-clock { color: #f1f4f8; }
+.e156-title { display: flex; flex-wrap: wrap; gap: 0 0.25em; margin: 0; font: 700 clamp(48px, 6.2cqi, 128px)/0.88 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; text-shadow: 0 4px 30px rgb(0 0 0 / 0.5); }
+.e156-title span { display: inline-block; }
+.e156-lede { max-width: 640px; margin: 0; font-size: 17px; line-height: 1.45; color: rgb(241 244 248 / 0.92); text-shadow: 0 2px 12px rgb(0 0 0 / 0.6); }
+.e156-purse { display: inline-flex; align-items: center; gap: 10px; justify-self: start; margin: 6px 0 0; padding: 8px 16px 8px 8px; background: rgb(11 18 32 / 0.78); box-shadow: inset 0 0 0 1px rgb(231 194 122 / 0.45); }
+.e156-purse b { font: 700 30px/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--lamp2); }
+.e156-purse small { color: rgb(241 244 248 / 0.8); font: 600 13px/1 var(--font-sans); }
+.e156-tok { display: inline-grid; place-items: center; width: 24px; height: 24px; flex: none; border-radius: 50%; color: #3a2410; background: radial-gradient(circle at 35% 30%, var(--lamp2), var(--lamp) 60%, #b98a3c); }
+.e156-tok .gm-ic { width: 15px; height: 15px; }
+.e156-tok.is-big { width: 40px; height: 40px; }
+.e156-tok.is-big .gm-ic { width: 24px; height: 24px; }
+.e156-fly { position: fixed; left: 0; top: 0; z-index: 60; pointer-events: none; }
+.e156-k { margin: 0; color: var(--lamp2); font: 700 13px/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+.e156-note { margin: 0; color: rgb(241 244 248 / 0.7); font-size: 13.5px; }
+
+
+/* a stage's or the boss's sheet */
+.e156-sheet { position: relative; display: grid; gap: 18px; padding: 22px 24px; background: var(--night2); box-shadow: inset 3px 0 0 var(--lamp); }
+.e156-sheet-t { display: grid; gap: 12px; align-content: start; }
+.e156-sheet h3 { margin: 0; font: 700 clamp(30px, 2.6vw, 44px)/1 var(--font-display); text-transform: uppercase; }
+.e156-sheet h3 small { display: block; margin-top: 4px; color: var(--lamp2); font-size: 0.45em; letter-spacing: 0.08em; }
+.e156-foes { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.e156-foes li { display: grid; grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; padding: 8px 12px 8px 8px; background: rgb(255 255 255 / 0.04); box-shadow: inset 3px 0 0 var(--ac); }
+.e156-foes b { display: block; font: 700 17px/1.1 var(--font-display); text-transform: uppercase; }
+.e156-foes small { display: block; margin-top: 2px; color: var(--lamp2); font-size: 12.5px; }
+.e156-foes em { display: block; margin-top: 3px; color: rgb(241 244 248 / 0.8); font-style: normal; font-size: 13px; line-height: 1.4; }
+.e156-face { display: block; width: 64px; height: 64px; overflow: hidden; border-radius: 50%; background: var(--night3); box-shadow: 0 0 0 2px var(--ac); }
+.e156-face img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }
+.e156-gain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.e156-gain b { font: 700 24px/1 var(--font-display); color: var(--lamp2); }
+.e156-gain span { color: rgb(241 244 248 / 0.75); font-size: 13.5px; }
+.e156-go { justify-self: start; min-width: 240px; justify-content: center; margin: 0 !important; background: var(--lamp) !important; color: #20140a !important; }
+.e156-go:disabled { background: var(--night3) !important; color: rgb(241 244 248 / 0.5) !important; }
+.e156-sheet.is-boss { grid-template-columns: minmax(160px, 0.7fr) minmax(0, 1.3fr); box-shadow: inset 3px 0 0 var(--holly); }
+.e156-bossfig { position: relative; min-height: 340px; }
+.e156-bossfig img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; animation: e156-breathe 3.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+@keyframes e156-breathe { to { transform: scale(1.015, 1.025); } }
+.e156-moves { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.e156-moves li { display: grid; gap: 2px; padding: 8px 12px; background: rgb(255 255 255 / 0.04); }
+.e156-moves b { font: 700 15px/1.1 var(--font-display); text-transform: uppercase; color: #f6d8d3; }
+.e156-moves span { color: rgb(241 244 248 / 0.82); font-size: 13px; line-height: 1.4; }
+.e156-diff { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.e156-diff button { position: relative; display: grid; gap: 4px; justify-items: start; min-height: 74px; padding: 10px 12px; border: 0; color: #f1f4f8; text-align: left; background: rgb(255 255 255 / 0.05); cursor: pointer; transition: background-color 160ms; }
+.e156-diff button:hover { background: rgb(255 255 255 / 0.1); }
+.e156-diff button[aria-pressed="true"] { background: rgb(184 81 74 / 0.32); box-shadow: inset 0 0 0 2px var(--holly); }
+.e156-diff b { font: 700 18px/1 var(--font-display); text-transform: uppercase; }
+.e156-diff small { color: rgb(241 244 248 / 0.7); font-size: 12.5px; }
+.e156-diff span { display: inline-flex; align-items: center; gap: 6px; font: 700 16px/1 var(--font-display); color: var(--lamp2); }
+.e156-diff em { position: absolute; top: 8px; right: 10px; font-style: normal; font: 700 12px/1 var(--font-sans); color: var(--lamp2); }
+
+/* the stall */
+.e156-shop { display: grid; gap: 16px; align-content: start; }
+.e156-host { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: end; gap: 16px; padding: 0 0 0 4px; }
+.e156-host img { width: 96px; height: 120px; object-fit: cover; object-position: 50% 8%; border-radius: 4px; box-shadow: 0 0 0 2px var(--lamp); }
+.e156-host p { display: grid; gap: 4px; margin: 0; }
+.e156-host b { font: 700 24px/1 var(--font-display); text-transform: uppercase; }
+.e156-host span { color: var(--lamp2); font-style: italic; }
+.e156-host small { color: rgb(241 244 248 / 0.65); font-size: 12.5px; }
+.e156-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.e156-it { display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px 8px 10px; border: 0; color: #f1f4f8; font: inherit; text-align: left; background: var(--night2); cursor: pointer; transition: background-color 160ms, transform 160ms var(--o); }
+.e156-it:hover { background: var(--night3); transform: translateY(-2px); }
+.e156-it:active { transform: scale(0.98); }
+.e156-it[aria-disabled="true"] { cursor: not-allowed; }
+.e156-it.is-out { opacity: 0.45; }
+.e156-it-n b { display: block; font: 700 15px/1.15 var(--font-display); text-transform: uppercase; }
+.e156-it-n small { color: rgb(241 244 248 / 0.65); font-size: 12.5px; }
+.e156-price { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px 6px 6px; background: rgb(0 0 0 / 0.3); }
+.e156-price b { font: 700 17px/1 var(--font-display); color: var(--lamp2); font-variant-numeric: tabular-nums; }
+.e156-price.is-poor b { color: #d98b84; }
+.e156-ic { display: grid; place-items: center; width: 52px; height: 52px; }
+.e156-ic img { width: 48px; height: 48px; object-fit: contain; }
+.e156-ic .gm-ic { width: 34px; height: 34px; }
+.e156-ic .c102 { transform: scale(1.15); }
+/* a piece of gear or a special from the Database: its own tile, small */
+.e156-ic.is-tile .it { font-size: 8px; }
+.e156-ic.is-dust i { width: 34px; height: 34px; border-radius: 50%; background: radial-gradient(circle, #fff 0 8%, transparent 9%) 30% 30% / 12px 12px, radial-gradient(circle at 50% 50%, #ffe9a8, #c99a3a 70%); box-shadow: 0 0 14px rgb(255 220 140 / 0.5); }
+.e156-ic.is-star i { width: 38px; height: 38px; background: linear-gradient(180deg, #fff1c4, #f2b632); clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.e156-ic.is-rb i { background: conic-gradient(from 0deg, #ff8fa3, #ffd36e, #8ef0a5, #8fd0ff, #c49bff, #ff8fa3); }
+.e156-ic.is-chest b { display: grid; place-items: center; width: 44px; height: 36px; border-radius: 6px 6px 3px 3px; font: 700 18px/1 var(--font-display); color: #20140a; }
+.e156-ic.is-ch-bronze b { background: linear-gradient(180deg, #e0a676, #9a5a2c); }
+.e156-ic.is-ch-silver b { background: linear-gradient(180deg, #eef2f6, #8d98a6); }
+.e156-ic.is-ch-gold b { background: linear-gradient(180deg, #ffe39a, #c99a3a); }
+/* ══ C · L'Avvento: the stages as the doors of an Advent calendar, the boss the big door; the counter under it ══ */
+.e156-C .e156-board { container-type: inline-size; position: relative; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center; gap: 36px; padding: 40px 44px; overflow: hidden; isolation: isolate; }
+.e156-C .e156-board::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(11 18 32 / 0.92), rgb(11 18 32 / 0.55) 45%, rgb(11 18 32 / 0.35)); }
+.e156-C .e156-cover-art { z-index: -2; }
+.e156-C .e156-snow { z-index: -1; }
+.e156-C .e156-doors { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.25fr); grid-template-rows: repeat(2, auto); gap: 12px; }
+.e156-door { position: relative; aspect-ratio: 0.78; padding: 0; border: 0; color: #f1f4f8; background: var(--night); cursor: pointer; perspective: 900px; box-shadow: inset 0 0 0 2px rgb(231 194 122 / 0.35); }
+.e156-door.is-bigdoor { grid-column: 5; grid-row: 1 / span 2; aspect-ratio: auto; }
+.e156-behind { position: absolute; inset: 6px; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; gap: 4px; background: radial-gradient(circle at 50% 40%, #2a3a5c, var(--night)); }
+.e156-behind .e156-face { width: 46%; height: auto; aspect-ratio: 1; }
+.e156-behind small { width: 100%; text-align: center; font: 700 12px/1 var(--font-display); color: var(--lamp2); }
+.e156-door.is-bigdoor .e156-behind img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.e156-leaf { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 8px; padding: 10px; transform-origin: 0 50%; backface-visibility: hidden; background: linear-gradient(160deg, #7f2f2b, #5b1f1d 60%, #4a1817); box-shadow: inset 0 0 0 2px rgb(231 194 122 / 0.6), inset 0 0 0 6px rgb(0 0 0 / 0.15); transition: transform 700ms var(--o); }
+.e156-leaf b { font: 700 clamp(34px, 3vw, 54px)/1 var(--font-display); color: var(--lamp2); text-shadow: 0 2px 10px rgb(0 0 0 / 0.5); }
+.e156-leaf small { font: 600 12.5px/1.15 var(--font-sans); text-align: center; color: rgb(241 244 248 / 0.9); }
+.e156-door.is-bigdoor .e156-leaf { background: linear-gradient(160deg, #1f3a2c, #12261c 60%, #0d1c15); }
+.e156-door:hover .e156-leaf { transform: rotateY(-14deg); }
+.e156-door.is-peek .e156-leaf { transform: rotateY(-62deg); }
+.e156-door.is-done .e156-leaf { transform: rotateY(-108deg); }
+.e156-door.is-done::after { content: "✓"; position: absolute; right: 8px; top: 6px; font: 700 18px/1 var(--font-display); color: var(--lamp); }
+.e156-door.is-next { animation: e156-glow 2s ease-in-out infinite; }
+@keyframes e156-glow { 50% { box-shadow: inset 0 0 0 2px var(--lamp), 0 0 22px rgb(231 194 122 / 0.45); } }
+.e156-door.is-locked .e156-leaf { filter: brightness(0.78) saturate(0.85); }
+.e156-door[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; }
+.e156-C .e156-counter { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 32px; margin-top: 28px; }
+/* the phone (a narrow column, in the PC window too): everything stacks */
+@container (max-width: 860px) {
+  .e156-C .e156-counter, .e156-C .e156-board { grid-template-columns: 1fr; }
+  .e156-title { font-size: clamp(44px, 13cqi, 72px); }
+  .e156-lede { font-size: 15px; }
+  .e156-sheet.is-boss { grid-template-columns: 1fr; }
+  .e156-bossfig { min-height: 260px; }
+  .e156-diff button { min-height: 64px; }
+  .e156-C .e156-board { padding: 22px 16px; }
+  .e156-C .e156-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .e156-door.is-bigdoor { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 2.2; }
+  .e156-leaf { gap: 4px; padding: 6px 4px; }
+  .e156-leaf b { font-size: 34px; }
+  .e156-leaf small { font-size: 11px; line-height: 1.1; }
+  .e156-items { grid-template-columns: 1fr; }
+  .e156-host { grid-template-columns: 72px minmax(0, 1fr); }
+  .e156-host img { width: 72px; height: 92px; }
+}
+/* the events to come: under the event, or alone when none is on */
+.e156-soon { display: grid; gap: 14px; margin-top: 36px; }
+.e156-soon-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); gap: 14px; }
+.e156-soon-it { position: relative; display: grid; align-items: end; min-height: 240px; overflow: hidden; isolation: isolate; background: var(--night2); box-shadow: inset 3px 0 0 var(--lamp); }
+.e156-soon-it > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
+.e156-soon-it::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(11 18 32 / 0.1), rgb(11 18 32 / 0.92) 70%); }
+.e156-soon-it > div { display: grid; gap: 6px; padding: 20px 22px; }
+.e156-soon-it h3 { font: 700 clamp(28px, 2.4vw, 40px)/1 var(--font-display); text-transform: uppercase; }
+.e156-soon-it p { color: var(--lamp2); font: 700 13px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.e156-soon-it small { max-width: 60ch; color: rgb(241 244 248 / 0.82); font-size: 14px; line-height: 1.45; }
+.e156-soon-it b { justify-self: start; margin-top: 4px; padding: 6px 12px; color: #20140a; background: var(--lamp); font: 700 14px/1 var(--font-display); letter-spacing: 0.04em; text-transform: uppercase; }
+.e156-soon.is-small .e156-soon-it { min-height: 170px; }
+.e156-none .e156-soon { margin-top: 8px; }
+.e156-none .e156-soon-it { min-height: clamp(320px, 42vh, 520px); }
+.e156-door:disabled { cursor: default; }
+/* in the fight: presents tumbling out of Grumblesack's sack */
+.bt-gift156 { position: absolute; display: grid; place-items: center; width: 2.2em; height: 2.2em; border-radius: 50%; color: #3a2410; background: radial-gradient(circle at 35% 30%, #f3dca8, #e7c27a 60%, #a8792e); box-shadow: 0 0.2em 0.8em rgb(0 0 0 / 0.5); pointer-events: none; z-index: 12; }
+.bt-gift156 .gm-ic { width: 1.3em; height: 1.3em; }
+/* in the fight: a card wrapped in tinsel cannot fuse this turn */
+.bt-card.is-tangle156::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3em), calc(100% - 1.3em) 100%, 0 100%);
+  background: repeating-linear-gradient(-35deg, rgb(255 216 107 / 0) 0 0.9em, rgb(255 216 107 / 0.42) 0.9em 1.15em, rgb(240 110 120 / 0) 1.15em 2em, rgb(240 110 120 / 0.36) 2em 2.25em); box-shadow: inset 0 0 0 0.13em rgb(255 216 107 / 0.85); }
+.bt-card.is-tangle156::before { content: attr(data-tangle156); position: absolute; left: 50%; top: 0.55em; z-index: 4; translate: -50% 0; padding: 0.2em 0.6em 0.16em; pointer-events: none;
+  font: 700 1.15em/1 var(--font-display); letter-spacing: 0.06em; text-transform: uppercase; color: #2a1606; background: #f0c860; box-shadow: 0 0.1em 0.5em rgb(10 4 24 / 0.55); }
+@container (max-width: 860px) {
+  .e156-soon-list { grid-template-columns: 1fr; }
+}
+/* ══ round 157 · la pagina Eventi del Database: il calendario, la scaletta, il modulo con la bancarella ══ */
+.g157-line { position: relative; margin-top: 16px; padding: 32px 0 26px; border: 1px solid var(--g-line2); background: var(--g-raise); overflow: hidden; }
+.g157-months { position: absolute; inset: 0 0 auto; height: 100%; pointer-events: none; }
+.g157-months span { position: absolute; top: 0; bottom: 0; padding: 7px 8px; border-left: 1px solid rgb(255 255 255 / 0.08); font-size: 12px; color: var(--g-faint); }
+.g157-bars { position: relative; height: calc(var(--rows, 3) * 36px); }
+.g157-bar { --c: rgb(120 130 140 / 0.55); position: absolute; top: calc(var(--r) * 36px + 3px); height: 30px; min-width: 28px; display: flex; align-items: center; padding: 0 10px; overflow: hidden; color: #eef4f7; text-align: left; cursor: pointer;
+  border: 1px solid rgb(255 255 255 / 0.16); background: linear-gradient(90deg, var(--c) 0 var(--main, 100%), color-mix(in srgb, var(--c) 35%, transparent) var(--main, 100%) 100%); transition: filter 0.2s, transform 0.15s; }
+.g157-bar:hover { filter: brightness(1.18); }
+.g157-bar:active { transform: scale(0.98); }
+.g157-bar b { overflow: hidden; font-size: 13px; font-weight: 600; white-space: nowrap; text-overflow: ellipsis; }
+.g157-bar.is-on { --c: rgb(46 170 104 / 0.85); }
+.g157-bar.is-soon { --c: rgb(2 150 168 / 0.85); }
+.g157-bar.is-shop { --c: rgb(176 136 46 / 0.85); }
+.g157-bar.is-open { outline: 2px solid var(--g-acc); outline-offset: 2px; }
+.g157-bar:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.g157-today { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px solid #ff9a6a; pointer-events: none; }
+.g157-today span { position: absolute; bottom: 5px; left: 5px; font-size: 11px; color: #ffbe9e; }
+.g157-head { display: grid; gap: 2px; }
+.g157-head h3 { margin: 0; font: 700 26px/1.1 "Oswald", sans-serif; }
+.g157-head small { color: var(--g-muted); }
+.g157-say-state { margin: -4px 0 0; }
+.g157-name { font-size: 17px; }
+.g157-row.is-open { box-shadow: inset 3px 0 0 var(--g-acc); }
+.g157-row.is-on .g157-state { color: #7dffb0; }
+.g157-row.is-soon .g157-state { color: #8fd6ff; }
+.g157-row.is-shop .g157-state { color: #ffd27a; }
+.g157-row.is-over .g157-state, .g157-row.is-off .g157-state { color: #ff9a9a; }
+.g157-warn { display: flex; gap: 6px; align-items: flex-start; color: #ffd27a; font-size: 13px; }
+.g157-warn[hidden] { display: none; }
+.g157-warn svg { flex: none; width: 16px; height: 16px; margin-top: 1px; }
+.g157-wares { display: grid; gap: 8px; }
+.g157-ware { display: grid; grid-template-columns: minmax(0, 1fr) 96px 80px 96px auto; gap: 6px 8px; align-items: end; padding: 8px; border: 1px solid rgb(255 255 255 / 0.08); background: rgb(255 255 255 / 0.03); }
+.g157-ware select, .g157-ware input { min-width: 0; width: 100%; height: 40px; padding: 0 8px; border: 1px solid var(--g-line2); background: var(--g-bg); color: inherit; font: inherit; }
+.g157-n { display: grid; gap: 3px; min-width: 0; }
+.g157-n span { font-size: 11px; color: var(--g-faint); }
+/* a chest has no «how many»: its place kept, empty (the Gestionale hides [hidden] for good) */
+.g157-n.is-void { visibility: hidden; }
+.g157-wb { display: flex; gap: 4px; }
+.g157-wb .g-iconbtn { width: 36px; height: 40px; font-size: 16px; }
+.g157-wb .g-iconbtn:disabled { opacity: 0.35; cursor: default; }
+.g157-say { grid-column: 1 / -1; color: var(--g-muted); }
+/* a wide window (the user's 2540): each ware on one line, what it says beside it */
+@media (min-width: 1800px) {
+  .g157-ware { grid-template-columns: minmax(0, 360px) 104px 84px 104px auto minmax(0, 1fr); }
+  .g157-say { grid-column: auto; align-self: center; padding-left: 6px; }
+}
+@media (max-width: 760px) {
+  .g157-ware { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .g157-ware select, .g157-wb { grid-column: 1 / -1; }
+  .g157-n.is-void { display: none; }
+}
 </style>
 </head>
 <body>
@@ -19600,6 +19814,7 @@ const at94of = (run) => {
 const cost94 = (run) => {
   if (!run || run.kind !== "battle") return 0;
   if (run.mini) return 20;
+  if (run.town69 === "ev156") return ev156Cost(run);
   if (run.town69) return run.town69 === "goblin" || run.town69 === "tide95" || run.town69 === "noon107" || run.town69 === "frost119" || run.town69 === "vale130" ? 8 : 20;
   if (run.smith) return 35;
   if (run.deep) return deepCost122(run.deep); // round 122: a vein's boss 35, any other fight 8 (the Database's «Stamina»)
@@ -20313,7 +20528,213 @@ FOE_KINDS.gruk = { name: "Gruk", tribe: "Green Horde", attr: "grass", lv1: { hp:
 const hearthStage76 = () => ({ id: "hearth-76", town69: true, name: "The Wolf's Hearth", reg: 1, level: 52, waves: [["imp:SR", "golem:SR", "imp:SR"], ["wraith:SR", "vixen:SR", "golem:SR"], ["maw:SSR!"]] });
 const warcampStage73 = () => ({ id: "warcamp", town69: true, name: "Goblin Warcamp", reg: 0, level: 7, waves: [["raider:R", "brawler:R"], ["guard:SR!", "raider:R"]] });
 const grukStage72 = () => ({ id: "gruk-den", town69: true, name: "Gruk's Den", reg: Math.max(0, STORY_WEB.findIndex((w) => w.nodes.some((n) => n.den === "gruk"))), level: 4, waves: [["raider:N", "raider:N"], ["gruk:SR!"]] });
+/* ══════════ round 156 · the Events (the user, 6 Dec 2026: «Iniziamo dagli eventi ma niente eroe nuovo come ricompensa», «Mappa +
+ * boss», each event's shop chosen in the Database, «Lo fai tu in automatico, dandomi una scaletta di almeno 2 in avanti»; lab 155, the
+ * user's pick C «Avvento»). The plan is the vault's «Eventi/Scaletta degli eventi». An event is 8 stages and a boss (Easy, Normal, Hard),
+ * fought as the story's fights are; every win gives the event's own tokens, spent at its host's stall. No hero is ever a reward.
+ * The Database (the pack's «events», one entry per event key) can change an event's dates, on/off, its tokens per win and its stall;
+ * what it does not send stays as written here. Every time is Italy's, as the Database writes it (stored as ms since 1970).
+ * A Player's progress is p.ev156[key] = { t: tokens, c: { stage: wins }, w: { easy|normal|hard: wins }, b: { item: bought } }.
+ * The Admin sees every event at any time, every door open, and keeps nothing (her stall is for show, as her chests). ══════════ */
+const EV156_ART = (n) => FOE_ART(n);
+/** Midwinter Theft's thieves. Their pictures are on their way: the game's own figures stand in until then. */
+Object.assign(FOE_KINDS, {
+  sackling: { name: "Sackling", tribe: "Midwinter Thieves", attr: "grass", lv1: { hp: 950, atk: 160, def: 30 }, lv100: { hp: 40000, atk: 6800, def: 2400 }, ev156: "grab",
+    faces: [{ art: EV156_ART("goblin-raider-1"), focus: [0.51, 0.31], rarity: "SR" }],
+    note: "Grab and Run: on its third turn, if it still stands, it runs off with a present: that stage gives 10 fewer gifts. Down it first." },
+  snowgremlin: { name: "Snowball Gremlin", tribe: "Midwinter Thieves", attr: "water", lv1: { hp: 850, atk: 175, def: 26 }, lv100: { hp: 36000, atk: 7400, def: 2100 }, ev156: "snowball",
+    faces: [{ art: EV156_ART("goblin-flyer-1"), focus: [0.56, 0.36], rarity: "SR" }],
+    note: "Snowball: it throws at the hero with the least HP: that hero's ATK −20% on your next turn." },
+  tinselimp: { name: "Tinsel Imp", tribe: "Midwinter Thieves", attr: "light", lv1: { hp: 1000, atk: 195, def: 32 }, lv100: { hp: 42000, atk: 8200, def: 2400 }, ev156: "tangle",
+    faces: [{ art: EV156_ART("frost-yukina"), focus: [0.52, 0.18], rarity: "SSR" }],
+    note: "Tangle: every other turn it wraps a hero in tinsel: on your next turn that hero's cards cannot fuse." },
+  frostbelly: { name: "Frostbelly", tribe: "Midwinter Thieves", attr: "water", lv1: { hp: 1700, atk: 170, def: 60 }, lv100: { hp: 70000, atk: 7200, def: 4400 }, ev156: "snow",
+    faces: [{ art: EV156_ART("frost-sentry"), focus: [0.6, 0.24], rarity: "SSR" }],
+    note: "Packed Snow: the first 3 blows it takes do nothing, each knocks off a layer of snow. A Fire hero's blow knocks off 2." },
+  krampling: { name: "Krampling", tribe: "Midwinter Thieves", attr: "dark", lv1: { hp: 1100, atk: 205, def: 34 }, lv100: { hp: 46000, atk: 8600, def: 2500 }, ev156: "naughty",
+    faces: [{ art: EV156_ART("goblin-beast-1"), focus: [0.5, 0.2], rarity: "SSR" }],
+    note: "Naughty List: it marks the hero who dealt the most damage on your last turn and goes for them: that hero takes 50% more from every enemy until the end of the next enemy turn." },
+  grumblesack: { name: "Grumblesack, the Gift Thief", tribe: "Midwinter Thieves", attr: "dark", boss: true, hpBoost: 3, noItems: true, lv1: { hp: 1800, atk: 220, def: 66 }, lv100: { hp: 76000, atk: 9200, def: 4700 }, ev156: "sack",
+    faces: [{ art: EV156_ART("goblin-king"), focus: [0.55, 0.13], rarity: "UR" }],
+    note: "Sack Swing: a plain blow. Coal for You, every 3rd turn: 120% on every hero, and whoever is hit takes no buffs for 2 turns. Into the Sack, on his 4th turn and every 4 after: the hero with the most ATK is in his sack and sits out your next turn; hit him 3 times on that turn and they are free. Full Sack: every 25% of HP he loses, presents fall out of the sack (more gifts) and he gets angrier: ATK +15%." },
+});
+/** Italy's midnight of a day (winter: one hour ahead of UTC), as ms. */
+const evDay156 = (y, mo, d) => Date.UTC(y, mo - 1, d) - 3600e3;
+/** The events as the scaletta writes them, at least two ahead. Only the one being built has its stages; the next ones get theirs before
+ *  they open (their enemies are written in the vault first). */
+const EV156_DEF = [
+  { key: "midwinter", name: "Midwinter Theft", start: evDay156(2026, 12, 15), end: evDay156(2027, 1, 6), shopDays: 2, on: true, reg: 0,
+    lede: "The night before Midwinter the goblins emptied Brackenford's tree and ran off with every present. Follow the footprints in the snow and bring them back.",
+    cover: "art/story/kolheim.webp", look: "snow",
+    token: { one: "Stolen Gift", many: "Stolen Gifts" },
+    host: { name: "Grumbold", art: "art/npc/barkeep.webp", line: "Every present you bring back, I trade fair. Mostly fair." },
+    rw: { first: 30, again: 10, grab: 10, sack: 5, boss: { easy: 20, normal: 40, hard: 80 } },
+    stam: { stage: 10, boss: 20 },
+    stages: [
+      { name: "The Empty Tree", lv: 10, waves: [["sackling:SR", "sackling:SR", "snowgremlin:SR"]] },
+      { name: "Footprints in the Snow", lv: 15, waves: [["sackling:SR", "snowgremlin:SR"], ["snowgremlin:SR", "sackling:SR", "sackling:SR"]] },
+      { name: "The Frozen Road", lv: 22, waves: [["snowgremlin:SR", "snowgremlin:SR"], ["tinselimp:SSR", "sackling:SR"]] },
+      { name: "The Old Mill", lv: 35, waves: [["sackling:SR", "sackling:SR"], ["frostbelly:SSR", "snowgremlin:SR"]] },
+      { name: "Ice on the Wheel", lv: 45, waves: [["tinselimp:SSR", "snowgremlin:SR"], ["krampling:SSR", "tinselimp:SSR"]] },
+      { name: "The Miller's Cellar", lv: 55, waves: [["sackling:SR", "krampling:SSR"], ["frostbelly:SSR", "krampling:SSR", "sackling:SR"]] },
+      { name: "The Den's Mouth", lv: 70, waves: [["tinselimp:SSR", "snowgremlin:SR", "sackling:SR"], ["krampling:SSR", "krampling:SSR", "tinselimp:SSR"]] },
+      { name: "The Hoard", lv: 85, waves: [["frostbelly:SSR", "krampling:SSR"], ["frostbelly:SSR", "frostbelly:SSR", "krampling:SSR"]] },
+    ],
+    boss: { kind: "grumblesack", name: "Grumblesack", title: "the Gift Thief", art: EV156_ART("goblin-king"), lv: { easy: 40, normal: 70, hard: 100 },
+      moves: [["Sack Swing", "A plain blow."], ["Coal for You", "Every 3rd turn: 120% on every hero, who take no buffs for 2 turns."], ["Into the Sack", "His 4th turn and every 4 after: the hero with the most ATK sits out your next turn. Hit him 3 times on that turn to free them."], ["Full Sack", "Every 25% of HP he loses, presents fall out (5 more gifts) and he gets angrier: ATK +15%."]] },
+    shop: [
+      { id: "gems", gems: 100, stock: 3, price: 300 },
+      { id: "gold", gold: 50000, stock: 5, price: 60 },
+      { id: "potm", item: "m", n: 1, stock: 10, price: 40 },
+      { id: "potl", item: "l", n: 1, stock: 5, price: 120 },
+      { id: "dust", item: "dust", n: 500, stock: 5, price: 80 },
+      { id: "star", item: "star", n: 1, stock: 2, price: 250 },
+      { id: "rainbow", item: "rainbow", n: 1, stock: 1, price: 500 },
+      { id: "chestB", chest: "bronze", stock: 5, price: 50 },
+      { id: "chestS", chest: "silver", stock: 3, price: 150 },
+      { id: "chestG", chest: "gold", stock: 1, price: 450 },
+      { id: "mirror", item: "mirror", n: 1, stock: 2, price: 400 },
+      { id: "coinB", item: "coinB", n: 1, stock: 5, price: 40 },
+      { id: "coinS", item: "coinS", n: 1, stock: 3, price: 120 },
+      { id: "coinG", item: "coinG", n: 1, stock: 1, price: 350 },
+    ] },
+  { key: "ember", name: "The Ember Festival", start: evDay156(2027, 1, 12), end: evDay156(2027, 1, 26), shopDays: 2, on: true, reg: 1,
+    lede: "Every winter the smiths of the Reach light all their forges together. This year someone puts them out, one by one.",
+    cover: "art/story/kolheim.webp", look: "ember", token: { one: "Ember Coin", many: "Ember Coins" },
+    host: { name: "Ignara", art: "art/npc/barkeep.webp", line: "Light them again. Then find who did it." },
+    rw: { first: 30, again: 10, boss: { easy: 20, normal: 40, hard: 80 } }, stam: { stage: 10, boss: 20 }, stages: [], boss: null, shop: [] },
+  { key: "lowtide", name: "Hearts of Lowtide", start: evDay156(2027, 2, 6), end: evDay156(2027, 2, 20), shopDays: 2, on: true, reg: 2,
+    lede: "On the night of the lanterns the couples of Lowtide trade love letters. A siren has stolen every one.",
+    cover: "art/story/kolheim.webp", look: "tide", token: { one: "Love Letter", many: "Love Letters" },
+    host: { name: "Lark and Ronan", art: "art/npc/barkeep.webp", line: "Bring the letters home." },
+    rw: { first: 30, again: 10, boss: { easy: 20, normal: 40, hard: 80 } }, stam: { stage: 10, boss: 20 }, stages: [], boss: null, shop: [] },
+];
+const EV156_DIFF = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]];
+/** An event as the game plays it: the scaletta's, with what the Database sent over it (only the fields it may change). */
+const ev156Cfg = (key, src = PACK?.body?.events) => {
+  // (round 157: the Database reads its own draft the same way, ev156Cfg(key, D.events))
+  const d = EV156_DEF.find((x) => x.key === key), o = src?.[key];
+  if (!d) return null;
+  if (!o || typeof o !== "object") return d;
+  const num = (v, lo, hi, def) => pnum(v, lo, hi, def);
+  const rw = { ...d.rw, ...(o.rw && typeof o.rw === "object" ? { first: num(o.rw.first, 0, 1e5, d.rw.first), again: num(o.rw.again, 0, 1e5, d.rw.again), grab: num(o.rw.grab, 0, 1e5, d.rw.grab ?? 0), sack: num(o.rw.sack, 0, 1e5, d.rw.sack ?? 0),
+    boss: Object.fromEntries(EV156_DIFF.map(([k]) => [k, num(o.rw.boss?.[k], 0, 1e5, d.rw.boss[k])])) } : {}) };
+  // round 157: a ware from the Database is kept only when the game knows what it gives (gems, gold, one of the three chests, an item
+  // the codes can give), each field read as a number in its range
+  const known = (it) => pnum(it.gems, 0, 1e6, 0) > 0 || pnum(it.gold, 0, 1e9, 0) > 0 || SHOP_CHESTS.some((c) => c.id === it.chest) || (typeof it.item === "string" && !!(CODE_ITEMS86[it.item] || ITEM_BY_ID[it.item]));
+  const shop = Array.isArray(o.shop) ? o.shop.filter((it) => it && typeof it.id === "string" && pnum(it.price, 1, 1e6, 0) > 0 && known(it)).map((it) => {
+    const w = { id: it.id, stock: pnum(it.stock, 1, 9999, 1), price: pnum(it.price, 1, 1e6, 1) };
+    if (pnum(it.gems, 0, 1e6, 0) > 0) w.gems = pnum(it.gems, 1, 1e6, 1);
+    else if (pnum(it.gold, 0, 1e9, 0) > 0) w.gold = pnum(it.gold, 1, 1e9, 1);
+    else if (it.chest) w.chest = it.chest;
+    else { w.item = it.item; w.n = pnum(it.n, 1, 1e6, 1); }
+    return w;
+  }) : d.shop;
+  const stam = { stage: pnum(o.stam?.stage, 0, 200, d.stam.stage), boss: pnum(o.stam?.boss, 0, 200, d.stam.boss) };
+  const start = pnum(o.start, 0, 1e14, d.start), end = pnum(o.end, 0, 1e14, d.end);
+  return { ...d, on: o.on === undefined ? d.on : o.on === true, start, end: end > start ? end : d.end > start ? d.end : start + 864e5, shopDays: pnum(o.shopDays, 0, 30, d.shopDays), rw, stam, shop };
+};
+const ev156All = () => EV156_DEF.map((d) => ev156Cfg(d.key));
+/** Its fights are open: switched on, and its days going. The Admin plays any event that has stages, at any time. */
+const ev156Live = (ev, now = Date.now()) => !!ev && ev.stages.length > 0 && (isAdmin() || (ev.on && now >= ev.start && now < ev.end));
+/** Its stall is open: the event's days and two more (the Database's «shopDays»). */
+const ev156ShopOpen = (ev, now = Date.now()) => !!ev && ev.stages.length > 0 && (isAdmin() || (ev.on && now >= ev.start && now < ev.end + ev.shopDays * 864e5));
+/** The event the page shows: the one going (or its stall still open), else the next one switched on. The Admin's is always the first
+ *  with stages, so she can play it before its day. */
+const ev156Now = (now = Date.now()) => {
+  const all = ev156All();
+  if (isAdmin()) return all.find((e) => ev156ShopOpen(e, now)) ?? null;
+  return all.find((e) => e.on && now >= e.start && now < e.end + e.shopDays * 864e5 && e.stages.length) ?? null;
+};
+/** The events still to come, switched on, in date order (the page shows them as «next»). */
+const ev156Next = (now = Date.now()) => ev156All().filter((e) => e.on && e.start > now).sort((a, b) => a.start - b.start);
+/** A Player's progress in an event (the Admin's lives in her own save and holds no tokens). */
+const ev156Save = (key) => { const p = isAdmin() ? PLAYER.admin : PLAYER.player, all = (p.ev156 ??= {}); const s = (all[key] ??= {}); s.t ??= 0; s.c ??= {}; s.w ??= {}; s.b ??= {}; return s; };
+const ev156Open = (ev, i) => isAdmin() || i === 0 || !!ev156Save(ev.key).c[i - 1];
+/** A fight's address: ev156-<event>-<1…8>, or ev156-<event>-boss-<difficulty>. */
+const ev156Id = (key, i, diff) => (i >= 8 ? `ev156-${key}-boss-${diff}` : `ev156-${key}-${i + 1}`);
+const ev156Parse = (id) => { const m = /^ev156-([a-z0-9]+)-(?:(\d)|boss-(easy|normal|hard))$/.exec(String(id ?? "")); if (!m) return null; const ev = ev156Cfg(m[1]); if (!ev) return null; return { ev, i: m[3] ? 8 : +m[2] - 1, diff: m[3] ?? null }; };
+/** The fight runOf hands to the battle (a town69 kind of its own, so the story's rules for its stages stay out of it). */
+const ev156Run = (id) => {
+  const at = ev156Parse(id);
+  if (!at || !ev156Live(at.ev)) return null;
+  const { ev, i, diff } = at;
+  if (i >= 8) {
+    if (!ev.boss) return null;
+    const lv = ev.boss.lv[diff] ?? 70, st = { id, town69: true, name: `${ev.boss.name}, ${ev.boss.title}`, reg: ev.reg, level: lv, waves: [[`${ev.boss.kind}:UR`]] };
+    return { kind: "battle", stage: st, town69: "ev156", ev156: { key: ev.key, i, diff }, title: `${ev.name} · ${ev.boss.name} · ${EV156_DIFF.find(([k]) => k === diff)?.[1] ?? "Normal"}`, waves: st.waves, level: lv, won: `${ev.boss.name} drops the sack` };
+  }
+  const s = ev.stages[i];
+  if (!s) return null;
+  const st = { id, town69: true, name: s.name, reg: ev.reg, level: s.lv, waves: s.waves };
+  return { kind: "battle", stage: st, town69: "ev156", ev156: { key: ev.key, i, diff: null }, title: `${ev.name} · stage ${i + 1} · ${s.name}`, waves: s.waves, level: s.lv, won: "the thieves run for it" };
+};
+const ev156Cost = (run) => { const ev = ev156Cfg(run.ev156?.key); return ev ? (run.ev156.i >= 8 ? ev.stam.boss : ev.stam.stage) : 10; };
+/** Can this fight start now (open, in its days, its door reached)? A reason when not. */
+const ev156Why = (id) => {
+  const at = ev156Parse(id);
+  if (!at) return "That event is not here.";
+  if (!ev156Live(at.ev)) return `${at.ev.name} is not on right now.`;
+  if (!ev156Open(at.ev, at.i)) return at.i >= 8 ? "Clear stage 8 first." : `Clear stage ${at.i} first.`;
+  return "";
+};
+/** A Player's win: the tokens (first win of a stage, then less; the boss by difficulty; presents from the sack; a present a Sackling
+ *  ran off with is taken away). Lines for the result screen. The clear itself is marked by ev156Mark (the Admin's too). */
+const ev156Pay = (run, F, got) => {
+  const ev = ev156Cfg(run.ev156?.key);
+  if (!ev) return;
+  const s = ev156Save(ev.key), i = run.ev156.i, rw = ev.rw;
+  let n = i >= 8 ? rw.boss[run.ev156.diff] ?? 0 : s.c[i] ? rw.again : rw.first;
+  const sack = (F.sack156 ?? 0) * (rw.sack ?? 0), lost = Math.min(n, (F.grab156 ?? 0) * (rw.grab ?? 0));
+  n += sack - lost;
+  s.t += Math.max(0, n);
+  // the page, when it comes back: this door swings open and these gifts fly to the purse
+  window.__EV156_WON = { key: ev.key, i, n: Math.max(0, n) };
+  got.push(`+${n} ${n === 1 ? ev.token.one : ev.token.many}${sack ? ` (${sack} fell out of the sack)` : ""}${lost ? ` (${lost} ran off with a Sackling)` : ""}`);
+};
+const ev156Mark = (run) => {
+  const ev = ev156Cfg(run.ev156?.key);
+  if (!ev) return;
+  const s = ev156Save(ev.key), i = run.ev156.i;
+  if (i >= 8) s.w[run.ev156.diff] = (s.w[run.ev156.diff] ?? 0) + 1; else s.c[i] = (s.c[i] ?? 0) + 1;
+  if (window.__EV156_WON?.key !== ev.key || window.__EV156_WON?.i !== i) window.__EV156_WON = { key: ev.key, i, n: 0 };
+};
+/** A stall's ware: its name, how many, what it gives (the codes' own giving, so bags, coins and gems go where they always go). */
+const ev156Ware = (it) => {
+  if (it.gems) return { name: "Gems", n: it.gems, give: { gems: it.gems } };
+  if (it.gold) return { name: "Gold", n: it.gold, give: { gold: it.gold } };
+  if (it.chest) { const c = SHOP_CHESTS.find((x) => x.id === it.chest); return { name: c?.name ?? "Chest", n: 1, chest: c }; }
+  const nm = CODE_ITEMS86[it.item] ?? ITEM_BY_ID[it.item]?.name ?? it.item;
+  return { name: nm, n: it.n ?? 1, give: { items: { [it.item]: it.n ?? 1 } } };
+};
+/** A chest from the stall opens as the shop's do: its odds, a piece of any kind. */
+const ev156Chest = (c) => {
+  const odds = Object.entries(chestOdds(c)), total = odds.reduce((a, [, w]) => a + w, 0);
+  let x = Math.random() * total;
+  const rarity = (odds.find(([, w]) => (x -= w) < 0) ?? odds.at(-1))[0];
+  return rolledItem(ITEM_SLOTS[Math.floor(Math.random() * ITEM_SLOTS.length)].id, rarity);
+};
+/** Buys one at the stall: the tokens go, the ware comes. The Admin keeps nothing. A reason when it cannot. */
+const ev156Buy = (ev, id) => {
+  const it = ev.shop.find((x) => x.id === id);
+  if (!it) return { why: "That is not on the stall." };
+  if (!ev156ShopOpen(ev)) return { why: "The stall is closed." };
+  const s = ev156Save(ev.key), left = it.stock - (s.b[id] ?? 0), w = ev156Ware(it);
+  if (left <= 0) return { why: "Sold out." };
+  if (isAdmin()) return { ok: true, said: [`${w.n > 1 ? w.n.toLocaleString("en-US") + " " : ""}${w.name}: the Admin holds it already`] };
+  if (s.t < it.price) return { why: `Not enough ${ev.token.many}: ${it.price - s.t} more.` };
+  s.t -= it.price;
+  s.b[id] = (s.b[id] ?? 0) + 1;
+  const p = PLAYER.player;
+  let said;
+  if (w.chest) { const one = ev156Chest(w.chest); (p.bag ??= {})[one.id] = (p.bag[one.id] ?? 0) + 1; said = [`${w.chest.name}: ${one.name}${one.pct ? ` +${one.pct}%` : ""}`]; }
+  else said = codeGive86(w.give);
+  savePlayer();
+  return { ok: true, said };
+};
 const runOf = (kind, id) => {
+  // round 156: an event's stage or boss (ev156-<event>-<n> or ev156-<event>-boss-<difficulty>), while it is on
+  if (kind !== "raid" && /^ev156-/.test(id ?? "")) { const r156 = ev156Run(id); if (r156) return r156; }
   if (kind !== "raid" && id === "hearth-76") { const hs = hearthStage76(); return { kind: "battle", stage: hs, town69: "hearth", title: "The Wolf's Hearth · the Fangstone's guardian", waves: hs.waves, level: hs.level, won: "the guardian sinks into the lava, and the Fangstone cracks" }; }
   if (kind !== "raid" && id === "warcamp") { const ws = warcampStage73(); return { kind: "battle", stage: ws, town69: "warcamp", title: "Goblin Warcamp · secret mini boss", waves: ws.waves, level: ws.level, won: "the warcamp falls" }; }
   if (kind !== "raid" && id === "gruk-den") { const gs = grukStage72(); return { kind: "battle", stage: gs, town69: "gruk", title: "Gruk's Den · mini boss", waves: gs.waves, level: gs.level, won: "Gruk is down, and his head is yours" }; }
@@ -21921,7 +22342,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   };
   const stateChips = (list) => list.map(([k, n, label]) => `<span class="bt-state bt-state--${k}" title="${label}">${btIcon(k)}${n ? `<b>${n}</b>` : ""}</span>`).join("");
   const foeStates = (e) => {
-    const s = chips106(e).concat(chips118(e), chips123(e));
+    const s = chips106(e).concat(chips118(e), chips123(e), chips156(e));
     if (e.statue117 > 0 && !e.dead) return s;
     if (e.flame) s.push(["flame", e.flame, `Eternal Flame ×${e.flame}: deals ${Math.round((1 - Math.pow(0.65, e.flame)) * 100)}% less, takes ${35 * e.flame}% more. It never ends.`]);
     if (e.sword) s.push(["sword", e.sword, `Black Sword ×${e.sword}: takes ${(7.5 * e.sword).toFixed(1)}% more. It never ends.`]);
@@ -22125,6 +22546,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     if (F.aim?.id === me) add("aim", "", "Marked", null, "enemy", "Altea's next blow on her deals 3 times the damage and always crits.", "until Altea strikes", "", true, "Altea");
     for (const [ic, val, name, fx, when, t, foe] of states118(m)) add(ic, val, name, null, "enemy", fx, when, t, true, foe);
     for (const [ic, val, name, fx, when, t, foe] of states123(m)) add(ic, val, name, null, "enemy", fx, when, t, true, foe);
+    for (const [ic, val, name, fx, when, t, foe] of states156(m)) add(ic, val, name, null, "enemy", fx, when, t, true, foe);
     if (m.overload) add("spiral", "", "Overloaded", me, "ultimate", "Golden Overdrive failed: she waits for the enemy turn to end.", "this enemy turn", "", true);
     // round 146: in a duel, what the rival put on her (an enemy's states, the rival's Queen's Will), which her row never drew
     other146(m, add);
@@ -22366,13 +22788,15 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   };
   const paintCard = (node, c) => {
     const tf = c.owner === "tachibana" && !!F.trueForm, fl82 = c.owner === "johta" && flameOn82(F.team.find(isJohta));
-    const key = `${c.owner}|${c.move}|${c.rank}|${!!c.ult}|${!!c.wild}|${tf}|${!!c.free}|${c.ver ?? ""}|${memberOf(c.owner)?.form ?? ""}|${fl82}|${pr112Dark(c)}|${ice117(c)}`;
+    const key = `${c.owner}|${c.move}|${c.rank}|${!!c.ult}|${!!c.wild}|${tf}|${!!c.free}|${c.ver ?? ""}|${memberOf(c.owner)?.form ?? ""}|${fl82}|${pr112Dark(c)}|${ice117(c)}|${tangle156(c)}`;
     if (node.dataset.key === key) return;
     node.dataset.key = key;
     node.dataset.rank = pr112Dark(c) ? "d" : c.wild ? "w" : c.ult ? "u" : String(c.rank);
     node.classList.toggle("is-ice117", ice117(c) && c.held123 !== F.turn);
     node.classList.toggle("is-held123", c.held123 === F.turn);
+    node.classList.toggle("is-tangle156", tangle156(c) && c.held123 !== F.turn);
     node.dataset.held123 = c.held123 === F.turn ? c.why123 ?? "held" : "";
+    node.dataset.tangle156 = tangle156(c) ? "tangled" : "";
     const h = c.wild ? null : cardH(c);
     node.innerHTML = pr112Dark(c) ? pr112Back() : c.wild ? skillCard(null, "", { wild: true }) : skillCard(h, c.move, { rank: c.rank, ult: c.ult, trueForm: tf, flame: fl82 }) + (c.free ? '<span class="bt-free">free</span>' : "");
     node.setAttribute("aria-label", pr112Dark(c) ? "A dark card: you see it when it plays. Tap to choose it." : c.wild ? "Wild card: move it beside a card to copy it" : `${c.move}${c.ult ? ", ultimate" : `, rank ${BT_NUM[c.rank]}`}, ${h.name}: ${effectOf(h, c.move, c.ult)} Tap to choose, drag to move, hold for its file.`);
@@ -23700,6 +24124,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   const turnsText = (n) => `${n} turn${n === 1 ? "" : "s"}`;
   const buff = (m, b) => {
     if (!m || m.ko) return;
+    if (coal156(m, b)) return;
     if (b.key) m.buffs = m.buffs.filter((x) => x.key !== b.key);
     const shown = b.turns;
     if (b.turns) b.turns = lasts(b.turns);
@@ -23868,6 +24293,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       return { dmg: 0, killed: false, over: 0, crit: false };
     }
     { const z147 = gate147(m, e); if (z147) return z147; }
+    { const z156 = gate156(m, e); if (z156) return z156; }
     if (guarded(e) && !F.aoeNow) {
       const p = foeAt(e);
       number(p.x, p.y, "only area attacks", "is-resist");
@@ -23876,7 +24302,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     }
     { const dz = dodge106(m, e); if (dz) return dz; }
     const r = hitMath(m, e, pct, o);
-    let d = r.d;
+    let d = r.d * mulOut156(m);
     if (o.noCrit) d *= 1 + critOf(m) / 100; // Cleave
     const crit = rng127() * 100 < critChance(m, e, o), cm = critMultOf(m, o), dice = 0.95 + rng127() * 0.1;
     if (crit) { d *= cm; arrogantUp(m); }
@@ -23893,6 +24319,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     post106(m, e, d, crit, hp0106 - e.hp);
     post118(m, e, d, hp0106 - e.hp);
     post123(m, e, d, hp0106 - e.hp, crit);
+    post156(m, e);
     const p = foeAt(e);
     number(p.x, p.y, DUEL127?.on && e.duel127 != null ? Math.max(0, hp0106 - e.hp) : d, crit ? "is-crit" : r.k > 1 ? "is-weak" : r.k < 1 ? "is-resist" : "", crit ? (cm >= 3 ? `crit ×${+cm.toFixed(2)}` : "critical") : r.k > 1 ? "super effective" : r.k < 1 ? "resisted" : "");
     burst(p.x, p.y, attrColour(m.h.attr));
@@ -25318,6 +25745,180 @@ void main(){
   const skip = () => { if (live) live.skip(); };
   return { play, stop, skip, load, need: need143, drawnBox, busy: () => !!live, EASE };
 })();
+  /* ══ round 156 · the event's thieves (event156-data.js): their abilities, on the hooks the Moonhive uses. Each kind says its rule in
+   *  its note. Sackling: Grab and Run (its 3rd turn, it runs off with a present). Snowball Gremlin: the hero with the least HP, ATK −20%
+   *  on your next turn. Tinsel Imp: every other turn a hero's cards cannot fuse on your next turn. Frostbelly: the first 3 blows knock
+   *  off its snow instead (a Fire hero's, 2). Krampling: the hero who dealt the most is marked, 50% more from every enemy until the end of
+   *  the next enemy turn. Grumblesack: Sack Swing, Coal for You (every 3rd turn: 120% on all, no buffs for 2 turns), Into the Sack (his
+   *  4th turn and every 4: the hero with the most ATK sits out your next turn; 3 hits on him free them), Full Sack (every 25% of HP:
+   *  presents fall out, more gifts, ATK +15%). ══ */
+  const k156 = (e) => FOE_KINDS[e?.kind]?.ev156 ?? null;
+  const name156 = (m) => m?.h?.name ?? "a hero";
+  /** Every fight starts clean (F lives on from fight to fight). */
+  const reset156 = () => {
+    Object.assign(F, { grab156: 0, sack156: 0 });
+    for (const m of [...F.team, F.reserve].filter(Boolean)) Object.assign(m, { snow156: 0, tangle156: 0, naughty156: 0, coal156: 0, sacked156: null });
+  };
+  /** Your turn starts: the hero in the sack sits it out. */
+  const turn156 = async () => {
+    let shown = false;
+    for (const m of F.team.filter((x) => !x.ko)) if (m.sacked156?.at === F.turn && hold123(m, "in the sack")) shown = true;
+    if (shown) { paintHand(); toast("A hero is in Grumblesack's sack: hit him 3 times to get them out"); }
+  };
+  /** Snowballed this turn: the hero's blows −20%. */
+  const mulOut156 = (m) => (m?.snow156 === F.turn ? 0.8 : 1);
+  /** Tangled in tinsel this turn: the hero's cards do not fuse. */
+  const tangle156 = (c) => { const m = F.team.find((x) => x.id === c?.owner); return !!m && m.tangle156 === F.turn; };
+  /** Coal on them: no buffs for 2 turns. */
+  const coal156 = (m, b) => {
+    if (!(m?.coal156 >= F.turn)) return false;
+    logIt("state", `${name156(m)}: Coal for You`, `${b?.label ?? "a buff"} does not take: no buffs until the coal wears off`);
+    return true;
+  };
+  const taunt156 = () => { const t = F.team.find((x) => x.taunt > 0 && !x.ko); return t ? pickOf118(t.id) : null; };
+  const aim156 = (w) => () => { const x = pickOf118(w.m.id); return x ? [x] : []; };
+  /** Presents tumble out of the sack, the gifts the win will pay. */
+  const presents156 = (e) => {
+    const p = foeAt(e);
+    if (!p) return;
+    for (let k = 0; k < 6; k++) {
+      const dx = (Math.random() - 0.5) * (p.w ?? 120), dy = 60 + Math.random() * 50;
+      fx(`<span class="bt-gift156">${gameIcon("events")}</span>`, p.x + dx * 0.3, p.y, [{ transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.6}px), calc(-50% - 40px)) scale(1.15) rotate(${dx > 0 ? 25 : -25}deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.9) rotate(${dx > 0 ? 70 : -70}deg)`, opacity: 0 }], 1100 + k * 60, "cubic-bezier(0.3, 0, 0.6, 1)");
+    }
+  };
+  /** Full Sack: every 25% of HP he has lost, once each, presents fall out and his ATK climbs 15%. */
+  const fullSack156 = (e) => {
+    if (k156(e) !== "sack") return;
+    const steps = Math.min(3, Math.floor((1 - Math.max(0, e.hp) / e.max) / 0.25 + 1e-9));
+    while ((e.full156 ?? 0) < steps) {
+      e.full156 = (e.full156 ?? 0) + 1;
+      F.sack156 = (F.sack156 ?? 0) + 1;
+      if (!e.dead && e.hp > 0) e.atk = Math.round(e.atk * 1.15);
+      say118(e, "presents fall out!", "is-crit");
+      presents156(e);
+      logIt("foe", `${e.name}: Full Sack`, `${25 * e.full156}% of his HP gone: presents fall out of the sack (more gifts), and he gets angrier: ATK +15%`);
+      toast(`Presents fall out of the sack! ${e.name.split(",")[0]} gets angrier: ATK +15%`);
+    }
+  };
+  /** An enemy's turn: its own move (true when it took its whole turn). */
+  const turnFoe156 = async (e) => {
+    const k = k156(e);
+    if (!k || e.dead) return false;
+    const t = (e.t156 = (e.t156 ?? 0) + 1);
+    if (k === "grab") {
+      if (t < 3) return false;
+      e.dead = true;
+      e.fled156 = true;
+      F.grab156 = (F.grab156 ?? 0) + 1;
+      say118(e, "grab and run!", "is-crit");
+      logIt("foe", `${e.name}: Grab and Run`, "it runs off with a present: this fight gives fewer gifts");
+      toast(`${e.name} runs off with a present!`);
+      const n = foeEl(e);
+      if (n && !REDUCED) await n.animate([{ transform: "none", opacity: 1 }, { transform: "translate(-6%, -4%) rotate(-4deg)", opacity: 1, offset: 0.25 }, { transform: "translate(60%, -10%) rotate(10deg)", opacity: 0 }], { duration: 720, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }).finished.catch(() => {});
+      paintFoes();
+      return true;
+    }
+    if (k === "snowball") {
+      const w = taunt156() ?? heroes118().sort((a, b) => a.m.hp - b.m.hp)[0];
+      if (w) { e.next = card106("Snowball", 100, e.rarity, { snow156: true, pick106: aim156(w) }); say118(e, "snowball!", "is-resist"); }
+      return false;
+    }
+    if (k === "tangle" && t % 2 === 1) {
+      const w = taunt156() ?? btPick(heroes118());
+      if (w) { e.next = card106("Tangle", 90, e.rarity, { tangle156: true, pick106: aim156(w) }); say118(e, "tangle!", "is-resist"); }
+      return false;
+    }
+    if (k === "naughty") {
+      const best = taunt156() ?? Object.entries(F.dealt123 ?? {}).sort((a, b) => b[1] - a[1]).map(([id]) => pickOf118(id)).find(Boolean) ?? btPick(heroes118());
+      if (best) {
+        best.m.naughty156 = F.turn + 1;
+        const pp = memAt(best.m);
+        number(pp.cx, pp.cy - 40, "naughty list", "is-hurt");
+        logIt("foe", `${e.name}: Naughty List`, `${name156(best.m)} is on the list: 50% more from every enemy until the end of the next enemy turn`);
+        e.next = card106("Naughty List", 100, e.rarity, { pick106: aim156(best) });
+        paintTeam();
+      }
+      return false;
+    }
+    if (k === "sack") {
+      fullSack156(e);
+      if (t >= 4 && t % 4 === 0) {
+        const w = taunt156() ?? mostAtk118();
+        if (w) { e.next = card106("Into the Sack", 80, e.rarity, { sack156: true, pick106: aim156(w) }); say118(e, "into the sack!", "is-crit"); }
+      } else if (t % 3 === 0) { e.next = card106("Coal for You", 120, e.rarity, { aoe: true, coal156: true }); say118(e, "coal for you!", "is-crit"); }
+      else e.next = card106("Sack Swing", 100, e.rarity);
+      return false;
+    }
+    return false;
+  };
+  /** An enemy's blow lands: what its move leaves on the hero, and the Naughty List's 50% more. */
+  const dmgMul156 = (e, m, card) => {
+    if (!m) return 1;
+    const pp = memAt(m);
+    if (card?.snow156) { m.snow156 = F.turn + 1; number(pp.cx, pp.cy - 40, "ATK −20%", "is-hurt"); logIt("foe", `${e.name}: Snowball`, `${name156(m)}: ATK −20% on your next turn`); }
+    if (card?.tangle156) { m.tangle156 = F.turn + 1; number(pp.cx, pp.cy - 40, "tangled", "is-hurt"); logIt("foe", `${e.name}: Tangle`, `${name156(m)}'s cards cannot fuse on your next turn`); }
+    if (card?.coal156) { m.coal156 = F.turn + 2; number(pp.cx, pp.cy - 40, "coal · no buffs", "is-hurt"); }
+    if (card?.sack156) { m.sacked156 = { at: F.turn + 1, hits: 0 }; number(pp.cx, pp.cy - 40, "into the sack", "is-hurt"); logIt("foe", `${e.name}: Into the Sack`, `${name156(m)} sits out your next turn, unless ${e.name.split(",")[0]} is hit 3 times on it`); toast(`${name156(m)} is in the sack: hit ${e.name.split(",")[0]} 3 times next turn to free them`); }
+    if (card?.coal156 || card?.sack156 || card?.snow156 || card?.tangle156) paintTeam();
+    return m.naughty156 >= F.turn ? 1.5 : 1;
+  };
+  /** A hero's blow on a thief: Frostbelly's snow takes it instead. */
+  const gate156 = (m, e) => {
+    if (k156(e) !== "snow" || e.dead) return null;
+    e.snow156 ??= 3;
+    if (e.snow156 <= 0) return null;
+    const fire = [].concat(m?.h?.attr).includes("fire");
+    e.snow156 = Math.max(0, e.snow156 - (fire ? 2 : 1));
+    const p = foeAt(e);
+    number(p.x, p.y, e.snow156 ? `snow · ${e.snow156} left` : "the snow is off", "is-resist");
+    logIt("you", `${F.acting ?? name156(m)} → ${e.name}`, `Packed Snow: the blow knocks off ${fire ? "two layers" : "a layer"} of snow, ${e.snow156} left`, "0");
+    paintFoes();
+    return { dmg: 0, killed: false, over: 0, crit: false };
+  };
+  /** After a hero's blow: three on Grumblesack free the hero in his sack; his HP counts toward the presents. */
+  const post156 = (m, e) => {
+    if (!e || !m || k156(e) !== "sack") return;
+    const held = F.team.find((x) => x !== m && !x.ko && x.sacked156?.at === F.turn);
+    if (held && F.phase !== "enemy") {
+      held.sacked156.hits += 1;
+      if (held.sacked156.hits >= 3) {
+        held.sacked156 = null;
+        free123(held);
+        const pp = memAt(held);
+        number(pp.cx, pp.cy - 40, "out of the sack", "is-heal");
+        logIt("buff", `${name156(held)}: out of the sack`, "three blows on Grumblesack: the sack opens");
+        toast(`${name156(held)} is out of the sack!`);
+        paintHand();
+        paintTeam();
+      } else number(foeAt(e).x, foeAt(e).y - 60, `${held.sacked156.hits}/3 to open the sack`, "is-resist");
+    }
+    fullSack156(e);
+  };
+  /** The thieves' marks on the enemies' bar. */
+  const chips156 = (e) => {
+    const s = [], k = k156(e);
+    if (!k || e.dead) return s;
+    if (k === "grab") s.push(["clock", Math.max(0, 3 - (e.t156 ?? 0)), "Grab and Run: on its third turn it runs off with a present"]);
+    if (k === "snowball") s.push(["weak", 0, "Snowball: the hero with the least HP, ATK −20% on your next turn"]);
+    if (k === "tangle") s.push(["spiral", 0, "Tangle: every other turn a hero's cards cannot fuse on your next turn"]);
+    if (k === "snow") s.push((e.snow156 ?? 3) > 0 ? ["shield", e.snow156 ?? 3, "Packed Snow: each blow knocks off a layer instead · a Fire hero's knocks off 2"] : ["weak", 0, "The snow is off"]);
+    if (k === "naughty") s.push(["mark", 0, "Naughty List: the hero who dealt the most takes 50% more from every enemy"]);
+    if (k === "sack") {
+      const t = (e.t156 ?? 0) + 1;
+      s.push(["crown", e.full156 ?? 0, `Full Sack: ATK +${15 * (e.full156 ?? 0)}% · next: ${t >= 4 && t % 4 === 0 ? "Into the Sack" : t % 3 === 0 ? "Coal for You" : "Sack Swing"}`]);
+    }
+    return s;
+  };
+  /** A hero's states from the thieves: [icon, value, name, what it does, how long, turns, who]. */
+  const states156 = (m) => {
+    const s = [];
+    if (m.snow156 >= F.turn) s.push(["weak", "", "Snowballed", "ATK −20%.", "your next turn", "", "Snowball Gremlin"]);
+    if (m.tangle156 >= F.turn) s.push(["spiral", "", "Tangled", "Their cards cannot fuse.", "your next turn", "", "Tinsel Imp"]);
+    if (m.naughty156 >= F.turn) s.push(["mark", "", "Naughty List", "Takes 50% more from every enemy.", "until the next enemy turn ends", "", "Krampling"]);
+    if (m.coal156 >= F.turn) s.push(["black", Math.max(1, m.coal156 - F.turn + 1), "Coal for You", "No buffs take.", `${m.coal156 - F.turn + 1} turn${m.coal156 - F.turn === 0 ? "" : "s"}`, "", "Grumblesack"]);
+    if (m.sacked156 && m.sacked156.at >= F.turn) s.push(["spiral", m.sacked156.hits, "In the sack", "No cards this turn. Hit Grumblesack 3 times to get them out.", "your next turn", "", "Grumblesack"]);
+    return s;
+  };
   /* ══ round 123 · Violet Vale opens: the Moonhive's own abilities, Noctua, Ilune and Asphodel (a blow, and every other turn one of
    *  their moves in turn, as Skadra and Jarl), and the Violet Crown: The Faceless Nymph falls, wraps herself in The Silk Cocoon, and
    *  Amaranth, the Face You Love, comes out in the form of the player's heart (the user, 17 Nov: «la seconda fase cambia in base al
@@ -27895,7 +28496,7 @@ void main() {
     for (;;) {
       const i = F.hand.findIndex((c, k) => {
         const d = F.hand[k + 1];
-        return d && !pr112Dark(c) && !pr112Dark(d) && !ice117(c) && !ice117(d) && !c.ult && !d.ult && !c.wild && !d.wild && c.owner === d.owner && c.move === d.move && c.rank === d.rank && c.rank < 3;
+        return d && !pr112Dark(c) && !pr112Dark(d) && !ice117(c) && !ice117(d) && !tangle156(c) && !tangle156(d) && !c.ult && !d.ult && !c.wild && !d.wild && c.owner === d.owner && c.move === d.move && c.rank === d.rank && c.rank < 3;
       });
       if (i < 0) { roarBack(); return; }
       const a = F.hand[i], b = F.hand[i + 1], bn = cardEl(b);
@@ -29409,6 +30010,7 @@ void main() {
       if (await pr112Turn(e)) continue;
       if (await fb142Turn(e)) continue;
       if (await tw147Turn(e)) continue;
+      if (await turnFoe156(e)) continue;
       if (await turnFoe118(e)) continue;
       if (await turnFoe123(e)) continue;
       if (await act106(e)) continue;
@@ -29447,6 +30049,7 @@ void main() {
         if (e.unleash62) d = Math.round(d * (e.m62?.power ?? 2));
         d = Math.round(d * dmgMul118(e, m, card));
         d = Math.round(d * dmgMul123(e, m, card));
+        d = Math.round(d * dmgMul156(e, m, card));
         if (onAim) d *= 3;
         const crit = onAim || (e.critChance > 0 && Math.random() < e.critChance);
         if (crit) d = Math.round(d * 1.5);
@@ -29608,7 +30211,7 @@ void main() {
     if (pr114Deep()) await pr114Turn(); else { await deal(); pr112Cover(); }
     await freeze117();
     await turn118();
-    await turn123();
+    await turn123(); await turn156();
     if (F.bedsideAgain) await bedside();
     await first89();
     F.phase = "plan";
@@ -29695,7 +30298,8 @@ void main() {
       if (F.dust) got.push(`+${F.dust} star dust`);
     } else if (run.town69) {
       // round 69: the barrel goblin pays 80 gold the first time; after that only its experience and its chests
-      xp = run.town69 === "hearth" ? 400 : run.town69 === "gruk" ? 45 : 20;
+      xp = run.town69 === "hearth" ? 400 : run.town69 === "gruk" ? 45 : run.town69 === "ev156" ? Math.round((120 + 90 * run.level) / 10) : 20;
+      if (run.town69 === "ev156") ev156Pay(run, F, got);
       // round 76: the guardian falls and the third Fangstone breaks, once
       if (run.town69 === "hearth" && !PLAYER.player.s69?.fang?.hearth) { p.gems = (p.gems ?? 0) + 10; got.push("The third Fangstone breaks: Ashfang −15% in the story", "+10 gems from the guardian's hoard"); }
       if (run.town69 === "goblin" && !PLAYER.player.s69?.goblin) { p.gold = (p.gold ?? 0) + 80; got.push("+80 gold, the goblin's savings"); }
@@ -29808,6 +30412,7 @@ void main() {
       if (run.kind === "battle") {
         if (run.mini) { const ws = webStore(); (ws.minis ??= {})[run.stage.id] = Math.max(ws.minis[run.stage.id] ?? 0, stars); saveWeb(); }
         else if (run.skirm) { const ws = webStore(); (ws.skirms ??= {})[run.stage.id] = Math.max(ws.skirms[run.stage.id] ?? 0, stars); saveWeb(); }
+        else if (run.town69 === "ev156") { ev156Mark(run); savePlayer(); }
         else if (run.town69) { const p69 = isAdmin() ? PLAYER.admin : PLAYER.player, s69 = (p69.s69 ??= {}); if (run.town69 === "gruk") { if ((s69.gruk ?? 0) < 2) s69.gruk = 2; } else if (run.town69 === "warcamp") (s69.fw ??= {}).warcamp = 2; else if (run.town69 === "hearth") (s69.fang ??= {}).hearth = true; else if (run.town69 === "tide95") { ((s69.tide95 ??= {}).miss ??= {})[String(run.stage?.id ?? "").slice(7)] = 0; } else if (run.town69 === "noon107") { ((s69.noon107 ??= {}).miss ??= {})[String(run.stage?.id ?? "").slice(8)] = 0; } else if (run.town69 === "frost119") { ((s69.frost119 ??= {}).miss ??= {})[String(run.stage?.id ?? "").slice(9)] = 0; } else if (run.town69 === "vale130") { ((s69.vale130 ??= {}).miss ??= {})[String(run.stage?.id ?? "").slice(8)] = 0; } else s69.goblin = true; savePlayer(); }
         else if (run.smith) { const ws = webStore(); ws.smith = Math.max(ws.smith ?? 0, stars); saveWeb(); }
         else if (run.deep) {
@@ -29846,9 +30451,9 @@ void main() {
     // round 98: a region's boss beaten: you land in the next region, beside its entrance
     if (story && won && !isAdmin()) { const i98 = STORY.stages.indexOf(run.stage); if (i98 >= 0 && i98 % 25 === 24) { const l98 = land98(Math.floor(i98 / 25) + 1); if (l98) { here89Set(l98); MAP_FOCUS.at = l98; } } }
     const opened = story && won ? MAP_FOCUS.fresh.length : 0;
-    const actions = won ? [...(story ? [["choose on the map", "map"]] : run.deep ? [[`back to ${theVein122(veinOf122(run.deep))}`, "deep"]] : run.smith ? [["Ignara's forge", "forge"]] : run.town69 === "hearth" ? [["back to the Wolf's Hearth", "hearth76"]] : run.town69 === "warcamp" ? [["back to Fernwatch", "fern"]] : run.town69 === "vale130" ? [[`back to ${run.stage?.name ?? "Violet Vale"}`, `vale130:${VALE130_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "loom130"}`]] : run.town69 === "frost119" ? [[`back to ${run.stage?.name ?? "Frostspine"}`, `frost119:${FROST119_AT[String(run.stage?.id ?? "").slice(9)]?.[0] ?? "heart119"}`]] : run.town69 === "noon107" ? [[`back to ${run.stage?.name ?? "the Gilded Steppe"}`, `noon107:${NOON107_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "barque107"}`]] : run.town69 === "tide95" ? [[`back to ${run.stage?.name ?? "the Tidal Shelf"}`, `tide95:${TIDE95_AT[String(run.stage?.id ?? "").slice(7)]?.[0] ?? "pier95"}`]] : run.town69 ? [["back to Brackenford", "town"]] : []), ["play again", "again", story || !!run.deep || !!run.smith || !!run.town69], ["back to the home", "leave", true]]
+    const actions = won ? [...(story ? [["choose on the map", "map"]] : run.deep ? [[`back to ${theVein122(veinOf122(run.deep))}`, "deep"]] : run.smith ? [["Ignara's forge", "forge"]] : run.town69 === "ev156" ? [["back to the event", "ev156"]] : run.town69 === "hearth" ? [["back to the Wolf's Hearth", "hearth76"]] : run.town69 === "warcamp" ? [["back to Fernwatch", "fern"]] : run.town69 === "vale130" ? [[`back to ${run.stage?.name ?? "Violet Vale"}`, `vale130:${VALE130_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "loom130"}`]] : run.town69 === "frost119" ? [[`back to ${run.stage?.name ?? "Frostspine"}`, `frost119:${FROST119_AT[String(run.stage?.id ?? "").slice(9)]?.[0] ?? "heart119"}`]] : run.town69 === "noon107" ? [[`back to ${run.stage?.name ?? "the Gilded Steppe"}`, `noon107:${NOON107_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "barque107"}`]] : run.town69 === "tide95" ? [[`back to ${run.stage?.name ?? "the Tidal Shelf"}`, `tide95:${TIDE95_AT[String(run.stage?.id ?? "").slice(7)]?.[0] ?? "pier95"}`]] : run.town69 ? [["back to Brackenford", "town"]] : []), ["play again", "again", story || !!run.deep || !!run.smith || !!run.town69], ["back to the home", "leave", true]]
       // round 120: a lost ambush in a place of the Tidal Shelf, the Gilded Steppe or Frostspine goes back to that place, as a won one does
-      : [["try again", "again"], ...(story ? [["the map", "map", true]] : run.deep ? [[theVein122(veinOf122(run.deep)), "deep", true]] : run.smith ? [["the map", "map", true]] : run.town69 === "hearth" ? [["the map", "map", true]] : run.town69 === "warcamp" ? [["back to Fernwatch", "fern", true]] : run.town69 === "vale130" ? [[`back to ${run.stage?.name ?? "Violet Vale"}`, `vale130:${VALE130_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "loom130"}`, true]] : run.town69 === "frost119" ? [[`back to ${run.stage?.name ?? "Frostspine"}`, `frost119:${FROST119_AT[String(run.stage?.id ?? "").slice(9)]?.[0] ?? "heart119"}`, true]] : run.town69 === "noon107" ? [[`back to ${run.stage?.name ?? "the Gilded Steppe"}`, `noon107:${NOON107_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "barque107"}`, true]] : run.town69 === "tide95" ? [[`back to ${run.stage?.name ?? "the Tidal Shelf"}`, `tide95:${TIDE95_AT[String(run.stage?.id ?? "").slice(7)]?.[0] ?? "pier95"}`, true]] : run.town69 ? [["back to Brackenford", "town", true]] : []), ["back to the home", "leave", true]];
+      : [["try again", "again"], ...(story ? [["the map", "map", true]] : run.deep ? [[theVein122(veinOf122(run.deep)), "deep", true]] : run.smith ? [["the map", "map", true]] : run.town69 === "ev156" ? [["back to the event", "ev156", true]] : run.town69 === "hearth" ? [["the map", "map", true]] : run.town69 === "warcamp" ? [["back to Fernwatch", "fern", true]] : run.town69 === "vale130" ? [[`back to ${run.stage?.name ?? "Violet Vale"}`, `vale130:${VALE130_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "loom130"}`, true]] : run.town69 === "frost119" ? [[`back to ${run.stage?.name ?? "Frostspine"}`, `frost119:${FROST119_AT[String(run.stage?.id ?? "").slice(9)]?.[0] ?? "heart119"}`, true]] : run.town69 === "noon107" ? [[`back to ${run.stage?.name ?? "the Gilded Steppe"}`, `noon107:${NOON107_AT[String(run.stage?.id ?? "").slice(8)]?.[0] ?? "barque107"}`, true]] : run.town69 === "tide95" ? [[`back to ${run.stage?.name ?? "the Tidal Shelf"}`, `tide95:${TIDE95_AT[String(run.stage?.id ?? "").slice(7)]?.[0] ?? "pier95"}`, true]] : run.town69 ? [["back to Brackenford", "town", true]] : []), ["back to the home", "leave", true]];
     overlay(won ? "" : "is-lost", won ? "victory" : "defeat", (won ? `${run.won} in ${F.turn} turn${F.turn === 1 ? "" : "s"}` : "the team fell") + (opened ? ` · ${opened} new place${opened === 1 ? "" : "s"} open on the map` : "") + (carried ? ` · ${carried}` : ""), actions, stars, loot);
   };
   const pause = () => {
@@ -30162,6 +30767,7 @@ void main() {
     else if (act === "maze") onMaze?.(F.mazeRes);
     else if (act === "map") { MAP_FOCUS.go = true; location.hash = "#/play/story"; }
     else if (act === "deep") location.hash = "#/play/deep";
+    else if (act === "ev156") location.hash = "#/play/events";
     else if (act === "forge") location.hash = "#/play/forge";
     else if (act === "town") { location.hash = "#/play/story"; setTimeout(() => STORY66.town(), 450); }
     else if (act === "fern") { location.hash = "#/play/story"; setTimeout(() => STORY66.town("fernwatch"), 450); }
@@ -30281,12 +30887,12 @@ void main() {
     turn65();
     turn101();
     reset118();
-    reset123();
+    reset123(); reset156();
     if (await cold116()) { busy = false; return; }
     await deal();
     await freeze117();
     await turn118();
-    await turn123();
+    await turn123(); await turn156();
     await announce62();
     await bedside();
     await first89();
@@ -30666,7 +31272,7 @@ void main() {
       for (const m of [...F.team, F.reserve].filter(Boolean)) m.hp = Math.min(m.hp, m.max);
       // the trackers the regions' rules keep in F (what each hero dealt…): every side has its own, as a battle's start makes them
       reset118();
-      reset123();
+      reset123(); reset156();
       F.aim = null;
       F.inCard = false;
       sides[s].members = F.team;
@@ -30950,7 +31556,7 @@ void main() {
         const c94 = cost94(run94) + (mv98.cost ?? 0);
         // round 120: short of stamina, the stamina's sheet keeps this fight («fight now» once there is enough); a fight of the Ember Vein
         // waits in the Vein, not on the map
-        if (stam94().v < c94) { stop120(); location.hash = run94.deep ? "#/play/deep" : "#/play/story"; setTimeout(() => ST94.ask?.(c94, () => fight120(`battle/${id}`)), 300); return; }
+        if (stam94().v < c94) { stop120(); location.hash = run94.deep ? "#/play/deep" : run94.town69 === "ev156" ? "#/play/events" : "#/play/story"; setTimeout(() => ST94.ask?.(c94, () => fight120(`battle/${id}`)), 300); return; }
         stamAdd94(-c94);
         // the route it came by: «play again» and «try again» come back through this gate (round 94: every fight costs stamina)
         run94.route120 = id;
@@ -36621,6 +37227,7 @@ const ICON = {
   reset: '<path d="M19.5 12A7.5 7.5 0 1 1 16.8 6.3 M17.6 2.6V6.8H13.4"/>',
   shop: '<path d="M4.5 8.5H19.5L18.3 20.5H5.7Z M8.5 8.5V7A3.5 3.5 0 0 1 15.5 7V8.5 M9 12.5V13 M15 12.5V13"/>',
   calendar: '<path d="M4.5 6.5H19.5V19.5H4.5Z M4.5 10.5H19.5 M8.5 4V8 M15.5 4V8 M8 14H10 M14 14H16 M8 17H10"/>',
+  gift: '<path d="M4.5 11H19.5V20H4.5Z M3.5 7.5H20.5V11H3.5Z M12 7.5V20 M12 7.5C10.6 4.8 7.2 4.2 7.2 6 7.2 7.2 9.4 7.5 12 7.5Z M12 7.5C13.4 4.8 16.8 4.2 16.8 6 16.8 7.2 14.6 7.5 12 7.5Z"/>',
   pick: '<path d="M14.5 12.5L6.6 20.4A1.4 1.4 0 0 1 4.6 18.4L12.5 10.5 M15.7 4.3A12.5 12.5 0 0 0 5.5 3 1 1 0 0 0 5.6 4.7 22 22 0 0 1 11.9 8.1 M17.7 3.7A1 1 0 0 0 16.3 3.7L11.7 8.3A1 1 0 0 0 11.7 9.7L14.3 12.3A1 1 0 0 0 15.7 12.3L20.3 7.7A1 1 0 0 0 20.3 6.3Z M19.7 8.3A12.5 12.5 0 0 1 21 18.5 1 1 0 0 1 19.3 18.4 22 22 0 0 0 15.9 12.1"/>',
 };
 const ic = (k, cls = "") => `<svg class="g-ic${cls ? ` ${cls}` : ""}" viewBox="0 0 24 24" aria-hidden="true">${ICON[k] ?? ""}</svg>`;
@@ -36661,7 +37268,9 @@ const gCard = (h, px, { big = false } = {}) => {
  * this device (or, in the Database program, on its disk with backups), and goes to players only with "Manda online". ── */
 // round 121: glow121, the talent's glow chosen for each hero (the page Bagliori)
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122"];
+// round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
+// them through ev156Cfg)
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -40951,7 +41560,224 @@ const veinsOpenNote122 = (key) => {
   if (!V.on) return "chiusa, «coming soon»";
   return V.open === "always" ? "aperta a tutti" : V.open === "never" ? "mai aperta" : V.open === "boss" ? "si apre quando cade il boss della regione" : `si apre a ${DOOR_IT122[key]}`;
 };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["launch", "Lancio", "reset"]];
+/* ══ round 157 · la pagina Eventi del Database. La scaletta degli eventi (li scrive Claude, almeno due in avanti): per ognuno le date,
+   se i giocatori lo vedono, quanti giorni resta aperta la bancarella dopo la fine, i premi in gettoni, la stamina di una lotta e la
+   bancarella intera (cosa vende, quante volte, a quanti gettoni). «Salva l'evento» lo mette nella bozza, in D.events[chiave], con i soli
+   campi che il gioco legge (ev156Cfg); ai giocatori arriva con «Manda online». ══ */
+const MESI157 = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+/** A day of this PC (the Database is in Italy, so its midnight is Italy's), as yyyy-mm-dd and back. */
+const iso157 = (ms) => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const dayMs157 = (iso, plus = 0) => { const [y, m, d] = String(iso).split("-").map(Number); return new Date(y, m - 1, d + plus).getTime(); };
+const dayIt157 = (ms) => { const d = new Date(ms); return `${d.getDate()} ${MESI157[d.getMonth()]}${d.getFullYear() !== new Date().getFullYear() ? ` ${d.getFullYear()}` : ""}`; };
+/** An event as the draft has it: the scaletta's, with what the Database changed (the same reading the game does on the pack). */
+const ev157Of = (key) => ev156Cfg(key, D.events);
+const ev157Days = (ms) => Math.max(1, Math.ceil(ms / 864e5));
+/** Where it stands today, in a few words, and the colour of its chip. */
+const ev157State = (ev, now = Date.now()) => {
+  if (!ev.on) return ["off", "Spento: i giocatori non lo vedono"];
+  if (now < ev.start) return ["soon", `Inizia tra ${ev157Days(ev.start - now)} ${ev157Days(ev.start - now) === 1 ? "giorno" : "giorni"}`];
+  if (now < ev.end) return ["on", `In corso: finisce tra ${ev157Days(ev.end - now)} ${ev157Days(ev.end - now) === 1 ? "giorno" : "giorni"}`];
+  if (now < ev.end + ev.shopDays * 864e5) return ["shop", "Finito: la bancarella è ancora aperta"];
+  return ["over", "Finito"];
+};
+/** Two events switched on whose days (and the stall's) cross: the game shows only the first of the scaletta. */
+const ev157Clash = (ev, all) => all.find((o) => o.key !== ev.key && o.on && ev.on && ev.start < o.end + o.shopDays * 864e5 && o.start < ev.end + ev.shopDays * 864e5) ?? null;
+/** What a ware gives, in Italian, for the Database. */
+const ev157Say = (it) => {
+  if (it.gems) return `${it.gems.toLocaleString("it-IT")} gemme`;
+  if (it.gold) return `${it.gold.toLocaleString("it-IT")} oro`;
+  if (it.chest) return { bronze: "Forziere di bronzo", silver: "Forziere d'argento", gold: "Forziere d'oro" }[it.chest] ?? "Forziere";
+  return `${codeItemName86(it.item)}${(it.n ?? 1) > 1 ? ` ×${it.n.toLocaleString("it-IT")}` : ""}`;
+};
+/** The choice of a ware: gems, gold, a chest, or any item the codes can give. */
+const ev157What = (it) => (it.gems ? "gems" : it.gold ? "gold" : it.chest ? `chest:${it.chest}` : it.item);
+const ev157Options = () => `<optgroup label="Valute"><option value="gems">Gemme</option><option value="gold">Oro</option></optgroup>
+  <optgroup label="Forzieri (le probabilità dello Shop)"><option value="chest:bronze">Forziere di bronzo</option><option value="chest:silver">Forziere d'argento</option><option value="chest:gold">Forziere d'oro</option></optgroup>${codeOptions86()}`;
+/** A ware turned into another kind keeps its id (what players bought of it counts on), its stock and its price. */
+const ev157Set = (it, what) => {
+  const keep = { id: it.id, stock: it.stock, price: it.price };
+  if (what === "gems") return { ...keep, gems: it.gems || 100 };
+  if (what === "gold") return { ...keep, gold: it.gold || 50000 };
+  if (what.startsWith("chest:")) return { ...keep, chest: what.slice(6) };
+  return { ...keep, item: what, n: it.item === what ? it.n ?? 1 : 1 };
+};
+/** The first win of every stage and of the boss on each difficulty: what one player can take at least once. */
+const ev157Firsts = (ev) => (ev.stages.length ? ev.stages.length * ev.rw.first + (ev.boss ? Object.values(ev.rw.boss).reduce((a, b) => a + b, 0) : 0) : 0);
+
+const viewEvents157 = (host) => {
+  let f = null; // the event open in the form: a copy, kept until «Salva l'evento»
+  host.innerHTML = `<div class="g86 g157">
+    <div class="g-pagehead"><div><h2 class="g-h2">Eventi</h2><p class="g-hint">La scaletta degli eventi: li scrivo io, sempre almeno due in avanti, con le tappe, i nemici e il boss. Qui decidi tu le date, se i giocatori li vedono, i premi e la bancarella di ognuno. Arrivano ai giocatori con «Manda online».</p></div></div>
+    <div class="g157-line" data-line aria-label="Il calendario"></div>
+    <div class="g86-grid"><section class="g86-form" data-form></section><section class="g86-list"><p class="g-lnc-k">La scaletta</p><div data-list></div></section></div></div>`;
+  const form = qs("[data-form]", host), list = qs("[data-list]", host), line = qs("[data-line]", host);
+
+  /** The calendar: from this month, four months, each event a bar (its stall's extra days paler). */
+  const paintLine = () => {
+    const now = new Date(), a = new Date(now.getFullYear(), now.getMonth(), 1).getTime(), b = new Date(now.getFullYear(), now.getMonth() + 4, 1).getTime();
+    const pc = (ms) => ((Math.min(b, Math.max(a, ms)) - a) / (b - a)) * 100;
+    const months = Array.from({ length: 4 }, (_, i) => new Date(now.getFullYear(), now.getMonth() + i, 1));
+    const all = ev156All().map((d) => ev157Of(d.key));
+    line.innerHTML = `<div class="g157-months">${months.map((m) => `<span style="left:${pc(m.getTime()).toFixed(2)}%">${MESI157[m.getMonth()]} ${m.getFullYear()}</span>`).join("")}</div>
+      <div class="g157-bars" style="--rows:${all.length}">${all.map((ev, i) => { const x0 = pc(ev.start), x1 = pc(ev.end), x2 = pc(ev.end + ev.shopDays * 864e5), w = Math.max(0.8, x2 - x0); return x2 <= 0 || x0 >= 100 ? "" : `<button type="button" class="g157-bar is-${ev157State(ev)[0]}${f?.key === ev.key ? " is-open" : ""}" data-open="${ev.key}" style="--r:${i};left:${x0.toFixed(2)}%;width:${w.toFixed(2)}%;--main:${(((x1 - x0) / w) * 100).toFixed(1)}%" title="${esc(ev.name)}: dal ${dayIt157(ev.start)} al ${dayIt157(ev.end - 1)}, poi la bancarella"><b>${esc(ev.name)}</b></button>`; }).join("")}</div>
+      <i class="g157-today" style="left:${pc(Date.now()).toFixed(2)}%"><span>oggi</span></i>`;
+  };
+
+  const paintList = () => {
+    const all = ev156All().map((d) => ev157Of(d.key));
+    list.innerHTML = all.map((ev) => {
+      const [k, t] = ev157State(ev), clash = ev157Clash(ev, all), mine = !!D.events?.[ev.key];
+      return `<article class="g86-row g157-row is-${k}${f?.key === ev.key ? " is-open" : ""}" data-key="${ev.key}">
+        <div class="g86-row-t"><b class="g157-name">${esc(ev.name)}</b><small>${esc(ev.token.many)} · ${ev.stages.length ? `${ev.stages.length} tappe e ${esc(ev.boss?.name ?? "il boss")}` : "tappe e boss: li scrivo io prima che inizi"}</small>
+          <p>Dal ${dayIt157(ev.start)} al ${dayIt157(ev.end - 1)}, poi la bancarella ancora ${ev.shopDays} ${ev.shopDays === 1 ? "giorno" : "giorni"}</p>
+          <p class="g86-when g157-state">${t}${mine ? " · cambiato da te" : ""}</p>${clash ? `<p class="g157-warn">${ic("warn")}<span>Si sovrappone a ${esc(clash.name)}: i giocatori vedono solo il primo dei due.</span></p>` : ""}</div>
+        <div class="g86-row-b"><button type="button" class="g-btn${f?.key === ev.key ? "" : " g-btn--ghost"}" data-edit>Cambia</button>
+          <label class="g-check"><input type="checkbox" data-on${ev.on ? " checked" : ""}>Attivo</label></div></article>`;
+    }).join("");
+  };
+
+  const sum = () => {
+    const s = qs("[data-sum]", form);
+    if (!s || !f) return;
+    const all = f.shop.reduce((a, it) => a + it.price * it.stock, 0), firsts = ev157Firsts({ ...f, stages: ev156Cfg(f.key).stages, boss: ev156Cfg(f.key).boss });
+    // the server (econ) takes at most 6,000 gems a day from all of the game's play: a stall with more than half of that, bought in a day, could
+    // see some refused (and the device would show the server's count)
+    const gems = f.shop.reduce((a, it) => a + (it.gems ?? 0) * it.stock, 0), w = qs("[data-gemwarn]", form);
+    if (w) { w.hidden = gems <= 3000; qs("span", w).textContent = `In tutto ${gems.toLocaleString("it-IT")} gemme. Il server accetta al massimo 6.000 gemme al giorno da tutto il gioco: chi compra tutte queste in un giorno potrebbe vedersene togliere una parte. Tienile sotto le 3.000.`; }
+    s.textContent = `Per comprare tutta la bancarella: ${all.toLocaleString("it-IT")} ${f.token.many}.${firsts ? ` La prima vittoria di ogni tappa e del boss in ogni difficoltà ne dà ${firsts.toLocaleString("it-IT")}; poi ${f.rw.again} a ogni tappa rifatta.` : ""}`;
+  };
+  const shopRow = (it, i) => `<div class="g157-ware" data-w="${i}">
+      <select data-what aria-label="Cosa vende">${ev157Options()}</select>
+      <label class="g157-n${it.chest ? " is-void" : ""}" ${it.chest ? 'aria-hidden="true"' : ""}><span>Quanti</span><input type="number" data-n min="1" max="${it.gold ? 1e9 : 1e6}" value="${it.gems ?? it.gold ?? it.n ?? 1}"></label>
+      <label class="g157-n"><span>Volte</span><input type="number" data-stock min="1" max="9999" value="${it.stock}"></label>
+      <label class="g157-n"><span>Prezzo</span><input type="number" data-price min="1" max="1000000" value="${it.price}"></label>
+      <div class="g157-wb"><button type="button" class="g-iconbtn" data-up aria-label="Più su"${i ? "" : " disabled"}>↑</button><button type="button" class="g-iconbtn" data-down aria-label="Più giù"${i < f.shop.length - 1 ? "" : " disabled"}>↓</button><button type="button" class="g-iconbtn" data-rm aria-label="Togli">${ic("close")}</button></div>
+      <small class="g157-say" data-say>${esc(ev157Say(it))}: ${it.stock} ${it.stock === 1 ? "volta" : "volte"} a ${it.price.toLocaleString("it-IT")} l'una</small></div>`;
+  const paintShop = () => {
+    const box = qs("[data-shop]", form);
+    box.innerHTML = f.shop.length ? f.shop.map(shopRow).join("") : '<p class="g-empty">La bancarella è vuota: aggiungi quello che vende.</p>';
+    qsa("[data-w]", box).forEach((row, i) => { qs("[data-what]", row).value = ev157What(f.shop[i]); });
+    sum();
+  };
+
+  const paintStart = () => {
+    form.innerHTML = `<p class="g-lnc-k">Cambia un evento</p><p class="g-hint">Tocca «Cambia» su un evento della scaletta, o la sua barra nel calendario. Quello in corso o il prossimo si apre da solo.</p>`;
+  };
+  const paintForm = () => {
+    if (!f) { paintStart(); return; }
+    const base = EV156_DEF.find((x) => x.key === f.key), mine = !!D.events?.[f.key];
+    form.innerHTML = `<p class="g-lnc-k">Cambia l'evento</p>
+      <div class="g157-head"><h3>${esc(f.name)}</h3><small>${esc(f.token.many)} · ${base.stages.length ? `${base.stages.length} tappe e ${esc(base.boss?.name ?? "il boss")}` : "tappe e boss: li scrivo io prima che inizi"}</small></div>
+      <div class="g113-dates"><label class="g-field"><span>Primo giorno</span><input type="date" data-from value="${iso157(f.start)}"></label><label class="g-field"><span>Ultimo giorno (compreso)</span><input type="date" data-to value="${iso157(f.end - 1)}"></label></div>
+      <label class="g-check g113-on"><input type="checkbox" data-live${f.on ? " checked" : ""}>Attivo per i giocatori</label>
+      <p class="g-note g157-say-state" data-state></p>
+      <div class="g-field"><span>Dopo l'ultimo giorno</span><div class="g-numgrid" data-after></div></div>
+      <div class="g-field"><span>I premi, in ${esc(f.token.many)}</span><div class="g-numgrid" data-rw></div></div>
+      <div class="g-field"><span>La stamina di una lotta</span><div class="g-numgrid" data-stam></div></div>
+      <div class="g-field g157-shop"><span>La bancarella di ${esc(f.host.name)}: cosa vende, quante volte la si compra, il prezzo in ${esc(f.token.many)}</span><div class="g157-wares" data-shop></div>
+        <button type="button" class="g-btn g-btn--ghost g86-add" data-add>${ic("plus")}<span>Aggiungi alla bancarella</span></button></div>
+      <p class="g86-sum" data-sum></p>
+      <p class="g157-warn" data-gemwarn hidden>${ic("warn")}<span></span></p>
+      <div class="g86-btns"><button type="button" class="g-cta" data-save>${ic("check")}<span>Salva l'evento</span></button><button type="button" class="g-btn g-btn--ghost" data-close>Chiudi senza salvare</button>${mine ? `<button type="button" class="g-btn g-btn--ghost" data-reset>${ic("undo")}<span>Torna com'era nella scaletta</span></button>` : ""}</div>
+      <p class="g-note">${ic("send")}<span>L'evento arriva ai giocatori con «Manda online». Tu, da Admin, lo vedi e lo giochi sempre, anche prima delle sue date.</span></p>`;
+    const num = (box, label, get, set, max, step, unit = "") => qs(box, form).append(numField({ label, value: get(), max, step, unit, onInput: (v) => { set(v); sum(); } }));
+    num("[data-after]", "Bancarella aperta ancora", () => f.shopDays, (v) => { f.shopDays = v; }, 30, 1, "giorni");
+    num("[data-rw]", "Prima vittoria di una tappa", () => f.rw.first, (v) => { f.rw.first = v; }, 100000, 5);
+    num("[data-rw]", "Ogni vittoria dopo", () => f.rw.again, (v) => { f.rw.again = v; }, 100000, 5);
+    for (const [d, t] of [["easy", "Facile"], ["normal", "Normale"], ["hard", "Difficile"]]) num("[data-rw]", `Boss ${t}, ogni vittoria`, () => f.rw.boss[d], (v) => { f.rw.boss[d] = v; }, 100000, 5);
+    if (base.rw.grab !== undefined) num("[data-rw]", "Un ladro che scappa ne toglie", () => f.rw.grab, (v) => { f.rw.grab = v; }, 100000, 1);
+    if (base.rw.sack !== undefined) num("[data-rw]", "Ogni volta che cadono dal sacco", () => f.rw.sack, (v) => { f.rw.sack = v; }, 100000, 1);
+    num("[data-stam]", "Una tappa", () => f.stam.stage, (v) => { f.stam.stage = v; }, 200, 1);
+    num("[data-stam]", "Il boss", () => f.stam.boss, (v) => { f.stam.boss = v; }, 200, 1);
+    paintState();
+    paintShop();
+  };
+  const paintState = () => { const s = qs("[data-state]", form); if (s && f) s.textContent = f.end <= f.start ? "L'ultimo giorno viene prima del primo: sistemale." : `${ev157State(f)[1]}.`; };
+  const open = (key, scroll = true) => {
+    const ev = ev157Of(key);
+    f = JSON.parse(JSON.stringify({ key: ev.key, name: ev.name, token: ev.token, host: ev.host, on: ev.on, start: ev.start, end: ev.end, shopDays: ev.shopDays, rw: ev.rw, stam: ev.stam, shop: ev.shop }));
+    f.rw.grab ??= 0; f.rw.sack ??= 0;
+    paintForm(); paintList(); paintLine();
+    if (scroll) form.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  const wareOf = (t) => { const row = t.closest("[data-w]"); return row ? [row, +row.dataset.w] : [null, -1]; };
+  const sayWare = (row, it) => { const s = qs("[data-say]", row); if (s) s.textContent = `${ev157Say(it)}: ${it.stock} ${it.stock === 1 ? "volta" : "volte"} a ${it.price.toLocaleString("it-IT")} l'una`; };
+
+  form.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    if (t.matches("[data-from]") && t.value) { const len = f.end - f.start; f.start = dayMs157(t.value); if (f.end <= f.start) f.end = f.start + Math.max(864e5, len); qs("[data-to]", form).value = iso157(f.end - 1); paintState(); return; }
+    if (t.matches("[data-to]") && t.value) { f.end = dayMs157(t.value, 1); paintState(); return; }
+    const [row, i] = wareOf(t);
+    if (!row) return;
+    const it = f.shop[i];
+    if (t.matches("[data-n]")) { const v = clamp(Math.round(+t.value || 1), 1, it.gold ? 1e9 : 1e6); if (it.gems) it.gems = v; else if (it.gold) it.gold = v; else if (!it.chest) it.n = v; }
+    else if (t.matches("[data-stock]")) it.stock = clamp(Math.round(+t.value || 1), 1, 9999);
+    else if (t.matches("[data-price]")) it.price = clamp(Math.round(+t.value || 1), 1, 1e6);
+    else return;
+    sayWare(row, it);
+    sum();
+  });
+  form.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    if (t.matches("[data-live]")) { f.on = t.checked; paintState(); return; }
+    if (t.matches("[data-what]")) { const [, i] = wareOf(t); f.shop[i] = ev157Set(f.shop[i], t.value); paintShop(); }
+  });
+  form.addEventListener("click", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    const [, i] = wareOf(t);
+    if (t.closest("[data-add]")) { f.shop.push({ id: `w${Date.now().toString(36)}${f.shop.length}`, item: "m", n: 1, stock: 5, price: 40 }); paintShop(); qsa("[data-w]", form).at(-1)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); return; }
+    if (i >= 0 && t.closest("[data-rm]")) { f.shop.splice(i, 1); paintShop(); return; }
+    if (i >= 0 && t.closest("[data-up]") && i > 0) { [f.shop[i - 1], f.shop[i]] = [f.shop[i], f.shop[i - 1]]; paintShop(); return; }
+    if (i >= 0 && t.closest("[data-down]") && i < f.shop.length - 1) { [f.shop[i + 1], f.shop[i]] = [f.shop[i], f.shop[i + 1]]; paintShop(); return; }
+    if (t.closest("[data-close]")) { f = null; paintForm(); paintList(); paintLine(); return; }
+    const rs = t.closest("[data-reset]");
+    if (rs) {
+      if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; qs("span", rs).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (rs.isConnected) { rs.dataset.sure = ""; qs("span", rs).textContent = "Torna com'era nella scaletta"; } }, 4000); return; }
+      const key = f.key, name = f.name;
+      delete D.events[key];
+      change("Eventi", `ev-${key}`, `${name}: come nella scaletta`, rs);
+      toast(`${name} torna com'era nella scaletta.`);
+      open(key, false);
+      return;
+    }
+    const sv = t.closest("[data-save]");
+    if (sv) {
+      if (!(f.end > f.start)) { toast("Sistema le date: l'ultimo giorno viene dopo il primo."); return; }
+      const clean = { on: f.on, start: f.start, end: f.end, shopDays: f.shopDays, rw: { first: f.rw.first, again: f.rw.again, boss: { ...f.rw.boss } }, stam: { ...f.stam },
+        shop: f.shop.map((it) => ({ ...it })) };
+      const base = EV156_DEF.find((x) => x.key === f.key);
+      if (base.rw.grab !== undefined) clean.rw.grab = f.rw.grab;
+      if (base.rw.sack !== undefined) clean.rw.sack = f.rw.sack;
+      (D.events ??= {})[f.key] = clean;
+      const ev = ev157Of(f.key), clash = ev157Clash(ev, ev156All().map((d) => ev157Of(d.key)));
+      change("Eventi", `ev-${f.key}`, `${f.name}: ${f.on ? "attivo" : "spento"}, dal ${dayIt157(f.start)} al ${dayIt157(f.end - 1)}, bancarella di ${f.shop.length} ${f.shop.length === 1 ? "articolo" : "articoli"}`, sv);
+      toast(clash ? `${f.name} salvato, ma si sovrappone a ${clash.name}: i giocatori vedono solo il primo dei due.` : `${f.name} salvato nella bozza: arriva ai giocatori con «Manda online».`);
+      f = null;
+      paintForm(); paintList(); paintLine();
+    }
+  });
+  list.addEventListener("click", (ev) => {
+    const row = ev.target.closest("[data-key]");
+    if (row && ev.target.closest("[data-edit]")) open(row.dataset.key);
+  });
+  line.addEventListener("click", (ev) => { const b = ev.target.closest("[data-open]"); if (b) open(b.dataset.open); });
+  list.addEventListener("change", (ev) => {
+    const on = ev.target.closest("[data-on]"), row = ev.target.closest("[data-key]");
+    if (!on || !row) return;
+    const key = row.dataset.key, cur = ev157Of(key), mine = JSON.parse(JSON.stringify(D.events?.[key] ?? {}));
+    (D.events ??= {})[key] = { ...mine, on: on.checked };
+    if (f?.key === key) { f.on = on.checked; const l = qs("[data-live]", form); if (l) l.checked = on.checked; paintState(); }
+    change("Eventi", `ev-${key}-on`, `${cur.name}: ${on.checked ? "acceso" : "spento"}`, on);
+    paintList(); paintLine();
+  });
+  // the one going on now, or the next, opens by itself
+  const now = Date.now(), first = ev156All().map((d) => ev157Of(d.key)).find((e) => now < e.end + e.shopDays * 864e5);
+  if (first) open(first.key, false); else { paintForm(); paintList(); paintLine(); }
+};
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -40987,7 +41813,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -41135,7 +41961,7 @@ const initGame = () => {
         <button type="button" data-gm-route="missions"><span class="sq">${gameIcon("missions")}</span>missions<i class="gm-badge" data-mi64-badge hidden></i></button>
         <button type="button" data-gm-route="login" data-lg64-btn hidden><span class="sq">${gameIcon("week")}</span>7 days<i class="gm-badge gm-badge--dot" hidden></i></button>
         <button type="button" data-gm-route="mail"><span class="sq">${gameIcon("mail")}</span>mail<i class="gm-badge gm-badge--dot" data-gm-mailbadge></i></button>
-        <button type="button" data-gm-soon="Events open at launch."><span class="sq">${gameIcon("events")}</span>events</button>
+        <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button>
         <button type="button" class="gm-side-exit" data-gm-leave><span class="sq">${gameIcon("exit")}</span>site</button>
       </div>
     </div>
@@ -41153,6 +41979,7 @@ const initGame = () => {
     <section class="gm-sub gm-sub--soon" data-gm-sub="soon" hidden aria-label="Coming soon"><div class="sn58" data-sn></div></section>
     <section class="gm-sub gm-sub--m64" data-gm-sub="missions" hidden aria-label="Missions">${subHead("Missions")}<div class="mi64" data-mi64></div></section>
     <section class="gm-sub gm-sub--m64" data-gm-sub="login" hidden aria-label="Log-in rewards">${subHead("Log-in rewards")}<div class="lg64" data-lg64></div></section>
+    <section class="gm-sub gm-sub--ev156" data-gm-sub="events" hidden aria-label="Events">${subHead("Events")}<div class="ev156" data-ev156></div></section>
     <section class="gm-sub gm-sub--m64" data-gm-sub="create" hidden aria-label="Your character">${subHead("Who are you", "profile")}<div class="cr64" data-cr64></div></section>
     <section class="gm-sub gm-sub--fg66" data-gm-sub="forge" hidden aria-label="Ignara's forge"><div data-fg66></div></section>
     <section class="gm-sub gm-sub--u122" data-gm-sub="deep" hidden aria-label="Under the island"><div class="u122" data-u122></div></section>
@@ -44692,7 +45519,8 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
     }
     if (e.target.closest("[data-u122-pill]")) sheet122(fxSheet122(), "Forge next", "#02d2e3", "forge");
   });
-  const MENU66 = { forge: renderForge66, deep: renderUnder122, arena: () => window.ARENA127?.render() };
+  window.GM_GEMS156 = () => paintGems();
+  const MENU66 = { forge: renderForge66, deep: renderUnder122, arena: () => window.ARENA127?.render(), events: () => window.EVENT156?.render() };
   stage.addEventListener("click", (e) => {
     const t = e.target;
     const tb = t.closest("[data-fg66-tab]");
@@ -44884,7 +45712,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
     if (m[1] === "forge" && m[2]) return { where: "forge", id: m[2] };
     if (m[1] === "gestionale") return { where: "gestionale" };
     if (m[1] === "team") return { where: "team", id: m[2] ?? "team" };
-    return { where: GAME_MENU.some((x) => x.id === m[1]) || ["profile", "starter", "mail", "missions", "login", "create", "forge", "deep", "arena", "duel"].includes(m[1]) ? m[1] : "home" };
+    return { where: GAME_MENU.some((x) => x.id === m[1]) || ["profile", "starter", "mail", "missions", "login", "create", "forge", "deep", "arena", "duel", "events"].includes(m[1]) ? m[1] : "home" };
   };
   let current = "home";
   const show = (where, { focus = true, id = null } = {}) => {
@@ -44897,6 +45725,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
     if (where === "deep" && !veinsOpen122().length) { setAddress("#/play/story"); where = "story"; toast(shut122()); }
     if (where === "duel" && !(window.__BATTLE127?.state()?.on && !window.__BATTLE127.state().done)) { setAddress("#/play/arena"); where = "arena"; }
     // a closed mode (a Boss mode fight included) shows Coming soon to a Player
+    if (where === "battle" && /^ev156-/.test(id ?? "")) { const why156 = ev156Why(id); if (why156) { setAddress("#/play/events"); where = "events"; toast(why156); } }
     if (where === "raid" && !isAdmin() && !ch112Live(bossById(id))) { setAddress("#/play/boss"); where = "boss"; toast("That challenge is over, or not here yet."); }
     const shutMode = where === "raid" ? "boss" : where;
     if (SOON[shutMode] && !modeOpen(shutMode)) {
@@ -54412,12 +55241,257 @@ void main(){ float r = length(gl_PointCoord - .5), m = smoothstep(.5, .12, r) * 
 })();
 initGame();
 bindAnchors();
+/* ══════════ round 156 · the Events page, #/play/events: look C «Avvento», the user's pick in lab 155 (6 Dec 2026). The stages are the
+ * doors of an Advent calendar over the event's picture, the boss the big door; under it, the door picked (who waits there, what it gives,
+ * the fight) and the host's stall. Snow falls on a canvas of its own. A fight is a real one (#/play/battle/ev156-…, its stamina, its
+ * result screen, «back to the event»); the gifts it won fly to the purse when the page comes back. With no event on, the page shows the
+ * next ones and how long until they open. Every word the player reads is English. ══════════ */
+window.EVENT156 = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const nf = (n) => Math.round(n).toLocaleString("en-US");
+  const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)", INOUT = "cubic-bezier(0.65, 0, 0.35, 1)";
+  const say = (t) => (window.GM_TOAST97 ?? (() => {}))(t);
+  const UI = { key: null, sel: null, diff: "normal" };
+  let sec = null, box = null, snowStop = null, clock = 0;
+  const BOSS = 8;
+
+  /* ── time ── */
+  const day = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
+  const span = (ev) => `${day(ev.start)} – ${day(ev.end - 1)}`;
+  const left = (ms) => { ms = Math.max(0, ms); const d = Math.floor(ms / 864e5), h = Math.floor((ms % 864e5) / 36e5), m = Math.floor((ms % 36e5) / 6e4); return d ? `${d}d ${h}h` : `${h}h ${m}m`; };
+  const clockText = (ev, now = Date.now()) => (now < ev.start ? `starts in ${left(ev.start - now)}` : now < ev.end ? `ends in ${left(ev.end - now)}` : `the stall closes in ${left(ev.end + ev.shopDays * 864e5 - now)}`);
+
+  /* ── who waits behind a door ── */
+  const kinds = (waves) => [...new Set(waves.flat().map((t) => t.split(":")[0]))].filter((k) => FOE_KINDS[k]);
+  const info = (k) => { const K = FOE_KINDS[k], note = K.note ?? "", c = note.indexOf(":"); return { name: K.name.split(",")[0], attr: K.attr, r: K.faces?.[0]?.rarity ?? "SR", art: K.faces?.[0]?.art ?? "", skill: c > 0 ? note.slice(0, c) : "", fx: c > 0 ? note.slice(c + 1).trim() : note }; };
+  const face = (k, i = 0) => { const f = info(k); return `<span class="e156-face" style="--i:${i};--ac:${attrColour(f.attr)}"><img src="${f.art}" alt="" draggable="false" loading="lazy"></span>`; };
+
+  /* ── the player's place in it ── */
+  const tokens = (ev) => (isAdmin() ? Infinity : ev156Save(ev.key).t);
+  const cleared = (ev, i) => (i >= BOSS ? Object.values(ev156Save(ev.key).w).some((n) => n > 0) : !!ev156Save(ev.key).c[i]);
+  const next = (ev) => { for (let i = 0; i <= BOSS; i++) if (!cleared(ev, i)) return i; return BOSS; };
+  const stamp = (ev, i) => (cleared(ev, i) ? "is-done" : ev156Open(ev, i) ? (next(ev) === i ? "is-next" : "is-open") : "is-locked");
+  const stockLeft = (ev, it) => it.stock - (ev156Save(ev.key).b[it.id] ?? 0);
+
+  /* ── small pieces ── */
+  const tokIc = (cls = "") => `<span class="e156-tok${cls ? ` ${cls}` : ""}" aria-hidden="true">${gameIcon("events")}</span>`;
+  const purseN = (ev) => (isAdmin() ? "∞" : nf(tokens(ev)));
+  const icon = (it) => {
+    if (it.gems) return `<span class="e156-ic is-gem">${gameIcon("gem", "gm-ic--fill gm-gem")}</span>`;
+    if (it.gold) return `<span class="e156-ic is-gold">${gameIcon("coin", "gm-coin")}</span>`;
+    if (it.chest) return `<span class="e156-ic is-chest is-ch-${it.chest}"><b>${{ bronze: "B", silver: "S", gold: "G" }[it.chest] ?? "?"}</b></span>`;
+    if (["s", "m", "l"].includes(it.item)) return `<span class="e156-ic">${POT64(it.item)}</span>`;
+    if (it.item === "dust") return '<span class="e156-ic is-dust"><i></i></span>';
+    if (it.item === "star" || it.item === "zstar") return '<span class="e156-ic is-star"><i></i></span>';
+    if (it.item === "rainbow") return '<span class="e156-ic is-star is-rb"><i></i></span>';
+    if (it.item === "mirror") return '<span class="e156-ic"><img src="art/items/mirror-shard.webp" alt="" draggable="false"></span>';
+    if (/^coin[BSG]$/.test(it.item ?? "")) return `<span class="e156-ic">${coinIcon102(it.item)}</span>`;
+    if (it.item === "stam94") return `<span class="e156-ic">${POT64("m", "pot94")}</span>`;
+    // whatever else the Database puts on the stall: Ember Ore and the cores with their pictures, a piece of gear or a special as its tile
+    if (matPic122(it.item, "")) return `<span class="e156-ic">${matPic122(it.item, "")}</span>`;
+    if (ITEM_BY_ID[it.item]) return `<span class="e156-ic is-tile">${itemTile(ITEM_BY_ID[it.item])}</span>`;
+    return `<span class="e156-ic is-star"><i></i></span>`;
+  };
+  const ware = (ev, it) => {
+    const w = ev156Ware(it), l = stockLeft(ev, it), poor = tokens(ev) < it.price, shut = !ev156ShopOpen(ev);
+    return `<button type="button" class="e156-it${l > 0 ? "" : " is-out"}" data-e156-buy="${esc(it.id)}"${l > 0 && !poor && !shut ? "" : ' aria-disabled="true"'} aria-label="${esc(`${w.n > 1 ? nf(w.n) + " " : ""}${w.name} for ${it.price} ${ev.token.many}, ${Math.max(0, l)} left`)}">
+      ${icon(it)}<span class="e156-it-n"><b>${w.n > 1 ? `${nf(w.n)} ` : ""}${esc(w.name)}</b><small>${l > 0 ? `${l} of ${it.stock} left` : "sold out"}</small></span>
+      <span class="e156-price${poor && l > 0 ? " is-poor" : ""}">${tokIc()}<b>${nf(it.price)}</b></span></button>`;
+  };
+  const head = (ev) => `<header class="e156-head">
+      <p class="e156-when"><span>${span(ev)}</span><span class="e156-clock" data-e156-clock>${clockText(ev)}</span></p>
+      <h2 class="e156-title">${esc(ev.name).split(" ").map((w) => `<span>${w}</span>`).join(" ")}</h2>
+      <p class="e156-lede">${esc(ev.lede)}</p>
+      <p class="e156-purse" data-e156-purse aria-live="polite">${tokIc("is-big")}<b data-e156-n>${purseN(ev)}</b><small>${esc(ev.token.many)}</small></p></header>`;
+  /** A door's sheet, or the boss's: who is there, what it gives, the fight. */
+  const sheet = (ev, i) => {
+    const live = ev156Live(ev), s156 = ev156Save(ev.key);
+    if (i >= BOSS) {
+      const B = ev.boss, wins = Object.values(s156.w).reduce((a, n) => a + n, 0), lock = !ev156Open(ev, BOSS);
+      const why = !live ? "the event is over" : lock ? "clear stage 8 first" : "";
+      return `<section class="e156-sheet is-boss" aria-label="The boss">
+        <div class="e156-bossfig"><img src="${B.art}" alt="" draggable="false"></div>
+        <div class="e156-sheet-t"><p class="e156-k">the boss · UR ${ATTRIBUTES[FOE_KINDS[B.kind].attr].label}</p><h3>${esc(B.name)}<small>${esc(B.title)}</small></h3>
+          <ul class="e156-moves">${B.moves.map(([n, t]) => `<li><b>${esc(n)}</b><span>${esc(t)}</span></li>`).join("")}</ul>
+          <div class="e156-diff" role="group" aria-label="Difficulty">${EV156_DIFF.map(([k, l]) => `<button type="button" data-e156-diff="${k}" aria-pressed="${UI.diff === k}"><b>${l}</b><small>Lv ${B.lv[k]}</small><span>${tokIc()}${ev.rw.boss[k]}</span>${s156.w[k] ? `<em>${s156.w[k]}×</em>` : ""}</button>`).join("")}</div>
+          <button type="button" class="gm-btn e156-go" data-e156-fight="${BOSS}"${why ? " disabled" : ""}>${why || `fight · ${ev.stam.boss} stamina`}</button>
+          <p class="e156-note">${wins ? `Beaten ${wins} time${wins === 1 ? "" : "s"}. Each win gives ${ev.token.many} again.` : `Each win gives ${ev.token.many}, more on a harder fight.`}${ev.rw.sack ? ` Every quarter of his HP, ${ev.rw.sack} more fall out of the sack.` : ""}</p></div></section>`;
+    }
+    const s = ev.stages[i], done = !!s156.c[i], lock = !ev156Open(ev, i), why = !live ? "the event is over" : lock ? `clear stage ${i} first` : "";
+    return `<section class="e156-sheet" aria-label="Stage ${i + 1}">
+      <div class="e156-sheet-t"><p class="e156-k">stage ${i + 1} · Lv ${s.lv} · ${s.waves.length} wave${s.waves.length === 1 ? "" : "s"}</p><h3>${esc(s.name)}</h3>
+        <ul class="e156-foes">${kinds(s.waves).map((k) => { const f = info(k); return `<li style="--ac:${attrColour(f.attr)}">${face(k)}<span><b>${esc(f.name)}</b><small>${f.r} ${ATTRIBUTES[f.attr].label}${f.skill ? ` · ${esc(f.skill)}` : ""}</small><em>${esc(f.fx)}</em></span></li>`; }).join("")}</ul>
+        <p class="e156-gain">${tokIc()}<b>${done ? ev.rw.again : ev.rw.first}</b><span>${done ? "each time again" : "the first time"} · then ${ev.rw.again} each time</span></p>
+        <button type="button" class="gm-btn e156-go" data-e156-fight="${i}"${why ? " disabled" : ""}>${why || `fight · ${ev.stam.stage} stamina`}</button></div></section>`;
+  };
+  const stall = (ev) => `<section class="e156-shop" aria-label="${esc(ev.host.name)}'s stall">
+      <div class="e156-host"><img src="${ev.host.art}" alt="" draggable="false"><p><b>${esc(ev.host.name)}'s stall</b><span>“${esc(ev.host.line)}”</span><small>${ev156ShopOpen(ev) ? `Open until ${ev.shopDays} days after the event. ${ev.token.many} left after that melt away.` : "Closed."}${isAdmin() ? " The Admin holds every ware already: her stall is for show." : ""}</small></p></div>
+      <div class="e156-items">${ev.shop.map((it) => ware(ev, it)).join("")}</div></section>`;
+  const board = (ev) => `<div class="e156 e156-C" data-e156-key="${ev.key}">
+    <div class="e156-board"><img class="e156-cover-art" src="${ev.cover}" alt="" draggable="false"><canvas class="e156-snow" data-e156-snow></canvas>${head(ev)}
+      <div class="e156-doors" aria-label="The stages">${ev.stages.map((s, i) => `<button type="button" class="e156-door ${stamp(ev, i)}" data-e156-sel="${i}" aria-pressed="${UI.sel === i}" style="--i:${i}" aria-label="Stage ${i + 1}, ${esc(s.name)}"><span class="e156-behind">${kinds(s.waves).slice(0, 2).map(face).join("")}<small>Lv ${s.lv}</small></span><span class="e156-leaf"><b>${i + 1}</b><small>${esc(s.name)}</small></span></button>`).join("")}
+        <button type="button" class="e156-door is-bigdoor ${stamp(ev, BOSS)}" data-e156-sel="${BOSS}" aria-pressed="${UI.sel === BOSS}" style="--i:8" aria-label="The boss, ${esc(ev.boss.name)}"><span class="e156-behind"><img src="${ev.boss.art}" alt="" draggable="false"></span><span class="e156-leaf"><b>★</b><small>${esc(ev.boss.name)}</small></span></button></div></div>
+    <div class="e156-counter"><div class="e156-sel" data-e156-sheet>${sheet(ev, UI.sel)}</div>${stall(ev)}</div>
+    ${soon(ev156Next().filter((e) => e.key !== ev.key).slice(0, 2), true)}</div>`;
+  /** The events to come: their names, their days, how long until they open. */
+  const soon = (list, small = false) => (list.length ? `<section class="e156-soon${small ? " is-small" : ""}" aria-label="Coming up">
+      <p class="e156-k">${small ? "coming up next" : "no event right now · coming up"}</p>
+      <div class="e156-soon-list">${list.map((e, k) => `<article class="e156-soon-it" style="--i:${k}"><img src="${e.cover}" alt="" draggable="false" loading="lazy"><div><h3>${esc(e.name)}</h3><p>${span(e)}</p><small>${esc(e.lede)}</small><b data-e156-soonclock="${e.key}">opens in ${left(e.start - Date.now())}</b></div></article>`).join("")}</div></section>` : "");
+  const empty = () => `<div class="e156 e156-none">${soon(ev156Next().slice(0, 3)) || '<p class="e156-note">No event is planned yet. Check back soon.</p>'}</div>`;
+
+  /* ── motion ── */
+  const entrance = () => {
+    const root = $(".e156", box);
+    if (!root) return;
+    const up = (els, base = 0, step = 70, kf = [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "none" }]) => els.forEach((e, i) => e.animate(kf, { duration: 560, delay: base + i * step, easing: OUT, fill: "backwards" }));
+    $$(".e156-title span", root).forEach((w, i) => w.animate([{ opacity: 0, transform: "translateY(60%) skewY(6deg)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 760, delay: 120 + i * 110, easing: OUT, fill: "backwards" }));
+    up($$(".e156-when, .e156-lede, .e156-purse", root), 260, 90);
+    $(".e156-cover-art", root)?.animate([{ transform: "scale(1.1)", opacity: 0.25 }, { transform: "scale(1)", opacity: 1 }], { duration: 1400, easing: OUT, fill: "backwards" });
+    $$(".e156-door", root).forEach((d, i) => $(".e156-leaf", d)?.animate([{ transform: "perspective(700px) rotateY(-100deg)", opacity: 0 }, { transform: getComputedStyle($(".e156-leaf", d)).transform === "none" ? "none" : getComputedStyle($(".e156-leaf", d)).transform, opacity: 1 }], { duration: 700, delay: 300 + i * 90, easing: OUT, fill: "backwards" }));
+    up($$(".e156-sheet, .e156-host, .e156-it, .e156-soon-it", root), 900, 30);
+  };
+  /** Snow over the event's picture: flakes drifting on a canvas of its own (no layout, no style work); it stops when the page is left. */
+  const snow = (cv) => {
+    if (!cv) return null;
+    const ctx = cv.getContext("2d"), dpr = Math.min(2, devicePixelRatio || 1);
+    let w = 0, h = 0, raf = 0, flakes = [];
+    const fit = () => { const r = cv.getBoundingClientRect(); w = r.width; h = r.height; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); flakes = Array.from({ length: Math.round(Math.min(220, (w * h) / 6000)) }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.4, v: 0.25 + Math.random() * 0.9, d: Math.random() * 6.28 })); };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(cv);
+    const go = (t) => {
+      if (!sec || sec.hidden || !cv.isConnected) { stop(); return; }
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      for (const f of flakes) {
+        f.y += f.v; f.x += Math.sin(t / 1400 + f.d) * 0.35;
+        if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
+        ctx.globalAlpha = 0.35 + f.r / 4;
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+      }
+      raf = requestAnimationFrame(go);
+    };
+    const stop = () => { cancelAnimationFrame(raf); ro.disconnect(); clearInterval(clock); if (snowStop === stop) snowStop = null; };
+    raf = requestAnimationFrame(go);
+    return stop;
+  };
+  /** Gifts fly from where they were won (or spent) to the purse, and its number counts. */
+  const flyGifts = (ev, from, n, spend = false) => {
+    const purse = $("[data-e156-purse]", box), num = $("[data-e156-n]", box);
+    if (!isAdmin() && num) { const now = tokens(ev), was = spend ? now + n : now - n, t0 = performance.now(), d = 700; const run = (t) => { const k = Math.min(1, (t - t0) / d); num.textContent = nf(was + (now - was) * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(run); }; requestAnimationFrame(run); }
+    if (!purse || !from) return;
+    const a = from.getBoundingClientRect(), b = purse.getBoundingClientRect();
+    const [s, e] = spend ? [b, a] : [a, b];
+    for (let k = 0; k < Math.min(8, Math.max(1, Math.ceil(n / 10))); k++) {
+      const t = document.createElement("span");
+      t.className = "e156-fly";
+      t.innerHTML = tokIc();
+      document.body.append(t);
+      const x0 = s.left + s.width / 2 + (Math.random() - 0.5) * 40, y0 = s.top + s.height / 2, x1 = e.left + 30, y1 = e.top + e.height / 2;
+      t.animate([{ transform: `translate(${x0}px, ${y0}px) scale(0.6)`, opacity: 0 }, { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - 80}px) scale(1.2)`, opacity: 1, offset: 0.5 }, { transform: `translate(${x1}px, ${y1}px) scale(0.8)`, opacity: 0.9 }], { duration: 760, delay: k * 60, easing: INOUT }).onfinish = () => t.remove();
+    }
+    purse.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.6 }, { transform: "scale(1)" }], { duration: 600, delay: 600, easing: SPRING });
+  };
+  const repaintSheet = (ev) => {
+    const s = $("[data-e156-sheet]", box);
+    if (!s) return;
+    s.innerHTML = sheet(ev, UI.sel);
+    $$(".e156-sheet", s).forEach((e, i) => e.animate([{ opacity: 0, transform: "perspective(900px) rotateX(-12deg) translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: i * 25, easing: OUT, fill: "backwards" }));
+    for (const b of $$("[data-e156-sel]", box)) b.setAttribute("aria-pressed", String(+b.dataset.e156Sel === UI.sel));
+  };
+  const repaintStall = (ev) => {
+    for (const b of $$("[data-e156-buy]", box)) {
+      const it = ev.shop.find((y) => y.id === b.dataset.e156Buy);
+      if (!it) continue;
+      const t = document.createElement("template");
+      t.innerHTML = ware(ev, it);
+      b.replaceWith(t.content.firstElementChild);
+    }
+  };
+  const evNow = () => ev156Cfg(UI.key);
+
+  /* ── presses ── */
+  const onClick = (e) => {
+    const ev = evNow();
+    if (!ev) return;
+    const t = e.target;
+    const sel = t.closest("[data-e156-sel]");
+    if (sel) {
+      UI.sel = +sel.dataset.e156Sel;
+      sel.animate([{ scale: "0.92" }, { scale: "1.05", offset: 0.6 }, { scale: "1" }], { duration: 380, easing: SPRING });
+      for (const d of $$(".e156-door.is-peek", box)) if (d !== sel) d.classList.remove("is-peek");
+      sel.classList.add("is-peek");
+      repaintSheet(ev);
+      return;
+    }
+    const dif = t.closest("[data-e156-diff]");
+    if (dif) { UI.diff = dif.dataset.e156Diff; for (const b of $$("[data-e156-diff]", box)) b.setAttribute("aria-pressed", String(b === dif)); dif.animate([{ transform: "scale(0.94)" }, { transform: "none" }], { duration: 300, easing: SPRING }); return; }
+    const fight = t.closest("[data-e156-fight]");
+    if (fight) {
+      if (fight.disabled) return;
+      const id = ev156Id(ev.key, +fight.dataset.e156Fight, UI.diff), why = ev156Why(id);
+      if (why) { say(why); return; }
+      fight.animate([{ transform: "scale(0.95)" }, { transform: "none" }], { duration: 220, easing: SPRING });
+      location.hash = `#/play/battle/${id}`;
+      return;
+    }
+    const buy = t.closest("[data-e156-buy]");
+    if (buy) {
+      const r = ev156Buy(ev, buy.dataset.e156Buy);
+      if (!r.ok) { buy.animate([{ transform: "translateX(0)" }, { transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "translateX(0)" }], { duration: 320 }); say(r.why); return; }
+      const it = ev.shop.find((x) => x.id === buy.dataset.e156Buy);
+      flyGifts(ev, buy, it.price, true);
+      $(".e156-ic", buy)?.animate([{ transform: "scale(1)" }, { transform: "scale(1.35) rotate(-6deg)", filter: "brightness(1.6)", offset: 0.4 }, { transform: "scale(1)" }], { duration: 640, easing: SPRING });
+      say(r.said.join(" · "));
+      paintPurse(ev);
+      setTimeout(() => repaintStall(ev), 650);
+    }
+  };
+  const paintPurse = (ev) => { if (isAdmin()) { const n = $("[data-e156-n]", box); if (n) n.textContent = "∞"; } window.GM_GEMS156?.(); };
+
+  /* ── the page ── */
+  const render = () => {
+    sec = $('[data-gm-sub="events"]');
+    box = $("[data-ev156]", sec ?? document);
+    if (!box) return;
+    if (!box.dataset.wired) { box.dataset.wired = "1"; box.addEventListener("click", onClick); }
+    snowStop?.();
+    const ev = ev156Now();
+    if (!ev) { UI.key = null; box.innerHTML = empty(); entrance(); clock = setInterval(tick, 30000); return; }
+    if (UI.key !== ev.key) { UI.key = ev.key; UI.sel = null; }
+    const won = window.__EV156_WON;
+    window.__EV156_WON = null;
+    if (UI.sel == null || (won && won.key === ev.key)) UI.sel = next(ev);
+    box.innerHTML = board(ev);
+    snowStop = snow($("[data-e156-snow]", box));
+    clearInterval(clock);
+    clock = setInterval(tick, 30000);
+    entrance();
+    // back from a win: its door swings open and its gifts fly to the purse
+    if (won && won.key === ev.key) {
+      const door = $(`[data-e156-sel="${won.i}"]`, box);
+      if (door) {
+        const leaf = $(".e156-leaf", door);
+        leaf?.animate([{ transform: "rotateY(0deg)" }, { transform: "rotateY(-118deg)", offset: 0.7 }, { transform: "rotateY(-108deg)" }], { duration: 900, delay: 700, easing: OUT, fill: "backwards" });
+        setTimeout(() => { if (won.n > 0) flyGifts(ev, door, won.n); }, 1100);
+      }
+    }
+  };
+  const tick = () => {
+    const ev = evNow();
+    if (ev) { const c = $("[data-e156-clock]", box); if (c) c.textContent = clockText(ev); }
+    for (const b of $$("[data-e156-soonclock]", box)) { const e = ev156Cfg(b.dataset.e156Soonclock); if (e) b.textContent = `opens in ${left(e.start - Date.now())}`; }
+  };
+  return { render, state: () => { const ev = evNow(); return ev ? { key: ev.key, ...ev156Save(ev.key), sel: UI.sel, diff: UI.diff } : null; } };
+})();
+// the game opened (or reloaded) right on #/play/events drew its pages before this code was there: the page draws itself now
+if (document.querySelector('[data-gm-sub="events"]')?.hidden === false) window.EVENT156.render();
 setTimeout(() => window.ARENA136?.start(), 6000);
 /* ── round 59 · a new version: when the Admin asks every game to update (the pack's `app`, from the Gestionale's Lancio
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-01-1416";
+const BUILD = "2026-12-06-1217";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
