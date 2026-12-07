@@ -10390,6 +10390,463 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 /* a present's plate: its name and its element, no HP (one blow opens it), no level, no kit; its fuse is the clock among its marks */
 .bt .bt-foe.is-gift156 .bt-hp2, .bt .bt-foe.is-gift156 .bt-plate2-top, .bt .bt-foe.is-gift156 .bt-kit, .bt .bt-foe.is-gift156 .bt-plv, .bt .bt-foe.is-gift156 .bt-prar { display: none; }
 .bt-foe.is-gift156 .bt-plate2 { height: auto; }
+/* ══ round 160 · the Season Pass's look (from lab 159: the Christmas shelf's sides, the Home's ring, the level up; the classic pass C «Vetrina») ══ */
+/* ══ Lab 159 · the panel (Italian: the user's tool): a low strip at the bottom left ══ */
+
+/* ══ the page: over the Home, under the game's bar and menu. The 3D world (its canvas) lies behind it, in the game's stage; the page
+   itself is clear, its sides are panels of tinted glass over the world. Every colour comes from the look's tokens ══ */
+.ps159 { --ink: #f7f4ef; --mute: #cfc6bd; --g1: rgb(16 18 26 / 0.5); --g2: rgb(28 30 44 / 0.62); --g3: rgb(255 255 255 / 0.12); --v: #8d73e6; --v2: #cbbdff; --vd: rgb(42 32 80 / 0.6); --c: #02d2e3; --cd: #02181b; --ready: #5fe3c8; --pp: #a8e6d8; --line: rgb(255 255 255 / 0.12); --glow: 160 130 255; --btn: var(--c); --bar: linear-gradient(90deg, var(--v), var(--v2)); --tt: linear-gradient(180deg, #fff, #ddd); --flash: rgb(255 255 255 / 0.3);
+  --o: cubic-bezier(0.23, 1, 0.32, 1); --sp: cubic-bezier(0.34, 1.56, 0.64, 1); --rad: 16px;
+  position: absolute; inset: 0; z-index: 28; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; container-type: inline-size; color: var(--ink); background: transparent; padding: calc(var(--top) + 70px) 44px calc(var(--nav-h) + 30px); scrollbar-width: thin; font-family: var(--font-sans, "Space Grotesk", system-ui, sans-serif); }
+.ps159 * { box-sizing: border-box; }
+.ps159 button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ps159 button:focus-visible, .ps159 [tabindex]:focus-visible { outline: 2px solid var(--v2); outline-offset: 3px; }
+.gm:has(.ps159) .gm-go, .gm:has(.ps159) [data-duo-bench], .gm:has(.ps159) .gm-bubble, .gm:has(.ps159) .gm-bubble-tail, .gm:has(.ps159) [data-p159-open] { visibility: hidden; }
+/* the glass the sides are made of */
+.p159-lv, .p159-pp, .p159-m, .p159-foot, .p159-x, .p159-lock, .p159-act td, .p159-nav { background: var(--g1); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.07), inset 0 0 0 1px var(--line); -webkit-backdrop-filter: blur(16px) saturate(1.35); backdrop-filter: blur(16px) saturate(1.35); }
+.p159-x { justify-self: start; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; margin-bottom: 16px; padding: 0 20px 0 14px; border: 0; border-radius: 999px; font: 700 15px/1 var(--font-display) !important; letter-spacing: 0.08em; text-transform: uppercase; transition: background-color 180ms, transform 120ms; }
+.p159-x .gm-ic { width: 20px; height: 20px; transform: scaleX(-1); }
+.p159-x:hover { background: var(--g2); }
+.p159-x:active { transform: scale(0.96); }
+
+/* ── the frame: the season on the left, the levels in the middle, the missions on the right, all on the first screen of a PC ── */
+.p159-look { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: calc(100vh - var(--top) - var(--nav-h) - 110px); }
+.p159-grid { display: grid; grid-template-columns: minmax(340px, 420px) minmax(0, 1fr) minmax(380px, 470px); gap: 30px; min-height: 0; }
+.p159-left { position: relative; display: grid; align-content: start; min-width: 0; }
+.p159-mid { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; min-width: 0; min-height: clamp(560px, calc(100vh - var(--top) - var(--nav-h) - 130px), 1200px); }
+
+/* ── the HUD ── */
+.p159-hud { position: relative; display: grid; gap: 14px; align-content: start; }
+.p159-kick { margin: 0; color: var(--v2); font: 600 14px/1.3 var(--font-sans); letter-spacing: 0.02em; text-shadow: 0 1px 10px rgb(0 0 0 / 0.7); }
+.p159-kick b { color: var(--ink); }
+.p159-title { margin: 0 0 2px; font: 700 clamp(56px, 4.8cqi, 108px)/0.86 var(--font-display); letter-spacing: -0.015em; text-transform: uppercase; text-wrap: balance; filter: drop-shadow(0 0 26px rgb(var(--glow) / 0.45)) drop-shadow(0 4px 18px rgb(0 0 0 / 0.5)); }
+.p159-w { display: inline-block; white-space: nowrap; }
+/* the title's letters take the look's light, and it flows slowly through them */
+.p159-ch { display: inline-block; color: transparent; background: var(--tt); background-size: 100% 220%; -webkit-background-clip: text; background-clip: text; animation: p159-tt 5s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -0.2s); }
+@keyframes p159-tt { to { background-position: 0 100%; } }
+.p159-lede { margin: 0; max-width: 44ch; color: var(--mute); font-size: 16.5px; line-height: 1.5; text-shadow: 0 1px 10px rgb(0 0 0 / 0.7); }
+.p159-lv { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 22px; padding: 18px 22px; border-radius: var(--rad); }
+.p159-lv-n { display: grid; justify-items: center; line-height: 1; }
+.p159-lv-n small { color: var(--mute); font-size: 12px; text-transform: lowercase; }
+.p159-lv-n b { font: 700 74px/0.95 var(--font-display); color: transparent; background: var(--tt); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 0 16px rgb(var(--glow) / 0.55)); }
+.p159-xp { display: grid; gap: 10px; min-width: 0; }
+.p159-bar, .p159-pp-bar, .p159-m-bar { position: relative; display: block; height: 10px; overflow: hidden; border-radius: 99px; background: var(--g3); }
+.p159-bar > i, .p159-pp-bar > i, .p159-m-bar > i { position: absolute; inset: 0 auto 0 0; width: var(--p, 0%); overflow: hidden; border-radius: inherit; background: var(--bar); transform-origin: left; transition: width 600ms var(--o); }
+.p159-bar { box-shadow: 0 0 22px rgb(var(--glow) / 0.35); }
+.p159-bar > i::after, .p159-pp-bar > i::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.65) 50%, transparent 70%); transform: translateX(-120%); animation: p159-sweep 3.2s ease-in-out infinite; }
+@keyframes p159-sweep { 60%, 100% { transform: translateX(120%); } }
+.p159-xp-t { display: grid; gap: 4px; font-size: 14px; color: var(--mute); }
+.p159-xp-t b { color: var(--ink); font: 700 21px/1 var(--font-display); letter-spacing: 0.02em; }
+.p159-pp { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; padding: 14px 20px; border-radius: var(--rad); font-size: 15px; }
+.p159-pp b { font: 700 25px/1 var(--font-display); }
+.p159-pp small { color: var(--mute); }
+.p159-pp-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: var(--pp); background: var(--vd); grid-row: span 2; box-shadow: 0 0 22px rgb(var(--glow) / 0.4), inset 0 0 0 1px var(--line); }
+.p159-pp-ic svg { width: 22px; height: 22px; animation: p159-spin 9s linear infinite; }
+.p159-pp-bar { height: 7px; }
+.p159-pp-bar > i { background: var(--pp); }
+/* what brings XP and Pass points: a small table, its row lights when the player does that thing (on a phone it waits under the missions) */
+.p159-act { width: 100%; border-collapse: separate; border-spacing: 0 4px; font-size: 14px; }
+.p159-act.is-low { display: none; }
+.p159-act th { padding: 0 12px 2px; color: var(--mute); font: 600 12px/1.2 var(--font-sans); text-align: right; }
+.p159-act th:first-child, .p159-act td:first-child { text-align: left; }
+.p159-act td { padding: 9px 12px; text-align: right; color: var(--ink); }
+.p159-act td:first-child { border-radius: 10px 0 0 10px; }
+.p159-act td:last-child { border-radius: 0 10px 10px 0; }
+.p159-act td:nth-child(2) { color: var(--v2); font: 700 15px/1 var(--font-display); letter-spacing: 0.03em; }
+.p159-act td:nth-child(3) { color: var(--pp); font: 700 15px/1 var(--font-display); letter-spacing: 0.03em; }
+/* the buttons that wait for a press */
+.p159-all, .p159-claim, .p159-buy, .p159-m-go { min-height: 50px; padding: 0 24px; border: 0; border-radius: 14px; color: var(--cd) !important; background: var(--btn); font: 700 16px/1 var(--font-display) !important; letter-spacing: 0.1em; text-transform: uppercase; transition: transform 140ms var(--o), filter 180ms, box-shadow 200ms; box-shadow: 0 0 30px rgb(var(--glow) / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+.p159-all:hover, .p159-claim:hover, .p159-buy:hover, .p159-m-go:hover { filter: brightness(1.1); box-shadow: 0 0 44px rgb(var(--glow) / 0.7), inset 0 1px 0 rgb(255 255 255 / 0.5); }
+.p159-all:active, .p159-claim:active, .p159-buy:active, .p159-m-go:active { transform: scale(0.95); }
+.p159-all:disabled, .p159-m-go:disabled { opacity: 0.45; cursor: default; filter: none; transform: none; box-shadow: none; }
+.p159-buy[aria-disabled="true"] { opacity: 0.55; }
+.p159-all, .p159-claim, .p159-m-go:not(:disabled) { position: relative; overflow: hidden; }
+.p159-all:not(:disabled)::after, .p159-claim::after, .p159-m-go:not(:disabled)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.6) 50%, transparent 65%); transform: translateX(-130%); animation: p159-sweep 2.6s ease-in-out infinite; pointer-events: none; }
+.p159-lock { display: grid; gap: 12px; padding: 16px 18px; border-radius: var(--rad); }
+.p159-lock p { margin: 0; line-height: 1.45; }
+
+/* ── a reward's picture (the panel under the helix, the rewards that fly) ── */
+.p159-ic { display: grid; place-items: center; width: 64px; height: 64px; flex: none; }
+.p159-ic img { width: 100%; height: 100%; object-fit: contain; }
+.p159-ic .gm-ic, .p159-ic .gm-gemimg { width: 74%; height: 74%; }
+.p159-ic.is-gold .gm-ic { color: #e9c46a; }
+.p159-ic .pot64 { width: 82%; height: 82%; object-fit: contain; }
+.p159-ic .c102 { transform: scale(1.35); }
+.p159-ic.is-xl { width: 128px; height: 128px; }
+.p159-ic.is-chest b { display: grid; place-items: center; width: 72%; height: 72%; border-radius: 12%; font: 700 30px/1 var(--font-display); color: #1a120a; }
+.p159-ic.is-ch-bronze b { background: linear-gradient(160deg, #d9a273, #8a5530); }
+.p159-ic.is-ch-silver b { background: linear-gradient(160deg, #f1f4f8, #8e99a6); }
+.p159-ic.is-ch-gold b { background: linear-gradient(160deg, #ffe39a, #c9912e); }
+.p159-ic.is-xl.is-chest b { font-size: 56px; }
+.p159-ic.is-dust i { width: 62%; height: 62%; border-radius: 50%; background: radial-gradient(circle, #fff 0 8%, transparent 9%) 30% 30% / 26% 26%, radial-gradient(circle at 50% 50%, #ffe9a8, #c99a3a 70%); box-shadow: 0 0 18px rgb(255 220 140 / 0.45); }
+.p159-ic.is-star i { width: 70%; height: 70%; background: #f2cc6b; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); }
+.p159-ic.is-rb i { background: conic-gradient(#ff8b8b, #ffd36b, #8be0a0, #7fc4ff, #c49bff, #ff8b8b); }
+
+/* ── the missions ── */
+.p159-mis { display: grid; gap: 16px; align-content: start; min-width: 0; }
+.p159-h3 { margin: 0; font: 700 36px/1 var(--font-display); letter-spacing: 0.01em; text-transform: uppercase; text-shadow: 0 0 26px rgb(var(--glow) / 0.5), 0 2px 14px rgb(0 0 0 / 0.6); }
+.p159-h3 small { display: block; margin-top: 6px; color: var(--mute); font: 500 14px/1.2 var(--font-sans); text-transform: none; text-shadow: 0 1px 8px rgb(0 0 0 / 0.7); }
+.p159-mcol h4 { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin: 0 0 8px; color: var(--v2); font: 700 19px/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.06em; text-shadow: 0 1px 10px rgb(0 0 0 / 0.7); }
+.p159-mcol h4 small { color: var(--mute); font: 500 13px/1 var(--font-sans); text-transform: none; letter-spacing: 0; }
+.p159-mcol ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.p159-m { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; padding: 11px 12px 11px 16px; border-radius: 14px; transition: background-color 200ms, transform 200ms var(--o); }
+.p159-m:hover { background: var(--g2); transform: translateX(-3px); }
+.p159-m-t { display: grid; gap: 6px; min-width: 0; }
+.p159-m-t b { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.p159-m-t small { color: var(--mute); font-size: 12.5px; }
+.p159-m-bar { height: 5px; }
+.p159-m.is-done .p159-m-bar > i { background: var(--ready); }
+.p159-m-r { display: grid; gap: 3px; justify-items: end; font: 700 13px/1 var(--font-display); letter-spacing: 0.03em; }
+.p159-m-r span:first-child { color: var(--v2); }
+.p159-m-r span:last-child { color: var(--pp); }
+.p159-m-go { min-height: 44px; padding: 0 16px; border-radius: 12px; font-size: 14px !important; }
+.p159-m-go:disabled { background: var(--g3); color: var(--mute) !important; opacity: 1; font-size: 13px !important; }
+.p159-m-ok { display: grid; place-items: center; width: 44px; height: 44px; color: var(--ready); font-size: 22px; }
+.p159-m-ok svg { width: 26px; height: 26px; }
+.p159-m.is-got { opacity: 0.6; }
+
+/* ── the level in focus, under the helix ── */
+.p159-det { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 20px; align-items: center; }
+.p159-det > .p159-ic { grid-row: 1 / 4; filter: drop-shadow(0 0 18px rgb(var(--glow) / 0.55)); }
+.p159-det-k { margin: 0; color: var(--v2); font: 700 15px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; }
+.p159-det-n { margin: 4px 0; font: 700 34px/1 var(--font-display); text-transform: uppercase; }
+.p159-det-s { margin: 0; color: var(--mute); font-size: 15px; }
+.p159-det .p159-claim { grid-column: 3; grid-row: 1 / 4; }
+.p159-det.is-ready .p159-det-s { color: var(--ready); }
+.p159-nav { display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 50%; font: 400 34px/1 var(--font-display) !important; transition: background-color 160ms, transform 120ms; }
+.p159-nav:hover { background: var(--g2); }
+.p159-nav:active { transform: scale(0.92); }
+.p159-nav svg { width: 24px; height: 24px; }
+.p159-foot { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 22px; }
+.p159-foot .p159-det .p159-ic.is-xl { width: 92px; height: 92px; }
+.p159-foot .p159-det-n { font-size: 30px; }
+
+/* ── the moments ── */
+.p159-chip { position: absolute; z-index: 46; padding: 6px 12px; border-radius: 99px; color: var(--cd); background: var(--v2); font: 700 16px/1 var(--font-display); letter-spacing: 0.04em; pointer-events: none; box-shadow: 0 0 26px rgb(var(--glow) / 0.65), 0 8px 24px rgb(0 0 0 / 0.45); }
+.p159-chip.is-pp { background: var(--pp); }
+.p159-fly { position: absolute; z-index: 45; pointer-events: none; }
+.p159-fly .p159-ic { width: 56px; height: 56px; filter: drop-shadow(0 0 14px rgb(var(--glow) / 0.85)); }
+.p159-anchor { position: absolute; z-index: 1; pointer-events: none; }
+/* «Level 8», said big over the page's top, the helix left in view under it */
+.p159-up { position: absolute; left: 0; right: 0; z-index: 50; display: grid; place-items: start center; padding-top: clamp(30px, 7vh, 110px); pointer-events: none; background: radial-gradient(ellipse 50% 32% at 50% 20%, rgb(var(--glow) / 0.26), transparent 72%); }
+.p159-up span { display: grid; justify-items: center; gap: 10px; text-align: center; }
+.p159-up small { color: var(--v2); font: 700 18px/1 var(--font-display); letter-spacing: 0.32em; text-transform: uppercase; text-shadow: 0 0 18px rgb(var(--glow) / 0.8); }
+.p159-up b { display: flex; perspective: 600px; font: 700 clamp(76px, 8.4cqi, 170px)/0.88 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; filter: drop-shadow(0 0 34px rgb(var(--glow) / 0.85)) drop-shadow(0 6px 30px rgb(0 0 0 / 0.6)); }
+.p159-up b i { display: inline-block; font-style: normal; color: transparent; background: var(--tt); -webkit-background-clip: text; background-clip: text; }
+.p159-up em { padding: 7px 16px; border-radius: 99px; color: var(--ready); background: rgb(0 0 0 / 0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font: 600 21px/1.2 var(--font-sans); font-style: normal; }
+@keyframes p159-pulse { 50% { transform: scale(1.2); opacity: 0.75; } }
+@keyframes p159-spin { to { transform: rotate(1turn); } }
+
+/* ══ the middle: a clear box over the 3D, for the wheel, the drag and the presses; the levels' buttons kept for the keyboard ══ */
+.p159-hx { position: relative; cursor: grab; touch-action: none; user-select: none; outline-offset: -6px; }
+.p159-hx:active { cursor: grabbing; }
+.p159-hx.is-over { cursor: pointer; }
+.p159-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; list-style: none; }
+.p159-sr button:focus-visible { position: fixed; z-index: 60; left: 50%; bottom: 140px; width: auto; height: auto; padding: 10px 16px; clip-path: none; color: var(--ink); background: var(--g2); }
+/* the 3D world, behind the whole page */
+.p159-scene { position: absolute; inset: 0; z-index: 27; overflow: hidden; pointer-events: none; background: #030204; }
+.p159-scene[data-th="scaffale"] { background: #0a0705; }
+.p159-scene[data-th="torre"] { background: #f1dccb; }
+.p159-scene[data-th="vinili"] { background: #f3f1ec; }
+.p159-scene[data-th="rotta"] { background: #030712; }
+.p159-scene[data-th="albero"] { background: #e9e1f7; }
+.p159-gl { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.p159-scene[data-th="torre"]::after, .p159-scene[data-th="vinili"]::after, .p159-scene[data-th="albero"]::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 150px; background: linear-gradient(rgb(26 18 30 / 0.5), transparent); pointer-events: none; }
+
+/* ══ the five worlds' colours (round five, each a copy of a motionsites example) ══ */
+/* 1 · Scaffale («Star Atlas Shelf»): walnut, brass and lamplight */
+.ps159[data-th="scaffale"] { --ink: #fbf4ea; --mute: #cdbba6; --v: #e0a44a; --v2: #ffd9a0; --vd: rgb(64 40 14 / 0.62); --c: #e8a64a; --cd: #1a0e02; --g1: rgb(16 10 6 / 0.55); --g2: rgb(40 26 12 / 0.66); --g3: rgb(255 210 150 / 0.13); --ready: #ffd27a; --pp: #f3c98a; --line: rgb(255 214 160 / 0.14); --glow: 232 160 70; --flash: rgb(232 164 74 / 0.45);
+  --btn: linear-gradient(180deg, #f6c878, #dc9a3c); --bar: linear-gradient(90deg, #7a4a12, #e0a44a 55%, #ffe4b8); --tt: linear-gradient(180deg, #ffffff 10%, #ffeacb 42%, #e8b462 80%, #b8762a 100%); }
+/* round six · the Scaffale dressed for Christmas («natale», the user's pick): pine-green glass, cranberry buttons, gold, cream ink */
+.ps159[data-th="natale"] { --ink: #fbf5ea; --mute: #cbc4b4; --v: #d9a441; --v2: #f4d68e; --vd: rgb(12 44 30 / 0.72); --c: #e3424a; --cd: #fff7ec; --g1: rgb(8 22 15 / 0.56); --g2: rgb(14 38 26 / 0.7); --g3: rgb(255 230 190 / 0.12); --ready: #ffd27a; --pp: #9fdcb4; --line: rgb(255 222 170 / 0.15); --glow: 236 176 84; --flash: rgb(255 220 150 / 0.45);
+  --btn: linear-gradient(180deg, #e5454e, #a81f2b); --bar: linear-gradient(90deg, #a81f2b, #e3424a 45%, #f4d68e); --tt: linear-gradient(180deg, #ffffff 10%, #fff1d6 42%, #f0c46a 78%, #c9852e 100%); }
+.ps159[data-th="natale"] .p159-chip { color: #1e1206; }
+.p159-scene[data-th="natale"] { background: #040a07; }
+.p159-hb[data-th="natale"] { --hbc: #ff6a6a; }
+/* 2 · Torre («Capsule Hotel»): cream concrete, warm windows, a dawn sky */
+.ps159[data-th="torre"] { --ink: #2a1d14; --mute: #6c5847; --v: #d9773a; --v2: #a3501d; --vd: rgb(255 238 220 / 0.75); --c: #3a2618; --cd: #fff3e4; --g1: rgb(255 250 243 / 0.62); --g2: rgb(255 246 236 / 0.8); --g3: rgb(60 40 20 / 0.1); --ready: #c9601f; --pp: #a3501d; --line: rgb(60 40 20 / 0.12); --glow: 217 119 58; --flash: rgb(255 180 110 / 0.45);
+  --btn: #3a2618; --bar: linear-gradient(90deg, #f0b27a, #d9773a); --tt: linear-gradient(180deg, #3a2618 10%, #6b3f22 60%, #a8521e 100%); }
+/* 3 · Vinili («Record Wall»): a white room, records of every colour */
+.ps159[data-th="vinili"] { --ink: #1b1820; --mute: #625d68; --v: #e94f37; --v2: #2e294e; --vd: rgb(255 255 255 / 0.8); --c: #1b1820; --cd: #fbf8f2; --g1: rgb(255 255 255 / 0.66); --g2: rgb(255 255 255 / 0.84); --g3: rgb(20 20 30 / 0.08); --ready: #d63a24; --pp: #2f7f97; --line: rgb(20 20 30 / 0.09); --glow: 233 79 55; --flash: rgb(246 195 68 / 0.45);
+  --btn: #1b1820; --bar: linear-gradient(90deg, #e94f37, #f6c344); --tt: linear-gradient(180deg, #1b1820, #1b1820); }
+/* 4 · Rotta («Freight Globe»): a globe of dots at night, a route in gold */
+.ps159[data-th="rotta"] { --ink: #eef5ff; --mute: #a3b5d8; --v: #ffcf6a; --v2: #ffe2a0; --vd: rgb(12 28 60 / 0.65); --c: #ffcf6a; --cd: #1a1204; --g1: rgb(5 11 24 / 0.55); --g2: rgb(12 24 48 / 0.66); --g3: rgb(120 170 255 / 0.14); --ready: #ffcf6a; --pp: #8fc0ff; --line: rgb(140 180 255 / 0.16); --glow: 255 200 100; --flash: rgb(255 207 106 / 0.4);
+  --btn: linear-gradient(180deg, #ffe09a, #f2b440); --bar: linear-gradient(90deg, #2c5596, #4a8cff 50%, #ffcf6a); --tt: linear-gradient(180deg, #ffffff 10%, #dbe8ff 50%, #8fb8ff 100%); }
+/* 5 · Albero («Glass Tree»): a lilac sky, an island, a tree of crystals */
+.ps159[data-th="albero"] { --ink: #24164a; --mute: #6b5c92; --v: #b06ad8; --v2: #6d36a6; --vd: rgb(255 255 255 / 0.7); --c: #2a1a52; --cd: #fbf8ff; --g1: rgb(255 255 255 / 0.56); --g2: rgb(255 255 255 / 0.74); --g3: rgb(40 20 80 / 0.1); --ready: #e0559a; --pp: #7a5ad0; --line: rgb(60 30 120 / 0.12); --glow: 200 140 255; --flash: rgb(255 170 220 / 0.45);
+  --btn: #2a1a52; --bar: linear-gradient(90deg, #c9a0ff, #ff9ad0); --tt: linear-gradient(180deg, #2a1a52 20%, #7a3fb0 100%); }
+/* the light worlds: dark ink, no glow behind the words */
+.ps159.is-light .p159-kick, .ps159.is-light .p159-lede, .ps159.is-light .p159-h3, .ps159.is-light .p159-h3 small, .ps159.is-light .p159-mcol h4 { text-shadow: none; }
+.ps159.is-light .p159-title, .ps159.is-light .p159-lv-n b { filter: none; }
+.ps159.is-light .p159-bar { box-shadow: none; }
+.ps159.is-light .p159-all, .ps159.is-light .p159-claim, .ps159.is-light .p159-buy, .ps159.is-light .p159-m-go { box-shadow: 0 8px 22px rgb(var(--glow) / 0.28), inset 0 1px 0 rgb(255 255 255 / 0.18); }
+.ps159.is-light .p159-lv, .ps159.is-light .p159-pp, .ps159.is-light .p159-m, .ps159.is-light .p159-foot, .ps159.is-light .p159-x, .ps159.is-light .p159-lock, .ps159.is-light .p159-act td, .ps159.is-light .p159-nav { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), inset 0 0 0 1px var(--line), 0 10px 30px rgb(40 20 10 / 0.06); }
+.ps159.is-light .p159-up { background: radial-gradient(ellipse 50% 32% at 50% 20%, rgb(255 255 255 / 0.65), transparent 72%); }
+.ps159.is-light .p159-up b { filter: drop-shadow(0 4px 24px rgb(255 255 255 / 0.9)); }
+.ps159.is-light .p159-up small { text-shadow: none; }
+.ps159.is-light .p159-up em { color: var(--ink); background: rgb(255 255 255 / 0.78); box-shadow: 0 6px 22px rgb(60 30 20 / 0.14), inset 0 0 0 1px rgb(var(--glow) / 0.45); font-weight: 700; }
+
+/* ══ the Home's button: in the Home's column of icons, a ring that fills with the level, a halo turning in the look's colour ══ */
+.p159-hb { --hbc: #cbbdff; }
+.p159-hb[data-th="scaffale"] { --hbc: #e8a64a; }
+.p159-hb[data-th="torre"] { --hbc: #ff9a5a; }
+.p159-hb[data-th="vinili"] { --hbc: #f6c344; }
+.p159-hb[data-th="rotta"] { --hbc: #ffcf6a; }
+.p159-hb[data-th="albero"] { --hbc: #e2b8ff; }
+.p159-hb .sq { position: relative; display: grid; place-items: center; }
+.p159-hb .sq svg { position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px); transform: rotate(-90deg); }
+.p159-hb .sq circle { fill: none; stroke-width: 3.2; }
+.p159-hb .sq .t { stroke: rgb(255 255 255 / 0.12); }
+.p159-hb .sq .p { stroke: var(--hbc); stroke-linecap: round; filter: drop-shadow(0 0 3px var(--hbc)); transition: stroke-dasharray 600ms; }
+.p159-hb .sq b { position: relative; font: 700 19px/1 var(--font-display); color: #fff; text-shadow: 0 0 10px var(--hbc); }
+.p159-hb-halo { position: absolute; inset: -3px; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0 55%, var(--hbc) 85%, transparent); -webkit-mask: radial-gradient(closest-side, transparent 80%, #000 82%); mask: radial-gradient(closest-side, transparent 80%, #000 82%); opacity: 0.8; animation: p159-spin 2.8s linear infinite; pointer-events: none; }
+.p159-hb[data-th="vinili"] .p159-hb-halo { background: conic-gradient(#e94f37, #f6c344, #3b8ea5, #7fb069, #e94f37); opacity: 0.7; }
+.p159-hb .gm-badge { position: absolute; right: 2px; top: -2px; }
+
+/* ══ the phone (a narrow column, in the PC window too): everything stacks; the levels come right after the season's level ══ */
+@container (max-width: 1100px) {
+  .ps159 { padding: calc(var(--top) + 60px) 14px calc(var(--nav-h) + 22px); }
+  .p159-look { min-height: 0; }
+  .p159-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .p159-title { font-size: clamp(42px, 12cqi, 68px); }
+  .p159-lede { display: none; }
+  .p159-lv-n b { font-size: 52px; }
+  .p159-hud { gap: 10px; }
+  .p159-act { font-size: 13px; }
+  .p159-mid { min-height: 0; }
+  .p159-hud > .p159-act { display: none; }
+  .p159-act.is-low { display: table; margin-top: 6px; }
+  .p159-hx { min-height: 520px; }
+  .p159-foot { grid-template-columns: 48px minmax(0, 1fr) 48px; padding: 10px; gap: 10px; }
+  .p159-nav { width: 48px; height: 48px; }
+  .p159-det { grid-template-columns: auto minmax(0, 1fr); }
+  .p159-det .p159-claim { grid-column: 1 / -1; grid-row: auto; margin-top: 10px; }
+  .p159-det .p159-ic.is-xl, .p159-foot .p159-det .p159-ic.is-xl { width: 72px; height: 72px; }
+  .p159-det-n, .p159-foot .p159-det-n { font-size: 22px; }
+  .p159-up b { font-size: clamp(54px, 15cqi, 90px); }
+}
+
+/* ══ Lab 159 · round seven: the classic pass (binario, tamburo, vetrina). The game's own page: its sub-page head, the near-black ink,
+   the cyan accent, flat cyan buttons with a slanted end, sticker tags, cut corners; the cards are the game's cards (a coloured edge, a
+   dark inner panel, a field of colour with its dot grain, the picture popping out), each in its reward's own vivid colour ══ */
+.ps159[data-th="binario"], .ps159[data-th="tamburo"], .ps159[data-th="vetrina"] {
+  --ink: #f4f7fb; --mute: #a3afc0; --v: #02d2e3; --v2: #7fefff; --vd: rgb(2 24 27 / 0.9); --c: #02d2e3; --cd: #02181b;
+  --g1: rgb(14 15 20 / 0.84); --g2: rgb(27 29 36 / 0.9); --g3: rgb(255 255 255 / 0.08); --ready: #ffd23f; --pp: #ff7ad9;
+  --line: rgb(255 255 255 / 0.08); --glow: 2 210 227; --flash: rgb(2 210 227 / 0.35);
+  --btn: #02d2e3; --bar: linear-gradient(90deg, #0296ad, #02d2e3 60%, #b8fbff); --tt: linear-gradient(180deg, #ffffff, #ffffff);
+  --cutp: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+}
+.ps159[data-th="tamburo"] { --ready: #ffcf4a; --pp: #c9a0ff; }
+.p159-scene[data-th="binario"] { background: #04070e; }
+.p159-scene[data-th="tamburo"] { background: #06030d; }
+.p159-scene[data-th="vetrina"] { background: #060609; }
+.p159-hb[data-th="binario"], .p159-hb[data-th="tamburo"], .p159-hb[data-th="vetrina"] { --hbc: #02d2e3; }
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes pc-turn { to { --a: 360deg; } }
+@keyframes pc-spin { to { rotate: 1turn; } }
+@keyframes pc-bob { 50% { transform: translateY(-7px) rotate(-2deg); } }
+@keyframes pc-float { 50% { translate: 0 -12px; rotate: 8deg; } }
+@keyframes pc-shine { 0%, 72% { background-position: 140% 0, 0 0; } 100% { background-position: -40% 0, 0 0; } }
+@keyframes pc-pulse { 50% { box-shadow: 0 0 0 4px rgb(2 210 227 / 0.35), 0 0 18px rgb(2 210 227 / 0.7); } }
+@keyframes pc-flow { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+@keyframes pc-breathe { 50% { opacity: 0.75; scale: 1.06; } }
+
+/* ── the page ── */
+.pc-look { position: relative; display: grid; grid-template-rows: none; align-content: start; gap: 22px; width: min(1880px, 100%); min-height: 0; margin: 0 auto; padding-bottom: 36px; }
+.pc-head .gm-sub-title { font-size: clamp(46px, 3.6vw, 72px); }
+.pc-look .p159-kick { color: #7fefff; text-shadow: none; }
+.pc-look .p159-lede { color: var(--mute); text-shadow: none; max-width: 46ch; }
+.pc-look .p159-title { filter: none; text-shadow: 0 4px 0 rgb(0 0 0 / 0.35); }
+.pc-look .p159-all, .pc-look .p159-claim, .pc-look .p159-buy, .pc-look .p159-m-go { border-radius: 0; background: #02d2e3; box-shadow: none; clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%); padding-right: 32px; }
+.pc-look .p159-all:hover, .pc-look .p159-claim:hover, .pc-look .p159-m-go:hover { background: #5be6f2; box-shadow: none; }
+.pc-look .p159-all:disabled, .pc-look .p159-m-go:disabled { background: #262a35; color: #8a949d !important; opacity: 1; }
+.pc-look .p159-lv, .pc-look .p159-pp, .pc-look .p159-lock, .pc-look .p159-m, .pc-look .p159-act td, .pc-look .p159-nav { border-radius: 0; background: #11151d; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.pc-look .p159-lv, .pc-look .p159-pp, .pc-look .p159-lock, .pc-look .p159-m { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.pc-look .p159-nav { width: 50px; height: 50px; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); color: #dfe8f2; }
+.pc-look .p159-nav:hover { background: #1b2230; color: #02d2e3; }
+.pc-look .p159-bar { height: 8px; border-radius: 0; box-shadow: none; }
+.pc-look .p159-bar > i, .pc-look .p159-pp-bar > i, .pc-look .p159-m-bar > i { border-radius: 0; }
+.pc-look .p159-pp-bar, .pc-look .p159-m-bar { border-radius: 0; }
+.pc-look .p159-pp-ic { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); box-shadow: none; background: rgb(255 122 217 / 0.16); }
+
+/* ── the season's banner ── */
+.pc-ban { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 0.55fr) minmax(400px, 0.78fr); align-items: center; gap: 26px; min-height: 250px; padding: 24px 32px; overflow: hidden; isolation: isolate;
+  background: radial-gradient(60% 130% at 58% 100%, rgb(2 210 227 / 0.3), transparent 62%), radial-gradient(50% 120% at 96% 0%, rgb(255 79 216 / 0.24), transparent 62%), linear-gradient(118deg, #12203a, #0b0f1a 58%, #0e0b1c);
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.pc-look.is-tamburo .pc-ban { background: radial-gradient(60% 130% at 58% 100%, rgb(255 192 74 / 0.26), transparent 62%), radial-gradient(50% 120% at 96% 0%, rgb(176 107 255 / 0.3), transparent 62%), linear-gradient(118deg, #1d1236, #0d0a18 58%, #160d22); }
+.pc-look.is-vetrina .pc-ban { background: radial-gradient(60% 130% at 58% 100%, rgb(255 95 162 / 0.28), transparent 62%), radial-gradient(50% 120% at 96% 0%, rgb(95 216 255 / 0.26), transparent 62%), linear-gradient(118deg, #1a1030, #0b0b14 58%, #0c1626); }
+.pc-ban::after { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgb(255 255 255 / 0.08) 1px, transparent 1.6px) 0 0 / 8px 8px; pointer-events: none; }
+.pc-ban-art { position: absolute; left: 50%; top: -4%; z-index: 0; height: 215%; max-width: none; translate: -18% 0; filter: drop-shadow(0 0 34px rgb(2 210 227 / 0.35)); pointer-events: none; user-select: none; }
+.pc-ban-txt { position: relative; z-index: 2; display: grid; gap: 10px; min-width: 0; }
+.pc-ban .p159-title { margin: 0; font-size: clamp(54px, 4.6vw, 96px); }
+.pc-ban-stat { grid-column: 3; position: relative; z-index: 2; display: grid; gap: 10px; min-width: 0; }
+.pc-ban .p159-lv { grid-template-columns: auto minmax(0, 1fr); padding: 12px 18px; gap: 18px; }
+.pc-ring { position: relative; display: grid; place-items: center; width: 104px; height: 104px; }
+.pc-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; }
+.pc-ring circle { fill: none; stroke-width: 8; }
+.pc-ring .t { stroke: rgb(255 255 255 / 0.1); }
+.pc-ring .p { stroke: #02d2e3; filter: drop-shadow(0 0 6px rgb(2 210 227 / 0.9)); }
+.pc-ring > span { display: grid; justify-items: center; line-height: 1; }
+.pc-ring b { font: 700 48px/0.9 var(--font-display); }
+.pc-ring small { color: var(--mute); font-size: 11px; text-transform: lowercase; }
+
+/* ── a card (the game's card, alive) ── */
+.pc-card { position: absolute; width: var(--cw); height: var(--ch); cursor: pointer; transform-origin: 50% 50%; will-change: transform; --cut: 14px; }
+.pc-fr { position: absolute; inset: 0; background: linear-gradient(150deg, var(--c1), var(--c2)); clip-path: var(--cutp); }
+.pc-in { position: absolute; inset: 3px; display: grid; grid-template-rows: 62% minmax(0, 1fr); overflow: hidden; background: linear-gradient(170deg, #121722, #07090d); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
+.pc-field { position: relative; margin: 5px 5px 0; overflow: hidden; clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%, 0 9px);
+  background: radial-gradient(92% 78% at 50% 30%, color-mix(in srgb, var(--c1) 85%, white), color-mix(in srgb, var(--c2) 72%, black)), radial-gradient(circle, rgb(255 255 255 / 0.2) 1px, transparent 1.5px) 0 0 / 7px 7px; background-blend-mode: screen; }
+.pc-rays { position: absolute; inset: -45%; background: repeating-conic-gradient(rgb(255 255 255 / 0.2) 0 7deg, transparent 7deg 19deg); mix-blend-mode: overlay; animation: pc-spin 26s linear infinite; }
+.pc-num { position: absolute; left: -2%; bottom: -16%; font: 700 calc(var(--cw) * 0.74)/0.8 var(--font-display); letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / 0.42); user-select: none; }
+.pc-txt { position: relative; display: grid; align-content: center; gap: 5px; min-width: 0; padding: 4px 12px 12px; }
+.pc-txt small { color: color-mix(in srgb, var(--c1) 65%, white); font: 600 11px/1 var(--font-sans); letter-spacing: 0.14em; text-transform: uppercase; }
+.pc-txt b { color: #fff; font: 700 calc(var(--cw) * 0.1)/1.02 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; }
+.pc-xp { position: absolute; left: 12px; right: 12px; bottom: 8px; height: 5px; background: rgb(255 255 255 / 0.12); }
+.pc-xp i { display: block; width: var(--p, 0%); height: 100%; background: linear-gradient(90deg, var(--c2), var(--c1)); box-shadow: 0 0 10px var(--c1); transition: width 600ms; }
+.pc-art { position: absolute; left: 50%; top: calc(var(--ch) * -0.07); z-index: 2; display: grid; place-items: center; width: calc(var(--cw) * 0.84); aspect-ratio: 1; translate: -50% 0; pointer-events: none; filter: drop-shadow(0 14px 16px rgb(0 0 0 / 0.5)); animation: pc-bob 3.4s ease-in-out infinite; animation-delay: calc(var(--i) * -0.29s); }
+.pc-art .p159-ic { width: 100%; height: 100%; }
+.pc-art .p159-ic .gm-ic, .pc-art .p159-ic .gm-gemimg { width: 76%; height: 76%; }
+.pc-q { position: absolute; right: 10px; top: calc(var(--ch) * 0.47); z-index: 3; color: #fff; font: 700 calc(var(--cw) * 0.16)/1 var(--font-display); letter-spacing: 0.01em; text-shadow: 0 2px 0 rgb(0 0 0 / 0.6), 0 0 18px var(--c1); }
+.pc-tag { position: absolute; left: 10px; top: -11px; z-index: 4; padding: 5px 9px 4px; color: #160c02; background: #ffc83d; font: 700 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.pc-tag.is-claim { color: #02181b; background: #02d2e3; animation: pc-pulse 1.5s ease-in-out infinite; }
+.pc-tag.is-lock { color: #fff; background: #ff3d71; }
+.pc-tag.is-big { left: auto; right: 10px; color: #1a0a12; background: linear-gradient(90deg, #ffd23f, #ff7ad9); }
+.pc-lk { position: absolute; right: 10px; top: 12px; z-index: 3; display: grid; place-items: center; width: 30px; height: 30px; color: #fff; background: rgb(7 9 13 / 0.78); clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
+.pc-card.is-big .pc-lk { top: 22px; }
+.pc-lk svg { width: 15px; height: 15px; }
+.pc-stamp { position: absolute; left: 50%; top: 44%; z-index: 5; display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px 5px; color: #02d2e3; background: rgb(2 24 27 / 0.86); border: 3px solid #02d2e3; font: 700 15px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; transform: translate(-50%, -50%) rotate(-14deg); white-space: nowrap; }
+.pc-stamp svg { width: 16px; height: 16px; }
+.pc-shine { position: absolute; inset: 0; z-index: 4; pointer-events: none; clip-path: var(--cutp); mix-blend-mode: screen;
+  background: linear-gradient(112deg, transparent 40%, rgb(255 255 255 / 0.34) 49%, transparent 58%) no-repeat, radial-gradient(circle at var(--mx, 50%) var(--my, 24%), rgb(255 255 255 / 0.16), transparent 44%);
+  background-size: 260% 100%, 100% 100%; animation: pc-shine 6.5s ease-in-out infinite; animation-delay: calc(var(--i) * 0.31s); }
+/* the states */
+.pc-card.is-ready .pc-fr { background: conic-gradient(from var(--a), #02d2e3, #ffffff, #ffd23f, #02d2e3, #ffffff, #ffd23f, #02d2e3); animation: pc-turn 2.8s linear infinite; }
+.pc-card.is-big .pc-fr { background: conic-gradient(from var(--a), #ff5fa2, #ffd23f, #5fffd1, #5f9bff, #c26bff, #ff5fa2); animation: pc-turn 4s linear infinite; }
+.pc-card.is-big .pc-rays { background: repeating-conic-gradient(rgb(255 255 255 / 0.3) 0 6deg, transparent 6deg 15deg); animation-duration: 14s; }
+.pc-card.is-got .pc-fr, .pc-card.is-got .pc-field { filter: saturate(0.28) brightness(0.62); }
+.pc-card.is-got .pc-art { filter: saturate(0.3) brightness(0.7) drop-shadow(0 14px 16px rgb(0 0 0 / 0.5)); }
+.pc-card.is-locked .pc-fr { filter: saturate(0.6) brightness(0.55); }
+.pc-card.is-locked .pc-field { filter: saturate(0.62) brightness(0.62); }
+.pc-card.is-locked .pc-art { filter: saturate(0.7) brightness(0.72) drop-shadow(0 14px 16px rgb(0 0 0 / 0.5)); }
+.pc-card.is-reached .pc-field { filter: brightness(0.86); }
+
+/* the detail of the level in focus (every track) */
+.pc-det .p159-det { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 4px 16px; }
+.pc-det .p159-det > .p159-ic { grid-row: 1 / 4; width: 96px; height: 96px; filter: drop-shadow(0 10px 14px rgb(0 0 0 / 0.5)); }
+.pc-det .p159-det-k { color: #7fefff; letter-spacing: 0.1em; }
+.pc-det .p159-det-n { margin: 2px 0; font-size: clamp(28px, 2.1vw, 40px); }
+.pc-det .p159-claim { grid-column: 1 / -1; grid-row: auto; justify-self: start; margin-top: 10px; min-width: 180px; }
+.pc-steps { display: flex; gap: 10px; }
+
+/* ── 1 · binario («Clothes Rail») ── */
+.pc-track.is-binario { display: grid; grid-template-columns: minmax(300px, 360px) minmax(0, 1fr); gap: 10px; }
+.is-binario .pc-side { position: relative; z-index: 3; display: grid; align-content: center; gap: 22px; padding: 22px 24px; background: linear-gradient(160deg, #121a2b, #0a0d15); clip-path: polygon(18px 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%, 0 18px); }
+.is-binario .pc-hx { position: relative; height: 480px; overflow: hidden; --cw: 196px; --ch: 282px; }
+.is-binario .pc-stage { position: absolute; inset: 0; perspective: 1300px; perspective-origin: 15% 70px; }
+.is-binario .pc-card { left: calc(15% - var(--cw) / 2); top: 120px; transform-origin: 50% -50px; }
+.pc-rail { position: absolute; left: -10px; right: -10px; top: 62px; z-index: 1; height: 10px; background: linear-gradient(#f2fbff, #8fa6bb 45%, #2f3d4e); box-shadow: 0 0 26px rgb(2 210 227 / 0.45), 0 6px 14px rgb(0 0 0 / 0.5); }
+.pc-rail i { position: absolute; inset: 0; transform-origin: left; background: linear-gradient(90deg, transparent, #02d2e3 30%, #ffffff 50%, #02d2e3 70%, transparent) 0 0 / 34% 100% no-repeat; animation: pc-flow 2.4s linear infinite; mix-blend-mode: screen; }
+.pc-hook { position: absolute; left: 50%; top: -52px; z-index: 0; width: 2px; height: 52px; translate: -50% 0; background: linear-gradient(#e6f0f8, #7d8b99); }
+.pc-hook i { position: absolute; left: 50%; top: -12px; width: 22px; height: 18px; translate: -50% 0; border: 3px solid #d9e6f0; border-bottom: 0; border-radius: 12px 12px 0 0; }
+.pc-card.is-got .pc-hook, .pc-card.is-ready .pc-hook, .pc-card.is-reached .pc-hook, .pc-card.is-next .pc-hook { background: linear-gradient(#bffbff, #02d2e3); box-shadow: 0 0 8px #02d2e3; }
+
+/* ── 2 · tamburo («Card Story») ── */
+.pc-track.is-tamburo { display: grid; gap: 6px; }
+.is-tamburo .pc-hx { position: relative; height: 470px; overflow: hidden; --cw: 200px; --ch: 288px; }
+.is-tamburo .pc-stage { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 50% 28%; }
+.is-tamburo .pc-card { left: calc(50% - var(--cw) / 2); top: 62px; filter: brightness(var(--sh, 1)); }
+.is-tamburo .pc-card.is-ready { filter: brightness(var(--sh, 1)) drop-shadow(0 0 14px rgb(255 207 74 / 0.6)); }
+.pc-rim { position: absolute; left: 0; right: 0; top: calc(100% + 10px); padding-top: 6px; border-top: 4px solid rgb(255 255 255 / 0.16); color: rgb(255 255 255 / 0.42); font: 700 34px/1 var(--font-display); text-align: center; }
+.pc-card.is-got .pc-rim, .pc-card.is-ready .pc-rim, .pc-card.is-reached .pc-rim { color: #ffcf4a; border-color: #ffcf4a; text-shadow: 0 0 14px rgb(255 207 74 / 0.8); box-shadow: 0 -6px 14px -6px rgb(255 207 74 / 0.8); }
+.pc-card.is-next .pc-rim { color: #fff; border-image: linear-gradient(90deg, #ffcf4a var(--np, 30%), rgb(255 255 255 / 0.16) 0) 1; }
+.pc-halo { position: absolute; left: 50%; top: 46%; width: 820px; height: 420px; translate: 0 0; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgb(255 192 74 / 0.32), rgb(176 107 255 / 0.18) 55%, transparent); filter: blur(6px); animation: pc-breathe 5s ease-in-out infinite; pointer-events: none; }
+.pc-floor { position: absolute; left: 50%; bottom: 18px; width: 70%; height: 46px; translate: -50% 0; background: radial-gradient(closest-side, rgb(255 207 74 / 0.35), transparent); filter: blur(4px); pointer-events: none; }
+.is-tamburo .pc-under { display: flex; align-items: center; justify-content: center; gap: 30px; padding: 16px 24px; background: linear-gradient(90deg, transparent, #120d22 18%, #120d22 82%, transparent); }
+
+/* ── 3 · vetrina («Smoothie Slider») ── */
+.pc-track.is-vetrina { display: grid; gap: 10px; }
+.pc-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 20px; height: 400px; padding: 0 34px; overflow: hidden; isolation: isolate; container-type: inline-size; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.pc-flood { position: absolute; inset: 0; z-index: -3; }
+.pc-flood i { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 58%, color-mix(in srgb, var(--c1) 90%, white), var(--c2) 72%, color-mix(in srgb, var(--c2) 55%, black)), radial-gradient(circle, rgb(255 255 255 / 0.24) 1.2px, transparent 1.9px) 0 0 / 10px 10px; background-blend-mode: screen; }
+.pc-word { position: absolute; inset: 0 12% 0 27%; z-index: -2; display: grid; place-items: center; pointer-events: none; }
+.pc-word b { grid-area: 1 / 1; color: rgb(255 255 255 / 0.94); font: 700 min(270px, calc(112cqi / var(--len)))/0.8 var(--font-display); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 10px 40px rgb(0 0 0 / 0.18); }
+.pc-bits { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pc-bits i { position: absolute; left: var(--x); top: var(--y); width: calc(150px * var(--s)); aspect-ratio: 1; transform: translate(-50%, -50%); }
+.pc-bits i > .p159-ic { width: 100%; height: 100%; animation: pc-float 5.5s ease-in-out infinite; animation-delay: calc(var(--d) * -0.8s); filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.3)) blur(calc((0.62 - var(--s)) * 3px)); }
+.pc-big { position: absolute; left: 61%; top: 54%; z-index: 0; width: min(300px, 25cqi); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 30px 26px rgb(0 0 0 / 0.42)); }
+.pc-big > .p159-ic { width: 100%; height: 100%; animation: pc-bob 3.8s ease-in-out infinite; }
+.pc-big .p159-ic .gm-ic, .pc-big .p159-ic .gm-gemimg { width: 80%; height: 80%; }
+.pc-hero-l { grid-column: 1; position: relative; z-index: 2; padding: 22px; background: rgb(7 9 13 / 0.72); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.pc-hero-r { grid-column: 3; position: relative; z-index: 2; display: grid; justify-items: end; gap: 12px; }
+.pc-nx-k { margin: 0; color: #fff; font: 700 14px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
+.pc-nx { position: relative; width: 150px; height: 216px; --cw: 150px; --ch: 216px; }
+.pc-nx .pc-card { position: absolute; inset: 0; }
+.pc-nx-end { margin: 0; color: #fff; font: 600 15px/1.3 var(--font-sans); }
+.is-vetrina .pc-hx { position: relative; height: 200px; overflow: hidden; --cw: 112px; --ch: 152px; --s: 132px; }
+.is-vetrina .pc-stage { position: absolute; inset: 0; perspective: 900px; }
+.is-vetrina .pc-stage > .pc-card { left: calc(50% - var(--cw) / 2); top: 22px; }
+.is-vetrina .pc-stage .pc-txt b { display: none; }
+.is-vetrina .pc-stage .pc-tag { font-size: 10px; padding: 4px 6px 3px; }
+.is-vetrina .pc-stage .pc-tag.is-big { display: none; }
+.is-vetrina .pc-stage .pc-lk { width: 24px; height: 24px; }
+.pc-line { position: absolute; left: 0; right: 0; bottom: 12px; height: 4px; pointer-events: none; }
+.pc-line i { position: absolute; left: 50%; top: 0; width: calc(29 * var(--s)); height: 100%; background: rgb(255 255 255 / 0.1); }
+.pc-line i::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--fill, 0px); background: linear-gradient(90deg, #02d2e3, #ffd23f); box-shadow: 0 0 12px #02d2e3; }
+
+/* ── the missions, under the track: the game's rows ── */
+.pc-look .p159-mis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(300px, 0.95fr); gap: 16px 18px; align-items: start; }
+.pc-look .p159-h3 { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; font-size: 40px; text-shadow: none; }
+.pc-look .p159-h3 small { display: inline; margin: 0; text-shadow: none; }
+.pc-look .p159-mcol h4 { color: #7fefff; text-shadow: none; }
+.pc-look .p159-act.is-low { display: table; margin-top: 27px; }
+.pc-look .p159-m.is-done:not(.is-got) { box-shadow: inset 3px 0 0 #02d2e3, inset 0 0 0 1px rgb(2 210 227 / 0.3); }
+
+/* ── the phone: everything stacks; the tracks come closer ── */
+@container (max-width: 1100px) {
+  .pc-look { gap: 16px; }
+  .pc-ban { grid-template-columns: minmax(0, 1fr); gap: 14px; min-height: 0; padding: 18px; }
+  .pc-ban-art { display: none; }
+  .pc-ban-stat { grid-column: auto; }
+  .pc-ban .p159-title { font-size: clamp(42px, 12cqi, 64px); }
+  .pc-ban .p159-lede { display: none; }
+  .pc-ring { width: 86px; height: 86px; }
+  .pc-ring b { font-size: 38px; }
+  .pc-track.is-binario { grid-template-columns: minmax(0, 1fr); }
+  .is-binario .pc-side { order: 2; padding: 16px; }
+  .is-binario .pc-hx { height: 368px; --cw: 150px; --ch: 216px; }
+  .is-binario .pc-stage { perspective-origin: 26% 70px; }
+  .is-binario .pc-card { left: calc(26% - var(--cw) / 2); top: 114px; }
+  .is-tamburo .pc-hx { height: 390px; --cw: 150px; --ch: 216px; }
+  .pc-halo { width: 460px; height: 300px; }
+  .is-tamburo .pc-under { flex-direction: column; gap: 14px; }
+  .pc-hero { grid-template-columns: minmax(0, 1fr); align-items: end; height: 350px; padding: 0 14px 14px; }
+  .pc-hero-r { position: absolute; right: 12px; top: 12px; }
+  .pc-hero-r .pc-nx, .pc-hero-r .pc-nx-k { display: none; }
+  .pc-big { top: 34%; width: min(190px, 46cqi); }
+  .pc-word { inset: 0 4%; align-items: start; padding-top: 30px; }
+  .pc-word b { font-size: min(150px, calc(170cqi / var(--len))); }
+  .pc-big { left: 50%; }
+  .pc-hero-l { padding: 14px; }
+  .is-vetrina .pc-hx { height: 160px; --cw: 80px; --ch: 112px; --s: 92px; }
+  .pc-look .p159-mis { grid-template-columns: minmax(0, 1fr); }
+  .pc-look .p159-act.is-low { margin-top: 0; }
+  .pc-det .p159-det > .p159-ic { width: 72px; height: 72px; }
+}
+/* the reward chest, drawn (no letters in squares) */
+.p159-ic.is-chest .ch159 { width: 92%; height: 92%; overflow: visible; }
+
+/* round 160: the lock's words in the classic banner, at the banner's own size */
+.pc-ban .p159-lock p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+/* ══ round 161 · la pagina Pass del Database: i 30 premi di una stagione, uno per riga (si va a capo sul telefono) ══ */
+.g161-rws { display: grid; gap: 6px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
+.g161-rw { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; min-width: 0; padding: 8px 10px; background: var(--g-panel, #14171e); border: 1px solid var(--g-line, #262a35); }
+.g161-rw > b { flex: 0 0 30px; align-self: center; font: 700 18px/1 var(--font-display); color: var(--g-acc, #02d2e3); text-align: center; }
+.g161-rw select { flex: 1 1 200px; min-width: 0; min-height: 40px; }
+.g161-rw .g157-n { flex: 0 1 130px; min-width: 96px; }
+.g161-rw .g157-n input { width: 100%; }
+.g161-big { flex: 0 0 auto; align-self: center; white-space: nowrap; }
+.g161-rw.is-big { border-color: rgb(255 210 63 / 0.55); background: linear-gradient(90deg, rgb(255 210 63 / 0.08), transparent 60%), var(--g-panel, #14171e); }
+.g161-rw.is-big > b { color: #ffd23f; }
 </style>
 </head>
 <body>
@@ -20760,6 +21217,206 @@ const ev156Buy = (ev, id) => {
   savePlayer();
   return { ok: true, said };
 };
+/* ══════════ round 160 · the Season Pass (lab 159; the user, 6–7 Dec 2026: «Il primo è gratis … gli altri costano punti Pass … dura
+ * 40gg. ha 30 livelli … Deve compiere azioni concrete il player per ricevere XP»; Season 1 the Christmas shelf «natale», «Ok per il pass
+ * usiamo questa grafica»; every later season the classic pass, «vai con C. Fai le tue cose e manda online»).
+ * Forty days, thirty levels. XP only from what the player does: a fight won, a new stage, a boss, a summon, the missions; never time.
+ * Pass points from log-ins, new stages, bosses and missions: they buy the next passes. The first pass an account sees is free; a pass
+ * not owned: its levels count, its rewards wait. The rewards are given as the codes give them (codeGive86: gems, gold, potions, dust,
+ * stars, the Mirror Shard, coins, the Stamina Potion) or opened as the shop's chests (ev156Chest), so econ and the vault know them all.
+ * The Database's «pass» may change each season: on, name, look, first day, days, price, the thirty rewards. ══════════ */
+const PASS160_XP = 1000, PASS160_PRICE = 600, PASS160_LOOKS = ["natale", "vetrina"];
+// what brings XP and Pass points: only things the player does
+const PASS160_ACT = [
+  { k: "win", t: "A fight won", xp: 25, pp: 0 },
+  { k: "stage", t: "A new map stage", xp: 80, pp: 5 },
+  { k: "boss", t: "A boss beaten", xp: 150, pp: 20 },
+  { k: "summon", t: "A summon", xp: 10, pp: 0 },
+  { k: "login", t: "Logging in", xp: 0, pp: 10 },
+];
+// what each level gives (one track: the pass is the whole of it); 10, 20 and 30 are the big ones
+const PASS160_RW = [
+  { k: "gold", n: 5000 }, { k: "pot", p: "m", n: 2 }, { k: "gems", n: 30 }, { k: "dust", n: 300 }, { k: "stam", n: 1 },
+  { k: "gold", n: 7500 }, { k: "gems", n: 30 }, { k: "chest", c: "bronze", n: 1 }, { k: "pot", p: "l", n: 1 }, { k: "chest", c: "silver", n: 1, big: true },
+  { k: "gold", n: 10000 }, { k: "mirror", n: 1 }, { k: "gems", n: 40 }, { k: "dust", n: 500 }, { k: "star", n: 1 },
+  { k: "pot", p: "m", n: 3 }, { k: "coin", c: "coinS", n: 1 }, { k: "gems", n: 40 }, { k: "stam", n: 2 }, { k: "rainbow", n: 1, big: true },
+  { k: "gold", n: 15000 }, { k: "pot", p: "l", n: 2 }, { k: "gems", n: 50 }, { k: "chest", c: "silver", n: 1 }, { k: "dust", n: 800 },
+  { k: "mirror", n: 2 }, { k: "star", n: 2 }, { k: "coin", c: "coinG", n: 1 }, { k: "gems", n: 60 }, { k: "chest", c: "gold", n: 1, big: true },
+];
+// the missions: each gives XP (the level) and Pass points (the next pass); `k` is what moves it on; d today, w this week, x the season
+const PASS160_MIS = {
+  d: [
+    { id: "d-win", t: "Win 3 fights", n: 3, xp: 150, pp: 5, k: "win" },
+    { id: "d-stage", t: "Clear a new map stage", n: 1, xp: 150, pp: 5, k: "stage" },
+    { id: "d-sum", t: "Summon once", n: 1, xp: 100, pp: 5, k: "summon" },
+  ],
+  w: [
+    { id: "w-win", t: "Win 20 fights", n: 20, xp: 600, pp: 20, k: "win" },
+    { id: "w-boss", t: "Beat a boss", n: 1, xp: 600, pp: 30, k: "boss" },
+    { id: "w-login", t: "Log in on 5 days", n: 5, xp: 500, pp: 20, k: "login" },
+    { id: "w-sum", t: "Summon 10 times", n: 10, xp: 500, pp: 10, k: "summon" },
+  ],
+  x: {
+    s1: [
+      { id: "x-win", t: "Win 60 fights", n: 60, xp: 1500, pp: 50, k: "win" },
+      { id: "x-grumble", t: "Beat Grumblesack on Hard", n: 1, xp: 1500, pp: 50, k: "grumble" },
+      { id: "x-sum", t: "Summon 30 times", n: 30, xp: 1500, pp: 50, k: "summon" },
+    ],
+    any: [
+      { id: "x-win", t: "Win 60 fights", n: 60, xp: 1500, pp: 50, k: "win" },
+      { id: "x-boss", t: "Beat 8 bosses", n: 8, xp: 1500, pp: 50, k: "boss" },
+      { id: "x-sum", t: "Summon 30 times", n: 30, xp: 1500, pp: 50, k: "summon" },
+    ],
+  },
+};
+// the seasons (the game's day turns at 05:00 in Italy: 04:00 UTC in winter)
+const PASS160_DEF = [
+  { key: "s1", n: 1, name: "Winter Tales", look: "natale", start: Date.UTC(2026, 11, 7, 4), days: 40, on: true,
+    lede: "Forty days, thirty tales to open. Every fight you win, every new stage and boss brings you up; missions bring more." },
+  { key: "s2", n: 2, name: "Crystal Dawn", look: "vetrina", start: Date.UTC(2027, 0, 16, 4), days: 40, on: true,
+    lede: "Forty days, thirty levels. Every fight you win, every new stage and boss brings you up; missions bring more." },
+];
+/** A reward the game can give (the Database's are kept only when they are). */
+const pass160Known = (r) => !!r && typeof r === "object" && pnum(r.n, 1, 1e8, 0) > 0 && (
+  r.k === "gold" || r.k === "gems" || r.k === "dust" || r.k === "stam" || r.k === "mirror" || r.k === "rainbow" || r.k === "star"
+  || (r.k === "pot" && ["s", "m", "l"].includes(r.p)) || (r.k === "coin" && ["coinB", "coinS", "coinG"].includes(r.c))
+  || (r.k === "chest" && ["bronze", "silver", "gold"].includes(r.c)));
+const pass160Clean = (r) => {
+  const o = { k: r.k, n: Math.round(pnum(r.n, 1, r.k === "gold" ? 1e8 : r.k === "gems" ? 1000 : 1e6, 1)) };
+  if (r.k === "pot") o.p = r.p; if (r.k === "coin" || r.k === "chest") o.c = r.c; if (r.big) o.big = true;
+  return o;
+};
+/** A season as the game plays it: the default, with what the Database sent over it (only the fields it may change). Seasons the
+ *  Database adds (s3, s4 …) take the classic pass. (The Database reads its own draft the same way: pass160All(D.pass).) */
+const pass160Cfg = (d, src = PACK?.body?.pass) => {
+  const s = { ...d, price: PASS160_PRICE, rw: PASS160_RW }, o = src?.seasons?.[d.key];
+  if (!o || typeof o !== "object") return s;
+  const rw = Array.isArray(o.rw) && o.rw.length === 30 && o.rw.every(pass160Known) ? o.rw.map(pass160Clean) : s.rw;
+  const name = typeof o.name === "string" && o.name.trim() ? o.name.trim().slice(0, 32) : d.name;
+  return { ...s, on: o.on === undefined ? d.on : o.on === true, name, look: PASS160_LOOKS.includes(o.look) ? o.look : d.look,
+    start: pnum(o.start, 0, 1e14, d.start), days: Math.round(pnum(o.days, 7, 120, d.days)), price: Math.round(pnum(o.price, 0, 1e5, PASS160_PRICE)), rw };
+};
+const pass160All = (src = PACK?.body?.pass) => {
+  const more = Object.keys(src?.seasons ?? {}).filter((k) => /^s\d{1,3}$/.test(k) && !PASS160_DEF.some((d) => d.key === k))
+    .map((k) => ({ key: k, n: +k.slice(1), name: `Season ${+k.slice(1)}`, look: "vetrina", start: 0, days: 40, on: false, lede: PASS160_DEF[1].lede }));
+  return [...PASS160_DEF, ...more].map((d) => pass160Cfg(d, src)).sort((a, b) => a.start - b.start);
+};
+const pass160End = (s) => s.start + s.days * 864e5;
+/** The season on now (switched on and in its days); else null. */
+const pass160Now = (now = Date.now()) => pass160All().find((s) => s.on && now >= s.start && now < pass160End(s)) ?? null;
+/** The next season to come. */
+const pass160Next = (now = Date.now()) => pass160All().filter((s) => s.on && s.start > now)[0] ?? null;
+/** What the page shows: the season on; else (the Admin, or a Player waiting) the next one. */
+const pass160Shown = () => pass160Now() ?? pass160Next();
+const pass160Mis = (S) => ({ d: PASS160_MIS.d, w: PASS160_MIS.w, x: PASS160_MIS.x[S.key] ?? PASS160_MIS.x.any });
+
+/* ── the account's pass: its Pass points, the free first pass, each season's level, XP, rewards claimed, missions ── */
+const pass160Acc = () => { const p = isAdmin() ? PLAYER.admin : PLAYER.player; const a = (p.pass160 ??= {}); a.pp ??= 0; a.first ??= null; a.day ??= ""; a.s ??= {}; return a; };
+const pass160St = (key) => {
+  const a = pass160Acc(), s = (a.s[key] ??= {});
+  s.lv ??= 1; s.xp ??= 0; s.claimed ??= []; s.owned ??= false; s.today ??= 0; s.tday ??= "";
+  const m = (s.m ??= {}); m.day ??= ""; m.week ??= ""; m.d ??= {}; m.w ??= {}; m.x ??= {}; m.g ??= { d: [], w: [], x: [] };
+  if (m.day !== DAY64()) { m.day = DAY64(); m.d = {}; m.g.d = []; }
+  if (m.week !== WEEK64()) { m.week = WEEK64(); m.w = {}; m.g.w = []; }
+  if (s.tday !== DAY64()) { s.tday = DAY64(); s.today = 0; }
+  return s;
+};
+/** The first pass of an account is free, whenever the account is made: the first season it plays in. */
+const pass160Own = (S) => {
+  if (!S || isAdmin()) return;
+  const a = pass160Acc(), st = pass160St(S.key);
+  if (!a.first) { a.first = S.key; st.owned = true; }
+};
+/** XP to a season's level; the levels it climbed. */
+const pass160Gain = (st, xp) => {
+  const ups = [];
+  if (!xp || st.lv >= 30) return ups;
+  st.xp += xp; st.today += xp;
+  while (st.xp >= PASS160_XP && st.lv < 30) { st.xp -= PASS160_XP; st.lv += 1; ups.push(st.lv); }
+  if (st.lv >= 30) st.xp = 0;
+  return ups;
+};
+/** Something the player did: its Pass points (always, they buy the next pass), its XP and its missions (in the season on). */
+const pass160Bump = (kind, n = 1) => {
+  if (isAdmin() || !PLAYER.player?.started) return null;
+  const a = pass160Acc(), act = PASS160_ACT.find((x) => x.k === kind), S = pass160Now();
+  if (act?.pp) a.pp += act.pp * n;
+  let ups = [];
+  if (S) {
+    pass160Own(S);
+    const st = pass160St(S.key), m = st.m;
+    for (const per of ["d", "w", "x"]) m[per][kind] = (m[per][kind] ?? 0) + n;
+    if (act?.xp) ups = pass160Gain(st, act.xp * n);
+  }
+  window.PASS160?.changed?.(kind, n, ups);
+  return { S, ups };
+};
+/** A Player's win (from the payout, before the win marks anything): the fight, a new stage, a boss; one line for the result screen. */
+const pass160Fight = (run) => {
+  try {
+    if (isAdmin() || !PLAYER.player?.started) return "";
+    const p = PLAYER.player, S = pass160Now();
+    const story = run.kind === "battle" && !run.town69 && !run.smith && !run.deep && !run.mini && !run.skirm;
+    const first = story ? p.cleared?.[run.stage?.id] == null
+      : run.mini ? webStore().minis?.[run.stage?.id] == null
+      : run.skirm ? webStore().skirms?.[run.stage?.id] == null
+      : run.smith ? webStore().smith == null
+      : run.deep ? deepStore66()[run.deep] == null : false;
+    const boss = (story && !!run.stage?.boss) || (run.kind !== "battle" && !!run.boss) || (run.town69 === "ev156" && (run.ev156?.i ?? 0) >= 8);
+    let xp = 0, pp = 0;
+    const one = (k) => { const a = PASS160_ACT.find((x) => x.k === k); xp += a.xp; pp += a.pp; pass160Bump(k); };
+    one("win");
+    if (first) one("stage");
+    if (boss) one("boss");
+    if (run.town69 === "ev156" && run.ev156?.key === "midwinter" && (run.ev156?.i ?? 0) >= 8 && run.ev156?.diff === "hard") pass160Bump("grumble");
+    const maxed = S && pass160St(S.key).lv >= 30;
+    const bits = [];
+    if (S && xp && !maxed) bits.push(`+${xp} Season Pass XP`);
+    if (pp) bits.push(`+${pp} Pass points`);
+    return bits.join(", ");
+  } catch { return ""; }
+};
+/** The log-in of the day (the game's day, from 05:00): its Pass points, once, and the week's log-in mission. */
+const pass160Login = () => {
+  if (isAdmin() || !PLAYER.player?.started) return;
+  const a = pass160Acc();
+  if (a.day === DAY64()) return;
+  a.day = DAY64();
+  pass160Bump("login");
+  savePlayer();
+};
+/** A season's reward given to the Player (the codes' own giving; a chest opens as the shop's do). The lines it says. */
+const pass160Give = (r) => {
+  if (r.k === "chest") {
+    const c = SHOP_CHESTS.find((x) => x.id === r.c), p = PLAYER.player, out = [];
+    if (!c) return out;
+    for (let i = 0; i < (r.n ?? 1); i += 1) { const one = ev156Chest(c); (p.bag ??= {})[one.id] = (p.bag[one.id] ?? 0) + 1; out.push(`${c.name}: ${one.name}${one.pct ? ` +${one.pct}%` : ""}`); }
+    return out;
+  }
+  if (r.k === "gems") return codeGive86({ gems: r.n });
+  if (r.k === "gold") return codeGive86({ gold: r.n });
+  const key = { pot: r.p, stam: "stam94", dust: "dust", mirror: "mirror", rainbow: "rainbow", star: "star", coin: r.c }[r.k];
+  return key && CODE_ITEMS86[key] ? codeGive86({ items: { [key]: r.n } }) : [];
+};
+/** What waits to be claimed (the Home's badge): the levels reached of an owned pass, and the missions done. */
+const pass160Ready = () => {
+  if (isAdmin()) return 0;
+  const S = pass160Now();
+  if (!S) return 0;
+  const st = pass160St(S.key), M = pass160Mis(S);
+  let n = 0;
+  if (st.owned) for (let i = 1; i <= st.lv; i += 1) if (!st.claimed.includes(i)) n += 1;
+  for (const per of ["d", "w", "x"]) for (const m of M[per]) if ((st.m[per][m.k] ?? 0) >= m.n && !st.m.g[per].includes(m.id)) n += 1;
+  return n;
+};
+/** The Home's button, in its column of icons: a ring that fills with the level (in the look's colour), its badge. */
+const pass160HomeBtn = () => {
+  const S = pass160Shown();
+  if (!S) return "";
+  const live = !!pass160Now(), st = live && !isAdmin() ? pass160St(S.key) : { lv: isAdmin() ? 30 : 1, xp: 0 };
+  const pct = st.lv >= 30 ? 100 : (st.xp / PASS160_XP) * 100, ready = pass160Ready();
+  return `<button type="button" class="p159-hb" data-p159-open data-th="${S.look}" aria-label="Season Pass: level ${st.lv}"><span class="sq"><i class="p159-hb-halo" aria-hidden="true"></i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="t"/><circle cx="20" cy="20" r="17" class="p" pathLength="100" style="stroke-dasharray:${pct.toFixed(1)} 100"/></svg><b>${st.lv}</b></span>pass${ready ? `<i class="gm-badge">${ready}</i>` : ""}</button>`;
+};
 const runOf = (kind, id) => {
   // round 156: an event's stage or boss (ev156-<event>-<n> or ev156-<event>-boss-<difficulty>), while it is on
   if (kind !== "raid" && /^ev156-/.test(id ?? "")) { const r156 = ev156Run(id); if (r156) return r156; }
@@ -30442,6 +31099,7 @@ void main() {
   const payOut = () => {
     if (isAdmin()) return "";
     const p = PLAYER.player, got = [], ups = [], items = [];
+    { const l160 = pass160Fight(run); if (l160) got.push(l160); }
     const ids = [...F.lineup.team], benchId = F.lineup.bench;
     let xp = 0;
     if (run.smith || run.deep) {
@@ -37396,6 +38054,7 @@ const ICON = {
   reset: '<path d="M19.5 12A7.5 7.5 0 1 1 16.8 6.3 M17.6 2.6V6.8H13.4"/>',
   shop: '<path d="M4.5 8.5H19.5L18.3 20.5H5.7Z M8.5 8.5V7A3.5 3.5 0 0 1 15.5 7V8.5 M9 12.5V13 M15 12.5V13"/>',
   calendar: '<path d="M4.5 6.5H19.5V19.5H4.5Z M4.5 10.5H19.5 M8.5 4V8 M15.5 4V8 M8 14H10 M14 14H16 M8 17H10"/>',
+  ticket: '<path d="M3.5 7.5H20.5V10.5C19.1 10.5 18 11.6 18 13S19.1 15.5 20.5 15.5V18.5H3.5V15.5C4.9 15.5 6 14.4 6 13S4.9 10.5 3.5 10.5Z M14.5 7.5V9 M14.5 11.5V14.5 M14.5 17V18.5"/>',
   gift: '<path d="M4.5 11H19.5V20H4.5Z M3.5 7.5H20.5V11H3.5Z M12 7.5V20 M12 7.5C10.6 4.8 7.2 4.2 7.2 6 7.2 7.2 9.4 7.5 12 7.5Z M12 7.5C13.4 4.8 16.8 4.2 16.8 6 16.8 7.2 14.6 7.5 12 7.5Z"/>',
   pick: '<path d="M14.5 12.5L6.6 20.4A1.4 1.4 0 0 1 4.6 18.4L12.5 10.5 M15.7 4.3A12.5 12.5 0 0 0 5.5 3 1 1 0 0 0 5.6 4.7 22 22 0 0 1 11.9 8.1 M17.7 3.7A1 1 0 0 0 16.3 3.7L11.7 8.3A1 1 0 0 0 11.7 9.7L14.3 12.3A1 1 0 0 0 15.7 12.3L20.3 7.7A1 1 0 0 0 20.3 6.3Z M19.7 8.3A12.5 12.5 0 0 1 21 18.5 1 1 0 0 1 19.3 18.4 22 22 0 0 0 15.9 12.1"/>',
 };
@@ -37439,7 +38098,7 @@ const gCard = (h, px, { big = false } = {}) => {
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
 // round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
 // them through ev156Cfg)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events"];
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -41946,7 +42605,175 @@ const viewEvents157 = (host) => {
   const now = Date.now(), first = ev156All().map((d) => ev157Of(d.key)).find((e) => now < e.end + e.shopDays * 864e5);
   if (first) open(first.key, false); else { paintForm(); paintList(); paintLine(); }
 };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["launch", "Lancio", "reset"]];
+/* ══ round 161 · la pagina Pass del Database. Le stagioni del Pass Stagionale (round 160): per ognuna il nome, l'aspetto (lo scaffale di
+   Natale o il pass classico «Vetrina»), il primo giorno, quanti giorni dura, se i giocatori la vedono, il prezzo in punti Pass (il primo
+   pass di un account è sempre gratis) e i 30 premi, uno per livello. «Salva la stagione» la mette nella bozza, in D.pass.seasons[chiave],
+   con i soli campi che il gioco legge (pass160Cfg); ai giocatori arriva con «Manda online». ══ */
+const PASS161_KINDS = [
+  ["Valute", [["gold", "Oro"], ["gems", "Gemme"]]],
+  ["Pozioni", [["pot:s", "Pozione S"], ["pot:m", "Pozione M"], ["pot:l", "Pozione L"], ["stam", "Pozione di stamina"]]],
+  ["Stelle", [["dust", "Polvere di stelle"], ["star", "Stella"], ["rainbow", "Stella arcobaleno"], ["mirror", "Frammento di specchio"]]],
+  ["Monete", [["coin:coinB", "Moneta di bronzo"], ["coin:coinS", "Moneta d'argento"], ["coin:coinG", "Moneta d'oro"]]],
+  ["Forzieri (le probabilità dello Shop)", [["chest:bronze", "Forziere di bronzo"], ["chest:silver", "Forziere d'argento"], ["chest:gold", "Forziere d'oro"]]],
+];
+const pass161Name = (r) => (PASS161_KINDS.flatMap(([, o]) => o).find(([v]) => v === pass161What(r))?.[1] ?? "Premio");
+const pass161What = (r) => (r.k === "pot" ? `pot:${r.p}` : r.k === "coin" ? `coin:${r.c}` : r.k === "chest" ? `chest:${r.c}` : r.k);
+const pass161Set = (r, what) => {
+  const [k, sub] = what.split(":"), o = { k, n: r.k === k ? r.n : k === "gold" ? 5000 : k === "gems" ? 30 : k === "dust" ? 300 : 1 };
+  if (k === "pot") o.p = sub; if (k === "coin" || k === "chest") o.c = sub; if (r.big) o.big = true;
+  return o;
+};
+const pass161Say = (r) => `${["gold", "gems", "dust"].includes(r.k) || r.n > 1 ? `${r.n.toLocaleString("it-IT")} ` : ""}${pass161Name(r)}`;
+const pass161All = () => pass160All(D.pass);
+const pass161State = (s, now = Date.now()) => {
+  if (!s.on) return ["off", "Spenta: i giocatori non la vedono"];
+  const end = pass160End(s), d = (ms) => Math.max(1, Math.ceil(ms / 864e5));
+  if (now < s.start) return ["soon", `Inizia tra ${d(s.start - now)} ${d(s.start - now) === 1 ? "giorno" : "giorni"}`];
+  if (now < end) return ["on", `In corso: finisce tra ${d(end - now)} ${d(end - now) === 1 ? "giorno" : "giorni"}`];
+  return ["over", "Finita"];
+};
+/** Two seasons switched on whose days cross: the game shows the first. */
+const pass161Clash = (s, all) => all.find((o) => o.key !== s.key && o.on && s.on && s.start < pass160End(o) && o.start < pass160End(s)) ?? null;
+const viewPass161 = (host) => {
+  let f = null; // the season open in the form: a copy, kept until «Salva la stagione»
+  host.innerHTML = `<div class="g86 g157 g161">
+    <div class="g-pagehead"><div><h2 class="g-h2">Pass</h2><p class="g-hint">Le stagioni del Pass Stagionale: 40 giorni e 30 livelli ciascuna. L'XP viene solo da quello che fa il giocatore (vittorie, stage nuovi, boss, evocazioni, missioni), mai dal tempo. Il primo pass di ogni account è gratis; i successivi costano punti Pass. La Stagione 1 è lo scaffale di Natale; dalla 2 il pass classico «Vetrina».</p></div></div>
+    <div class="g86-grid"><section class="g86-form" data-form></section><section class="g86-list"><p class="g-lnc-k">Le stagioni</p><div data-list></div>
+      <button type="button" class="g-btn g-btn--ghost g86-add" data-addseason>${ic("plus")}<span>Aggiungi una stagione</span></button></section></div></div>`;
+  const form = qs("[data-form]", host), list = qs("[data-list]", host);
+  const paintList = () => {
+    const all = pass161All();
+    list.innerHTML = all.map((s) => {
+      const [k, t] = pass161State(s), clash = pass161Clash(s, all), mine = !!D.pass?.seasons?.[s.key];
+      return `<article class="g86-row g157-row is-${k}${f?.key === s.key ? " is-open" : ""}" data-key="${s.key}">
+        <div class="g86-row-t"><b class="g157-name">Stagione ${s.n} · ${esc(s.name)}</b><small>${s.look === "natale" ? "Lo scaffale di Natale" : "Pass classico «Vetrina»"} · ${s.price.toLocaleString("it-IT")} punti Pass</small>
+          <p>Dal ${dayIt157(s.start)} al ${dayIt157(pass160End(s) - 1)} (${s.days} giorni)</p>
+          <p class="g86-when g157-state">${t}${mine ? " · cambiata da te" : ""}</p>${clash ? `<p class="g157-warn">${ic("warn")}<span>Si sovrappone a ${esc(clash.name)}: i giocatori vedono la prima delle due.</span></p>` : ""}</div>
+        <div class="g86-row-b"><button type="button" class="g-btn${f?.key === s.key ? "" : " g-btn--ghost"}" data-edit>Cambia</button>
+          <label class="g-check"><input type="checkbox" data-on${s.on ? " checked" : ""}>Attiva</label></div></article>`;
+    }).join("");
+  };
+  const sum = () => {
+    const s = qs("[data-sum]", form);
+    if (!s || !f) return;
+    const gems = f.rw.reduce((a, r) => a + (r.k === "gems" ? r.n : 0), 0), gold = f.rw.reduce((a, r) => a + (r.k === "gold" ? r.n : 0), 0);
+    s.textContent = `In tutta la stagione: ${gems.toLocaleString("it-IT")} gemme e ${gold.toLocaleString("it-IT")} oro, più gli altri premi.`;
+    const w = qs("[data-gemwarn]", form);
+    if (w) { w.hidden = gems <= 3000; qs("span", w).textContent = `${gems.toLocaleString("it-IT")} gemme in tutto. Il server accetta al massimo 6.000 gemme al giorno da tutto il gioco: chi riscatta tutto in un giorno potrebbe vedersene togliere una parte.`; }
+  };
+  const rwRow = (r, i) => `<div class="g161-rw${r.big ? " is-big" : ""}" data-r="${i}"><b>${i + 1}</b>
+      <select data-what aria-label="Il premio del livello ${i + 1}">${PASS161_KINDS.map(([g, o]) => `<optgroup label="${g}">${o.map(([v, t]) => `<option value="${v}">${t}</option>`).join("")}</optgroup>`).join("")}</select>
+      <label class="g157-n${r.k === "chest" || r.k === "coin" ? "" : ""}"><span>Quanti</span><input type="number" data-n min="1" max="${r.k === "gold" ? 1e8 : r.k === "gems" ? 1000 : 1e6}" value="${r.n}"></label>
+      <label class="g-check g161-big"><input type="checkbox" data-big${r.big ? " checked" : ""}>Grande</label></div>`;
+  const paintRw = () => {
+    const box = qs("[data-rws]", form);
+    box.innerHTML = f.rw.map(rwRow).join("");
+    qsa("[data-r]", box).forEach((row, i) => { qs("[data-what]", row).value = pass161What(f.rw[i]); });
+    sum();
+  };
+  const paintState = () => { const s = qs("[data-state]", form); if (s && f) s.textContent = `${pass161State(f)[1]}.`; };
+  const paintForm = () => {
+    if (!f) { form.innerHTML = `<p class="g-lnc-k">Cambia una stagione</p><p class="g-hint">Tocca «Cambia» su una stagione. Quella in corso o la prossima si apre da sola.</p>`; return; }
+    const mine = !!D.pass?.seasons?.[f.key];
+    form.innerHTML = `<p class="g-lnc-k">Cambia la stagione</p>
+      <div class="g157-head"><h3>Stagione ${f.n}</h3><small>${f.look === "natale" ? "Lo scaffale di Natale" : "Pass classico «Vetrina»"}</small></div>
+      <label class="g-field"><span>Il nome (in inglese, lo leggono i giocatori)</span><input type="text" data-name maxlength="32" value="${esc(f.name)}"></label>
+      <label class="g-field"><span>L'aspetto</span><select data-look><option value="natale">Lo scaffale di Natale (3D)</option><option value="vetrina">Pass classico «Vetrina»</option></select></label>
+      <div class="g113-dates"><label class="g-field"><span>Primo giorno (dalle 5 di mattina)</span><input type="date" data-from value="${iso157(f.start)}"></label></div>
+      <label class="g-check g113-on"><input type="checkbox" data-live${f.on ? " checked" : ""}>Attiva per i giocatori</label>
+      <p class="g-note g157-say-state" data-state></p>
+      <div class="g-field"><span>Durata e prezzo</span><div class="g-numgrid" data-nums></div></div>
+      <div class="g-field"><span>I 30 premi, uno per livello («Grande»: la carta più grande, con la cornice arcobaleno)</span><div class="g161-rws" data-rws></div></div>
+      <p class="g86-sum" data-sum></p>
+      <p class="g157-warn" data-gemwarn hidden>${ic("warn")}<span></span></p>
+      <div class="g86-btns"><button type="button" class="g-cta" data-save>${ic("check")}<span>Salva la stagione</span></button><button type="button" class="g-btn g-btn--ghost" data-close>Chiudi senza salvare</button>${mine ? '<button type="button" class="g-btn g-btn--ghost" data-reset><span>Torna com\'era</span></button>' : ""}</div>
+      <p class="g-note">${ic("send")}<span>La stagione arriva ai giocatori con «Manda online». Tu, da Admin, la vedi sempre, anche prima delle sue date.</span></p>`;
+    qs("[data-look]", form).value = f.look;
+    const num = (label, get, set, max, step, unit = "") => qs("[data-nums]", form).append(numField({ label, value: get(), max, step, unit, onInput: (v) => { set(v); paintState(); } }));
+    num("Quanti giorni dura", () => f.days, (v) => { f.days = clamp(v, 7, 120); }, 120, 1, "giorni");
+    num("Prezzo in punti Pass, dalla seconda", () => f.price, (v) => { f.price = v; }, 100000, 50);
+    paintState(); paintRw();
+  };
+  const open = (key, scroll = true) => {
+    const s = pass161All().find((x) => x.key === key);
+    if (!s) return;
+    f = JSON.parse(JSON.stringify({ key: s.key, n: s.n, name: s.name, look: s.look, on: s.on, start: s.start, days: s.days, price: s.price, rw: s.rw }));
+    paintForm(); paintList();
+    if (scroll) form.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  form.addEventListener("input", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    if (t.matches("[data-name]")) { f.name = t.value; return; }
+    if (t.matches("[data-from]") && t.value) { f.start = dayMs157(t.value) + 5 * 3600e3; paintState(); return; }
+    const row = t.closest("[data-r]");
+    if (row && t.matches("[data-n]")) { const r = f.rw[+row.dataset.r]; r.n = clamp(Math.round(+t.value || 1), 1, r.k === "gold" ? 1e8 : r.k === "gems" ? 1000 : 1e6); sum(); }
+  });
+  form.addEventListener("change", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    if (t.matches("[data-live]")) { f.on = t.checked; paintState(); return; }
+    if (t.matches("[data-look]")) { f.look = t.value; return; }
+    const row = t.closest("[data-r]");
+    if (!row) return;
+    const i = +row.dataset.r;
+    if (t.matches("[data-what]")) { f.rw[i] = pass161Set(f.rw[i], t.value); paintRw(); return; }
+    if (t.matches("[data-big]")) { if (t.checked) f.rw[i].big = true; else delete f.rw[i].big; row.classList.toggle("is-big", t.checked); }
+  });
+  form.addEventListener("click", (ev) => {
+    const t = ev.target;
+    if (!f) return;
+    if (t.closest("[data-close]")) { f = null; paintForm(); paintList(); return; }
+    const rs = t.closest("[data-reset]");
+    if (rs) {
+      if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; qs("span", rs).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (rs.isConnected) { rs.dataset.sure = ""; qs("span", rs).textContent = "Torna com'era"; } }, 4000); return; }
+      const key = f.key, n = f.n;
+      delete D.pass.seasons[key];
+      change("Pass", `pass-${key}`, `Stagione ${n}: com'era`, rs);
+      toast(`La Stagione ${n} torna com'era.`);
+      open(key, false);
+      return;
+    }
+    const sv = t.closest("[data-save]");
+    if (sv) {
+      const name = f.name.trim();
+      if (!name) { toast("Dai un nome alla stagione."); return; }
+      const clean = { on: f.on, name: name.slice(0, 32), look: f.look, start: f.start, days: f.days, price: f.price, rw: f.rw.map((r) => pass160Clean(r)) };
+      ((D.pass ??= {}).seasons ??= {})[f.key] = clean;
+      const s = pass161All().find((x) => x.key === f.key), clash = pass161Clash(s, pass161All());
+      change("Pass", `pass-${f.key}`, `Stagione ${f.n} «${name}»: ${f.on ? "attiva" : "spenta"}, dal ${dayIt157(f.start)} per ${f.days} giorni`, sv);
+      toast(clash ? `Stagione ${f.n} salvata, ma si sovrappone a ${clash.name}: i giocatori vedono la prima delle due.` : `Stagione ${f.n} salvata nella bozza: arriva ai giocatori con «Manda online».`);
+      f = null;
+      paintForm(); paintList();
+    }
+  });
+  list.addEventListener("click", (ev) => {
+    const row = ev.target.closest("[data-key]");
+    if (row && ev.target.closest("[data-edit]")) open(row.dataset.key);
+  });
+  list.addEventListener("change", (ev) => {
+    const row = ev.target.closest("[data-key]"), t = ev.target;
+    if (!row || !t.matches("[data-on]")) return;
+    const s = pass161All().find((x) => x.key === row.dataset.key);
+    if (!s) return;
+    const prev = D.pass?.seasons?.[s.key] ?? {};
+    ((D.pass ??= {}).seasons ??= {})[s.key] = { ...prev, on: t.checked };
+    change("Pass", `pass-${s.key}`, `Stagione ${s.n} «${s.name}»: ${t.checked ? "attiva" : "spenta"}`, t);
+    if (f?.key === s.key) { f.on = t.checked; paintForm(); }
+    paintList();
+  });
+  host.addEventListener("click", (ev) => {
+    if (!ev.target.closest("[data-addseason]")) return;
+    const all = pass161All(), n = Math.max(...all.map((s) => s.n)) + 1, last = all.at(-1), key = `s${n}`;
+    ((D.pass ??= {}).seasons ??= {})[key] = { on: false, name: `Season ${n}`, look: "vetrina", start: last ? pass160End(last) : Date.now(), days: 40, price: PASS160_PRICE, rw: PASS160_RW.map((r) => ({ ...r })) };
+    change("Pass", `pass-${key}`, `Stagione ${n}: aggiunta (spenta)`, ev.target.closest("[data-addseason]"));
+    paintList(); open(key);
+  });
+  paintForm(); paintList();
+  const now = Date.now(), first = pass161All().find((s) => s.on && now < pass160End(s));
+  if (first) open(first.key, false);
+};
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -41982,7 +42809,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass161(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -42130,7 +42957,7 @@ const initGame = () => {
         <button type="button" data-gm-route="missions"><span class="sq">${gameIcon("missions")}</span>missions<i class="gm-badge" data-mi64-badge hidden></i></button>
         <button type="button" data-gm-route="login" data-lg64-btn hidden><span class="sq">${gameIcon("week")}</span>7 days<i class="gm-badge gm-badge--dot" hidden></i></button>
         <button type="button" data-gm-route="mail"><span class="sq">${gameIcon("mail")}</span>mail<i class="gm-badge gm-badge--dot" data-gm-mailbadge></i></button>
-        <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button>
+        <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button>${pass160HomeBtn()}
         <button type="button" class="gm-side-exit" data-gm-leave><span class="sq">${gameIcon("exit")}</span>site</button>
       </div>
     </div>
@@ -55410,6 +56237,626 @@ void main(){ float r = length(gl_PointCoord - .5), m = smoothstep(.5, .12, r) * 
 })();
 initGame();
 bindAnchors();
+/* round 160 (from lab 159, round seven): the classic pass, for the seasons after Christmas; the user picked C «Vetrina». The user, 7 Dec: «per gli altri però ho paura che il menù
+   si distacchi troppo dal resto del gioco. Rifacciamo la schermata … metti il classico stile dei Pass dei videogiochi che si scorre
+   verso destra ma usa uno stile figo, in pandan con il resto del videogioco. Colori accesi ed accattivanti, prendi sempre ispirazione
+   da quel sito per le animazioni. Le carte vanno bene ma falle un po più vive e riprendi lo stile del gioco mi raccomando non AI slop di
+   un quadrato con un numero dentro!».
+   The page is the game's own: its sub-page head (the back square, the title with its cyan stop), a season banner with Crystal, the
+   track, the missions. The cards are the game's cards (the Shop's: a coloured edge, a dark inner panel, a field of colour with its dot
+   grain, the picture popping out of it) in each reward's own vivid colour. Three ways to run the track, each from motionsites.ai:
+     binario  «Clothes Rail»: the cards hang from a lit rail that runs away to the right; they swing when it moves
+     tamburo  «Card Story»: the 30 cards on a drum that turns; the one in front faces you
+     vetrina  «Smoothie Slider»: the reward in focus huge on its own colour, its name giant behind it; the 30 cards on a strip below
+   pass160-page.js keeps the state and every rule and calls this with what it needs (A). */
+window.P159_CLASSIC = (A) => {
+  const { $, $$, esc, nf, anim, OUT, SPRING, R } = A;
+  const LOOK = A.look(), S = A.SN();
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const phone = () => A.phone();
+  // each reward its own vivid field, from what it is
+  const PAL = (r) => {
+    if (r.k === "gold") return ["#ffb21e", "#ff5a1f"];
+    if (r.k === "gems") return ["#a64dff", "#ff3fb0"];
+    if (r.k === "dust") return ["#ffd84a", "#ff8f1f"];
+    if (r.k === "pot") return { s: ["#22e3c6", "#1478ff"], m: ["#a070ff", "#4a35ff"], l: ["#ffd24a", "#ff7e1c"] }[r.p];
+    if (r.k === "stam") return ["#a8f046", "#10b67a"];
+    if (r.k === "ore") return ["#ff7a2c", "#d81f52"];
+    if (r.k === "core") return ["#ff5a3a", "#a3123c"];
+    if (r.k === "mirror") return ["#7fe6ff", "#5b62ff"];
+    if (r.k === "coin") return { coinB: ["#eba06a", "#9b4c26"], coinS: ["#e3eefc", "#6f88ab"], coinG: ["#ffe372", "#f39a12"] }[r.c];
+    if (r.k === "chest") return { bronze: ["#f0a466", "#8f4719"], silver: ["#d4e6ff", "#5776a3"], gold: ["#ffe15c", "#ff8a00"] }[r.c];
+    if (r.k === "rainbow") return ["#ff5fa2", "#5f7bff"];
+    return ["#ffe07a", "#ffa21a"];
+  };
+  const qty = (r) => (r.n > 1 || ["gold", "gems", "dust", "ore"].includes(r.k) ? `×${nf(r.n)}` : "");
+  const lockSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 10.5V7.8a4.5 4.5 0 0 1 9 0v2.7" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="5" y="10.5" width="14" height="10.5" rx="2" fill="currentColor"/></svg>';
+  const tickSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5L10 17L19 7" fill="none" stroke="currentColor" stroke-width="3"/></svg>';
+  const tagOf = (s) => (s === "ready" ? ["Claim", "is-claim"] : s === "reached" ? ["Unlock the pass", "is-lock"] : s === "next" ? ["Next", "is-next"] : null);
+
+  /* ── a card: the game's card, alive ── */
+  const cardIn = (i) => {
+    const r = R[i - 1], s = A.stateOf(i), t = tagOf(s), q = qty(r);
+    return `<span class="pc-fr"></span><span class="pc-in"><span class="pc-field"><span class="pc-rays"></span><span class="pc-num" aria-hidden="true">${i}</span></span>
+        <span class="pc-txt"><small>Level ${i}</small><b>${esc(A.rName(r))}</b></span>${s === "next" ? `<span class="pc-xp"><i data-pc-xp style="--p:${A.xpPct()}%"></i></span>` : ""}</span>
+      <span class="pc-art">${A.ric(r, "is-card")}</span>${q ? `<span class="pc-q">${q}</span>` : ""}
+      ${t ? `<span class="pc-tag ${t[1]}">${t[0]}</span>` : ""}${r.big ? '<span class="pc-tag is-big">Great reward</span>' : ""}
+      ${s === "locked" || s === "reached" ? `<span class="pc-lk">${lockSvg}</span>` : ""}${s === "got" ? `<span class="pc-stamp">${tickSvg}Claimed</span>` : ""}
+      <span class="pc-shine"></span>${LOOK === "binario" ? '<span class="pc-hook" aria-hidden="true"><i></i></span>' : ""}${LOOK === "tamburo" ? `<span class="pc-rim" aria-hidden="true">${i}</span>` : ""}`;
+  };
+  const cardCls = (i) => { const r = R[i - 1]; return `pc-card is-${A.stateOf(i)}${r.big ? " is-big" : ""}`; };
+  const cardStyle = (i) => { const [a, b] = PAL(R[i - 1]); return `--c1:${a};--c2:${b};--i:${i}`; };
+  const card = (i) => `<div class="${cardCls(i)}" data-p159-sel="${i}" data-pc="${i}" style="${cardStyle(i)}">${cardIn(i)}</div>`;
+
+  /* ── the season's banner: Crystal, the season, the level ring, the XP, the Pass points ── */
+  const banner = () => {
+    const st = A.ST(), p = A.xpPct();
+    return `<section class="pc-ban" aria-label="Season ${S.n}">
+      <img class="pc-ban-art" src="art/crystal.webp" alt="" draggable="false">
+      <div class="pc-ban-txt"><p class="p159-kick">${A.kick()}</p>
+        <h3 class="p159-title" aria-label="${esc(S.name)}">${A.title(S.name)}</h3><p class="p159-lede">${esc(S.lede)}</p></div>
+      <div class="pc-ban-stat">
+        <div class="p159-lv"><span class="pc-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="t"/><circle cx="60" cy="60" r="52" class="p" pathLength="100" data-pc-ring style="stroke-dasharray:${p.toFixed(1)} 100"/></svg><span><small>level</small><b data-p159-lv>${st.lv}</b><small>of 30</small></span></span>
+          <span class="p159-xp"><span class="p159-bar" data-p159-barwrap><i data-p159-bar style="--p:${p}%"></i></span>
+            <span class="p159-xp-t"><b data-p159-xp>${st.lv >= 30 ? "max" : `${nf(st.xp)} / ${nf(A.xpLv)} XP`}</b><span data-p159-today>${st.today ? `+${nf(st.today)} XP today` : "no XP yet today: go and play"}</span></span></span></div>
+        <div class="p159-pp"><span class="p159-pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8L14.7 9.3L21.5 9.8L16.3 14.2L17.9 21L12 17.4L6.1 21L7.7 14.2L2.5 9.8L9.3 9.3Z" fill="currentColor"/></svg></span><span><b data-p159-pp>${nf(st.pp)}</b> Pass points <small>· the next pass costs ${A.price}</small></span>
+          <span class="p159-pp-bar"><i data-p159-ppbar style="--p:${Math.min(100, (st.pp / A.price) * 100)}%"></i></span></div>
+        ${A.lockBox()}
+      </div></section>`;
+  };
+
+  /* ── the three tracks ── */
+  const sr = () => `<ul class="p159-sr">${R.map((r, k) => `<li><button type="button" class="is-${A.stateOf(k + 1)}" data-p159-sel="${k + 1}">Level ${k + 1}: ${esc(A.rSay(r))}</button></li>`).join("")}</ul>`;
+  const hxLabel = "The 30 levels: the wheel, a drag or the arrow keys move through them, a level is pressed to see it";
+  const cards = () => R.map((_, k) => card(k + 1)).join("");
+  const side = () => `<div class="pc-side"><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div><div class="pc-steps">${A.steps}${A.stepsR}</div></div>`;
+  const hero = () => `<div class="pc-hero"><span class="pc-flood" data-pc-flood></span><span class="pc-word" data-pc-word aria-hidden="true"></span><span class="pc-bits" data-pc-bits aria-hidden="true"></span><span class="pc-big" data-pc-big aria-hidden="true"></span>
+      <div class="pc-hero-l"><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div></div>
+      <div class="pc-hero-r"><p class="pc-nx-k">Next on the track</p><div class="pc-nx" data-pc-next></div><div class="pc-steps">${A.steps}${A.stepsR}</div></div></div>`;
+  const track = () => {
+    if (LOOK === "binario") return `<section class="pc-track is-binario">${side()}<div class="p159-hx pc-hx" data-p159-hx tabindex="0" aria-label="${hxLabel}">${sr()}<span class="pc-rail" aria-hidden="true"><i></i></span><div class="pc-stage">${cards()}</div></div></section>`;
+    if (LOOK === "tamburo") return `<section class="pc-track is-tamburo"><div class="p159-hx pc-hx" data-p159-hx tabindex="0" aria-label="${hxLabel}">${sr()}<span class="pc-halo" aria-hidden="true"></span><div class="pc-stage">${cards()}</div><span class="pc-floor" aria-hidden="true"></span></div><div class="pc-under"><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div><div class="pc-steps">${A.steps}${A.stepsR}</div></div></section>`;
+    return `<section class="pc-track is-vetrina">${hero()}<div class="p159-hx pc-hx" data-p159-hx tabindex="0" aria-label="${hxLabel}">${sr()}<div class="pc-stage"><span class="pc-line" aria-hidden="true"><i data-pc-line></i></span>${cards()}</div></div></section>`;
+  };
+  const html = () => `<div class="p159-look pc-look is-${LOOK}">
+      <div class="gm-sub-head pc-head"><button class="gm-sub-back" type="button" data-p159-close aria-label="Back to the Home"><svg viewBox="0 0 13.71 10.71" aria-hidden="true"><path d="M13.71 5.35H0.71M5.71 10.35L0.71 5.35L5.71 0.35"/></svg></button><h2 class="gm-sub-title">Season pass<span class="head-stop" aria-hidden="true">.</span></h2></div>
+      ${banner()}${track()}${A.missions()}</div>`;
+
+  /* ── the motion: one spring follows the level in focus; each track places its cards from it every frame ── */
+  let page = null, hx = null, els = [], raf = 0, pos = A.focus(), vel = 0, last = 0, intro = 0, hov = 0, tilt = { x: 0, y: 0 }, s3 = null;
+  const sw = R.map((_, k) => ({ a: 0, w: 0, k: 34 + ((k * 7) % 11) })); // the hangers' swing (the rail)
+  const layout = {
+    // «Clothes Rail»: the one in focus hangs in front, the rest run away to the right; the ones before are pushed together on the left
+    binario(i, el, W, H, dt, acc) {
+      const S = phone() ? 176 : 250, d = i - pos, f = Math.max(0, 1 - Math.abs(d));
+      let x, z, ry, op = 1;
+      if (d >= 0) { x = d * S * (1 - Math.min(d, 9) * 0.012); z = -Math.min(d, 12) * 36; ry = -12 * Math.min(1, d); op = d > 10 ? Math.max(0, 11 - d) : 1; }
+      else { const e = -d; x = -e * S * 0.3; z = -e * 46; ry = 62 * Math.min(1, e); op = Math.max(0, 1 - e * 0.24); }
+      const q = sw[i - 1]; q.w += (-q.k * q.a - 3.0 * q.w - acc * 7.5) * dt; q.a += q.w * dt;
+      const t = hov === i ? tilt : { x: 0, y: 0 };
+      return { tr: `translate3d(${x.toFixed(1)}px, ${(f * -10).toFixed(1)}px, ${(z + f * 70).toFixed(1)}px) rotateY(${(ry + t.x * 10).toFixed(2)}deg) rotateX(${(-t.y * 8).toFixed(2)}deg) rotateZ(${clamp(q.a, -24, 24).toFixed(2)}deg) scale(${(1 + f * 0.1).toFixed(3)})`, op, zi: Math.round(100 - Math.abs(d) * 5) };
+    },
+    // «Card Story»: a drum of thirty cards turning on its axis; the one in front faces you, the rest bend away and dim
+    tamburo(i, el, W, H) {
+      const TH = 12, Wc = phone() ? 150 : 200, Rr = (Wc + (phone() ? 18 : 26)) / (2 * Math.tan((TH / 2) * Math.PI / 180));
+      let a = (i - pos) * TH - (1 - intro) * 220; a = ((a + 540) % 360) - 180;
+      const c = Math.cos((a * Math.PI) / 180), f = Math.max(0, 1 - Math.abs(i - pos));
+      const t = hov === i ? tilt : { x: 0, y: 0 };
+      return { tr: `rotateX(-7deg) translateZ(${(-Rr).toFixed(1)}px) rotateY(${a.toFixed(2)}deg) translateZ(${(Rr + f * 60).toFixed(1)}px) rotateY(${(t.x * 10).toFixed(2)}deg) rotateX(${(-t.y * 8).toFixed(2)}deg) scale(${(1 + f * 0.08).toFixed(3)})`, op: c < -0.05 ? 0 : 1, zi: Math.round(c * 100) + 100, sh: (0.32 + 0.68 * Math.max(0, c)).toFixed(3) };
+    },
+    // «Smoothie Slider»: the strip of cards slides under the hero; the one in focus rises; fast moves lean the strip
+    vetrina(i, el, W, H) {
+      const S = phone() ? 92 : 132, d = i - pos, f = Math.max(0, 1 - Math.abs(d));
+      const t = hov === i ? tilt : { x: 0, y: 0 };
+      return { tr: `translate3d(${(d * S).toFixed(1)}px, ${(f * -14).toFixed(1)}px, 0) skewX(${clamp(-vel * 3.2, -12, 12).toFixed(2)}deg) rotateY(${(t.x * 12).toFixed(2)}deg) rotateX(${(-t.y * 10).toFixed(2)}deg) scale(${(1 + f * 0.16).toFixed(3)})`, op: Math.abs(d) > 12 ? 0 : 1, zi: Math.round(100 - Math.abs(d) * 5) };
+    },
+  };
+  const frame = (now) => {
+    raf = requestAnimationFrame(frame);
+    if (!page || document.hidden) { last = now; return; }
+    const dt = Math.min(0.05, (now - (last || now)) / 1000); last = now;
+    intro = Math.min(1, intro + dt / 1.8); const ie = 1 - Math.pow(1 - intro, 3);
+    const tgt = A.focus(), v0 = vel, acc0 = (tgt - pos) * 62 - vel * 14.5; vel += acc0 * dt; pos += vel * dt;
+    if (Math.abs(tgt - pos) < 0.0005 && Math.abs(vel) < 0.0005) { pos = tgt; vel = 0; }
+    const acc = (vel - v0) / Math.max(dt, 1e-3);
+    const W = hx.clientWidth, H = hx.clientHeight, L = layout[LOOK];
+    for (let k = 0; k < els.length; k++) {
+      const el = els[k], o = LOOK === "tamburo" ? L(k + 1, el, W, H) : L(k + 1, el, W, H, dt, acc);
+      el.style.transform = o.tr; el.style.opacity = String(o.op * (LOOK === "tamburo" ? 1 : Math.min(1, ie * 1.4 - k * 0.01 + 0.4))); el.style.zIndex = String(o.zi);
+      if (o.sh) el.style.setProperty("--sh", o.sh);
+      el.style.visibility = o.op <= 0.01 ? "hidden" : "";
+    }
+    if (LOOK === "vetrina") { const ln = $("[data-pc-line]", page), Sx = phone() ? 92 : 132, st = A.ST(); if (ln) { ln.style.transform = `translateX(${((1 - pos) * Sx).toFixed(1)}px)`; ln.style.setProperty("--fill", `${(((st.lv - 1) + (st.lv >= 30 ? 0 : A.xpPct() / 100)) * Sx).toFixed(1)}px`); } }
+    const ring = $("[data-pc-ring]", page); if (ring) { const v = `${A.xpPct().toFixed(1)} 100`; if (ring.style.strokeDasharray !== v) ring.style.strokeDasharray = v; }
+  };
+
+  /* ── the hero (vetrina): the reward in focus on its own colour, its name huge behind it, its bits around it ── */
+  let shown = 0;
+  const paintHero = (n, first = false) => {
+    if (LOOK !== "vetrina" || !page || (n === shown && !first)) return;
+    const dir = n >= shown ? 1 : -1; shown = n;
+    const r = R[n - 1], [c1, c2] = PAL(r);
+    const fl = $("[data-pc-flood]", page), wd = $("[data-pc-word]", page), bg = $("[data-pc-big]", page), bits = $("[data-pc-bits]", page), nx = $("[data-pc-next]", page);
+    const layer = document.createElement("i"); layer.style.setProperty("--c1", c1); layer.style.setProperty("--c2", c2); fl.append(layer);
+    anim(layer, [{ clipPath: "circle(0% at 50% 55%)" }, { clipPath: "circle(120% at 50% 55%)" }], { duration: first ? 10 : 820, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished?.then(() => { while (fl.children.length > 1) fl.firstElementChild.remove(); });
+    const word = A.rName(r).toUpperCase();
+    const ow = wd.firstElementChild; if (ow) { ow.animate([{ transform: "translateX(0)", opacity: 1, filter: "blur(0)" }, { transform: `translateX(${-dir * 18}%)`, opacity: 0, filter: "blur(12px)" }], { duration: 420, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" }).onfinish = () => ow.remove(); }
+    const w = document.createElement("b"); w.textContent = word; w.style.setProperty("--len", String(Math.max(4, word.length))); wd.append(w);
+    anim(w, [{ transform: `translateX(${dir * 22}%)`, opacity: 0, filter: "blur(14px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 760, easing: OUT, delay: first ? 300 : 160 });
+    bg.innerHTML = A.ric(r, "is-hero"); anim(bg.firstElementChild, [{ transform: "translateY(40px) scale(0.6) rotate(-12deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 900, easing: SPRING, delay: first ? 420 : 120 });
+    bits.innerHTML = Array.from({ length: phone() ? 4 : 7 }, (_, k) => { const a = (k / (phone() ? 4 : 7)) * Math.PI * 2 + n, rr = 30 + ((k * 37 + n * 13) % 18); return `<i style="--x:${(50 + Math.cos(a) * rr * 1.25).toFixed(1)}%;--y:${(52 + Math.sin(a) * rr).toFixed(1)}%;--s:${(0.32 + ((k * 29) % 30) / 100).toFixed(2)};--d:${k}">${A.ric(r, "is-bit")}</i>`; }).join("");
+    $$("i", bits).forEach((b, k) => anim(b, [{ opacity: 0, transform: "translate(-50%, -50%) scale(0.2)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }], { duration: 700, easing: SPRING, delay: (first ? 600 : 200) + k * 60 }));
+    if (nx) { const m = Math.min(30, n + 1); nx.innerHTML = n >= 30 ? '<p class="pc-nx-end">The last level of the season.</p>' : `<div class="${cardCls(m)}" data-p159-sel="${m}" style="${cardStyle(m)}">${cardIn(m)}</div>`; }
+  };
+
+  /* ── the page asks ── */
+  const run = (p) => {
+    page = p; hx = $("[data-p159-hx]", p); els = $$(".pc-stage > .pc-card", p);
+    A.wheelDrag(hx);
+    // the card under the pointer leans to it
+    hx.addEventListener("pointermove", (e) => { const c = e.target.closest?.(".pc-card"); hov = c && els.includes(c) ? +c.dataset.pc : 0; if (hov) { const b = c.getBoundingClientRect(); tilt = { x: ((e.clientX - b.left) / b.width - 0.5) * 2, y: ((e.clientY - b.top) / b.height - 0.5) * 2 }; c.style.setProperty("--mx", `${((e.clientX - b.left) / b.width) * 100}%`); c.style.setProperty("--my", `${((e.clientY - b.top) / b.height) * 100}%`); } });
+    hx.addEventListener("pointerleave", () => { hov = 0; });
+    last = 0; intro = 0; pos = LOOK === "vetrina" ? A.focus() - 6 : A.focus(); vel = 0;
+    raf = requestAnimationFrame(frame);
+    A.stop(() => { cancelAnimationFrame(raf); page = null; });
+    paintHero(A.focus(), true);
+    // the far world in real 3D behind the page: crystals and lights in the look's colours, the camera drifting with the track
+    const scene = A.scene();
+    A.need3d().then(() => {
+      if (page !== p || !window.P159_3D || !scene) return;
+      const made = window.P159_3D.create({ host: scene, box: () => (hx ?? p).getBoundingClientRect(), theme: `fondo-${LOOK}`, face: A.face, art: A.art(), season: S.name,
+        levels: A.levels3D(), state: A.stateOf, lv: () => A.ST().lv, xp: () => A.xpPct() / 100, focus: () => A.focus(), mouse: () => A.mouse(), phone });
+      s3 = made;
+      A.stop(() => { made.dispose(); if (s3 === made) s3 = null; });
+    });
+  };
+  const enter = (p) => {
+    $$(".p159-ch", p).forEach((e) => anim(e, [{ opacity: 0, transform: "translateY(0.45em) rotate(5deg)", filter: "blur(8px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 760, easing: OUT, delay: 360 + +e.style.getPropertyValue("--i") * 38 }));
+    anim($(".pc-head", p), [{ opacity: 0, transform: "translateX(-24px)" }, { opacity: 1, transform: "none" }], { duration: 600, easing: OUT, delay: 80 });
+    anim($(".pc-ban", p), [{ opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 900, easing: "cubic-bezier(0.65, 0, 0.35, 1)", delay: 160 });
+    anim($(".pc-ban-art", p), [{ opacity: 0, transform: "translateY(40px) scale(1.06)" }, { opacity: 1, transform: "none" }], { duration: 1100, easing: OUT, delay: 520 });
+    $$(".pc-ban .p159-kick, .pc-ban .p159-lede, .pc-ban .p159-lv, .pc-ban .p159-pp, .pc-ban .p159-all, .pc-ban .p159-lock", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 640, easing: OUT, delay: 560 + k * 80 }));
+    $$(".p159-bar i, .p159-m-bar i, .p159-pp-bar i", p).forEach((e, k) => anim(e, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1200, easing: OUT, delay: 900 + k * 30 }));
+    anim($(".pc-ring .p", p), [{ strokeDasharray: "0 100" }, { strokeDasharray: `${A.xpPct().toFixed(1)} 100` }], { duration: 1400, easing: OUT, delay: 800 });
+    $$(".pc-stage > .pc-card .pc-in", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(26px)" }, { opacity: 1, transform: "none" }], { duration: 640, easing: OUT, delay: 500 + Math.min(k, 14) * 45 }));
+    $$(".pc-stage > .pc-card .pc-art", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "scale(0.5)" }, { opacity: 1, transform: "scale(1)" }], { duration: 760, easing: SPRING, delay: 700 + Math.min(k, 14) * 45 }));
+    $$(".pc-side, .pc-under, .pc-hero-l, .pc-hero-r", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 900 + k * 120 }));
+    anim($(".pc-rail i", p), [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1300, easing: OUT, delay: 300 });
+    anim($(".pc-halo", p), [{ opacity: 0, transform: "translate(-50%, -50%) scale(0.6)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }], { duration: 1400, easing: OUT, delay: 200 });
+    anim($(".pc-hero", p), [{ opacity: 0, clipPath: "inset(10% 10% 10% 10% round 0)" }, { opacity: 1, clipPath: "inset(0 0 0 0 round 0)" }], { duration: 900, easing: "cubic-bezier(0.65, 0, 0.35, 1)", delay: 260 });
+    $$(".p159-mcol", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 700 + k * 110 }));
+    $$(".p159-m", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: OUT, delay: 800 + k * 45 }));
+    anim($(".p159-h3", p), [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 600 });
+    anim(A.scene(), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT });
+  };
+  // a level in focus: the track follows by itself; the hero (vetrina) changes colour
+  const focus = (n) => { paintHero(n); };
+  const paintLevel = (i) => {
+    if (!page) return;
+    for (const el of $$(`[data-pc="${i}"]`, page)) { el.className = cardCls(i); el.innerHTML = cardIn(i); }
+    if (LOOK === "vetrina" && shown && Math.min(30, shown + 1) === i) { shown = 0; paintHero(A.focus(), true); }
+  };
+  const elOf = (k) => (page ? $(`.pc-stage > [data-pc="${k}"]`, page) : null);
+  // a level up: the card of the new level comes to the front and flashes; the rail lights, the drum turns, the strip rises
+  const up = (p, lv) => {
+    s3?.levelUp(lv);
+    setTimeout(() => A.setFocus(lv), 250);
+    setTimeout(() => { const el = elOf(lv); if (!el) return; anim(el.querySelector(".pc-in"), [{ filter: "brightness(2.2) saturate(1.4)" }, { filter: "none" }], { duration: 1100, easing: OUT }); anim(el.querySelector(".pc-art"), [{ transform: "scale(1.45) rotate(-8deg)" }, { transform: "none" }], { duration: 1000, easing: SPRING }); if (LOOK === "binario") sw[lv - 1].w += 140; }, 1050);
+  };
+  const claim = (p, i) => {
+    s3?.claim(i);
+    const el = elOf(i); if (!el) return;
+    setTimeout(() => { const st = el.querySelector(".pc-stamp"); if (st) anim(st, [{ opacity: 0, transform: "translate(-50%, -50%) rotate(-14deg) scale(2.4)" }, { opacity: 1, transform: "translate(-50%, -50%) rotate(-14deg) scale(1)" }], { duration: 520, easing: "cubic-bezier(0.2, 1.6, 0.4, 1)" }); }, 30);
+    if (LOOK === "binario") sw[i - 1].w -= 120;
+  };
+  const anchor = (k) => elOf(k)?.querySelector(".pc-art") ?? elOf(k);
+  const rect = (k) => { const el = elOf(k); if (!el || el.style.visibility === "hidden") return null; const b = el.getBoundingClientRect(); return { left: b.left, top: b.top, width: b.width, height: b.height }; };
+  const pickAt = (x, y) => { const e = document.elementFromPoint(x, y)?.closest?.(".pc-stage > .pc-card"); return e ? +e.dataset.pc : 0; };
+  return { html, run, enter, focus, paintLevel, up, claim, anchor, rect, pickAt, stats: () => s3?.stats() ?? null, sparks: () => s3?.sparks() ?? 0 };
+};
+/* ══════════ round 160 · the Season Pass page (lab 159): the Home's «pass» button opens it over the stage. Season 1 «Winter Tales» is
+ * the Christmas shelf in real 3D (look «natale»: HUD left, the shelf in the middle, missions right); every later season the classic
+ * pass C «Vetrina» (pass160-classic.js: the season's banner, the reward in focus huge on its colour, the strip of thirty cards, the
+ * missions). The 3D (Three.js, art/pass160-3d.js) and its pictures as data (art/pass160-art.js) come only when the page opens. The
+ * rules are pass160-data.js's; what a Player does elsewhere moves it (PASS160.changed). Every word the player reads is English. ══════════ */
+window.PASS160 = (() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const nf = (n) => Math.round(n).toLocaleString("en-US");
+  const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)", IN = "cubic-bezier(0.55, 0, 1, 0.45)";
+  const anim = (el, k, o) => el?.animate?.(k, { fill: "backwards", ...o });
+  const toast = (t) => (window.GM_TOAST97 ?? (() => {}))(t);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+  /* ── the season shown, and the account's place in it ── */
+  let SEASON = null, R = PASS160_RW, LOOK = "natale";
+  const live = () => !!SEASON && !!pass160Now() && pass160Now().key === SEASON.key;
+  const blank = () => ({ lv: 1, xp: 0, claimed: [], owned: false, today: 0, m: { d: {}, w: {}, x: {}, g: { d: [], w: [], x: [] } } });
+  let ADMIN = null;
+  const stOf = () => (isAdmin() ? (ADMIN ??= { ...blank(), lv: 30, owned: true }) : live() ? pass160St(SEASON.key) : (ADMIN = null, blank()));
+  // the lab's state, on the account's real one
+  const ST = {
+    get lv() { return stOf().lv; }, get xp() { return stOf().xp; }, get claimed() { return stOf().claimed; }, get owned() { return stOf().owned; },
+    get today() { return stOf().today; }, get pp() { return isAdmin() ? 0 : pass160Acc().pp; },
+  };
+  const SN = () => ({ ...SEASON, xpLv: PASS160_XP });
+  const NAME = { gold: "Gold", gems: "Gems", dust: "Star dust", stam: "Stamina Potion", mirror: "Mirror Shard", rainbow: "Rainbow star", star: "Star" };
+  const POTN = { s: "Potion S", m: "Potion M", l: "Potion L" }, CHN = { bronze: "Bronze chest", silver: "Silver chest", gold: "Golden chest" }, COINN = { coinB: "Bronze Coin", coinS: "Silver Coin", coinG: "Gold Coin" };
+  const rName = (r) => (r.k === "pot" ? POTN[r.p] : r.k === "chest" ? CHN[r.c] : r.k === "coin" ? COINN[r.c] : NAME[r.k] ?? "Reward");
+  const rSay = (r) => `${r.n > 1 || ["gold", "gems", "dust"].includes(r.k) ? `${nf(r.n)} ` : ""}${rName(r)}`;
+  // the chest, drawn: a domed lid, metal straps, a gem in its lock (no letter in a square)
+  const CHEST = { bronze: ["#7a4524", "#4f2a14", "#a35f33", "#e0a264", "#8a5530", "#ffd8ad", "#ffb43a"], silver: ["#35496d", "#22304b", "#4d6694", "#eef3fa", "#8e99a6", "#ffffff", "#4fe3ff"], gold: ["#6e2449", "#43142c", "#93365f", "#ffd86b", "#c98f1e", "#fff4c8", "#ff4fae"] };
+  let chestN = 0;
+  const chestSVG = (c) => {
+    const [w, wd, wl, m, md, ml, gem] = CHEST[c] ?? CHEST.bronze, id = `ch160-${++chestN}`;
+    return `<svg class="ch159" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" aria-hidden="true"><defs><clipPath id="${id}"><path d="M14 60V46C14 30 36 20 62 20C88 20 110 30 110 46L120 39V53L116 101L106 108H18L14 60Z"/></clipPath></defs>
+      <ellipse cx="64" cy="114" rx="48" ry="7" fill="rgba(0,0,0,.4)"/>
+      <path d="M14 60H110L106 108H18Z" fill="${w}"/><path d="M110 60L120 53L116 101L106 108Z" fill="${wd}"/><path d="M17 84H108" stroke="${wd}" stroke-width="2.5" opacity=".7"/>
+      <path d="M14 60V46C14 30 36 20 62 20C88 20 110 30 110 46V60Z" fill="${wl}"/><path d="M14 50H110V60H14Z" fill="${wd}" opacity=".35"/>
+      <path d="M110 46L120 39V53L110 60Z" fill="${wd}"/><path d="M110 46C110 30 88 20 62 20L72 15C96 15 118 25 120 39Z" fill="${wd}"/>
+      <g clip-path="url(#${id})"><path d="M29 10H41V112H29ZM85 10H97V112H85Z" fill="${m}"/><path d="M29 10H32V112H29ZM85 10H88V112H85Z" fill="${ml}" opacity=".7"/></g>
+      <path d="M11 55H113V65H11Z" fill="${m}"/><path d="M11 55H113V58H11Z" fill="${ml}"/><path d="M11 62H113V65H11Z" fill="${md}"/><path d="M113 55L122 48V58L113 65Z" fill="${md}"/>
+      <path d="M17 101H107L106 108H18Z" fill="${md}"/>
+      <path d="M50 51H78L83 66L64 83L45 66Z" fill="${m}" stroke="${md}" stroke-width="2"/><path d="M64 56L73 66L64 77L55 66Z" fill="${gem}"/><path d="M64 56L73 66H55Z" fill="#fff" opacity=".5"/>
+      <path d="M21 34C29 26 42 22 54 21" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  };
+  const chestUrl = (c) => `data:image/svg+xml;charset=utf-8,${encodeURIComponent(chestSVG(c))}`;
+  const ric = (r, cls = "") => {
+    const w = (inner, x = "") => `<span class="p159-ic${x}${cls ? ` ${cls}` : ""}">${inner}</span>`;
+    if (r.k === "gems") return w(gameIcon("gem", "gm-gem"), " is-gem");
+    if (r.k === "gold") return w(gameIcon("coin", "gm-coin"), " is-gold");
+    if (r.k === "pot") return w(POT64(r.p));
+    if (r.k === "stam") return w(POT64("m", "pot94"));
+    if (r.k === "mirror") return w('<img src="art/items/mirror-shard.webp" alt="" draggable="false">');
+    if (r.k === "coin") return w(coinIcon102(r.c));
+    if (r.k === "chest") return w(chestSVG(r.c), ` is-chest is-ch-${r.c}`);
+    if (r.k === "dust") return w("<i></i>", " is-dust");
+    return w("<i></i>", ` is-star${r.k === "rainbow" ? " is-rb" : ""}`);
+  };
+  const iconOf = (r) => {
+    if (r.k === "gems") return { src: "art/items/gem.webp" };
+    if (r.k === "gold") return { kind: "gold", tint: "#f2c14e" };
+    if (r.k === "pot") return { src: `art/items/potion-${r.p}.webp` };
+    if (r.k === "stam") return { src: "art/items/potion-m.webp" };
+    if (r.k === "mirror") return { src: "art/items/mirror-shard.webp" };
+    if (r.k === "coin") return { kind: "coin", tint: { coinB: "#c98a55", coinS: "#dfe6ee", coinG: "#f2c14e" }[r.c], label: { coinB: "R", coinS: "SR", coinG: "SSR" }[r.c] };
+    if (r.k === "chest") return { src: chestUrl(r.c) };
+    if (r.k === "dust") return { kind: "dust" };
+    return { kind: r.k === "rainbow" ? "rainbow" : "star" };
+  };
+  const MIS_COLS = [["d", "Today", "a new set every day at 05:00"], ["w", "This week", "a new set on Monday"], ["x", "This season", "until the season ends"]];
+  const MIS = () => pass160Mis(SEASON);
+  const misCount = (per, m) => Math.min(m.n, stOf().m[per][m.k] ?? 0);
+  const misGot = (per, m) => stOf().m.g[per].includes(m.id);
+  const misReady = (per, m) => live() && !isAdmin() && misCount(per, m) >= m.n && !misGot(per, m);
+  const claimable = (i) => live() && ST.owned && i <= ST.lv && !ST.claimed.includes(i);
+  const stateOf = (i) => (ST.claimed.includes(i) ? "got" : claimable(i) ? "ready" : i <= ST.lv ? (isAdmin() ? "ready" : "reached") : i === ST.lv + 1 ? "next" : "locked");
+  const xpPct = () => (ST.lv >= 30 ? 100 : (ST.xp / PASS160_XP) * 100);
+  const dayOf = () => clamp(Math.floor((Date.now() - SEASON.start) / 864e5) + 1, 1, SEASON.days);
+  const daysLeft = () => Math.max(0, Math.ceil((pass160End(SEASON) - Date.now()) / 864e5));
+  const when = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
+  const kick = () => (live() ? `Season ${SEASON.n} · day ${dayOf()} of ${SEASON.days} · <b>${daysLeft()} days left</b>` : `Season ${SEASON.n} · <b>opens on ${when(SEASON.start)}</b>`);
+
+  let page = null, scene = null, focus = 1, stop = [], mouse = { x: 0.5, y: 0.5 };
+  const host = () => $("[data-gm-stage]");
+
+  /* ── the sides (the Christmas shelf) ── */
+  const title = (t) => { let i = 0; return t.split(" ").map((w) => `<span class="p159-w">${[...w].map((ch) => `<span class="p159-ch" style="--i:${i++}">${esc(ch)}</span>`).join("")}</span>`).join(" "); };
+  const actTable = (cls = "", keyed = !cls) => `<table class="p159-act${cls ? ` ${cls}` : ""}" aria-label="What brings XP and Pass points"><thead><tr><th>What you do</th><th>XP</th><th>Pass points</th></tr></thead>
+        <tbody>${PASS160_ACT.map((a) => `<tr${keyed ? ` data-p159-act="${a.k}"` : ""}><td>${a.t}</td><td>${a.xp ? `+${a.xp}` : "–"}</td><td>${a.pp ? `+${a.pp}` : "–"}</td></tr>`).join("")}<tr><td>Missions</td><td>+100 to +1,500</td><td>+5 to +50</td></tr></tbody></table>`;
+  const lockBox = () => (isAdmin() ? '<div class="p159-lock"><p>The Admin sees every level reached. Rewards stay with the Players.</p></div>'
+    : !live() ? `<div class="p159-lock"><p>Season ${SEASON.n} opens on ${when(SEASON.start)}. Its first pass is free for an account that has none yet.</p></div>`
+    : ST.owned ? `<button type="button" class="p159-all" data-p159-all${R.some((_, i) => claimable(i + 1)) ? "" : " disabled"}>Claim all</button>`
+    : `<div class="p159-lock"><p>Season ${SEASON.n}'s pass is not yours yet. Your levels count already: unlock it and every reward you reached is waiting.</p>
+          <button type="button" class="p159-buy" data-p159-buy${ST.pp >= SEASON.price ? "" : ' aria-disabled="true"'}>Unlock for ${nf(SEASON.price)} Pass points</button></div>`);
+  const hud = () => `<div class="p159-hud">
+      <p class="p159-kick">${kick()}</p>
+      <h2 class="p159-title" aria-label="${esc(SEASON.name)}">${title(SEASON.name)}</h2>
+      <p class="p159-lede">${esc(SEASON.lede)}</p>
+      <div class="p159-lv"><span class="p159-lv-n"><small>level</small><b data-p159-lv>${ST.lv}</b><small>of 30</small></span>
+        <span class="p159-xp"><span class="p159-bar" data-p159-barwrap><i data-p159-bar style="--p:${xpPct()}%"></i></span>
+          <span class="p159-xp-t"><b data-p159-xp>${ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(PASS160_XP)} XP`}</b><span data-p159-today>${ST.today ? `+${nf(ST.today)} XP today` : "no XP yet today: go and play"}</span></span></span></div>
+      <div class="p159-pp"><span class="p159-pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8L14.7 9.3L21.5 9.8L16.3 14.2L17.9 21L12 17.4L6.1 21L7.7 14.2L2.5 9.8L9.3 9.3Z" fill="currentColor"/></svg></span><span><b data-p159-pp>${nf(ST.pp)}</b> Pass points <small>· the next pass costs ${nf(SEASON.price)}</small></span>
+        <span class="p159-pp-bar"><i data-p159-ppbar style="--p:${Math.min(100, (ST.pp / Math.max(1, SEASON.price)) * 100)}%"></i></span></div>
+      ${actTable()}
+      ${lockBox()}
+    </div>`;
+  const misRow = (per, m) => {
+    const a = misCount(per, m), got = misGot(per, m), done = a >= m.n;
+    return `<li class="p159-m${done ? " is-done" : ""}${got ? " is-got" : ""}" data-p159-m="${m.id}" data-p159-per="${per}">
+      <span class="p159-m-t"><b>${esc(m.t)}</b><span class="p159-m-bar"><i style="--p:${(a / m.n) * 100}%"></i></span>
+        <small data-p159-mn>${a} / ${m.n}</small></span>
+      <span class="p159-m-r"><span>+${nf(m.xp)} XP</span><span>+${m.pp} PP</span></span>
+      ${got ? '<span class="p159-m-ok" aria-label="claimed"><svg viewBox="0 0 24 24"><path d="M5 12.5L10 17L19 7" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span>' : `<button type="button" class="p159-m-go" data-p159-mclaim="${m.id}" data-p159-per="${per}"${done && live() && !isAdmin() ? "" : " disabled"}>${done ? "Claim" : `${a}/${m.n}`}</button>`}</li>`;
+  };
+  const missions = () => `<section class="p159-mis" aria-label="Pass missions">
+      <h3 class="p159-h3">Missions <small>more XP, and Pass points</small></h3>
+      ${MIS_COLS.map(([k, t, s]) => `<div class="p159-mcol" data-p159-col="${k}"><h4>${t}<small>${s}</small></h4><ul>${MIS()[k].map((m) => misRow(k, m)).join("")}</ul></div>`).join("")}
+      ${actTable("is-low", !!HC)}
+    </section>`;
+  const detail = (i) => {
+    const r = R[i - 1], s = stateOf(i);
+    const say = s === "got" ? "Claimed." : isAdmin() ? "The Admin sees it; the Players claim it." : s === "ready" ? "Yours: claim it." : s === "reached" ? "Reached: unlock the pass to claim it."
+      : !live() ? `Opens with the season, on ${when(SEASON.start)}.` : i === ST.lv + 1 ? `${nf(PASS160_XP - ST.xp)} XP to go.` : `${nf((i - ST.lv - 1) * PASS160_XP + (PASS160_XP - ST.xp))} XP to go.`;
+    return `<div class="p159-det is-${s}${r.big ? " is-big" : ""}" data-p159-det="${i}">
+      ${ric(r, "is-xl")}
+      <p class="p159-det-k">Level ${i}${r.big ? " · a great one" : ""}</p>
+      <p class="p159-det-n">${esc(rSay(r))}</p>
+      <p class="p159-det-s">${say}</p>
+      ${s === "ready" && !isAdmin() ? `<button type="button" class="p159-claim" data-p159-claim="${i}">Claim</button>` : ""}</div>`;
+  };
+  const back = `<button type="button" class="p159-x" data-p159-close>${gameIcon("arrow")}<span>Home</span></button>`;
+  const frame = (mid) => `<div class="p159-look">${back}<div class="p159-grid"><aside class="p159-left">${hud()}</aside><div class="p159-mid">${mid}</div>${missions()}</div></div>`;
+  const steps = `<button type="button" class="p159-nav" data-p159-step="-1" aria-label="The level before"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>`;
+  const stepsR = `<button type="button" class="p159-nav" data-p159-step="1" aria-label="The next level"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>`;
+
+  /* ── the 3D: its script and its pictures as data, once, when the page first opens (a page opened from the disk may not hand
+     the art folder's files to WebGL) ── */
+  let need = null;
+  const load = (src, ok) => new Promise((res) => { if (ok()) { res(); return; } const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = res; document.head.append(s); });
+  const need3d = () => (need ??= Promise.all([load("art/pass160-3d.js", () => !!window.P159_3D), load("art/pass160-art.js", () => !!window.__PASS160_ART)]));
+  const levels3D = () => R.map((r) => ({ big: !!r.big, name: rSay(r), icon: iconOf(r) }));
+
+  /* ── the Christmas shelf: the middle in real 3D, behind the whole page; a clear box over it for the wheel, the drag and the presses ── */
+  const H = {
+    s3: null,
+    html: () => frame(`<div class="p159-hx" data-p159-hx tabindex="0" aria-label="The 30 levels: the wheel, a drag or the arrow keys move through them, a level is pressed to see it">
+        <ul class="p159-sr">${R.map((r, k) => `<li><button type="button" class="is-${stateOf(k + 1)}" data-p159-sel="${k + 1}">Level ${k + 1}: ${esc(rSay(r))}</button></li>`).join("")}</ul>
+      </div>
+      <div class="p159-foot">${steps}<div class="p159-foot-det" data-p159-dethost>${detail(focus)}</div>${stepsR}</div>`),
+    run(p) {
+      const hx = $("[data-p159-hx]", p), sc = scene;
+      wheelDrag(hx);
+      need3d().then(() => {
+        if (page !== p || !window.P159_3D || !sc) return;
+        const s3 = window.P159_3D.create({
+          host: sc, box: () => hx.getBoundingClientRect(), theme: LOOK, art: window.__PASS160_ART ?? {}, season: SEASON.name,
+          levels: levels3D(), state: stateOf, lv: () => ST.lv, xp: () => (ST.lv >= 30 ? 0 : ST.xp / PASS160_XP), focus: () => focus, mouse: () => mouse,
+          phone: () => !!page && page.clientWidth < 1100,
+        });
+        this.s3 = s3;
+        stop.push(() => { s3.dispose(); if (this.s3 === s3) this.s3 = null; });
+        hx.addEventListener("pointermove", (e) => { hx.classList.toggle("is-over", !!s3.hover(e.clientX, e.clientY)); });
+        hx.addEventListener("pointerleave", () => { s3.hover(null); hx.classList.remove("is-over"); });
+        hx.addEventListener("click", (e) => { if (hx.dataset.drag) return; const k = s3.pick(e.clientX, e.clientY); if (!k) return; if (k === focus && claimable(k)) claim(k, anchor(k)); else setFocus(k); });
+      });
+    },
+    up(p, lv) { this.s3?.levelUp(lv); setTimeout(() => setFocus(lv), 250); },
+    claim(p, i) { this.s3?.claim(i); },
+  };
+  const anchor = (k) => {
+    if (HC) return HC.anchor(k);
+    const r = H.s3?.rectOf(k);
+    if (!page || !r) return null;
+    const s = page.getBoundingClientRect(), a = document.createElement("i");
+    a.className = "p159-anchor";
+    Object.assign(a.style, { left: `${r.left - s.left}px`, top: `${r.top - s.top + page.scrollTop}px`, width: `${r.width}px`, height: `${r.height}px` });
+    page.append(a);
+    setTimeout(() => a.remove(), 2600);
+    return a;
+  };
+  const wheelDrag = (el) => {
+    let acc = 0, dn = null;
+    el.addEventListener("wheel", (e) => { e.preventDefault(); acc += e.deltaY + e.deltaX; if (Math.abs(acc) > 70) { setFocus(focus + Math.sign(acc)); acc = 0; } }, { passive: false });
+    el.addEventListener("pointerdown", (e) => { dn = { x: e.clientX, y: e.clientY, f: focus, moved: false }; });
+    const mv = (e) => { if (!dn) return; const d = (e.clientX - dn.x) - (e.clientY - dn.y); if (Math.abs(d) > 8) dn.moved = true; if (dn.moved) setFocus(dn.f - Math.round(d / 80), false); };
+    const up = () => { if (dn?.moved) { el.dataset.drag = "1"; setTimeout(() => delete el.dataset.drag, 0); } dn = null; };
+    addEventListener("pointermove", mv); addEventListener("pointerup", up);
+    stop.push(() => { removeEventListener("pointermove", mv); removeEventListener("pointerup", up); });
+    el.addEventListener("keydown", (e) => { if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp"].includes(e.key)) { e.preventDefault(); setFocus(focus + (e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : -1)); } });
+  };
+  const setFocus = (i, repaint = true) => {
+    const n = clamp(i, 1, 30);
+    if (n === focus && !repaint) return;
+    focus = n;
+    if (!page) return;
+    const h = $("[data-p159-dethost]", page);
+    if (h && h.firstElementChild?.dataset.p159Det !== String(n)) { h.innerHTML = detail(n); anim(h.firstElementChild, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 380, easing: OUT }); }
+    HC?.focus(n);
+  };
+
+  /* ── what changes, everywhere at once ── */
+  const tok = (v, d) => (page && getComputedStyle(page).getPropertyValue(v).trim()) || d;
+  const countTo = (el, to, fmt = nf) => { if (!el) return; const from = +(el.dataset.v ?? to); el.dataset.v = to; if (from === to) { el.textContent = fmt(to); return; } const t0 = performance.now(); const go = (now) => { const k = Math.min(1, (now - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = fmt(from + (to - from) * e); if (k < 1) requestAnimationFrame(go); }; requestAnimationFrame(go); };
+  const paintHud = () => {
+    paintHome();
+    if (!page) return;
+    countTo($("[data-p159-lv]", page), ST.lv, (v) => String(Math.round(v)));
+    const xe = $("[data-p159-xp]", page); if (xe) xe.textContent = ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(PASS160_XP)} XP`;
+    const td = $("[data-p159-today]", page); if (td) td.textContent = ST.today ? `+${nf(ST.today)} XP today` : "no XP yet today: go and play";
+    countTo($("[data-p159-pp]", page), ST.pp);
+    $("[data-p159-bar]", page)?.style.setProperty("--p", `${xpPct()}%`);
+    $("[data-p159-ppbar]", page)?.style.setProperty("--p", `${Math.min(100, (ST.pp / Math.max(1, SEASON.price)) * 100)}%`);
+    const all = $("[data-p159-all]", page); if (all) all.disabled = !R.some((_, i) => claimable(i + 1));
+  };
+  const paintLevel = (i) => {
+    if (!page) return;
+    for (const el of $$(`.p159-sr [data-p159-sel="${i}"]`, page)) el.className = `is-${stateOf(i)}`;
+    const h = $("[data-p159-dethost]", page); if (h && +h.firstElementChild?.dataset.p159Det === i) h.innerHTML = detail(i);
+    HC?.paintLevel(i);
+  };
+  const paintMis = (per, m, flash = false) => {
+    const row = page && $(`[data-p159-m="${m.id}"][data-p159-per="${per}"]`, page);
+    if (!row) return;
+    row.outerHTML = misRow(per, m);
+    const n = $(`[data-p159-m="${m.id}"][data-p159-per="${per}"]`, page);
+    if (flash) { anim(n, [{ background: tok("--flash", "rgb(255 255 255 / 0.3)") }, { background: tok("--g1", "transparent") }], { duration: 900, easing: OUT }); anim($("[data-p159-mn]", n), [{ transform: "scale(1.5)", color: "#fff" }, { transform: "none" }], { duration: 500, easing: SPRING }); }
+  };
+  /** A chip of XP or Pass points flies from where it was earned to its bar. */
+  const chip = (from, to, text, cls = "") => {
+    if (!page || !from || !to) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), s = page.getBoundingClientRect(), f = document.createElement("span");
+    f.className = `p159-chip ${cls}`; f.textContent = text;
+    f.style.left = `${a.left - s.left + a.width / 2}px`; f.style.top = `${a.top - s.top + page.scrollTop + a.height / 2}px`;
+    page.append(f);
+    const dx = b.left + b.width * Math.min(0.95, Math.max(0.05, xpPct() / 100)) - a.left - a.width / 2, dy = b.top + b.height / 2 - a.top - a.height / 2;
+    f.animate([{ transform: "translate(-50%, -50%) scale(0.6)", opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.25}px), calc(-50% + ${dy * 0.25 - 50}px)) scale(1.15)`, opacity: 1, offset: 0.3 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.7)`, opacity: 0.3 }], { duration: 900, easing: "cubic-bezier(0.3, 0, 0.4, 1)" }).onfinish = () => { f.remove(); if (page) anim($("[data-p159-barwrap]", page), [{ filter: "brightness(1.9)" }, { filter: "brightness(1)" }], { duration: 500, easing: OUT }); };
+  };
+  const levelUp = (lv) => {
+    paintLevel(lv); paintLevel(lv + 1);
+    const flash = document.createElement("div");
+    flash.className = "p159-up";
+    flash.innerHTML = `<span><small>season pass</small><b>${[..."Level " + lv].map((c, k) => `<i style="--i:${k}">${c === " " ? "&nbsp;" : c}</i>`).join("")}</b><em>${esc(rSay(R[lv - 1]))} ${ST.owned ? "is yours" : "waits for your pass"}</em></span>`;
+    page.append(flash);
+    flash.style.top = `${page.scrollTop}px`; flash.style.height = `${page.clientHeight}px`;
+    flash.animate([{ opacity: 0 }, { opacity: 1, offset: 0.1 }, { opacity: 1, offset: 0.84 }, { opacity: 0 }], { duration: 3200, easing: "linear" }).onfinish = () => flash.remove();
+    $$("b i", flash).forEach((c, k) => anim(c, [{ transform: "translateY(70%) rotateX(80deg)", opacity: 0, filter: "blur(10px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 760, easing: OUT, delay: 1050 + k * 45 }));
+    anim($("em", flash), [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 500, easing: OUT, delay: 1600 });
+    anim($("small", flash), [{ opacity: 0, letterSpacing: "1em" }, { opacity: 1, letterSpacing: "0.32em" }], { duration: 800, easing: OUT, delay: 900 });
+    (HC ?? H).up(page, lv);
+  };
+  /** A reward flies from where it was claimed to the level's number. */
+  const fly = (from, r) => {
+    const to = $("[data-p159-lv]", page);
+    if (!from || !to) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), s = page.getBoundingClientRect(), rc = tok("--ready", "#fff");
+    for (let k = 0; k < 5; k++) {
+      const f = document.createElement("span"); f.className = "p159-fly"; f.innerHTML = ric(r);
+      f.style.left = `${a.left - s.left + a.width / 2}px`; f.style.top = `${a.top - s.top + page.scrollTop + a.height / 2}px`;
+      page.append(f);
+      const dx = b.left - a.left + (b.width - a.width) / 2, dy = b.top - a.top + (b.height - a.height) / 2;
+      f.animate([{ transform: "translate(-50%, -50%) scale(0.4) rotate(0)", opacity: 0 }, { transform: `translate(calc(-50% + ${dx * 0.3 + (k - 2) * 34}px), calc(-50% + ${dy * 0.3 - 110}px)) scale(1.15) rotate(${(k - 2) * 14}deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3) rotate(0)`, opacity: 0.2 }], { duration: 950 + k * 80, easing: "cubic-bezier(0.3, 0, 0.4, 1)" }).onfinish = () => { f.remove(); if (k === 4 && page) anim(to, [{ transform: "scale(1.35)", filter: `drop-shadow(0 0 14px ${rc})` }, { transform: "none", filter: "none" }], { duration: 500, easing: SPRING }); };
+    }
+  };
+  /** A level's reward claimed: given as the codes give (a chest opens as the shop's), the purse and the badge repainted. */
+  const claim = (i, from) => {
+    if (!claimable(i) || isAdmin()) return;
+    const st = pass160St(SEASON.key);
+    st.claimed.push(i);
+    const said = pass160Give(R[i - 1]);
+    savePlayer();
+    window.GM_GEMS156?.();
+    if (page) { fly(from, R[i - 1]); (HC ?? H).claim(page, i); paintLevel(i); }
+    paintHud();
+    toast(said.length ? said.join(" · ") : `${rSay(R[i - 1])} claimed`);
+  };
+  const claimMis = (per, id, from) => {
+    const m = MIS()[per]?.find((x) => x.id === id);
+    if (!m || !misReady(per, m)) return;
+    const st = pass160St(SEASON.key);
+    st.m.g[per].push(id); pass160Acc().pp += m.pp;
+    const ups = pass160Gain(st, m.xp);
+    savePlayer();
+    chip(from, $("[data-p159-barwrap]", page), `+${nf(m.xp)} XP`);
+    chip(from, $("[data-p159-pp]", page), `+${m.pp} PP`, "is-pp");
+    paintMis(per, m, true);
+    setTimeout(() => { paintHud(); for (const lv of ups) paintLevel(lv); if (ups.length && page) levelUp(ups.at(-1)); }, 700);
+    paintHud();
+  };
+  /** Something the Player did elsewhere (pass160Bump): the page, if open, shows it; the Home's button always does. */
+  const changed = (kind, n, ups) => {
+    if (!page || !live()) { paintHome(); return; }
+    const row = $(`[data-p159-act="${kind}"]`, page), a = PASS160_ACT.find((x) => x.k === kind);
+    if (row && a?.xp) chip(row, $("[data-p159-barwrap]", page), `+${a.xp * n} XP`);
+    if (row && a?.pp) chip(row, $("[data-p159-pp]", page), `+${a.pp * n} PP`, "is-pp");
+    for (const per of ["d", "w", "x"]) for (const m of MIS()[per]) if (m.k === kind) paintMis(per, m, true);
+    paintHud();
+    for (const lv of ups ?? []) paintLevel(lv);
+    if (ups?.length) levelUp(ups.at(-1));
+  };
+
+  /* ── the classic pass (pass160-classic.js): what it needs from here ── */
+  let HC = null;
+  const api = () => ({ $, $$, esc, nf, anim, OUT, SPRING, R, rSay, rName, ric, SN, ST: () => ST, stateOf, claimable, detail, missions, title, xpPct, daysLeft,
+    focus: () => focus, setFocus, wheelDrag, scene: () => scene, look: () => LOOK, stop: (f) => stop.push(f), mouse: () => mouse, steps, stepsR, face: "",
+    price: SEASON.price, xpLv: PASS160_XP, phone: () => !!page && page.clientWidth < 1100, levels3D, need3d, kick, lockBox, live, art: () => window.__PASS160_ART ?? {} });
+
+  /* ── the page ── */
+  const enter = (p) => {
+    $$(".p159-ch", p).forEach((e) => anim(e, [{ opacity: 0, transform: "translateY(0.5em) rotate(6deg)", filter: "blur(10px)" }, { opacity: 1, transform: "none", filter: "blur(0)" }], { duration: 800, easing: OUT, delay: 380 + +e.style.getPropertyValue("--i") * 42 }));
+    $$(".p159-kick, .p159-lede, .p159-lv, .p159-pp, .p159-act, .p159-all, .p159-lock, .p159-x", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateX(-26px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 520 + k * 80 }));
+    $$(".p159-act tbody tr", p).forEach((e, k) => anim(e, [{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: OUT, delay: 900 + k * 60 }));
+    $$(".p159-mcol", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateX(34px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 600 + k * 120 }));
+    $$(".p159-m", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: OUT, delay: 700 + k * 50 }));
+    $$(".p159-bar i, .p159-m-bar i, .p159-pp-bar i", p).forEach((e, k) => anim(e, [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: 1200, easing: OUT, delay: 900 + k * 30 }));
+    anim($(".p159-h3", p), [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 500 });
+    anim($("[data-p159-dethost]", p), [{ opacity: 0, scale: "0.94" }, { opacity: 1, scale: "1" }], { duration: 700, easing: SPRING, delay: 1500 });
+    anim($(".p159-foot", p), [{ opacity: 0, transform: "translateY(20px)" }, { opacity: 1, transform: "none" }], { duration: 800, easing: OUT, delay: 1300 });
+    anim(scene, [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT });
+  };
+  const paint = () => {
+    if (!page) return;
+    stop.forEach((f) => f()); stop = [];
+    HC = LOOK !== "natale" && window.P159_CLASSIC ? window.P159_CLASSIC(api()) : null;
+    page.className = `ps159 is-${LOOK}${HC ? " is-classic" : ""}`;
+    page.dataset.th = LOOK;
+    if (scene) scene.dataset.th = LOOK;
+    page.innerHTML = HC ? HC.html() : H.html();
+    (HC ?? H).run(page);
+    (HC ? HC.enter : enter)(page);
+    setFocus(focus, true);
+  };
+  const onClick = (e) => {
+    const t = e.target;
+    if (t.closest("[data-p159-close]")) { close(); return; }
+    const st = t.closest("[data-p159-step]"); if (st) { setFocus(focus + +st.dataset.p159Step); return; }
+    const cl = t.closest("[data-p159-claim]"); if (cl) { claim(+cl.dataset.p159Claim, anchor(+cl.dataset.p159Claim) ?? cl); return; }
+    const mc = t.closest("[data-p159-mclaim]"); if (mc) { claimMis(mc.dataset.p159Per, mc.dataset.p159Mclaim, mc); return; }
+    if (t.closest("[data-p159-all]")) { R.forEach((_, i) => { if (claimable(i + 1)) claim(i + 1, anchor(i + 1) ?? t.closest("[data-p159-all]")); }); return; }
+    if (t.closest("[data-p159-buy]")) {
+      if (isAdmin() || !live()) return;
+      const a = pass160Acc(), b = t.closest("[data-p159-buy]");
+      if (a.pp < SEASON.price) { anim(b, [{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 300 }); toast(`${nf(SEASON.price - a.pp)} more Pass points to unlock it`); return; }
+      a.pp -= SEASON.price; pass160St(SEASON.key).owned = true; savePlayer(); paint(); paintHome(); toast(`Season ${SEASON.n}'s pass unlocked`); return;
+    }
+    const sel = t.closest("[data-p159-sel]");
+    if (sel && t.closest("[data-p159-hx]")?.dataset.drag) return;
+    if (sel) { const i = +sel.dataset.p159Sel; if (i === focus && claimable(i)) claim(i, anchor(i) ?? sel); else setFocus(i); }
+  };
+  const onMove = (e) => { if (!page) return; const r = page.getBoundingClientRect(); mouse = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }; };
+  const onKey = (e) => { if (e.key === "Escape" && page) close(); };
+  const open = () => {
+    const gm = host();
+    SEASON = pass160Shown();
+    if (!gm || !SEASON) return;
+    if (!isAdmin() && live()) { pass160Own(SEASON); savePlayer(); }
+    R = SEASON.rw; LOOK = SEASON.look;
+    page?.remove(); scene?.remove();
+    // the look's world, behind the whole page (it does not scroll with it): the 3D canvas goes in here
+    scene = document.createElement("div");
+    scene.className = "p159-scene";
+    scene.setAttribute("aria-hidden", "true");
+    gm.append(scene);
+    page = document.createElement("section");
+    page.setAttribute("aria-label", `Season Pass: ${SEASON.name}`);
+    page.addEventListener("click", onClick);
+    page.addEventListener("pointermove", onMove);
+    gm.append(page);
+    addEventListener("keydown", onKey);
+    focus = Math.min(30, (R.findIndex((_, i) => claimable(i + 1)) + 1) || Math.min(30, ST.lv + 1));
+    paint();
+  };
+  const close = () => {
+    if (!page) return;
+    const p = page, sc = scene, st = stop; page = null; scene = null; stop = []; HC = null;
+    removeEventListener("keydown", onKey);
+    p.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(10px)" }], { duration: 220, easing: IN }).onfinish = () => p.remove();
+    if (sc) sc.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: IN }).onfinish = () => { st.forEach((f) => f()); sc.remove(); };
+    else st.forEach((f) => f());
+    paintHome();
+  };
+
+  /* ── the Home's button (pass160HomeBtn, in the Home's column of icons): repainted when something changes ── */
+  const paintHome = () => {
+    const home = $("[data-gm-home]");
+    if (!home) return;
+    const old = $("[data-p159-open]", home);
+    if (!old) return;
+    const html = pass160HomeBtn();
+    if (!html) { old.remove(); return; }
+    old.outerHTML = html;
+  };
+  document.addEventListener("click", (e) => { const b = e.target.closest?.("[data-p159-open]"); if (!b) return; e.preventDefault(); e.stopPropagation(); open(); }, true);
+  addEventListener("hashchange", () => { close(); });
+  // a summon counts as it is kept (the game's missions count it there too); the log-in of the day as the game comes back
+  { const bump64 = TRACK64.bump; TRACK64.bump = (kind, n = 1) => { bump64(kind, n); if (kind === "summon") { pass160Bump("summon", n); savePlayer(); } }; }
+  const tick = () => { try { pass160Login(); } catch { /* the save is not there yet */ } paintHome(); };
+  setTimeout(tick, 1500);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
+  setInterval(tick, 10 * 60e3);
+  return { open, close, changed, paintHome, isOpen: () => !!page, look: () => LOOK, focus: () => focus, state: () => ({ lv: ST.lv, xp: ST.xp, pp: ST.pp, owned: ST.owned, claimed: [...ST.claimed] }),
+    gl: () => (HC ? HC.stats() : H.s3?.stats() ?? null), fx: () => (HC ? HC.sparks() : H.s3?.sparks() ?? 0), rect: (k) => (HC ? HC.rect(k) : H.s3?.rectOf(k) ?? null), pickAt: (x, y) => (HC ? HC.pickAt(x, y) : H.s3?.pick(x, y) ?? 0) };
+})();
 /* ══════════ round 156 · the Events page, #/play/events: look C «Avvento», the user's pick in lab 155 (6 Dec 2026). The stages are the
  * doors of an Advent calendar over the event's picture, the boss the big door; under it, the door picked (who waits there, what it gives,
  * the fight) and the host's stall. Snow falls on a canvas of its own. A fight is a real one (#/play/battle/ev156-…, its stamina, its
@@ -55661,7 +57108,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-06-1543";
+const BUILD = "2026-12-07-1902";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
