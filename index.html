@@ -10847,6 +10847,21 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 .g161-big { flex: 0 0 auto; align-self: center; white-space: nowrap; }
 .g161-rw.is-big { border-color: rgb(255 210 63 / 0.55); background: linear-gradient(90deg, rgb(255 210 63 / 0.08), transparent 60%), var(--g-panel, #14171e); }
 .g161-rw.is-big > b { color: #ffd23f; }
+/* ══ round 163 · gli XP e i punti Pass: una colonna per le azioni e una per ogni tipo di missione; ogni riga il suo nome e i due numeri ══ */
+.g161-xp { display: grid; gap: 14px; margin-top: 28px; padding: 18px; background: var(--g-panel, #14171e); border: 1px solid var(--g-line, #262a35); }
+.g161-xp-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 10px 16px; }
+.g161-xp-head .g-hint { margin: 4px 0 0; max-width: 70ch; }
+.g161-xp-lv .g-num { width: auto; max-width: 340px; }
+.g161-xp-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 16px; align-items: start; }
+.g161-xp-col { display: grid; gap: 8px; min-width: 0; }
+.g161-xp-col h4 { margin: 0; font: 700 18px/1.1 var(--font-display); color: var(--g-acc, #02d2e3); }
+.g161-xp-col > .g-hint { margin: -4px 0 2px; }
+.g161-xr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 10px; min-width: 0; padding: 10px; background: var(--g-plate, #0d0f14); border: 1px solid var(--g-line, #262a35); }
+.g161-xr-t { grid-column: 1 / -1; display: grid; gap: 2px; min-width: 0; }
+.g161-xr-t b { font: 600 15px/1.25 var(--font-sans); color: var(--g-text, #e8ecf3); }
+.g161-xr-t small { font-size: 13px; line-height: 1.35; color: var(--g-muted, #8b93a5); }
+.g161-xr .g-num { width: auto; grid-column: auto; min-width: 0; }
+.g161-xp-sum { margin: 0; line-height: 1.55; }
 </style>
 </head>
 <body>
@@ -21308,7 +21323,18 @@ const pass160Now = (now = Date.now()) => pass160All().find((s) => s.on && now >=
 const pass160Next = (now = Date.now()) => pass160All().filter((s) => s.on && s.start > now)[0] ?? null;
 /** What the page shows: the season on; else (the Admin, or a Player waiting) the next one. */
 const pass160Shown = () => pass160Now() ?? pass160Next();
-const pass160Mis = (S) => ({ d: PASS160_MIS.d, w: PASS160_MIS.w, x: PASS160_MIS.x[S.key] ?? PASS160_MIS.x.any });
+/** round 163 (the user: «nel database dammi la possibilità di modificare i vari drop di XP»): the XP and Pass points of every action and
+ *  mission, and the XP a level costs, as the Database's «pass».xp sets them (for every season); else the numbers above. */
+const pass160Rules = (src = PACK?.body?.pass) => {
+  const o = src?.xp && typeof src.xp === "object" ? src.xp : {}, num = (v, hi, d) => Math.round(pnum(v, 0, hi, d));
+  const act = PASS160_ACT.map((a) => ({ ...a, xp: num(o.act?.[a.k]?.xp, 1e5, a.xp), pp: num(o.act?.[a.k]?.pp, 1e5, a.pp) }));
+  const one = (m) => ({ ...m, xp: num(o.mis?.[m.id]?.xp, 1e6, m.xp), pp: num(o.mis?.[m.id]?.pp, 1e5, m.pp) });
+  return { lv: Math.round(pnum(o.lv, 50, 1e6, PASS160_XP)), act,
+    mis: { d: PASS160_MIS.d.map(one), w: PASS160_MIS.w.map(one), x: { s1: PASS160_MIS.x.s1.map(one), any: PASS160_MIS.x.any.map(one) } } };
+};
+const pass160LvXp = () => pass160Rules().lv;
+const pass160Act = (k) => pass160Rules().act.find((x) => x.k === k);
+const pass160Mis = (S) => { const R = pass160Rules(); return { d: R.mis.d, w: R.mis.w, x: R.mis.x[S.key] ?? R.mis.x.any }; };
 
 /* ── the account's pass: its Pass points, the free first pass, each season's level, XP, rewards claimed, missions ── */
 const pass160Acc = () => { const p = isAdmin() ? PLAYER.admin : PLAYER.player; const a = (p.pass160 ??= {}); a.pp ??= 0; a.first ??= null; a.day ??= ""; a.s ??= {}; return a; };
@@ -21332,14 +21358,15 @@ const pass160Gain = (st, xp) => {
   const ups = [];
   if (!xp || st.lv >= 30) return ups;
   st.xp += xp; st.today += xp;
-  while (st.xp >= PASS160_XP && st.lv < 30) { st.xp -= PASS160_XP; st.lv += 1; ups.push(st.lv); }
+  const lvXp = pass160LvXp();
+  while (st.xp >= lvXp && st.lv < 30) { st.xp -= lvXp; st.lv += 1; ups.push(st.lv); }
   if (st.lv >= 30) st.xp = 0;
   return ups;
 };
 /** Something the player did: its Pass points (always, they buy the next pass), its XP and its missions (in the season on). */
 const pass160Bump = (kind, n = 1) => {
   if (isAdmin() || !PLAYER.player?.started) return null;
-  const a = pass160Acc(), act = PASS160_ACT.find((x) => x.k === kind), S = pass160Now();
+  const a = pass160Acc(), act = pass160Act(kind), S = pass160Now();
   if (act?.pp) a.pp += act.pp * n;
   let ups = [];
   if (S) {
@@ -21364,7 +21391,7 @@ const pass160Fight = (run) => {
       : run.deep ? deepStore66()[run.deep] == null : false;
     const boss = (story && !!run.stage?.boss) || (run.kind !== "battle" && !!run.boss) || (run.town69 === "ev156" && (run.ev156?.i ?? 0) >= 8);
     let xp = 0, pp = 0;
-    const one = (k) => { const a = PASS160_ACT.find((x) => x.k === k); xp += a.xp; pp += a.pp; pass160Bump(k); };
+    const one = (k) => { const a = pass160Act(k); xp += a.xp; pp += a.pp; pass160Bump(k); };
     one("win");
     if (first) one("stage");
     if (boss) one("boss");
@@ -21414,7 +21441,7 @@ const pass160HomeBtn = () => {
   const S = pass160Shown();
   if (!S) return "";
   const live = !!pass160Now(), st = live && !isAdmin() ? pass160St(S.key) : { lv: isAdmin() ? 30 : 1, xp: 0 };
-  const pct = st.lv >= 30 ? 100 : (st.xp / PASS160_XP) * 100, ready = pass160Ready();
+  const pct = st.lv >= 30 ? 100 : Math.min(100, (st.xp / pass160LvXp()) * 100), ready = pass160Ready();
   return `<button type="button" class="p159-hb" data-p159-open data-th="${S.look}" aria-label="Season Pass: level ${st.lv}"><span class="sq"><i class="p159-hb-halo" aria-hidden="true"></i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="t"/><circle cx="20" cy="20" r="17" class="p" pathLength="100" style="stroke-dasharray:${pct.toFixed(1)} 100"/></svg><b>${st.lv}</b></span>pass${ready ? `<i class="gm-badge">${ready}</i>` : ""}</button>`;
 };
 const runOf = (kind, id) => {
@@ -42616,6 +42643,14 @@ const PASS161_KINDS = [
   ["Monete", [["coin:coinB", "Moneta di bronzo"], ["coin:coinS", "Moneta d'argento"], ["coin:coinG", "Moneta d'oro"]]],
   ["Forzieri (le probabilità dello Shop)", [["chest:bronze", "Forziere di bronzo"], ["chest:silver", "Forziere d'argento"], ["chest:gold", "Forziere d'oro"]]],
 ];
+// round 163: what each XP row means (the game's PASS160_ACT / PASS160_MIS, by key and id)
+const PASS163_ACT = { win: ["Vince un combattimento", "Tutti, tranne Labirinto e Arena"], stage: ["Supera una tappa nuova", "Solo la prima volta; si somma alla vittoria"],
+  boss: ["Batte un boss", "Storia, Challenge, evento; anche rifatto; si somma alla vittoria"], summon: ["Evoca un eroe", "Una x10 conta 10 volte"], login: ["Entra nel gioco", "Una volta al giorno, dalle 5"] };
+const PASS163_MIS = [
+  ["d", "Missioni del giorno", "Tornano ogni giorno alle 5", [["d-win", "Vinci 3 combattimenti"], ["d-stage", "Supera una tappa nuova"], ["d-sum", "Evoca una volta"]]],
+  ["w", "Missioni della settimana", "Tornano ogni lunedì alle 5", [["w-win", "Vinci 20 combattimenti"], ["w-boss", "Batti un boss"], ["w-login", "Entra 5 giorni"], ["w-sum", "Evoca 10 volte"]]],
+  ["x", "Missioni della stagione", "Una volta per stagione", [["x-win", "Vinci 60 combattimenti"], ["x-grumble", "Batti Grumblesack in Hard", "Solo la Stagione 1"], ["x-boss", "Batti 8 boss", "Dalla Stagione 2"], ["x-sum", "Evoca 30 volte"]]],
+];
 const pass161Name = (r) => (PASS161_KINDS.flatMap(([, o]) => o).find(([v]) => v === pass161What(r))?.[1] ?? "Premio");
 const pass161What = (r) => (r.k === "pot" ? `pot:${r.p}` : r.k === "coin" ? `coin:${r.c}` : r.k === "chest" ? `chest:${r.c}` : r.k);
 const pass161Set = (r, what) => {
@@ -42639,7 +42674,8 @@ const viewPass161 = (host) => {
   host.innerHTML = `<div class="g86 g157 g161">
     <div class="g-pagehead"><div><h2 class="g-h2">Pass</h2><p class="g-hint">Le stagioni del Pass Stagionale: 40 giorni e 30 livelli ciascuna. L'XP viene solo da quello che fa il giocatore (vittorie, stage nuovi, boss, evocazioni, missioni), mai dal tempo. Il primo pass di ogni account è gratis; i successivi costano punti Pass. La Stagione 1 è lo scaffale di Natale; dalla 2 il pass classico «Vetrina».</p></div></div>
     <div class="g86-grid"><section class="g86-form" data-form></section><section class="g86-list"><p class="g-lnc-k">Le stagioni</p><div data-list></div>
-      <button type="button" class="g-btn g-btn--ghost g86-add" data-addseason>${ic("plus")}<span>Aggiungi una stagione</span></button></section></div></div>`;
+      <button type="button" class="g-btn g-btn--ghost g86-add" data-addseason>${ic("plus")}<span>Aggiungi una stagione</span></button></section></div>
+    <section class="g161-xp" data-xp></section></div>`;
   const form = qs("[data-form]", host), list = qs("[data-list]", host);
   const paintList = () => {
     const all = pass161All();
@@ -42769,6 +42805,62 @@ const viewPass161 = (host) => {
     change("Pass", `pass-${key}`, `Stagione ${n}: aggiunta (spenta)`, ev.target.closest("[data-addseason]"));
     paintList(); open(key);
   });
+  /* ── round 163: the XP and Pass points of every action and mission, and the XP of a level, for every season (D.pass.xp) ── */
+  const xpBox = qs("[data-xp]", host);
+  const rules = () => pass160Rules(D.pass);
+  const xpSave = () => {
+    const R = rules(), o = { lv: R.lv, act: {}, mis: {} };
+    for (const a of R.act) o.act[a.k] = { xp: a.xp, pp: a.pp };
+    for (const m of [...R.mis.d, ...R.mis.w, ...R.mis.x.s1, ...R.mis.x.any]) o.mis[m.id] = { xp: m.xp, pp: m.pp };
+    return o;
+  };
+  const xpSet = (path, v, from) => {
+    const o = D.pass?.xp ? D.pass.xp : xpSave();
+    if (path[0] === "lv") o.lv = v; else ((o[path[0]] ??= {})[path[1]] ??= {})[path[2]] = v;
+    (D.pass ??= {}).xp = o;
+    change("Pass", "pass-xp", "XP e punti Pass cambiati (per tutte le stagioni)", from);
+    xpSum(); xpMark();
+  };
+  const xpSum = () => {
+    const R = rules(), per = (l) => l.reduce((a, m) => ({ xp: a.xp + m.xp, pp: a.pp + m.pp }), { xp: 0, pp: 0 });
+    const d = per(R.mis.d), w = per(R.mis.w), x1 = per(R.mis.x.s1), days = 40, weeks = Math.ceil(days / 7);
+    const login = R.act.find((a) => a.k === "login"), need = 29 * R.lv, mis = d.xp * days + w.xp * weeks + x1.xp;
+    const pp = d.pp * days + w.pp * weeks + x1.pp + login.pp * days, price = pass161All().find((z) => z.key !== "s1")?.price ?? PASS160_PRICE;
+    const it = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); // 2.200 too (it-IT alone writes 2200)
+    qs("[data-xpsum]", xpBox).innerHTML = `Per arrivare al livello 30 servono <b>${it(need)} XP</b>. In una stagione di ${days} giorni le sole missioni ne danno fino a <b>${it(mis)}</b> (${it(d.xp)} al giorno, ${it(w.xp)} a settimana, ${it(x1.xp)} della stagione), ${mis >= need ? "già abbastanza per finire il pass" : `cioè fino al livello ${Math.min(30, 1 + Math.floor(mis / R.lv))}`}; il resto viene dalle azioni.<br>Punti Pass da missioni e accessi: fino a <b>${it(pp)}</b> in una stagione, più quelli di tappe e boss. Il pass dalla seconda stagione costa ${it(price)}.`;
+  };
+  const xpMark = () => { const b = qs("[data-xpreset]", xpBox); if (b) b.hidden = !D.pass?.xp; };
+  const xpRow = (name, hint, path) => {
+    const row = mk("div", "g161-xr"), R = rules();
+    const cur = path[0] === "act" ? R.act.find((a) => a.k === path[1]) : [...R.mis.d, ...R.mis.w, ...R.mis.x.s1, ...R.mis.x.any].find((m) => m.id === path[1]);
+    row.dataset.xr = path[1];
+    row.innerHTML = `<span class="g161-xr-t"><b>${name}</b>${hint ? `<small>${hint}</small>` : ""}</span>`;
+    row.append(numField({ label: "XP", value: cur.xp, max: path[0] === "act" ? 1e5 : 1e6, onInput: (v, done) => xpSet([path[0], path[1], "xp"], v, done ? row : null) }));
+    row.append(numField({ label: "Punti Pass", value: cur.pp, max: 1e5, onInput: (v, done) => xpSet([path[0], path[1], "pp"], v, done ? row : null) }));
+    return row;
+  };
+  const paintXp = () => {
+    xpBox.innerHTML = `<div class="g161-xp-head"><div><p class="g-lnc-k">Gli XP e i punti Pass</p><p class="g-hint">Quanto dà ogni cosa che fa il giocatore. Valgono per tutte le stagioni e arrivano ai giocatori con «Manda online».</p></div>
+        <button type="button" class="g-btn g-btn--ghost" data-xpreset hidden><span>Torna com'era</span></button></div>
+      <div class="g161-xp-lv" data-xplv></div>
+      <div class="g161-xp-cols"><div class="g161-xp-col" data-xpcol="act"><h4>Ogni volta che il giocatore…</h4></div>${PASS163_MIS.map(([k, t, h]) => `<div class="g161-xp-col" data-xpcol="${k}"><h4>${t}</h4><p class="g-hint">${h}</p></div>`).join("")}</div>
+      <p class="g86-sum g161-xp-sum" data-xpsum></p>`;
+    qs("[data-xplv]", xpBox).append(numField({ label: "XP per salire di un livello", value: rules().lv, min: 50, max: 1e6, step: 50, unit: "XP", onInput: (v, done) => xpSet(["lv"], v, done ? qs("[data-xplv]", xpBox) : null) }));
+    const ac = qs('[data-xpcol="act"]', xpBox);
+    for (const [k, [t, h]] of Object.entries(PASS163_ACT)) ac.append(xpRow(t, h, ["act", k]));
+    for (const [k, , , rows] of PASS163_MIS) { const col = qs(`[data-xpcol="${k}"]`, xpBox); for (const [id, t, h] of rows) col.append(xpRow(t, h ?? "", ["mis", id])); }
+    xpSum(); xpMark();
+  };
+  xpBox.addEventListener("click", (ev) => {
+    const rs = ev.target.closest("[data-xpreset]");
+    if (!rs) return;
+    if (rs.dataset.sure !== "1") { rs.dataset.sure = "1"; qs("span", rs).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (rs.isConnected) { rs.dataset.sure = ""; qs("span", rs).textContent = "Torna com'era"; } }, 4000); return; }
+    delete D.pass.xp;
+    change("Pass", "pass-xp", "XP e punti Pass: com'erano", rs);
+    toast("Gli XP e i punti Pass tornano com'erano.");
+    paintXp();
+  });
+  paintXp();
   paintForm(); paintList();
   const now = Date.now(), first = pass161All().find((s) => s.on && now < pass160End(s));
   if (first) open(first.key, false);
@@ -56487,7 +56579,7 @@ window.PASS160 = (() => {
     get lv() { return stOf().lv; }, get xp() { return stOf().xp; }, get claimed() { return stOf().claimed; }, get owned() { return stOf().owned; },
     get today() { return stOf().today; }, get pp() { return isAdmin() ? 0 : pass160Acc().pp; },
   };
-  const SN = () => ({ ...SEASON, xpLv: PASS160_XP });
+  const SN = () => ({ ...SEASON, xpLv: pass160LvXp() });
   const NAME = { gold: "Gold", gems: "Gems", dust: "Star dust", stam: "Stamina Potion", mirror: "Mirror Shard", rainbow: "Rainbow star", star: "Star" };
   const POTN = { s: "Potion S", m: "Potion M", l: "Potion L" }, CHN = { bronze: "Bronze chest", silver: "Silver chest", gold: "Golden chest" }, COINN = { coinB: "Bronze Coin", coinS: "Silver Coin", coinG: "Gold Coin" };
   const rName = (r) => (r.k === "pot" ? POTN[r.p] : r.k === "chest" ? CHN[r.c] : r.k === "coin" ? COINN[r.c] : NAME[r.k] ?? "Reward");
@@ -56539,7 +56631,7 @@ window.PASS160 = (() => {
   const misReady = (per, m) => live() && !isAdmin() && misCount(per, m) >= m.n && !misGot(per, m);
   const claimable = (i) => live() && ST.owned && i <= ST.lv && !ST.claimed.includes(i);
   const stateOf = (i) => (ST.claimed.includes(i) ? "got" : claimable(i) ? "ready" : i <= ST.lv ? (isAdmin() ? "ready" : "reached") : i === ST.lv + 1 ? "next" : "locked");
-  const xpPct = () => (ST.lv >= 30 ? 100 : (ST.xp / PASS160_XP) * 100);
+  const xpPct = () => (ST.lv >= 30 ? 100 : Math.min(100, (ST.xp / pass160LvXp()) * 100));
   const dayOf = () => clamp(Math.floor((Date.now() - SEASON.start) / 864e5) + 1, 1, SEASON.days);
   const daysLeft = () => Math.max(0, Math.ceil((pass160End(SEASON) - Date.now()) / 864e5));
   const when = (ms) => new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "Europe/Rome" });
@@ -56550,8 +56642,13 @@ window.PASS160 = (() => {
 
   /* ── the sides (the Christmas shelf) ── */
   const title = (t) => { let i = 0; return t.split(" ").map((w) => `<span class="p159-w">${[...w].map((ch) => `<span class="p159-ch" style="--i:${i++}">${esc(ch)}</span>`).join("")}</span>`).join(" "); };
+  // the missions' row: from the smallest to the biggest, as the Database sets them
+  const misRange = () => {
+    const all = Object.values(MIS()).flat(), span = (k, f) => { const v = all.map((m) => m[k]).filter((n) => n > 0); if (!v.length) return "–"; const lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `+${f(lo)}` : `+${f(lo)} to +${f(hi)}`; };
+    return `<tr><td>Missions</td><td>${span("xp", nf)}</td><td>${span("pp", (n) => n)}</td></tr>`;
+  };
   const actTable = (cls = "", keyed = !cls) => `<table class="p159-act${cls ? ` ${cls}` : ""}" aria-label="What brings XP and Pass points"><thead><tr><th>What you do</th><th>XP</th><th>Pass points</th></tr></thead>
-        <tbody>${PASS160_ACT.map((a) => `<tr${keyed ? ` data-p159-act="${a.k}"` : ""}><td>${a.t}</td><td>${a.xp ? `+${a.xp}` : "–"}</td><td>${a.pp ? `+${a.pp}` : "–"}</td></tr>`).join("")}<tr><td>Missions</td><td>+100 to +1,500</td><td>+5 to +50</td></tr></tbody></table>`;
+        <tbody>${pass160Rules().act.map((a) => `<tr${keyed ? ` data-p159-act="${a.k}"` : ""}><td>${a.t}</td><td>${a.xp ? `+${a.xp}` : "–"}</td><td>${a.pp ? `+${a.pp}` : "–"}</td></tr>`).join("")}${misRange()}</tbody></table>`;
   const lockBox = () => (isAdmin() ? '<div class="p159-lock"><p>The Admin sees every level reached. Rewards stay with the Players.</p></div>'
     : !live() ? `<div class="p159-lock"><p>Season ${SEASON.n} opens on ${when(SEASON.start)}. Its first pass is free for an account that has none yet.</p></div>`
     : ST.owned ? `<button type="button" class="p159-all" data-p159-all${R.some((_, i) => claimable(i + 1)) ? "" : " disabled"}>Claim all</button>`
@@ -56563,7 +56660,7 @@ window.PASS160 = (() => {
       <p class="p159-lede">${esc(SEASON.lede)}</p>
       <div class="p159-lv"><span class="p159-lv-n"><small>level</small><b data-p159-lv>${ST.lv}</b><small>of 30</small></span>
         <span class="p159-xp"><span class="p159-bar" data-p159-barwrap><i data-p159-bar style="--p:${xpPct()}%"></i></span>
-          <span class="p159-xp-t"><b data-p159-xp>${ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(PASS160_XP)} XP`}</b><span data-p159-today>${ST.today ? `+${nf(ST.today)} XP today` : "no XP yet today: go and play"}</span></span></span></div>
+          <span class="p159-xp-t"><b data-p159-xp>${ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(pass160LvXp())} XP`}</b><span data-p159-today>${ST.today ? `+${nf(ST.today)} XP today` : "no XP yet today: go and play"}</span></span></span></div>
       <div class="p159-pp"><span class="p159-pp-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.8L14.7 9.3L21.5 9.8L16.3 14.2L17.9 21L12 17.4L6.1 21L7.7 14.2L2.5 9.8L9.3 9.3Z" fill="currentColor"/></svg></span><span><b data-p159-pp>${nf(ST.pp)}</b> Pass points <small>· the next pass costs ${nf(SEASON.price)}</small></span>
         <span class="p159-pp-bar"><i data-p159-ppbar style="--p:${Math.min(100, (ST.pp / Math.max(1, SEASON.price)) * 100)}%"></i></span></div>
       ${actTable()}
@@ -56585,7 +56682,7 @@ window.PASS160 = (() => {
   const detail = (i) => {
     const r = R[i - 1], s = stateOf(i);
     const say = s === "got" ? "Claimed." : isAdmin() ? "The Admin sees it; the Players claim it." : s === "ready" ? "Yours: claim it." : s === "reached" ? "Reached: unlock the pass to claim it."
-      : !live() ? `Opens with the season, on ${when(SEASON.start)}.` : i === ST.lv + 1 ? `${nf(PASS160_XP - ST.xp)} XP to go.` : `${nf((i - ST.lv - 1) * PASS160_XP + (PASS160_XP - ST.xp))} XP to go.`;
+      : !live() ? `Opens with the season, on ${when(SEASON.start)}.` : i === ST.lv + 1 ? `${nf(Math.max(0, pass160LvXp() - ST.xp))} XP to go.` : `${nf((i - ST.lv - 1) * pass160LvXp() + Math.max(0, pass160LvXp() - ST.xp))} XP to go.`;
     return `<div class="p159-det is-${s}${r.big ? " is-big" : ""}" data-p159-det="${i}">
       ${ric(r, "is-xl")}
       <p class="p159-det-k">Level ${i}${r.big ? " · a great one" : ""}</p>
@@ -56619,7 +56716,7 @@ window.PASS160 = (() => {
         if (page !== p || !window.P159_3D || !sc) return;
         const s3 = window.P159_3D.create({
           host: sc, box: () => hx.getBoundingClientRect(), theme: LOOK, art: window.__PASS160_ART ?? {}, season: SEASON.name,
-          levels: levels3D(), state: stateOf, lv: () => ST.lv, xp: () => (ST.lv >= 30 ? 0 : ST.xp / PASS160_XP), focus: () => focus, mouse: () => mouse,
+          levels: levels3D(), state: stateOf, lv: () => ST.lv, xp: () => (ST.lv >= 30 ? 0 : Math.min(1, ST.xp / pass160LvXp())), focus: () => focus, mouse: () => mouse,
           phone: () => !!page && page.clientWidth < 1100,
         });
         this.s3 = s3;
@@ -56670,7 +56767,7 @@ window.PASS160 = (() => {
     paintHome();
     if (!page) return;
     countTo($("[data-p159-lv]", page), ST.lv, (v) => String(Math.round(v)));
-    const xe = $("[data-p159-xp]", page); if (xe) xe.textContent = ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(PASS160_XP)} XP`;
+    const xe = $("[data-p159-xp]", page); if (xe) xe.textContent = ST.lv >= 30 ? "max" : `${nf(ST.xp)} / ${nf(pass160LvXp())} XP`;
     const td = $("[data-p159-today]", page); if (td) td.textContent = ST.today ? `+${nf(ST.today)} XP today` : "no XP yet today: go and play";
     countTo($("[data-p159-pp]", page), ST.pp);
     $("[data-p159-bar]", page)?.style.setProperty("--p", `${xpPct()}%`);
@@ -56754,7 +56851,7 @@ window.PASS160 = (() => {
   /** Something the Player did elsewhere (pass160Bump): the page, if open, shows it; the Home's button always does. */
   const changed = (kind, n, ups) => {
     if (!page || !live()) { paintHome(); return; }
-    const row = $(`[data-p159-act="${kind}"]`, page), a = PASS160_ACT.find((x) => x.k === kind);
+    const row = $(`[data-p159-act="${kind}"]`, page), a = pass160Act(kind);
     if (row && a?.xp) chip(row, $("[data-p159-barwrap]", page), `+${a.xp * n} XP`);
     if (row && a?.pp) chip(row, $("[data-p159-pp]", page), `+${a.pp * n} PP`, "is-pp");
     for (const per of ["d", "w", "x"]) for (const m of MIS()[per]) if (m.k === kind) paintMis(per, m, true);
@@ -56767,7 +56864,7 @@ window.PASS160 = (() => {
   let HC = null;
   const api = () => ({ $, $$, esc, nf, anim, OUT, SPRING, R, rSay, rName, ric, SN, ST: () => ST, stateOf, claimable, detail, missions, title, xpPct, daysLeft,
     focus: () => focus, setFocus, wheelDrag, scene: () => scene, look: () => LOOK, stop: (f) => stop.push(f), mouse: () => mouse, steps, stepsR, face: "",
-    price: SEASON.price, xpLv: PASS160_XP, phone: () => !!page && page.clientWidth < 1100, levels3D, need3d, kick, lockBox, live, art: () => window.__PASS160_ART ?? {} });
+    price: SEASON.price, xpLv: pass160LvXp(), phone: () => !!page && page.clientWidth < 1100, levels3D, need3d, kick, lockBox, live, art: () => window.__PASS160_ART ?? {} });
 
   /* ── the page ── */
   const enter = (p) => {
@@ -57116,7 +57213,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-07-2034";
+const BUILD = "2026-12-07-2140";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
