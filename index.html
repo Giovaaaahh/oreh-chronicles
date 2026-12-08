@@ -14217,7 +14217,9 @@ const lookClean79 = (x) => {
 const cardsRead79 = (x) => { if (!x || typeof x !== "object") return; for (const [k, v] of Object.entries(x)) { const c = k.length < 120 ? lookClean79(v) : null; if (c) CARD_LOOK79[k] = c; } for (const [k, v] of Object.entries(x)) { const k89 = typeof s89Key === "function" ? s89Key(k) : null; if (k89 && !(k89 in x)) { const c = lookClean79(v); if (c) CARD_LOOK79[k89] = c; } } };
 /** Draws with this look for a moment (the Database's previews: the draft never reaches the game's own cards). */
 const withLook79 = (key, look, fn) => { const had = key in CARD_LOOK79, was = CARD_LOOK79[key]; if (look) CARD_LOOK79[key] = look; else delete CARD_LOOK79[key]; try { return fn(); } finally { if (had) CARD_LOOK79[key] = was; else delete CARD_LOOK79[key]; } };
-const lookOf79 = (h, name, rank, trueForm, flame = false) => { const k = `${h.id}|${name}`; return (flame && CARD_LOOK79[`${k}|x`]) || (trueForm && CARD_LOOK79[`${k}|t`]) || (h.form && CARD_LOOK79[`${k}|f${h.form}`]) || CARD_LOOK79[`${k}|r${rank}`] || CARD_LOOK79[k] || null; };
+// round 168: a hero wearing a skin (h.skin165) has her skin's cards, framed apart in the Database ("<hero>|<move>|s:<skin>", "<hero>|#card|s:<skin>")
+const skinKey168 = (h) => (h?.skin165 ? `|s:${h.skin165}` : "");
+const lookOf79 = (h, name, rank, trueForm, flame = false) => { const k = `${h.id}|${name}`; if (h.skin165) return CARD_LOOK79[k + skinKey168(h)] ?? null; return (flame && CARD_LOOK79[`${k}|x`]) || (trueForm && CARD_LOOK79[`${k}|t`]) || (h.form && CARD_LOOK79[`${k}|f${h.form}`]) || CARD_LOOK79[`${k}|r${rank}`] || CARD_LOOK79[k] || null; };
 const lookFilter79 = (L) => [L.b != null && `brightness(${L.b / 100})`, L.c != null && `contrast(${L.c / 100})`, L.s != null && `saturate(${L.s / 100})`].filter(Boolean).join(" ");
 /** The lightning of the effect Fulmine: always the same paths. */
 const BOLTS79 = (() => {
@@ -14255,7 +14257,7 @@ const lookSc79 = (L) => {
 };
 /** A hero's card: its photo and framing, its plate. */
 const lookCard79 = (card, h) => {
-  const L = h ? CARD_LOOK79[`${h.id}|#card`] : null, cl = card.classList, st = card.style;
+  const L = h ? CARD_LOOK79[`${h.id}|#card${skinKey168(h)}`] : null, cl = card.classList, st = card.style;
   for (const c of ["has-look79", "flip79", "full79", "bare79"]) cl.remove(c);
   delete card.dataset.plate;
   delete card.dataset.bd; st.removeProperty("--d1"); st.removeProperty("--d2");
@@ -18134,7 +18136,8 @@ const skinOn165 = (heroId) => { try { const id = skinStore165().on[heroId]; retu
 /** The hero as she looks with a skin (or without: null): her pictures swapped, nothing else. */
 const skinLook165 = (h, s) => {
   const b = h.base165 ?? h;
-  return { ...h, art: s?.art ?? b.art, focus: s?.focus ?? b.focus, ultArt: s?.ultArt ?? b.ultArt, ultFocus: s?.ultFocus ?? b.ultFocus,
+  // skin165: the skin she wears in this look (round 168: the Database's page Carte gives each skin's cards their own look, "…|s:<skin>")
+  return { ...h, skin165: s?.id ?? null, art: s?.art ?? b.art, focus: s?.focus ?? b.focus, ultArt: s?.ultArt ?? b.ultArt, ultFocus: s?.ultFocus ?? b.ultFocus,
     cards: (h.cards ?? []).map((c, i) => ({ ...c, art: s?.cards?.[i]?.art ?? b.cards?.[i]?.art ?? c.art, focus: s?.cards?.[i]?.focus ?? b.cards?.[i]?.focus ?? c.focus })) };
 };
 /** Puts on every hero with skins the pictures of the one she wears (her own kept in base165). Cheap: only heroes that have skins. */
@@ -18144,7 +18147,7 @@ const skinApply165 = () => {
     if (!h) continue;
     h.base165 ??= { art: h.art, focus: h.focus, ultArt: h.ultArt, ultFocus: h.ultFocus, cards: (h.cards ?? []).map((c) => ({ art: c.art, focus: c.focus })) };
     const L = skinLook165(h, skinOn165(h.id));
-    h.art = L.art; h.focus = L.focus; h.ultArt = L.ultArt; h.ultFocus = L.ultFocus;
+    h.skin165 = L.skin165; h.art = L.art; h.focus = L.focus; h.ultArt = L.ultArt; h.ultFocus = L.ultFocus;
     (h.cards ?? []).forEach((c, i) => { c.art = L.cards[i].art; c.focus = L.cards[i].focus; });
   }
 };
@@ -23265,7 +23268,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     return { left: p.left, x: p.left + p.w / 2, y: top + p.h / 2, w: p.w, fw: p.fw, h: p.h, fs: p.h / 14, top, plateTop: top, size: p.fw };
   };
   /** A hero's picture: the one set in the Database for her card, else her own. */
-  const picOf83 = (h) => CARD_LOOK79[`${h.id}|#card`]?.pic ?? h.art;
+  const picOf83 = (h) => CARD_LOOK79[`${h.id}|#card${skinKey168(h)}`]?.pic ?? h.art;
   /** Who stands where among the heroes. */
   const teamRow83 = () => {
     const rs = F.team.map((m) => ratio83(picOf83(m.h)));
@@ -41344,6 +41347,8 @@ const viewGuest78 = (host) => {
 const PIC_MAX79 = 420000, PICS_MAX79 = 1800000; // characters of an uploaded photo, of all of them: the pack must stay small enough for a player's device to keep it
 /** All the cards of a hero the page can work on: the hero's own, the moves (with their True form), the ultimates of each form. */
 const entries79 = (h) => {
+  // round 168: her own cards always with her own pictures, even while the game shows her in a skin
+  if (h.base165 && typeof skinLook165 === "function") h = skinLook165(h, null);
   const out = [{ key: `${h.id}|#card`, name: "Carta dell'eroe", label: "La carta", hero: true, h }];
   for (const c of h.cards ?? []) {
     out.push({ key: `${h.id}|${c.name}`, name: c.name, label: c.form ? h.forms?.[c.form]?.label ?? c.form : "Mossa", ranks: true, perRank: !!c.arts?.length, focus: c.focus, h });
@@ -41357,6 +41362,14 @@ const entries79 = (h) => {
     for (const f of Object.values(h.forms)) for (const u of Object.values(f.ults ?? {})) ult({ ...h, form: f.form, attr: f.attr, art: f.art, focus: f.focus, ...u }, `${h.id}|${u.ultimate.name}|f${f.form}`, `Ultimate · ${f.label}`);
   } else if (h.ultimate) ult(h, `${h.id}|${h.ultimate.name}`, "Ultimate");
   if (h.id === "johta") out.push({ key: `${h.id}|${h.ultimate.name}|x`, name: h.ultimate.name, label: "Ultimate · in Fiamma della ribellione", ult: true, flame: true, focus: h.ultCardFocus ?? h.ultFocus, h });
+  // round 168 (the user: «metti nel database delle carte anche le skin»): each skin's cards, framed apart from hers ("…|s:<skin>"):
+  // the hero's card, her moves and her ultimate with the skin's pictures
+  for (const sk of typeof SKINS165 !== "undefined" ? SKINS165.filter((x) => x.hero === h.id) : []) {
+    const hs = skinLook165(h, sk), tag = `|s:${sk.id}`, lab = `Skin «${sk.name}»`;
+    out.push({ key: `${h.id}|#card${tag}`, name: "Carta dell'eroe", label: `${lab} · la carta`, hero: true, skin: sk.id, h: hs });
+    (h.cards ?? []).forEach((c, i) => { if (sk.cards?.[i]?.art) out.push({ key: `${h.id}|${c.name}${tag}`, name: c.name, label: lab, ranks: true, skin: sk.id, focus: sk.cards[i].focus, h: hs }); });
+    if (h.ultimate && sk.ultArt) out.push({ key: `${h.id}|${h.ultimate.name}${tag}`, name: h.ultimate.name, label: `Ultimate · ${lab}`, ult: true, skin: sk.id, focus: sk.ultFocus, h: hs });
+  }
   return out;
 };
 /** Every picture a hero has in the game. */
@@ -41364,6 +41377,9 @@ const picsOf79 = (h) => {
   const S = new Set([h.art, h.ultArt, h.talentArt, h.waitArt, h.failArt]);
   for (const f of Object.values(h.forms ?? {})) { S.add(f.art); for (const u of Object.values(f.ults ?? {})) S.add(u.ultArt); }
   for (const c of h.cards ?? []) { S.add(c.art); S.add(c.trueArt); for (const a of c.arts ?? []) S.add(a); }
+  // round 168: her skins' pictures too (base165 keeps her own when a skin is worn)
+  for (const sk of typeof SKINS165 !== "undefined" ? SKINS165.filter((x) => x.hero === h.id) : []) { S.add(sk.art); S.add(sk.ultArt); for (const c of sk.cards ?? []) S.add(c.art); }
+  if (h.base165) { S.add(h.base165.art); S.add(h.base165.ultArt); for (const c of h.base165.cards ?? []) S.add(c.art); }
   return [...S].filter((s) => typeof s === "string" && s.startsWith("art/"));
 };
 /* ══ Round 87 · the page Carte: up to three effects on one card, and the card's border. The user: «la possibilità di UNIRE gli
@@ -41711,8 +41727,8 @@ const viewCards79 = (host) => {
     const box = qs("[data-strip]", host);
     box.innerHTML = "";
     for (const e of list) {
-      const b = mk("button", `g79-thumb${e === ent ? " is-on" : ""}`, `<span class="g79-thumb-c${e.flame ? " is-flame82" : ""}"></span><small>${esc(e.hero ? e.label : e.flame ? `${e.name}, in Fiamma` : e.name)}</small>${hasLook(e) ? '<i title="Modificata"></i>' : ""}`);
-      b.type = "button"; b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(e === ent));
+      const b = mk("button", `g79-thumb${e === ent ? " is-on" : ""}`, `<span class="g79-thumb-c${e.flame ? " is-flame82" : ""}"></span><small>${esc(e.hero ? e.label : e.flame ? `${e.name}, in Fiamma` : e.skin ? `${e.name} · ${e.label}` : e.name)}</small>${hasLook(e) ? '<i title="Modificata"></i>' : ""}`);
+      b.type = "button"; b.dataset.key = e.key; b.setAttribute("role", "option"); b.setAttribute("aria-selected", String(e === ent));
       const look = e === ent ? lookClean79(cur) : D.cards[e.perRank ? `${e.key}|r${rank}` : e.key] ?? null;
       qs(".g79-thumb-c", b).append(cardNode(e, look));
       b.addEventListener("click", () => { if (e !== ent) open(e); });
@@ -41744,7 +41760,7 @@ const viewCards79 = (host) => {
   });
   qs("[data-all]", host).addEventListener("click", (ev) => {
     const keys = ["bm", "bk", "bo", "bc", "bs", "bn", "sub", "pips", "rank", "gem", "fx", "fc", "fk", "gl", "line", "ring", "bg", "bd", "d1", "d2"], part = Object.fromEntries(keys.filter((x) => cur[x] !== undefined).map((x) => [x, cur[x]]));
-    const moves = list.filter((e) => !e.hero && e !== ent), before = Object.fromEntries(moves.map((e) => [e.key, D.cards[e.key]]));
+    const moves = list.filter((e) => !e.hero && e !== ent && (e.skin ?? null) === (ent.skin ?? null)), before = Object.fromEntries(moves.map((e) => [e.key, D.cards[e.key]]));
     for (const e of moves) { const old = { ...(D.cards[e.key] ?? {}) }; for (const x of keys) delete old[x]; const c = lookClean79({ ...old, ...part }); if (c) D.cards[e.key] = c; else delete D.cards[e.key]; }
     change("Carte", `card-all-${hero.id}`, `${hero.name}: stessa banda, stessi effetti e stesso bordo su tutte le mosse`, ev.currentTarget);
     paintStrip(); paintHeroes();
@@ -57953,7 +57969,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-08-1534";
+const BUILD = "2026-12-08-1615";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
