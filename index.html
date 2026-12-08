@@ -10765,18 +10765,31 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 
 /* ── 3 · vetrina («Smoothie Slider») ── */
 .pc-track.is-vetrina { display: grid; gap: 10px; }
-.pc-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: 20px; height: 400px; padding: 0 34px; overflow: hidden; isolation: isolate; container-type: inline-size; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+/* round 168: three places that never cover each other: the name and the details left, the reward alone in the middle, the next level right */
+.pc-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.5fr); align-items: center; gap: 28px; height: 440px; padding: 0 34px; overflow: hidden; isolation: isolate; container-type: inline-size; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
 .pc-flood { position: absolute; inset: 0; z-index: -3; }
 .pc-flood i { position: absolute; inset: 0; background: radial-gradient(120% 95% at 50% 58%, color-mix(in srgb, var(--c1) 90%, white), var(--c2) 72%, color-mix(in srgb, var(--c2) 55%, black)), radial-gradient(circle, rgb(255 255 255 / 0.24) 1.2px, transparent 1.9px) 0 0 / 10px 10px; background-blend-mode: screen; }
-.pc-word { position: absolute; inset: 0 12% 0 27%; z-index: -2; display: grid; place-items: center; pointer-events: none; }
-.pc-word b { grid-area: 1 / 1; color: rgb(255 255 255 / 0.94); font: 700 min(270px, calc(112cqi / var(--len)))/0.8 var(--font-display); letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 10px 40px rgb(0 0 0 / 0.18); }
+.pc-word { position: relative; display: grid; align-items: end; height: 156px; pointer-events: none; }
+.pc-word b { grid-area: 1 / 1; display: grid; align-content: end; color: #fff; font: 700 clamp(38px, calc(176cqi / var(--len)), var(--mx, 150px))/0.86 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 6px 30px rgb(0 0 0 / 0.22); }
+.pc-word b.is-out { position: absolute; inset: 0; }
+.pc-mid { grid-column: 2; position: relative; z-index: 1; display: grid; place-items: center; align-self: stretch; min-width: 0; perspective: 1000px; pointer-events: none; }
+.pc-glow { position: absolute; inset: 0; display: grid; place-items: center; overflow: visible; }
+.pc-glow::before { content: ""; position: absolute; width: min(150%, 760px); aspect-ratio: 1; background: repeating-conic-gradient(rgb(255 255 255 / 0.2) 0 7deg, transparent 7deg 19deg); -webkit-mask: radial-gradient(closest-side, #000 18%, transparent 72%); mask: radial-gradient(closest-side, #000 18%, transparent 72%); animation: pc-spin 46s linear infinite; }
+.pc-glow::after { content: ""; position: absolute; width: min(90%, 440px); aspect-ratio: 1; background: radial-gradient(closest-side, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.18) 55%, transparent); animation: pc-breathe 4.6s ease-in-out infinite; }
 .pc-bits { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .pc-bits i { position: absolute; left: var(--x); top: var(--y); width: calc(150px * var(--s)); aspect-ratio: 1; transform: translate(-50%, -50%); }
 .pc-bits i > .p159-ic { width: 100%; height: 100%; animation: pc-float 5.5s ease-in-out infinite; animation-delay: calc(var(--d) * -0.8s); filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.3)) blur(calc((0.62 - var(--s)) * 3px)); }
-.pc-big { position: absolute; left: 61%; top: 54%; z-index: 0; width: min(300px, 25cqi); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; filter: drop-shadow(0 30px 26px rgb(0 0 0 / 0.42)); }
+.pc-big { position: relative; z-index: 1; display: grid; place-items: center; width: min(350px, 92%); aspect-ratio: 1; pointer-events: none; filter: drop-shadow(0 30px 26px rgb(0 0 0 / 0.42)); }
+/* a skin: its whole card, as tall as the hero allows (the card is 5 × 7) */
+.pc-mid.is-card .pc-big { width: auto; height: 400px; aspect-ratio: 5 / 7; }
+.pc-mid.is-card .pc-big .p159-ic.is-hero { --p165-s: 400px; }
+.pc-mid.is-card .pc-big > .p159-ic { animation: pc-bob 5s ease-in-out infinite; }
 .pc-big > .p159-ic { width: 100%; height: 100%; animation: pc-bob 3.8s ease-in-out infinite; }
 .pc-big .p159-ic .gm-ic, .pc-big .p159-ic .gm-gemimg { width: 80%; height: 80%; }
-.pc-hero-l { grid-column: 1; position: relative; z-index: 2; padding: 22px; background: rgb(7 9 13 / 0.72); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.pc-hero-l { grid-column: 1; position: relative; z-index: 2; display: grid; gap: 16px; align-content: center; min-width: 0; container-type: inline-size; }
+.pc-hero-l .pc-det { padding: 20px 22px; background: rgb(7 9 13 / 0.74); clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
+.pc-hero .pc-det .p159-det > .p159-ic { display: none; }
+.pc-hero .pc-det .p159-det { grid-template-columns: minmax(0, 1fr); }
 .pc-hero-r { grid-column: 3; position: relative; z-index: 2; display: grid; justify-items: end; gap: 12px; }
 .pc-nx-k { margin: 0; color: #fff; font: 700 14px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; text-shadow: 0 2px 8px rgb(0 0 0 / 0.4); }
 .pc-nx { position: relative; width: 150px; height: 216px; --cw: 150px; --ch: 216px; }
@@ -10819,14 +10832,16 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
   .is-tamburo .pc-hx { height: 390px; --cw: 150px; --ch: 216px; }
   .pc-halo { width: 460px; height: 300px; }
   .is-tamburo .pc-under { flex-direction: column; gap: 14px; }
-  .pc-hero { grid-template-columns: minmax(0, 1fr); align-items: end; height: 350px; padding: 0 14px 14px; }
+  .pc-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: 250px auto; align-items: stretch; gap: 8px; height: auto; padding: 14px 14px 16px; }
+  .pc-mid { grid-column: 1; grid-row: 1; }
+  .pc-hero-l { grid-column: 1; grid-row: 2; gap: 10px; }
+  .pc-word { height: auto; min-height: 0; }
+  .pc-big { width: min(200px, 62%); }
+  .pc-mid.is-card .pc-big { height: 240px; }
+  .pc-mid.is-card .pc-big .p159-ic.is-hero { --p165-s: 240px; }
   .pc-hero-r { position: absolute; right: 12px; top: 12px; }
   .pc-hero-r .pc-nx, .pc-hero-r .pc-nx-k { display: none; }
-  .pc-big { top: 34%; width: min(190px, 46cqi); }
-  .pc-word { inset: 0 4%; align-items: start; padding-top: 30px; }
-  .pc-word b { font-size: min(150px, calc(170cqi / var(--len))); }
-  .pc-big { left: 50%; }
-  .pc-hero-l { padding: 14px; }
+  .pc-hero-l .pc-det { padding: 14px; }
   .is-vetrina .pc-hx { height: 160px; --cw: 80px; --ch: 112px; --s: 92px; }
   .pc-look .p159-mis { grid-template-columns: minmax(0, 1fr); }
   .pc-look .p159-act.is-low { margin-top: 0; }
@@ -10837,6 +10852,19 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 
 /* round 160: the lock's words in the classic banner, at the banner's own size */
 .pc-ban .p159-lock p { margin: 0 0 10px; font-size: 15px; line-height: 1.45; }
+
+/* ══ round 168 · Season 1 is the Vetrina too, over the Midwinter Theft square (the event's picture; the user, 8 Dec: «metti uno sfondo
+   natalizio ad esempio il paesaggio dell'evento che deve uscire»): the picture drifts with the mouse, a shade keeps the words readable,
+   the 3D (snow, lights, crystals on a black sky) is laid over it with «screen» ══ */
+.p159-scene.is-xmas { background: #0b0d1c; }
+.pc-xmas { position: absolute; inset: -3%; overflow: hidden; pointer-events: none; }
+.pc-xmas img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 38%; filter: blur(var(--xb, 0px)); animation: pc-xmas-drift 46s ease-in-out infinite alternate; user-select: none; }
+.pc-xmas::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(6 8 20 / 0.5), rgb(6 8 20 / 0.16) 32%, rgb(6 8 20 / 0.26) 60%, rgb(6 8 20 / 0.7)); }
+@keyframes pc-xmas-drift { from { scale: 1.02; } to { scale: 1.08; } }
+.p159-scene.is-xmas .p159-gl { mix-blend-mode: screen; }
+/* round 168: the reward in the middle stands out from its own colour (the thin gold coin was washed out by the light behind it) */
+.pc-big .p159-ic.is-gold .gm-ic { color: #fff0a8; filter: drop-shadow(0 4px 0 #a85a00) drop-shadow(0 0 3px rgb(90 40 0 / 0.7)); }
+.pc-glow::after { background: radial-gradient(closest-side, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.14) 55%, transparent); }
 /* ══ round 161 · la pagina Pass del Database: i 30 premi di una stagione, uno per riga (si va a capo sul telefono) ══ */
 .g161-rws { display: grid; gap: 6px; max-height: 560px; overflow-y: auto; padding-right: 4px; }
 .g161-rw { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 10px; min-width: 0; padding: 8px 10px; background: var(--g-panel, #14171e); border: 1px solid var(--g-line, #262a35); }
@@ -43293,7 +43321,7 @@ const viewPass166 = (host) => {
   const state = () => { const s = S(), now = Date.now(), end = pass160End(s), d = (ms) => Math.max(1, Math.ceil(ms / 864e5)); return !s.on ? "Spenta: i giocatori non la vedono" : now < s.start ? `Inizia tra ${d(s.start - now)} giorni` : now < end ? `In corso: finisce tra ${d(end - now)} giorni` : "Finita"; };
   const setHTML = () => `<div class="g166-set">
       <label class="g166-f is-name"><span>Nome della stagione <small>in inglese, lo leggono i giocatori</small></span><input type="text" data-s-name maxlength="32" value="${esc(W.name)}"></label>
-      <div class="g166-f"><span>Aspetto</span><div class="g166-seg" role="radiogroup" aria-label="Aspetto"><button type="button" role="radio" data-s-look="natale" aria-checked="${W.look === "natale"}">Scaffale di Natale</button><button type="button" role="radio" data-s-look="vetrina" aria-checked="${W.look === "vetrina"}">Vetrina</button></div></div>
+      <div class="g166-f"><span>Aspetto</span><div class="g166-seg" role="radiogroup" aria-label="Aspetto"><button type="button" role="radio" data-s-look="natale" aria-checked="${W.look === "natale"}">Vetrina di Natale</button><button type="button" role="radio" data-s-look="vetrina" aria-checked="${W.look === "vetrina"}">Vetrina</button></div></div>
       <label class="g166-f"><span>Primo giorno <small>dalle 5 di mattina</small></span><input type="date" data-s-from value="${iso(W.start)}"></label>
       <div class="g166-f"><span>Giorni</span>${stepper(W.days, "data-s-days", { min: 7, max: 120, label: "giorni" })}</div>
       <div class="g166-f"><span>Prezzo dalla seconda <small>in punti Pass</small></span>${stepper(W.price, "data-s-price", { min: 0, max: 100000, step: 50, label: "prezzo" })}</div>
@@ -43472,7 +43500,7 @@ const viewPass166 = (host) => {
       change("Pass", `pass-${k}`, `Stagione ${n}: aggiunta (spenta)`, t.closest("[data-addseason]"));
       key = k; load(); sel = -1; paint(); toast(`Stagione ${n} aggiunta, spenta: dalle un nome e i premi.`); return;
     }
-    const lk = t.closest("[data-s-look]"); if (lk) { W.look = lk.dataset.sLook; put(W.look === "natale" ? "scaffale di Natale" : "Vetrina", lk); qsa("[data-s-look]", root).forEach((x) => x.setAttribute("aria-checked", x === lk)); press(lk); return; }
+    const lk = t.closest("[data-s-look]"); if (lk) { W.look = lk.dataset.sLook; put(W.look === "natale" ? "Vetrina di Natale" : "Vetrina", lk); qsa("[data-s-look]", root).forEach((x) => x.setAttribute("aria-checked", x === lk)); press(lk); return; }
     const sr = t.closest("[data-sreset]");
     if (sr) { if (sr.dataset.sure !== "1") { sr.dataset.sure = "1"; qs("span", sr).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (sr.isConnected) { sr.dataset.sure = ""; qs("span", sr).textContent = "Torna com'era"; } }, 4000); return; }
       delete D.pass.seasons[W.key]; change("Pass", `pass-${W.key}`, `Stagione ${W.n}: com'era`, sr); toast(`La Stagione ${W.n} torna com'era.`); load(); sel = -1; paint(); return; }
@@ -56999,6 +57027,9 @@ bindAnchors();
 window.P159_CLASSIC = (A) => {
   const { $, $$, esc, nf, anim, OUT, SPRING, R } = A;
   const LOOK = A.look(), S = A.SN();
+  // round 168: Season 1 (Christmas) is this same pass with the Midwinter Theft square behind it (the event's own picture), the 3D's snow,
+  // lights and crystals laid over the picture; the picture drifts a little with the mouse
+  const XMAS = !!A.xmas, XMAS_ART = "art/story/ev156-midwinter.webp", XMAS_W = 1672, XMAS_H = 941;
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const phone = () => A.phone();
   // each reward its own vivid field, from what it is
@@ -57057,8 +57088,12 @@ window.P159_CLASSIC = (A) => {
   const hxLabel = "The 30 levels: the wheel, a drag or the arrow keys move through them, a level is pressed to see it";
   const cards = () => R.map((_, k) => card(k + 1)).join("");
   const side = () => `<div class="pc-side"><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div><div class="pc-steps">${A.steps}${A.stepsR}</div></div>`;
-  const hero = () => `<div class="pc-hero"><span class="pc-flood" data-pc-flood></span><span class="pc-word" data-pc-word aria-hidden="true"></span><span class="pc-bits" data-pc-bits aria-hidden="true"></span><span class="pc-big" data-pc-big aria-hidden="true"></span>
-      <div class="pc-hero-l"><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div></div>
+  // round 168 (the user: «è un po buggato … dai più importanza ai premi non metterli sopra le scritte soprattutto il lv finale fai vedere per
+  // bene la carta»): three places that never cover each other: the reward's name giant on the left over its details, the reward alone
+  // and big in the middle (a skin as its whole card), the next level on the right
+  const hero = () => `<div class="pc-hero"><span class="pc-flood" data-pc-flood></span>
+      <div class="pc-hero-l"><div class="pc-word" data-pc-word aria-hidden="true"></div><div class="pc-det" data-p159-dethost>${A.detail(A.focus())}</div></div>
+      <div class="pc-mid" data-pc-mid aria-hidden="true"><span class="pc-glow"></span><span class="pc-bits" data-pc-bits></span><span class="pc-big" data-pc-big></span></div>
       <div class="pc-hero-r"><p class="pc-nx-k">Next on the track</p><div class="pc-nx" data-pc-next></div><div class="pc-steps">${A.steps}${A.stepsR}</div></div></div>`;
   const track = () => {
     if (LOOK === "binario") return `<section class="pc-track is-binario">${side()}<div class="p159-hx pc-hx" data-p159-hx tabindex="0" aria-label="${hxLabel}">${sr()}<span class="pc-rail" aria-hidden="true"><i></i></span><div class="pc-stage">${cards()}</div></div></section>`;
@@ -57070,7 +57105,8 @@ window.P159_CLASSIC = (A) => {
       ${banner()}${track()}${A.missions()}</div>`;
 
   /* ── the motion: one spring follows the level in focus; each track places its cards from it every frame ── */
-  let page = null, hx = null, els = [], raf = 0, pos = A.focus(), vel = 0, last = 0, intro = 0, hov = 0, tilt = { x: 0, y: 0 }, s3 = null;
+  let page = null, hx = null, els = [], raf = 0, pos = A.focus(), vel = 0, last = 0, intro = 0, hov = 0, tilt = { x: 0, y: 0 }, s3 = null, xb = null;
+  const xm = { x: 0, y: 0 };
   const sw = R.map((_, k) => ({ a: 0, w: 0, k: 34 + ((k * 7) % 11) })); // the hangers' swing (the rail)
   const layout = {
     // «Clothes Rail»: the one in focus hangs in front, the rest run away to the right; the ones before are pushed together on the left
@@ -57114,24 +57150,39 @@ window.P159_CLASSIC = (A) => {
       el.style.visibility = o.op <= 0.01 ? "hidden" : "";
     }
     if (LOOK === "vetrina") { const ln = $("[data-pc-line]", page), Sx = phone() ? 92 : 132, st = A.ST(); if (ln) { ln.style.transform = `translateX(${((1 - pos) * Sx).toFixed(1)}px)`; ln.style.setProperty("--fill", `${(((st.lv - 1) + (st.lv >= 30 ? 0 : A.xpPct() / 100)) * Sx).toFixed(1)}px`); } }
+    if (xb) { const m = A.mouse(); xm.x += ((m.x - 0.5) - xm.x) * Math.min(1, dt * 2.2); xm.y += ((m.y - 0.5) - xm.y) * Math.min(1, dt * 2.2); xb.style.translate = `${(-xm.x * 1.6).toFixed(3)}% ${(-xm.y * 1.2).toFixed(3)}%`; }
     const ring = $("[data-pc-ring]", page); if (ring) { const v = `${A.xpPct().toFixed(1)} 100`; if (ring.style.strokeDasharray !== v) ring.style.strokeDasharray = v; }
   };
 
   /* ── the hero (vetrina): the reward in focus on its own colour, its name huge behind it, its bits around it ── */
   let shown = 0;
+  // a long name on two even lines (the reward's name never runs under the reward)
+  const split2 = (t) => {
+    if (t.length <= 11 || !t.includes(" ")) return [t];
+    const parts = t.split(" · ").length === 2 ? t.split(" · ") : null;
+    if (parts) return parts;
+    let best = [t], m = t.length;
+    t.split("").forEach((c, k) => { if (c !== " ") return; const a = t.slice(0, k), b = t.slice(k + 1), w = Math.max(a.length, b.length); if (w < m) { m = w; best = [a, b]; } });
+    return best;
+  };
   const paintHero = (n, first = false) => {
     if (LOOK !== "vetrina" || !page || (n === shown && !first)) return;
     const dir = n >= shown ? 1 : -1; shown = n;
     const r = R[n - 1], [c1, c2] = PAL(r);
     const fl = $("[data-pc-flood]", page), wd = $("[data-pc-word]", page), bg = $("[data-pc-big]", page), bits = $("[data-pc-bits]", page), nx = $("[data-pc-next]", page);
     const layer = document.createElement("i"); layer.style.setProperty("--c1", c1); layer.style.setProperty("--c2", c2); fl.append(layer);
-    anim(layer, [{ clipPath: "circle(0% at 50% 55%)" }, { clipPath: "circle(120% at 50% 55%)" }], { duration: first ? 10 : 820, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished?.then(() => { while (fl.children.length > 1) fl.firstElementChild.remove(); });
-    const word = A.rName(r).toUpperCase();
-    const ow = wd.firstElementChild; if (ow) { ow.animate([{ transform: "translateX(0)", opacity: 1, filter: "blur(0)" }, { transform: `translateX(${-dir * 18}%)`, opacity: 0, filter: "blur(12px)" }], { duration: 420, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" }).onfinish = () => ow.remove(); }
-    const w = document.createElement("b"); w.textContent = word; w.style.setProperty("--len", String(Math.max(4, word.length))); wd.append(w);
-    anim(w, [{ transform: `translateX(${dir * 22}%)`, opacity: 0, filter: "blur(14px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 760, easing: OUT, delay: first ? 300 : 160 });
-    bg.innerHTML = A.ric(r, "is-hero"); anim(bg.firstElementChild, [{ transform: "translateY(40px) scale(0.6) rotate(-12deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 900, easing: SPRING, delay: first ? 420 : 120 });
-    bits.innerHTML = Array.from({ length: phone() ? 4 : 7 }, (_, k) => { const a = (k / (phone() ? 4 : 7)) * Math.PI * 2 + n, rr = 30 + ((k * 37 + n * 13) % 18); return `<i style="--x:${(50 + Math.cos(a) * rr * 1.25).toFixed(1)}%;--y:${(52 + Math.sin(a) * rr).toFixed(1)}%;--s:${(0.32 + ((k * 29) % 30) / 100).toFixed(2)};--d:${k}">${A.ric(r, "is-bit")}</i>`; }).join("");
+    anim(layer, [{ clipPath: "circle(0% at 50% 55%)" }, { clipPath: "circle(120% at 50% 55%)" }], { duration: first ? 10 : 820, easing: "cubic-bezier(0.65, 0, 0.35, 1)" }).finished?.then(() => { while (layer.previousElementSibling) layer.previousElementSibling.remove(); }); // round 168: only the colours under it (a fast scroll emptied the hero)
+    const word = A.rName(r).toUpperCase(), lines = split2(word);
+    while (wd.children.length > 1) wd.firstElementChild.remove();
+    const ow = wd.firstElementChild; if (ow) { ow.getAnimations().forEach((a) => a.cancel()); ow.classList.add("is-out"); ow.animate([{ transform: "none", opacity: 1 }, { transform: `translateX(${-dir * 14}%)`, opacity: 0, filter: "blur(8px)" }], { duration: 220, easing: "cubic-bezier(0.55, 0, 1, 0.45)", fill: "forwards" }).onfinish = () => ow.remove(); }
+    const w = document.createElement("b"); w.innerHTML = lines.map((l) => `<span>${esc(l)}</span>`).join("");
+    w.style.setProperty("--len", String(Math.max(4, ...lines.map((l) => l.length)))); w.style.setProperty("--mx", lines.length > 1 ? "86px" : "150px"); wd.append(w);
+    anim(w, [{ transform: `translateX(${dir * 16}%)`, opacity: 0, filter: "blur(10px)" }, { transform: "none", opacity: 1, filter: "blur(0)" }], { duration: 640, easing: OUT, delay: first ? 300 : 70 });
+    const isCard = r.k === "skin";
+    $("[data-pc-mid]", page)?.classList.toggle("is-card", isCard);
+    bg.innerHTML = A.ric(r, "is-hero"); anim(bg.firstElementChild, isCard ? [{ transform: "translateY(60px) rotateY(-70deg) scale(0.8)", opacity: 0 }, { transform: "none", opacity: 1 }] : [{ transform: "translateY(40px) scale(0.6) rotate(-12deg)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: isCard ? 1100 : 900, easing: SPRING, delay: first ? 420 : 120 });
+    // a skin is its card alone; the other rewards have their bits floating around them
+    bits.innerHTML = isCard ? "" : Array.from({ length: phone() ? 4 : 7 }, (_, k) => { const a = (k / (phone() ? 4 : 7)) * Math.PI * 2 + n, rr = 30 + ((k * 37 + n * 13) % 18); return `<i style="--x:${(50 + Math.cos(a) * rr * 1.25).toFixed(1)}%;--y:${(52 + Math.sin(a) * rr).toFixed(1)}%;--s:${(0.32 + ((k * 29) % 30) / 100).toFixed(2)};--d:${k}">${A.ric(r, "is-bit")}</i>`; }).join("");
     $$("i", bits).forEach((b, k) => anim(b, [{ opacity: 0, transform: "translate(-50%, -50%) scale(0.2)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(1)" }], { duration: 700, easing: SPRING, delay: (first ? 600 : 200) + k * 60 }));
     if (nx) { const m = Math.min(30, n + 1); nx.innerHTML = n >= 30 ? '<p class="pc-nx-end">The last level of the season.</p>' : `<div class="${cardCls(m)}" data-p159-sel="${m}" style="${cardStyle(m)}">${cardIn(m)}</div>`; }
   };
@@ -57149,9 +57200,19 @@ window.P159_CLASSIC = (A) => {
     paintHero(A.focus(), true);
     // the far world in real 3D behind the page: crystals and lights in the look's colours, the camera drifting with the track
     const scene = A.scene();
+    if (XMAS && scene) {
+      // the picture, under the 3D (which is laid over it with «screen»); it is a little out of focus where the stage is wider than it
+      scene.querySelector(".pc-xmas")?.remove();
+      xb = document.createElement("div"); xb.className = "pc-xmas";
+      xb.innerHTML = `<img src="${XMAS_ART}" alt="" draggable="false" decoding="async">`;
+      const soft = () => { const k = Math.max(scene.clientWidth / XMAS_W, scene.clientHeight / XMAS_H); xb.style.setProperty("--xb", `${Math.min(2.2, Math.max(0, (k - 1.05) * 3.2)).toFixed(2)}px`); };
+      soft(); addEventListener("resize", soft);
+      scene.prepend(xb);
+      A.stop(() => { removeEventListener("resize", soft); xb = null; });
+    }
     A.need3d().then(() => {
       if (page !== p || !window.P159_3D || !scene) return;
-      const made = window.P159_3D.create({ host: scene, box: () => (hx ?? p).getBoundingClientRect(), theme: `fondo-${LOOK}`, face: A.face, art: A.art(), season: S.name,
+      const made = window.P159_3D.create({ host: scene, box: () => (hx ?? p).getBoundingClientRect(), theme: `fondo-${XMAS ? "natale" : LOOK}`, face: A.face, art: A.art(), season: S.name,
         levels: A.levels3D(), state: A.stateOf, lv: () => A.ST().lv, xp: () => A.xpPct() / 100, focus: () => A.focus(), mouse: () => A.mouse(), phone });
       s3 = made;
       A.stop(() => { made.dispose(); if (s3 === made) s3 = null; });
@@ -57175,6 +57236,7 @@ window.P159_CLASSIC = (A) => {
     $$(".p159-m", p).forEach((e, k) => anim(e, [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], { duration: 460, easing: OUT, delay: 800 + k * 45 }));
     anim($(".p159-h3", p), [{ opacity: 0, transform: "translateY(12px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: OUT, delay: 600 });
     anim(A.scene(), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: OUT });
+    anim(A.scene()?.querySelector(".pc-xmas img"), [{ opacity: 0, transform: "scale(1.12)" }, { opacity: 1, transform: "none" }], { duration: 1800, easing: OUT });
   };
   // a level in focus: the track follows by itself; the hero (vetrina) changes colour
   const focus = (n) => { paintHero(n); };
@@ -57536,7 +57598,7 @@ window.PASS160 = (() => {
   /* ── the classic pass (pass160-classic.js): what it needs from here ── */
   let HC = null;
   const api = () => ({ $, $$, esc, nf, anim, OUT, SPRING, R, rSay, rName, ric, SN, ST: () => ST, stateOf, claimable, detail, missions, title, xpPct, daysLeft,
-    focus: () => focus, setFocus, wheelDrag, scene: () => scene, look: () => LOOK, stop: (f) => stop.push(f), mouse: () => mouse, steps, stepsR, face: "",
+    focus: () => focus, setFocus, wheelDrag, scene: () => scene, look: () => (LOOK === "natale" ? "vetrina" : LOOK), xmas: LOOK === "natale", stop: (f) => stop.push(f), mouse: () => mouse, steps, stepsR, face: "",
     price: SEASON.price, xpLv: pass160LvXp(), phone: () => !!page && page.clientWidth < 1100, levels3D, need3d, kick, lockBox, live, art: () => window.__PASS160_ART ?? {} });
 
   /* ── the page ── */
@@ -57555,10 +57617,15 @@ window.PASS160 = (() => {
   const paint = () => {
     if (!page) return;
     stop.forEach((f) => f()); stop = [];
-    HC = LOOK !== "natale" && window.P159_CLASSIC ? window.P159_CLASSIC(api()) : null;
-    page.className = `ps159 is-${LOOK}${HC ? " is-classic" : ""}`;
-    page.dataset.th = LOOK;
-    if (scene) scene.dataset.th = LOOK;
+    // round 168 (the user, 8 Dec: «il pass fallo diventare come il secondo che deve uscire, la cosa dei libri ecc mi ha stufato. Unica
+    // differenza in questo qui che è il primo metti uno sfondo natalizio ad esempio il paesaggio dell'evento»): every season is the classic
+    // «Vetrina»; the look «natale» is that same pass with the Midwinter Theft square behind it (pass160-classic.js, XMAS). The shelf stays
+    // in the code (H), no longer shown.
+    HC = window.P159_CLASSIC ? window.P159_CLASSIC(api()) : null;
+    const th = HC && LOOK === "natale" ? "vetrina" : LOOK;
+    page.className = `ps159 is-${th}${HC ? " is-classic" : ""}${HC && LOOK === "natale" ? " is-xmas" : ""}`;
+    page.dataset.th = th;
+    if (scene) { scene.dataset.th = th; scene.classList.toggle("is-xmas", !!HC && LOOK === "natale"); }
     page.innerHTML = HC ? HC.html() : H.html();
     (HC ?? H).run(page);
     (HC ? HC.enter : enter)(page);
@@ -57886,7 +57953,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-08-1130";
+const BUILD = "2026-12-08-1534";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
