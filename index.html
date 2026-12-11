@@ -19833,7 +19833,7 @@ const autoEquip85 = (id) => {
     fury101: "Wild Fury: 25% of his max HP back at once, damage taken −30%, his hits always super effective, and damage dealt +35%.",
     vines101: "Venom Vines: ATK and DEF −15%, and 3% of max HP lost every turn.",
     break101: "Break damage: ×2 damage on an enemy with a debuff.",
-    const172: "Constellation: the hero's single-target attacks deal extra damage equal to 40% of the max HP the target has gained.",
+    const172: "Constellation: after each of the hero's single-target attacks, extra damage equal to 40% of the target's max HP.",
     lunar172: "Lunar damage: crit chance ×2, +1.2% damage for each 1% of HP the target has lost and for each 1% of HP Lumina has left, then half the blow hits again (another enemy at random if the first falls).",
     astral172: "Astral damage: it ignores the enemy's DEF and resistance; crit chance and crit damage ×2.",
     lance172: "Luminous Lance damage: crit chance ×3, and Lumina's ATK +40% for the rest of the turn.",
@@ -25298,7 +25298,6 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     if (cn(anyIn("kayla"), 3)) F.foes.forEach((e) => { e.burn = { n: Math.min(BURN_MAX, (e.burn?.n ?? 0) + 2), t: 3 }; });
     if (cn(anyIn("ymir"), 3)) F.foes.forEach((e) => { e.poison = Math.max(e.poison ?? 0, 3); });
     vines101();
-    wave172();
     placeFoes(enter);
     F.team.forEach(reoHpSync);
     metFoes(F.foes);
@@ -25839,9 +25838,10 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     return f === "perihelion" ? { ...b, ...b.forms.perihelion, ...b.forms.perihelion.ults.perihelion, base: b, cards: b.cards.filter((c) => c.form === "perihelion") } : { ...b, base: b, cards: b.cards.filter((c) => !c.form) };
   };
   const periOn172 = (m) => isLum172(m) && !m.ko && m.peri172 > 0;
-  /** Constellation's extra damage, the user's words: «danni aggiuntivi pari al 40% dei PS massimi aumentati del bersaglio» (whole: the
-   *  target's max HP, not only what it gained; asked to the user on 11 Dec). */
-  const CONST172 = { pct: 0.4, whole: false };
+  /** Constellation's extra damage: 40% of the target's whole max HP, with no cap (the user, 11 Dec, asked whether «PS massimi
+   *  aumentati» meant only what the target gained: «si intendevo il secondo caso. Non mettere nessun tetto. Provo io il personaggio e ti
+   *  dico se nerfarlo»). A blow of its own right after the attack, past defence: crits do not grow it. */
+  const CONST172 = { pct: 0.4 };
   /** Her stats from the battle's first ones: +10% for each ally in the battle, +15% with her relic, +60% in Perihelion (+100% with 6
    *  copies); her ATK +25% more for each ally who fell. What she gains in HP she gains as max HP and as HP (as Oreh's Nadir). */
   const lumStats172 = (m) => {
@@ -25863,7 +25863,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     buff(a, { key: "const172", const172: true, turns: n, label: "Constellation", by: "lumina", kind: "passive" });
     const p = memAt(a);
     number(p.cx, p.cy - 40, "constellation", "is-heal");
-    logIt("buff", `${why}: Constellation → ${a.h.name}`, `its single-target attacks deal extra damage, ${Math.round(CONST172.pct * 100)}% of the target's ${CONST172.whole ? "" : "increased "}max HP · ${turnsText(n)}`);
+    logIt("buff", `${why}: Constellation → ${a.h.name}`, `after each single-target attack, extra damage equal to ${Math.round(CONST172.pct * 100)}% of the target's max HP · ${turnsText(n)}`);
   };
   /** The battle opens: her first stats, her allies counted, her relic's 4 orbs, Constellation and the first enemy turn's cap. */
   const open172 = () => {
@@ -25876,8 +25876,6 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       if (m.allies172) logIt("buff", "Lumina: Guiding Star", `${m.allies172} all${m.allies172 === 1 ? "y" : "ies"} in the battle · all her stats +${10 * m.allies172}% · immune to stat reductions`);
     }
   };
-  /** Every wave: each enemy's max HP as it comes in (what it gains later is what Constellation reads). */
-  const wave172 = () => { for (const e of F.foes) e.max0172 = e.max; };
   /** She changes form: her picture, passive, element, cards in hand and in the plan (each to its twin, same rank), her ultimate's way. */
   const lumSet172 = (m, f) => {
     m.form = f;
@@ -25954,14 +25952,19 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       parts.push([`×${kk.toFixed(2)} Lunar · ${Math.round(gone * 100)}% of its HP gone, ${Math.round(left * 100)}% of hers left`, "gold"]);
     }
     if (o.astral172 && k < 1) { d /= k; parts.push(["Astral: no resistance", "hot"]); }
-    if (o.single && m.buffs.some((b) => b.const172)) {
-      const add = CONST172.pct * (CONST172.whole ? e.max : Math.max(0, e.max - (e.max0172 ?? e.max)));
-      if (add > 0) { d += add; parts.push([`+${fmt(add)} Constellation`, "gold"]); }
-    }
+    // (Constellation lands after the blow, as a blow of its own: here it is only named, so the card's preview and the log show it)
+    if (o.single && m.buffs.some((b) => b.const172)) parts.push([`then +${fmt(CONST172.pct * e.max)} Constellation`, "gold"]);
     const up = sum(m, "dmg172");
     if (up) { d *= 1 + up; parts.push([`×${(1 + up).toFixed(2)} Heaven's Last Light`, "hot"]); }
     if (e.vuln172 > 0) { d *= 1.5; parts.push(["×1.5 it takes more: Heaven's Last Light", "hot"]); }
     return d;
+  };
+  /** Constellation, after a single-target attack of whoever holds it: 40% of the target's max HP, past defence. The blow's result
+   *  says whether the target fell, to this or to the attack (an echo or a kill bonus reads it). */
+  const const172 = (m, e, r, o) => {
+    if (!r || r.killed || !o?.single || !e || e.dead || !(e.hp > 0) || !m?.buffs?.some((b) => b.const172)) return r;
+    extra78(m, e, CONST172.pct * e.max, `Constellation: ${Math.round(CONST172.pct * 100)}% of its max HP`);
+    return e.hp === 0 ? { ...r, killed: true } : r;
   };
   /** Her chips: Perihelion and its turns, her allies' share, the fallen, the cap of the first enemy turn. */
   const effects172 = (m, add, me) => {
@@ -25978,8 +25981,8 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     echo172: (e, r) => {
       const d = Math.round((r?.dmg ?? 0) * 0.5);
       if (d <= 0) return;
-      const to = r.killed ? btPick(F.foes.filter((x) => !x.dead) ) : e;
-      if (to && !to.dead) extra78(m, to, d, r.killed ? "Lunar damage: half the blow again, on another enemy (the first fell)" : "Lunar damage: half the blow again");
+      const fell = r.killed || e.dead || !(e.hp > 0), to = fell ? btPick(F.foes.filter((x) => !x.dead && x.hp > 0)) : e;
+      if (to && !to.dead) extra78(m, to, d, fell ? "Lunar damage: half the blow again, on another enemy (the first fell)" : "Lunar damage: half the blow again");
     },
     lance172: () => { m.lance172 = (m.lance172 ?? 0) + 1; logIt("buff", "Lumina: Luminous Lance", `her ATK +${40 * m.lance172}% for the rest of the turn`); paintTeam(); },
     drain172: (e, n) => {
@@ -29846,7 +29849,7 @@ void main() {
       allyOf: () => F.team.find((a) => a.id === step?.ally && !a.ko) ?? m,
       hurt: () => alive().sort((a, b) => a.hp / a.max - b.hp / b.max)[0],
       beside: (e) => { const i = F.foes.indexOf(e); return [F.foes[i + 1], F.foes[i - 1]].find((n) => n && !n.dead); },
-      hit: (e, pct, o = {}) => { last82 = { e, pct, o: { single: !!def?.single, ...o } }; return strike(m, e, pct, last82.o); },
+      hit: (e, pct, o = {}) => { last82 = { e, pct, o: { single: !!def?.single, ...o } }; return const172(m, e, strike(m, e, pct, last82.o), last82.o); },
       raw: (e, dmg) => { if (!e || e.dead) return; e.hp = floor78(e, Math.max(0, e.hp - dmg)); logIt("you", `${F.acting ?? m.h.name} → ${e.name}`, "the rest of the blow carries on to it", fmt(dmg)); const p = foeAt(e); number(p.x, p.y, dmg, ""); if (e.hp === 0) fell(e, m); },
       flame: (e, n = 1) => { if (!e || e.dead) return; e.flame = Math.min(FLAME_MAX, e.flame + n); logIt("state", `${e.name}: Eternal Flame ×${e.flame}`, "each: it takes 35% more and hits 35% softer"); const p = foeAt(e); flameFx(p.x, p.y); },
       sword: (e, n = 1) => { if (e && !e.dead) { e.sword += n; logIt("state", `${e.name}: Black Sword ×${e.sword}`, "each: it takes 7.5% more"); } },
@@ -58824,7 +58827,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-11-1726";
+const BUILD = "2026-12-11-1739";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
