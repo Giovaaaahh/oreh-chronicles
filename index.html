@@ -11205,6 +11205,11 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 .t174-talk.is-loose .t174-hint::before { background: #93a1b5; animation: none; }
 .t174.is-free .t174-hole { box-shadow: none; }
 .t174.is-free .t174-clerk { opacity: 0.55; transition: opacity 300ms; }
+/* round 177: a tap he does not let through flashes the way out, SKIP and QUIT TUTORIAL (a quick swell and a glow of their own colours) */
+.t174-talk.is-nudge .t174-skip { animation: t174-nudge-s 650ms var(--t174-e); }
+.t174-talk.is-nudge .t174-quit { animation: t174-nudge-q 650ms var(--t174-e); }
+@keyframes t174-nudge-s { 30% { scale: 1.08; background: rgb(2 210 227 / 0.38); color: #fff; } }
+@keyframes t174-nudge-q { 30% { scale: 1.08; border-color: #ff7a7a; background: rgb(255 90 90 / 0.24); color: #fff; } }
 
 </style>
 </head>
@@ -57905,7 +57910,12 @@ void main(){
  * turns itself, so the Clerk came and went every turn and, while he showed, AUTO's own button could not be pressed: a fight's steps now
  * switch AUTO off (and back on at the end). Never stuck either: a step whose page, sheet or button is not there shows its plate anyway
  * after a moment, with the game left free; a «next» step leads to its page once and never pulls a player back; her sheet's steps end
- * when the sheet does; a ×11 drawn after a slow server still counts, and its last screen is put away before TEAM is asked for. */
+ * when the sheet does; a ×11 drawn after a slow server still counts, and its last screen is put away before TEAM is asked for.
+ * Round 177 (2026-12-12), the user, with a photo of the Clerk asking for TEAM over the Patch Notes: «ma che stracazzo è! Sono bloccato qui
+ * non mi fa premere da nessuna parte». The Patch Notes (the first Home after an update) covered the button he lit, and his guard stopped
+ * their × and PLAY. A layer of the game's own over the page (the Patch Notes, a new version, a question, the account's «Two runs», the
+ * pass; a hero's file outside the team's steps) is the game's moment now: he steps aside until it is closed. A button to tap that
+ * anything else covers is not asked for (his plate shows free in a moment), and a tap he stops flashes SKIP and QUIT TUTORIAL. */
 const TUT174 = (() => {
   "use strict";
   const MOODS = { n: "art/m/npc/clerk.webp", smug: "art/m/npc/clerk-smug.webp", shock: "art/m/npc/clerk-shock.webp", fed: "art/m/npc/clerk-facepalm.webp" };
@@ -58004,6 +58014,19 @@ const TUT174 = (() => {
     if (b) { if (b.getAttribute("aria-pressed") !== "true") { S.bypass = true; b.click(); S.bypass = false; } }
     else try { localStorage.setItem(AUTO_KEY, "1"); } catch { /* for this visit */ }
   };
+
+  /* ══ round 177: the game's own layers over the page are its moment too (he steps aside until they are closed, and they answer); her
+     file is one only outside the team's steps, which open it themselves ══ */
+  const LAYERS = ".nw66, .up59, [role='dialog'][aria-modal='true'], [role='alertdialog']";
+  const layerUp = (s) => !!window.PASS160?.isOpen?.() || $$(LAYERS).some((d) => !root?.contains(d) && !(s.part === "team" && d.closest(".hs")) && vis(d));
+  /** Is the button to tap under something else (his own plate aside): the player could not reach it. */
+  const covered = (el) => {
+    const r = el.getBoundingClientRect();
+    const hit = document.elementFromPoint((Math.max(r.left, 0) + Math.min(r.right, innerWidth)) / 2, (Math.max(r.top, 0) + Math.min(r.bottom, innerHeight)) / 2);
+    return !!hit && !root?.contains(hit) && !el.contains(hit) && !hit.contains(el);
+  };
+  /** A tap he does not let through: SKIP and QUIT TUTORIAL flash, so the way out is seen. */
+  const nudge = () => { if (!talk || root.hidden) return; talk.classList.remove("is-nudge"); void talk.offsetWidth; talk.classList.add("is-nudge"); };
 
   /* ══ the layer: the dim with its hole, A's frame, the Clerk's arrow, the Clerk and his plate ══ */
   let root = null, hole, ring, chev, clerk, talk, words, goBtn, hint, count;
@@ -58115,6 +58138,10 @@ const TUT174 = (() => {
     if (s.after && !ended) away = true;
     if (s.fight && !inPlan() && !(s.wake && s.wake())) away = true;
     if (away) { S.lostAt = 0; hide(); return; }
+    // (round 177) a layer of the game's own over the page, the Patch Notes first: he waits, and it answers, until it is closed and a
+    // moment more (the next notes, or the day's log-in, come a quarter of a second after: he does not flash in between)
+    if (layerUp(s)) S.layerAt = now;
+    if (now - (S.layerAt ?? -1e9) < 600) { S.lostAt = 0; hide(); return; }
     // a step about her sheet whose sheet has gone (for more than a blink): the sheet's steps are over
     if (s.sheet && !pick(".hs-sheet")) { S.sheetGone ||= now; if (now - S.sheetGone > 600) go(S.i + 1); else hide(); return; }
     S.sheetGone = 0;
@@ -58132,6 +58159,8 @@ const TUT174 = (() => {
     if (box) { S.lastBox = box; S.lastSeen = now; S.lastFor = S.i; }
     else if (!lost && S.lastFor === S.i && now - (S.lastSeen ?? 0) < 1200) box = S.lastBox;
     if (!lost && s.t && !box) lost = true;
+    // (round 177) a button to tap that something else covers is not asked for: what covers it answers, his plate shows free
+    if (!lost && kind === "tap" && t instanceof Element && covered(t)) lost = true;
     if (!lost) { S.lostAt = 0; show(s, box, kind === "tap" && t instanceof Element ? "tap" : "next", t instanceof Element ? t : null); return; }
     // not there (yet): a moment hidden (a page on its way), then his plate anyway, the game free to use, SKIP and QUIT on it
     S.lostAt ||= now;
@@ -58200,6 +58229,7 @@ const TUT174 = (() => {
     if (allowed(e)) { if (S.el && (e.type === "click" || e.type === "pointerup") && e.target instanceof Node && (S.el === e.target || S.el.contains(e.target))) S.tapped = true; return; }
     e.stopImmediatePropagation();
     if (e.cancelable) e.preventDefault();
+    if (e.type === "pointerdown") nudge();
   };
   const keys = (e) => {
     if (!S.on || !root || root.hidden || S.free) return;
@@ -59292,7 +59322,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-12-1131";
+const BUILD = "2026-12-12-1659";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
