@@ -33171,6 +33171,7 @@ const GAME_ICON = {
   week: '<path d="M4.5 6H19.5V20H4.5Z M4.5 10H19.5 M8.5 3.5V8 M15.5 3.5V8 M8 13.5H10 M11 13.5H13 M14 13.5H16 M8 16.5H10 M11 16.5H13"/>',
   mail: '<path d="M3.5 6H20.5V18H3.5Z M3.5 6.5L12 13L20.5 6.5"/>',
   events: '<path d="M5.5 21V3.5 M5.5 4H18.5L15.8 8.25L18.5 12.5H5.5"/>',
+  tutorial: '<path d="M4 4.5H20V16H11L7 19.5V16H4Z M9.8 8.2C9.8 7.1 10.8 6.4 12 6.4C13.2 6.4 14.2 7.1 14.2 8.2C14.2 9.9 12 9.9 12 11.6 M12 13.4V13.6"/>',
   exit: '<path d="M13.5 4H19.5V20H13.5 M9.5 8L5.5 12L9.5 16 M5.5 12H15"/>',
   pc: '<path d="M3 4.5H21V16H3Z M8.5 20H15.5 M12 16V20"/>',
   phone: '<path d="M7.5 2.5H16.5V21.5H7.5Z M11 18.5H13"/>',
@@ -44079,7 +44080,7 @@ const initGame = () => {
         <button type="button" data-gm-route="missions"><span class="sq">${gameIcon("missions")}</span>missions<i class="gm-badge" data-mi64-badge hidden></i></button>
         <button type="button" data-gm-route="login" data-lg64-btn hidden><span class="sq">${gameIcon("week")}</span>7 days<i class="gm-badge gm-badge--dot" hidden></i></button>
         <button type="button" data-gm-route="mail"><span class="sq">${gameIcon("mail")}</span>mail<i class="gm-badge gm-badge--dot" data-gm-mailbadge></i></button>
-        <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button>${pass160HomeBtn()}
+        <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button><button type="button" data-tut174 aria-label="Play the tutorial"><span class="sq">${gameIcon("tutorial")}</span>tutorial<i class="gm-badge gm-badge--dot" data-t175-badge hidden></i></button>${pass160HomeBtn()}
         <button type="button" class="gm-side-exit" data-gm-leave><span class="sq">${gameIcon("exit")}</span>site</button>
       </div>
     </div>
@@ -57896,7 +57897,7 @@ const TUT174 = (() => {
   const S = { on: false, st: null, i: 0, el: null, F: null, tapped: false, typed: true, timer: 0, raf: 0, bypass: false, since: 0, lastStep: -1, mood: "", shownAt: 0, nav: 0 };
 
   /* ══ the fight's pieces (round 174 reads the fight's own state, F, handed over when a fight opens) ══ */
-  const inPlan = () => !!S.F && S.F.phase === "plan" && $$(".bt-card[data-card]").some(vis);
+  const inPlan = () => /^#\/play\/(battle|raid)\//.test(hash()) && !!S.F && S.F.phase === "plan" && $$(".bt-card[data-card]").some(vis);
   const handCards = () => $$(".bt-card[data-card]").filter((c) => vis(c) && !c.closest(".bt-q"));
   const firstCard = () => handCards().find((c) => !(c.dataset.key ?? "").startsWith("null|Wild")) ?? null;
   const teamOrbs = () => { const L = $$(".bt-orbs").filter(vis).map((e) => [e, e.getBoundingClientRect()]); if (!L.length) return null; L.sort((a, b) => b[1].top - a[1].top || a[1].left - b[1].left); return L[0][0].closest(".bt-plate2") ?? L[0][0]; };
@@ -57907,8 +57908,8 @@ const TUT174 = (() => {
   // (once the ×11 is done its gems are gone: the step stays the tap it was)
   const canPull = () => !replaying() && (!!S.st?.drew || (p().gems ?? 0) >= 30);
   const STEPS = [
-    { id: "hello", part: "pull", t: null, kind: "next", mood: "smug", say: "Oh good, you survived the village. Now the paperwork: you can't fight goblins with your bare face." },
-    { id: "gems", part: "pull", t: () => pick("[data-gm-gems]", "[data-gm-soon]"), kind: "next", say: "See the purple rocks up there? Gems. They buy heroes. Not friends. Heroes. You've got thirty." },
+    { id: "hello", part: "pull", t: null, kind: "next", mood: "smug", say: () => (replaying() ? "Back for a refresher? Fine. I'll walk you through it again, slowly. I'm paid by the hour." : "Oh good, you survived the village. Now the paperwork: you can't fight goblins with your bare face.") },
+    { id: "gems", part: "pull", t: () => pick("[data-gm-gems]", "[data-gm-soon]"), kind: "next", say: () => `See the purple rocks up there? Gems. They buy heroes. Not friends. Heroes.${replaying() ? " Clear stages and bosses for more." : " You've got thirty."}` },
     { id: "to-pull", part: "pull", entry: true, t: () => pick('[data-gm-nav="pull"]'), kind: "tap", done: () => hash().startsWith("#/play/pull"), say: "Tap PULL. Go on. I'll wait. I'm dead, I have all the time in the world." },
     { id: "starter", part: "pull", at: "#/play/pull", t: () => pick("[data-sm-cv]:not([hidden])", "[data-sm-win]"), kind: "next", mood: "smug", say: "The Starter Banner. Always open, like a bar that never learned to close. Every hero lives in it, except the UR and LR ones." },
     { id: "rarity", part: "pull", at: "#/play/pull", t: () => pick(".sm8-rates"), kind: "next", say: "R, SR, SSR, then UR and LR. Rarer means stronger. The odds are written right there, so don't come crying to me." },
@@ -57923,9 +57924,9 @@ const TUT174 = (() => {
     { id: "roster", part: "team", at: "#/play/team", t: () => pick("[data-tb-id]")?.parentElement ?? null, kind: "next", say: "Your heroes live down here. Pull one you already have and she gets a copy instead. Copies make her stronger." },
     { id: "slots", part: "team", at: "#/play/team", t: () => pick('[data-tb-slot="0"]')?.parentElement ?? null, kind: "next", say: "Three on the field, one on the bench. The bench is for whoever lost at rock-paper-scissors: she steps in when someone falls." },
     { id: "pick", part: "team", at: "#/play/team", t: () => pick(`[data-tb-id="${S.st.hero}"]:not([data-tb-slot] *)`, `[data-tb-id="${S.st.hero}"]`), kind: () => (replaying() ? "next" : "tap"), done: () => S.tapped || placed(), skip: () => placed(),
-      say: () => (placed() ? `${heroName()} is already on the field. Look at you, ahead of the class.` : `Tap ${heroName()}. Then an empty place up top. Two taps. I believe in you. Barely.`) },
+      say: () => (replaying() ? `To put a hero on the field: tap her down here, then an empty place up top. Or drag her there. ${heroName()} would do nicely.` : placed() ? `${heroName()} is already on the field. Look at you, ahead of the class.` : `Tap ${heroName()}. Then an empty place up top. Two taps. I believe in you. Barely.`) },
     { id: "place", part: "team", at: "#/play/team", t: () => emptySlot() ?? pick('[data-tb-slot="1"]'), kind: () => (replaying() ? "next" : "tap"), done: () => placed(), skip: () => placed() && !S.tapped && !replaying(),
-      say: "The empty place. Yes. That one." },
+      say: () => (replaying() ? "Three places on the field, one on the bench. Whoever stands up here fights. Drag a hero off to send her back down." : "The empty place. Yes. That one.") },
     // (round 154: on the Team page the i opens her sheet over the wall: stats, kit, gear, Training and Awakening)
     { id: "file", part: "team", at: "#/play/team", t: () => pick(`[data-tb-info="${S.st.hero}"]`), kind: "tap", done: () => !!pick(".hs-sheet"), say: "The little i opens her file. Everything about her, minus her browser history." },
     { id: "train", part: "team", at: "#/play/team", need: () => !!pick(".hs-sheet"), t: () => pick('[data-hs-go="training"]'), kind: "next", say: "TRAINING: feed her XP and she levels up. More ATK, more DEF, more HP. Like school, except it works." },
@@ -57994,7 +57995,11 @@ const TUT174 = (() => {
     p().tut174 = S.st;
     savePlayer();
     stop();
+    badge();
   };
+  /** The Home's «Tutorial» button: its dot shows until the tutorial has been played through once. */
+  const badge = () => { const off = !!p()?.tut174?.done; for (const b of $$("[data-t175-badge]")) b.hidden = off; };
+  window.addEventListener("hashchange", () => badge());
 
   /* ══ one step after another ══ */
   const go = (i) => {
@@ -58183,12 +58188,12 @@ const TUT174 = (() => {
     const at = part === "pull" && (st.drew || st.hero) ? entryOf("team") : entryOf(part);
     start(); go(Math.max(0, at));
   };
-  return { begin, replay, fight, resume, active: () => S.on, _go: (i) => go(i), _S: S, STEPS };
+  return { begin, replay, fight, resume, badge, active: () => S.on, _go: (i) => go(i), _S: S, STEPS };
 })();
 initGame();
 bindAnchors();
 // round 174: a tutorial left halfway picks its part up again once the game has opened
-setTimeout(() => TUT174.resume(), 1500);
+setTimeout(() => { TUT174.resume(); TUT174.badge(); }, 1500);
 /* round 160 (from lab 159, round seven): the classic pass, for the seasons after Christmas; the user picked C «Vetrina». The user, 7 Dec: «per gli altri però ho paura che il menù
    si distacchi troppo dal resto del gioco. Rifacciamo la schermata … metti il classico stile dei Pass dei videogiochi che si scorre
    verso destra ma usa uno stile figo, in pandan con il resto del videogioco. Colori accesi ed accattivanti, prendi sempre ispirazione
@@ -59197,7 +59202,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-11-2215";
+const BUILD = "2026-12-12-0838";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
