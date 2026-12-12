@@ -11190,6 +11190,21 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 @keyframes t174-dot { from { box-shadow: 0 0 0 0 rgb(240 180 58 / 0.6); } to { box-shadow: 0 0 0 10px rgb(240 180 58 / 0); } }
 .t174-talk:not(.is-tap) .t174-hint, .t174-talk.is-tap .t174-go { display: none; }
 .t174-talk.is-tap { cursor: default; border-color: rgb(240 180 58 / 0.6); }
+/* round 176: on every plate QUIT TUTORIAL (its corner) and SKIP (beside Next or the hint); the free plate, for a step that cannot light
+   its piece: no dim, the Clerk faded, the game answers, the player does it on the screen or skips */
+.t174-quit { position: absolute; top: 9px; right: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; border: 1px solid rgb(255 255 255 / 0.26); background: rgb(255 255 255 / 0.05); color: #d5dde8; cursor: pointer; font: 600 13px/1 var(--font-display, "Oswald", Impact, sans-serif); letter-spacing: 0.12em; text-transform: uppercase; transition: color 140ms, border-color 140ms, background 140ms; }
+.t174-quit svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.t174-quit:hover { color: #fff; border-color: #ff7a7a; background: rgb(255 90 90 / 0.14); }
+.t174-quit:focus-visible, .t174-skip:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.t174-skip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 1px solid rgb(127 243 255 / 0.55); background: rgb(2 210 227 / 0.07); color: var(--t174-cy2); cursor: pointer; font: 600 16px/1 var(--font-display, "Oswald", Impact, sans-serif); letter-spacing: 0.08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%); transition: background 140ms, color 140ms; }
+.t174-skip svg { width: 14px; height: 11px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.t174-skip:hover { background: rgb(2 210 227 / 0.2); color: #fff; }
+.t174-talk.is-loose { cursor: default; }
+.t174-talk.is-loose .t174-go { display: none; }
+.t174-talk.is-loose .t174-hint { display: flex; color: #c9d3e0; }
+.t174-talk.is-loose .t174-hint::before { background: #93a1b5; animation: none; }
+.t174.is-free .t174-hole { box-shadow: none; }
+.t174.is-free .t174-clerk { opacity: 0.55; transition: opacity 300ms; }
 
 </style>
 </head>
@@ -57883,7 +57898,14 @@ void main(){
  * A step that asks for a tap lets only that tap through (the rest of the screen does not answer: the user wanted it forced); a step
  * that explains waits for «Next». While the game shows something of its own (a story scene, the summon's draw, a turn playing out)
  * the Clerk steps aside and comes back after. Where it was, it is kept with the save: a closed game picks the part up again.
- *   TUT174.begin()   the prologue's end    TUT174.replay()   the Profile    TUT174.fight(F)   a fight opens (its plan phase is read) */
+ *   TUT174.begin()   the prologue's end    TUT174.replay()   the Profile    TUT174.fight(F)   a fight opens (its plan phase is read)
+ * Round 176 (2026-12-12), the user: «il tutorial si bugga va in un loop infinito e non si chiude. Sistemalo e metti in modo imperativo i
+ * tasti SKIP e il tasto abbandona tutorial». Every plate has SKIP (this step passed over) and QUIT TUTORIAL (over, kept as done; the
+ * Home's TUTORIAL brings it back). The loop: AUTO, remembered from fight to fight by anyone who has played a few stages, played the
+ * turns itself, so the Clerk came and went every turn and, while he showed, AUTO's own button could not be pressed: a fight's steps now
+ * switch AUTO off (and back on at the end). Never stuck either: a step whose page, sheet or button is not there shows its plate anyway
+ * after a moment, with the game left free; a «next» step leads to its page once and never pulls a player back; her sheet's steps end
+ * when the sheet does; a ×11 drawn after a slow server still counts, and its last screen is put away before TEAM is asked for. */
 const TUT174 = (() => {
   "use strict";
   const MOODS = { n: "art/m/npc/clerk.webp", smug: "art/m/npc/clerk-smug.webp", shock: "art/m/npc/clerk-shock.webp", fed: "art/m/npc/clerk-facepalm.webp" };
@@ -57910,7 +57932,7 @@ const TUT174 = (() => {
   const STEPS = [
     { id: "hello", part: "pull", t: null, kind: "next", mood: "smug", say: () => (replaying() ? "Back for a refresher? Fine. I'll walk you through it again, slowly. I'm paid by the hour." : "Oh good, you survived the village. Now the paperwork: you can't fight goblins with your bare face.") },
     { id: "gems", part: "pull", t: () => pick("[data-gm-gems]", "[data-gm-soon]"), kind: "next", say: () => `See the purple rocks up there? Gems. They buy heroes. Not friends. Heroes.${replaying() ? " Clear stages and bosses for more." : " You've got thirty."}` },
-    { id: "to-pull", part: "pull", entry: true, t: () => pick('[data-gm-nav="pull"]'), kind: "tap", done: () => hash().startsWith("#/play/pull"), say: "Tap PULL. Go on. I'll wait. I'm dead, I have all the time in the world." },
+    { id: "to-pull", part: "pull", entry: true, goto: "#/play/pull", t: () => pick('[data-gm-nav="pull"]'), kind: "tap", done: () => hash().startsWith("#/play/pull"), say: "Tap PULL. Go on. I'll wait. I'm dead, I have all the time in the world." },
     { id: "starter", part: "pull", at: "#/play/pull", t: () => pick("[data-sm-cv]:not([hidden])", "[data-sm-win]"), kind: "next", mood: "smug", say: "The Starter Banner. Always open, like a bar that never learned to close. Every hero lives in it, except the UR and LR ones." },
     { id: "rarity", part: "pull", at: "#/play/pull", t: () => pick(".sm8-rates"), kind: "next", say: "R, SR, SSR, then UR and LR. Rarer means stronger. The odds are written right there, so don't come crying to me." },
     { id: "one", part: "pull", at: "#/play/pull", t: () => pick('[data-sm-act="one"]'), kind: "next", say: "×1: one hero for three gems. For cowards and people with a plan." },
@@ -57919,23 +57941,23 @@ const TUT174 = (() => {
       done: () => !!S.st.drew && !S.st.drawing },
     { id: "haul", part: "pull", t: () => union($$(".sm8-c")) ?? pick(".sm8-end"), kind: "next", mood: "smug", after: true, skip: () => !S.st.drew,
       say: () => (S.st.fresh ? `Look at that haul. ${heroName()}, ${heroineById(S.st.hero)?.rarity ?? ""}: the best of the lot. Try not to get her killed in the first five minutes.` : "Heroes come out of there. Some of them even like you.") },
-    { id: "put-away", part: "pull", t: () => pick('[data-sm-act="done"]'), kind: "tap", done: () => !$(".sm8-end"), skip: () => !S.st.drew || !$(".sm8-end"), say: "Tap DONE to put them away. They're yours now. No refunds." },
-    { id: "to-team", part: "team", entry: true, t: () => pick('[data-gm-nav="team"]'), kind: "tap", done: () => /^#\/play\/team\/?$/.test(hash()), say: "Now the team. Tap TEAM." },
+    { id: "put-away", part: "pull", t: () => pick('[data-sm-act="done"]'), kind: "tap", done: () => !$(".sm8-end"), skip: () => !$(".sm8-end"), skipTap: true, say: "Tap DONE to put them away. They're yours now. No refunds." },
+    { id: "to-team", part: "team", entry: true, goto: "#/play/team", t: () => pick('[data-gm-nav="team"]'), kind: "tap", done: () => /^#\/play\/team\/?$/.test(hash()), say: "Now the team. Tap TEAM." },
     { id: "roster", part: "team", at: "#/play/team", t: () => pick("[data-tb-id]")?.parentElement ?? null, kind: "next", say: "Your heroes live down here. Pull one you already have and she gets a copy instead. Copies make her stronger." },
     { id: "slots", part: "team", at: "#/play/team", t: () => pick('[data-tb-slot="0"]')?.parentElement ?? null, kind: "next", say: "Three on the field, one on the bench. The bench is for whoever lost at rock-paper-scissors: she steps in when someone falls." },
-    { id: "pick", part: "team", at: "#/play/team", t: () => pick(`[data-tb-id="${S.st.hero}"]:not([data-tb-slot] *)`, `[data-tb-id="${S.st.hero}"]`), kind: () => (replaying() ? "next" : "tap"), done: () => S.tapped || placed(), skip: () => placed(),
+    { id: "pick", part: "team", at: "#/play/team", t: () => pick(`[data-tb-id="${S.st.hero}"]:not([data-tb-slot] *)`, `[data-tb-id="${S.st.hero}"]`) ?? reveal(`[data-tb-id="${S.st.hero}"]:not([data-tb-slot] *)`), kind: () => (replaying() ? "next" : "tap"), done: () => S.tapped || placed(), skip: () => placed(),
       say: () => (replaying() ? `To put a hero on the field: tap her down here, then an empty place up top. Or drag her there. ${heroName()} would do nicely.` : placed() ? `${heroName()} is already on the field. Look at you, ahead of the class.` : `Tap ${heroName()}. Then an empty place up top. Two taps. I believe in you. Barely.`) },
     { id: "place", part: "team", at: "#/play/team", t: () => emptySlot() ?? pick('[data-tb-slot="1"]'), kind: () => (replaying() ? "next" : "tap"), done: () => placed(), skip: () => placed() && !S.tapped && !replaying(),
       say: () => (replaying() ? "Three places on the field, one on the bench. Whoever stands up here fights. Drag a hero off to send her back down." : "The empty place. Yes. That one.") },
     // (round 154: on the Team page the i opens her sheet over the wall: stats, kit, gear, Training and Awakening)
-    { id: "file", part: "team", at: "#/play/team", t: () => pick(`[data-tb-info="${S.st.hero}"]`), kind: "tap", done: () => !!pick(".hs-sheet"), say: "The little i opens her file. Everything about her, minus her browser history." },
-    { id: "train", part: "team", at: "#/play/team", need: () => !!pick(".hs-sheet"), t: () => pick('[data-hs-go="training"]'), kind: "next", say: "TRAINING: feed her XP and she levels up. More ATK, more DEF, more HP. Like school, except it works." },
-    { id: "awaken", part: "team", at: "#/play/team", need: () => !!pick(".hs-sheet"), t: () => pick('[data-hs-go="awaken"]'), kind: "next", mood: "smug", say: "AWAKENING gives her a star: a big boost, and room for more levels. Stars are a big deal. Ask any actress." },
-    { id: "gear", part: "team", at: "#/play/team", need: () => !!pick(".hs-sheet"), t: () => pick('[data-hs-tab="gear"]'), kind: "tap", done: () => !!pick('[data-hs-tab="gear"][aria-selected="true"]'), skip: () => !!pick('[data-hs-tab="gear"][aria-selected="true"]'), say: "Tap GEAR. Six slots for her items: the better the gear, the harder she hits. Chests are full of it." },
-    { id: "kit", part: "team", at: "#/play/team", need: () => !!pick(".hs-sheet"), t: () => pick('[data-hs-tab="kit"]'), kind: "tap", done: () => !!pick('[data-hs-tab="kit"][aria-selected="true"]'), mood: "fed", say: "Now tap KIT: her cards, her ultimate, her passive. What she does in a fight. Read it. Nobody reads it. Be better." },
+    { id: "file", part: "team", at: "#/play/team", t: () => pick(`[data-tb-info="${S.st.hero}"]`) ?? reveal(`[data-tb-info="${S.st.hero}"]`), kind: "tap", done: () => !!pick(".hs-sheet"), say: "The little i opens her file. Everything about her, minus her browser history." },
+    { id: "train", part: "team", at: "#/play/team", sheet: true, t: () => pick('[data-hs-go="training"]'), kind: "next", say: "TRAINING: feed her XP and she levels up. More ATK, more DEF, more HP. Like school, except it works." },
+    { id: "awaken", part: "team", at: "#/play/team", sheet: true, t: () => pick('[data-hs-go="awaken"]'), kind: "next", mood: "smug", say: "AWAKENING gives her a star: a big boost, and room for more levels. Stars are a big deal. Ask any actress." },
+    { id: "gear", part: "team", at: "#/play/team", sheet: true, t: () => pick('[data-hs-tab="gear"]'), kind: "tap", done: () => !!pick('[data-hs-tab="gear"][aria-selected="true"]'), skip: () => !!pick('[data-hs-tab="gear"][aria-selected="true"]'), say: "Tap GEAR. Six slots for her items: the better the gear, the harder she hits. Chests are full of it." },
+    { id: "kit", part: "team", at: "#/play/team", sheet: true, t: () => pick('[data-hs-tab="kit"]'), kind: "tap", done: () => !!pick('[data-hs-tab="kit"][aria-selected="true"]'), mood: "fed", say: "Now tap KIT: her cards, her ultimate, her passive. What she does in a fight. Read it. Nobody reads it. Be better." },
     { id: "copies", part: "team", at: "#/play/team", t: () => pick('[data-tb-tab="copies"]'), kind: "next", say: "Pull her again and she gets a copy. Six copies, six upgrades; the 3rd and the 6th wake new powers. They wait up there, in COPIES." },
-    { id: "close", part: "team", at: "#/play/team", t: () => pick("[data-hs-close]"), kind: "tap", done: () => !pick(".hs-sheet"), skip: () => !pick(".hs-sheet"), say: "Close her file. She needs her beauty sleep." },
-    { id: "to-home", part: "fight", entry: true, t: () => pick('[data-gm-go="home"]'), kind: () => (replaying() ? "next" : "tap"), done: () => hash() === "#/play" || hash() === "#/play/",
+    { id: "close", part: "team", at: "#/play/team", t: () => pick("[data-hs-close]"), kind: "tap", done: () => !pick(".hs-sheet"), skip: () => !pick(".hs-sheet"), skipTap: true, say: "Close her file. She needs her beauty sleep." },
+    { id: "to-home", part: "fight", entry: true, goto: "#/play", t: () => pick('[data-gm-go="home"]'), kind: () => (replaying() ? "next" : "tap"), done: () => hash() === "#/play" || hash() === "#/play/",
       say: () => (replaying() ? "That's the shopping. The next time you fight, I'll be there to explain the brawling. Lucky you." : "Enough shopping. Tap HOME.") },
     { id: "cta", part: "fight", here: () => hash() === "#/play" || hash() === "#/play/", t: () => pick("[data-gm-cta]"), kind: "tap", done: () => inPlan() || !!pick('.sm25-go[data-gm-route^="battle/"]'), skip: () => replaying(), say: "Now tap CONTINUE THE STORY and go hit a goblin." },
     { id: "go", part: "fight", need: () => hash().startsWith("#/play/story"), t: () => pick('.sm25-go[data-gm-route^="battle/"]'), kind: "tap", done: () => inPlan(), skip: () => replaying(), mood: "smug",
@@ -57957,6 +57979,31 @@ const TUT174 = (() => {
   const kindOf = (s) => (typeof s.kind === "function" ? s.kind() : s.kind);
   const sayOf = (s) => (typeof s.say === "function" ? s.say() : s.say);
   const entryOf = (part) => STEPS.findIndex((s) => s.part === part && s.entry);
+  /** Round 176: a piece that is on the page but scrolled out of sight is brought into view (once a step); null this frame. */
+  const reveal = (sel) => { const e = $(sel); if (e && S.revealFor !== S.i) { S.revealFor = S.i; e.scrollIntoView({ block: "center", behavior: "smooth" }); } return null; };
+  /** Is the player on that page («#/play» is the Home alone). */
+  const isAt = (h) => (h === "#/play" ? /^#\/play\/?$/.test(hash()) : hash().startsWith(h));
+
+  /* ══ round 176: AUTO off while a fight's steps explain (AUTO played the turns itself: the Clerk came and went every turn, and while he
+     showed, AUTO's own button could not be pressed); back on when the tutorial ends, if it was the tutorial that switched it off ══ */
+  const AUTO_KEY = "oreh-ai-auto-battle", AUTO_MINE = "oreh-t176-auto";
+  const autoBtn = () => $$("[data-bt-auto]").find(vis) ?? null;
+  const autoOff = () => {
+    const b = autoBtn();
+    if (!b || b.getAttribute("aria-pressed") !== "true") return;
+    try { localStorage.setItem(AUTO_MINE, "1"); } catch { /* for this visit */ }
+    S.bypass = true; b.click(); S.bypass = false;
+  };
+  const autoBack = () => {
+    let mine = false;
+    try { mine = localStorage.getItem(AUTO_MINE) === "1"; localStorage.removeItem(AUTO_MINE); } catch { /* for this visit */ }
+    if (!mine) return;
+    // (the fight's one AUTO button, pressed even with no fight on screen: the game reads AUTO once when it opens, then only that button
+    // changes it, so a stored «on» alone would wait for the next opening)
+    const b = $("[data-bt-auto]");
+    if (b) { if (b.getAttribute("aria-pressed") !== "true") { S.bypass = true; b.click(); S.bypass = false; } }
+    else try { localStorage.setItem(AUTO_KEY, "1"); } catch { /* for this visit */ }
+  };
 
   /* ══ the layer: the dim with its hole, A's frame, the Clerk's arrow, the Clerk and his plate ══ */
   let root = null, hole, ring, chev, clerk, talk, words, goBtn, hint, count;
@@ -57967,14 +58014,17 @@ const TUT174 = (() => {
     root.hidden = true;
     root.innerHTML = `<div class="t174-hole"></div><div class="t174-ring"></div><div class="t174-chev"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M3 4 L17 20 L31 4" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       <div class="t174-clerk" aria-hidden="true">${Object.entries(MOODS).map(([k, src]) => `<img data-m="${k}" src="${src}" alt="" draggable="false">`).join("")}</div>
-      <div class="t174-talk" role="dialog" aria-label="The Clerk"><span class="t174-name">The Clerk</span><p class="t174-say" aria-live="polite"></p>
-        <div class="t174-f"><span class="t174-n"></span><span class="t174-hint">Tap the lit button</span><button type="button" class="t174-go">Next</button></div></div>`;
+      <div class="t174-talk" role="dialog" aria-label="The Clerk"><span class="t174-name">The Clerk</span><button type="button" class="t174-quit"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg>Quit tutorial</button><p class="t174-say" aria-live="polite"></p>
+        <div class="t174-f"><span class="t174-n"></span><button type="button" class="t174-skip">Skip<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M2 2L6.5 6L2 10M8.5 2L13 6L8.5 10"/></svg></button><span class="t174-hint">Tap the lit button</span><button type="button" class="t174-go">Next</button></div></div>`;
     document.body.append(root);
     [hole, ring, chev, clerk, talk] = [".t174-hole", ".t174-ring", ".t174-chev", ".t174-clerk", ".t174-talk"].map((s) => root.querySelector(s));
     words = talk.querySelector(".t174-say"); goBtn = talk.querySelector(".t174-go"); hint = talk.querySelector(".t174-hint"); count = talk.querySelector(".t174-n");
     talk.addEventListener("click", (e) => {
+      // (QUIT and SKIP answer at once, even while his words are still being typed)
+      if (e.target.closest(".t174-quit")) { quit(); return; }
+      if (e.target.closest(".t174-skip")) { skip(); return; }
       if (!S.typed) { finishType(); return; }
-      if (e.target.closest(".t174-go") || kindOf(STEPS[S.i]) === "next") next();
+      if (e.target.closest(".t174-go") || (kindOf(STEPS[S.i]) === "next" && !S.free)) next();
     });
   };
 
@@ -57995,7 +58045,22 @@ const TUT174 = (() => {
     p().tut174 = S.st;
     savePlayer();
     stop();
+    autoBack();
     badge();
+  };
+  /** SKIP: this step is passed over (a harmless tap is done for the player, the page it leads to is gone to); the last one ends it. */
+  const skip = () => {
+    const s = STEPS[S.i];
+    if (!s) return;
+    if (s.last) { finish(); return; }
+    if (s.skipTap) { const t = typeof s.t === "function" ? s.t() : null; if (t instanceof Element) { S.bypass = true; t.click(); S.bypass = false; } }
+    if (s.goto && !isAt(s.goto)) { S.bypass = true; location.hash = s.goto; S.bypass = false; }
+    go(S.i + 1);
+  };
+  /** QUIT TUTORIAL: over at once and kept as done; the Home's TUTORIAL brings it back. */
+  const quit = () => {
+    finish();
+    (window.GM_TOAST97 ?? (() => {}))("Tutorial closed. Tap TUTORIAL on the Home to see it again.");
   };
   /** The Home's «Tutorial» button: its dot shows until the tutorial has been played through once. */
   const badge = () => { const off = !!p()?.tut174?.done; for (const b of $$("[data-t175-badge]")) b.hidden = off; };
@@ -58005,15 +58070,16 @@ const TUT174 = (() => {
   const go = (i) => {
     if ((STEPS[i]?.after || STEPS[i]?.part === "team") && !S.st.hero) chooseHero();
     // (the new words are not typed yet: a quick second tap finishes them, it does not skip them)
-    S.i = i; S.tapped = false; S.typed = false; S.since = performance.now(); S.lastStep = -1; S.nav = 0;
+    S.i = i; S.tapped = false; S.typed = false; S.since = performance.now(); S.lastStep = -1; S.nav = 0; S.lostAt = 0; S.sheetGone = 0;
     const s = STEPS[i];
     if (!s) { finish(); return; }
-    if (s.skip?.()) { go(i + 1); return; }
+    if (s.skip?.() || (s.sheet && !pick(".hs-sheet"))) { go(i + 1); return; }
     if (s.part !== STEPS[i - 1]?.part || s.pull || s.after) keep();
   };
   const next = () => { const s = STEPS[S.i]; if (s?.last) { finish(); return; } go(S.i + 1); };
 
-  /** Every frame while it is on: is it the game's moment (it steps aside) or ours; where the thing to look at is; has the tap landed. */
+  /** Every frame while it is on: is it the game's moment (it steps aside) or ours; where the thing to look at is; has the tap landed.
+   *  (round 176: it never hides for long, it never pulls a player back, and a fight's steps switch AUTO off) */
   const frame = () => {
     S.raf = requestAnimationFrame(frame);
     const s = STEPS[S.i];
@@ -58026,37 +58092,51 @@ const TUT174 = (() => {
       S.starterFor = S.i;
       if (tab && tab.getAttribute("aria-selected") !== "true" && vis(tab)) { S.bypass = true; tab.click(); S.bypass = false; }
     }
+    // a fight while the fight's steps are on: AUTO off (it comes back on when the tutorial ends)
+    if (s.fight && /^#\/play\/(battle|raid)\//.test(hash())) autoOff();
+    // the summon: its draw (and its SSR choice) is the game's moment; it is over when its last screen, the haul, shows
+    // (the summon keeps its «playing» mark while the haul shows: the haul is the draw's end)
+    const now = performance.now(), ended = !!$(".sm8-end"), choosing = !!$(".sm31-pick"), drawing = !!document.documentElement.dataset.smPlaying && !ended;
+    if (s.pull) {
+      // (a draw that ended unwatched, after a slow server: it counts all the same)
+      if (ended && !S.st.drew && !replaying()) { S.st.drew = true; S.st.drawing = false; }
+      if (S.st.drawing) {
+        if (ended) S.st.drawing = false;
+        // (a draw that never came, the server said no: the step comes back; a slow server has half a minute)
+        else if (!document.documentElement.dataset.smPlaying && !choosing && now - (S.drawAt ?? 0) > 30000) { S.st.drawing = false; S.st.drew = false; S.lastStep = -1; }
+      }
+    }
     // a tap step whose tap has landed goes on at once, wherever that led and whatever the game shows now (the turn it started)
     const kind = kindOf(s);
     if (kind === "tap" && s.done?.()) { next(); return; }
     // the game's own moments: a story scene, the summon's draw, a fight that is not in its plan yet, a turn playing out
     const scene = typeof S66 !== "undefined" && !!S66.root && !S66.root.hidden;
-    // (the summon keeps its «playing» mark while its last screen, the haul, shows: the haul is the draw's end)
-    const ended = !!$(".sm8-end"), drawing = !!document.documentElement.dataset.smPlaying && !ended;
-    if (s.pull && S.st.drawing) {
-      if (ended) S.st.drawing = false;
-      // (a draw that never came, the server said no: the step comes back)
-      else if (!document.documentElement.dataset.smPlaying && performance.now() - (S.drawAt ?? 0) > 5000) { S.st.drawing = false; S.st.drew = false; S.lastStep = -1; }
-    }
-    let away = scene || drawing || (s.pull && S.st.drawing);
-    if (s.after && !$(".sm8-end")) away = true;
+    let away = scene || drawing || choosing || (s.pull && S.st.drawing);
+    if (s.after && !ended) away = true;
     if (s.fight && !inPlan() && !(s.wake && s.wake())) away = true;
-    if (away) { hide(); return; }
-    // the step's page: a «next» step leads there by itself (a tap step waits for the tap that leads there)
+    if (away) { S.lostAt = 0; hide(); return; }
+    // a step about her sheet whose sheet has gone (for more than a blink): the sheet's steps are over
+    if (s.sheet && !pick(".hs-sheet")) { S.sheetGone ||= now; if (now - S.sheetGone > 600) go(S.i + 1); else hide(); return; }
+    S.sheetGone = 0;
+    // the step's page: a «next» step not yet shown leads there by itself, once (a player who goes elsewhere after reading it is never
+    // pulled back: his plate shows there, free)
+    let lost = false;
     if (s.at && !hash().startsWith(s.at)) {
-      if (kindOf(s) === "next" && performance.now() - S.nav > 1500) { S.nav = performance.now(); S.bypass = true; location.hash = s.at; S.bypass = false; }
-      hide(); return;
-    }
-    if (s.here && !s.here()) { hide(); return; }
-    if (s.need && !s.need()) { hide(); return; }
-    // the thing to look at (a step with nothing found in 4 s goes on without it; a tap step that can find nothing becomes «next»)
-    const t = typeof s.t === "function" ? s.t() : null, now = performance.now();
+      if (kind === "next" && S.navFor !== S.i && S.lastStep !== S.i) { S.navFor = S.i; S.bypass = true; location.hash = s.at; S.bypass = false; }
+      lost = true;
+    } else if ((s.here && !s.here()) || (s.need && !s.need())) lost = true;
+    // the thing to look at
+    const t = !lost && typeof s.t === "function" ? s.t() : null;
     let box = t ? (t instanceof Element ? t.getBoundingClientRect() : t) : null;
     // (a page that draws itself again loses its piece for a frame or two: the light stays where it was meanwhile)
     if (box) { S.lastBox = box; S.lastSeen = now; S.lastFor = S.i; }
-    else if (S.lastFor === S.i && now - (S.lastSeen ?? 0) < 1200) box = S.lastBox;
-    if (s.t && !box && now - S.since < 4000) { hide(); return; }
-    show(s, box, kind === "tap" && t instanceof Element ? "tap" : "next", t instanceof Element ? t : null);
+    else if (!lost && S.lastFor === S.i && now - (S.lastSeen ?? 0) < 1200) box = S.lastBox;
+    if (!lost && s.t && !box) lost = true;
+    if (!lost) { S.lostAt = 0; show(s, box, kind === "tap" && t instanceof Element ? "tap" : "next", t instanceof Element ? t : null); return; }
+    // not there (yet): a moment hidden (a page on its way), then his plate anyway, the game free to use, SKIP and QUIT on it
+    S.lostAt ||= now;
+    if (now - S.lostAt < 1500) { hide(); return; }
+    show(s, null, "free", null);
   };
   const hide = () => { if (root && !root.hidden) { root.hidden = true; document.documentElement.removeAttribute("data-t174"); } S.el = null; };
   /** Lays the layer out: the hole and the frame round the box (or none), the arrow, the Clerk on the side the box leaves free, his plate. */
@@ -58065,6 +58145,8 @@ const TUT174 = (() => {
     if (root.hidden) root.hidden = false;
     document.documentElement.dataset.t174 = kind;
     S.el = kind === "tap" ? el : null;
+    S.free = kind === "free";
+    root.classList.toggle("is-free", S.free);
     const W = innerWidth, H = innerHeight, pad = 10;
     if (box) {
       const r = { x: box.left - pad, y: box.top - pad, w: box.width + 2 * pad, h: box.height + 2 * pad };
@@ -58087,6 +58169,8 @@ const TUT174 = (() => {
     let left = right ? W - cw * 0.8 - pw : cw * 0.8, bottom = 22;
     left = Math.max(12, Math.min(W - pw - 12, left));
     if (box && box.top + box.height > H - 250 && box.left + box.width > left && box.left < left + pw) bottom = Math.max(22, H - box.top + 26);
+    // (the free plate stays above the game's own bar of pages: the player may need it)
+    if (kind === "free") for (const e of $$("[data-gm-nav], [data-gm-go]").filter(vis)) { const r = e.getBoundingClientRect(); if (r.top > H * 0.6 && r.left + r.width > left && r.left < left + pw) bottom = Math.max(bottom, H - r.top + 18); }
     Object.assign(talk.style, { left: `${left}px`, bottom: `${bottom}px`, width: `${pw}px` });
     if (S.lastStep !== S.i) {
       S.lastStep = S.i;
@@ -58098,11 +58182,15 @@ const TUT174 = (() => {
       type(sayOf(s));
       talk.classList.remove("is-in"); void talk.offsetWidth; talk.classList.add("is-in");
     } else talk.classList.toggle("is-tap", kind === "tap");
+    // (a tap step that cannot light its button: the player does it on the screen, or skips)
+    const loose = S.free && kindOf(s) === "tap";
+    talk.classList.toggle("is-loose", loose);
+    hint.textContent = loose ? "Do it on the screen, or skip" : "Tap the lit button";
   };
 
   /* ══ only the lit button answers (a «next» step: only the Clerk's plate) ══ */
   const allowed = (e) => {
-    if (!S.on || !root || root.hidden || S.bypass) return true;
+    if (!S.on || !root || root.hidden || S.bypass || S.free) return true;
     const t = e.target;
     if (t instanceof Node && root.contains(t)) return true;
     if (S.el && t instanceof Node && (S.el === t || S.el.contains(t))) return true;
@@ -58114,7 +58202,7 @@ const TUT174 = (() => {
     if (e.cancelable) e.preventDefault();
   };
   const keys = (e) => {
-    if (!S.on || !root || root.hidden) return;
+    if (!S.on || !root || root.hidden || S.free) return;
     if (root.contains(e.target)) return;
     if ((e.key === "Enter" || e.key === " ") && kindOf(STEPS[S.i]) === "next") { e.preventDefault(); e.stopImmediatePropagation(); if (!S.typed) finishType(); else next(); return; }
     if (e.key === "Tab") return;
@@ -58182,13 +58270,15 @@ const TUT174 = (() => {
   /** The game opens: a tutorial left halfway picks its part up again. */
   const resume = () => {
     const st = p()?.tut174;
+    if (st?.done) autoBack();
     if (!st || st.done || (isAdmin() && !st.replay)) return;
     S.st = { ...st, drawing: false };
     const part = STEPS[Math.min(st.i ?? 0, STEPS.length - 1)]?.part ?? "pull";
-    const at = part === "pull" && (st.drew || st.hero) ? entryOf("team") : entryOf(part);
+    // (a replay waiting for its fight waits for it quietly: not «the next time you fight» again at every opening)
+    const at = part === "pull" && (st.drew || st.hero) ? entryOf("team") : part === "fight" && st.replay ? STEPS.findIndex((x) => x.id === "turns") : entryOf(part);
     start(); go(Math.max(0, at));
   };
-  return { begin, replay, fight, resume, badge, active: () => S.on, _go: (i) => go(i), _S: S, STEPS };
+  return { begin, replay, fight, resume, badge, skip, quit, active: () => S.on, _go: (i) => go(i), _S: S, STEPS };
 })();
 initGame();
 bindAnchors();
@@ -59202,7 +59292,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-12-0838";
+const BUILD = "2026-12-12-1131";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
