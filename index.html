@@ -57915,7 +57915,12 @@ void main(){
  * non mi fa premere da nessuna parte». The Patch Notes (the first Home after an update) covered the button he lit, and his guard stopped
  * their × and PLAY. A layer of the game's own over the page (the Patch Notes, a new version, a question, the account's «Two runs», the
  * pass; a hero's file outside the team's steps) is the game's moment now: he steps aside until it is closed. A button to tap that
- * anything else covers is not asked for (his plate shows free in a moment), and a tap he stops flashes SKIP and QUIT TUTORIAL. */
+ * anything else covers is not asked for (his plate shows free in a moment), and a tap he stops flashes SKIP and QUIT TUTORIAL.
+ * Round 178 (2026-12-12), the user: «se premio skip tutorial o skip e basta non succede nulla, si premono tipo entrambi i tasti e non fa
+ * niente», then «anche il tasto next non va, sembra prenda il tocco anche sotto». The PC program opens the site first: a tutorial left
+ * halfway is picked up while the site shows, and the game's page, opened by PLAY, makes every other child of the body inert, his layer
+ * too. His plate could not be pressed at all: a tap went to the game under it, which his guard stopped (the flash). His layer never takes
+ * that now (like the account's dialogs, round 124), and a tap where his plate is drawn is a tap on his plate, whatever is over it. */
 const TUT174 = (() => {
   "use strict";
   const MOODS = { n: "art/m/npc/clerk.webp", smug: "art/m/npc/clerk-smug.webp", shock: "art/m/npc/clerk-shock.webp", fed: "art/m/npc/clerk-facepalm.webp" };
@@ -58040,6 +58045,10 @@ const TUT174 = (() => {
       <div class="t174-talk" role="dialog" aria-label="The Clerk"><span class="t174-name">The Clerk</span><button type="button" class="t174-quit"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 2.5L9.5 9.5M9.5 2.5L2.5 9.5"/></svg>Quit tutorial</button><p class="t174-say" aria-live="polite"></p>
         <div class="t174-f"><span class="t174-n"></span><button type="button" class="t174-skip">Skip<svg viewBox="0 0 16 12" aria-hidden="true"><path d="M2 2L6.5 6L2 10M8.5 2L13 6L8.5 10"/></svg></button><span class="t174-hint">Tap the lit button</span><button type="button" class="t174-go">Next</button></div></div>`;
     document.body.append(root);
+    // (round 178) the game's page makes every other child of the body inert when it opens, and so does the "new version" note: built
+    // while the site showed, his layer could not be pressed in the game. Like the account's dialogs (round 124), it never takes that
+    // (under the "new version" note he is away anyway: it is a layer of the game's own)
+    Object.defineProperty(root, "inert", { configurable: true, get: () => false, set: () => {} });
     [hole, ring, chev, clerk, talk] = [".t174-hole", ".t174-ring", ".t174-chev", ".t174-clerk", ".t174-talk"].map((s) => root.querySelector(s));
     words = talk.querySelector(".t174-say"); goBtn = talk.querySelector(".t174-go"); hint = talk.querySelector(".t174-hint"); count = talk.querySelector(".t174-n");
     talk.addEventListener("click", (e) => {
@@ -58172,6 +58181,7 @@ const TUT174 = (() => {
   const show = (s, box, kind, el) => {
     build();
     if (root.hidden) root.hidden = false;
+    if (root.hasAttribute("inert")) root.removeAttribute("inert");
     document.documentElement.dataset.t174 = kind;
     S.el = kind === "tap" ? el : null;
     S.free = kind === "free";
@@ -58225,10 +58235,32 @@ const TUT174 = (() => {
     if (S.el && t instanceof Node && (S.el === t || S.el.contains(t))) return true;
     return false;
   };
+  /* ══ round 178: a tap where his plate is drawn is a tap on his plate, whatever the page put over it (the tap went to the game under it,
+     which he stopped: SKIP and QUIT flashed and nothing moved); the rest of that tap reaches nothing under it ══ */
+  const xyOf = (e) => { const t = e.changedTouches?.[0] ?? e; return typeof t.clientX === "number" ? [t.clientX, t.clientY] : null; };
+  const plateAt = (e) => {
+    if (!S.on || !root || root.hidden || S.bypass || !talk || (e.target instanceof Node && root.contains(e.target))) return null;
+    const xy = xyOf(e);
+    if (!xy) return null;
+    const [x, y] = xy, inside = (el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom; };
+    if (!inside(talk)) return null;
+    return [talk.querySelector(".t174-quit"), talk.querySelector(".t174-skip"), goBtn].find((b) => b && vis(b) && inside(b)) ?? talk;
+  };
+  const AFTER = new Set(["pointerup", "mouseup", "click", "dblclick", "touchend", "contextmenu"]);
+  const block = (e) => { e.stopImmediatePropagation(); if (e.cancelable) e.preventDefault(); };
   const guard = (e) => {
+    // (round 178) the rest of a tap his plate answered for (he may be gone already: QUIT): nothing under it gets it
+    if (e.type === "pointerdown") S.eatUntil = 0;
+    else if (AFTER.has(e.type) && performance.now() < (S.eatUntil ?? 0) && !(e.target instanceof Node && root?.contains(e.target))) { block(e); return; }
+    const b = plateAt(e);
+    if (b) {
+      block(e);
+      if (e.type === "pointerdown") S.downOn = b;
+      else if (e.type === "pointerup" && S.downOn === b) { S.downOn = null; b.click(); S.eatUntil = performance.now() + 600; }
+      return;
+    }
     if (allowed(e)) { if (S.el && (e.type === "click" || e.type === "pointerup") && e.target instanceof Node && (S.el === e.target || S.el.contains(e.target))) S.tapped = true; return; }
-    e.stopImmediatePropagation();
-    if (e.cancelable) e.preventDefault();
+    block(e);
     if (e.type === "pointerdown") nudge();
   };
   const keys = (e) => {
@@ -59322,7 +59354,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-12-1659";
+const BUILD = "2026-12-12-1902";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
