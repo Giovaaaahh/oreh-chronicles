@@ -11306,6 +11306,141 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
 .g180-tot { margin: 0; font-size: 14px; }
 .g180-tot.is-bad { color: #ff8a7a; font-weight: 700; }
 @media (max-width: 720px) { .g180-grid, .g180-sums { grid-template-columns: 1fr; } .g180-r { grid-template-columns: 1fr; } .g180-two { grid-template-columns: 1fr; } }
+/* ══ round 181 · the relic card «Sigillo» (lab 181's B) and the relic summon's covers (lab 181's five scenes, «Orbita» the default; the user,
+   13 Dec: «vai con B sigillo e 2 Orbita»). Sizes in em: a card is 10em × 14em (its font-size sets it), a cover's em is a hundredth of its
+   height (--u). Only transform and opacity move. ══ */
+.r181-card .card-body { background: #050509; }
+.r181-card .card-body > div { position: absolute; inset: 0; overflow: hidden; }
+.r181-card img { position: absolute; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.r181-card img.is-hero { inset: 0; width: 100%; height: 76%; object-fit: cover; filter: none; }
+.r181-card i { position: absolute; display: block; pointer-events: none; }
+@keyframes r181-spin { to { transform: rotate(360deg); } }
+
+/* ── B · Sigillo: a night sky of its colour, a magic circle in perspective, a column of light, sparks rising, the relic floating ── */
+.r181b { background: #040612; }
+.r181b-sky { inset: 0; background: radial-gradient(62% 44% at 50% 40%, color-mix(in srgb, var(--st) 46%, transparent), transparent 72%), radial-gradient(42% 30% at 18% 12%, color-mix(in srgb, var(--st) 22%, transparent), transparent 70%), linear-gradient(180deg, #05081a, #0b1030 58%, #04050c); }
+.r181b-sky::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(circle 0.035em at 12% 16%, #fff 70%, transparent), radial-gradient(circle 0.03em at 84% 10%, #fff 70%, transparent), radial-gradient(circle 0.04em at 66% 26%, #fff 70%, transparent), radial-gradient(circle 0.03em at 24% 44%, #fff 70%, transparent), radial-gradient(circle 0.03em at 90% 46%, #fff 70%, transparent), radial-gradient(circle 0.035em at 8% 62%, #fff 70%, transparent), radial-gradient(circle 0.03em at 40% 8%, #fff 70%, transparent); opacity: 0.85; }
+.r181b-pillar { left: 32%; right: 32%; top: 0; height: 70%; background: linear-gradient(0deg, color-mix(in srgb, var(--st) 70%, white 10%), transparent 92%); -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mix-blend-mode: screen; opacity: 0.6; }
+.r181b-circle { left: 7%; right: 7%; top: 66%; aspect-ratio: 1; transform: translateY(-50%) perspective(14em) rotateX(72deg); }
+.r181b-circle > i { inset: 0; border-radius: 50%; }
+.r181b-circle > i:nth-child(1) { box-shadow: 0 0 0 0.08em color-mix(in srgb, var(--st) 85%, white), 0 0 0.45em var(--st), inset 0 0 0.45em var(--st); }
+.r181b-circle > i:nth-child(2) { inset: 8%; background: repeating-conic-gradient(color-mix(in srgb, var(--st) 90%, white) 0deg 3deg, transparent 3deg 11deg); -webkit-mask: radial-gradient(closest-side, transparent 82%, #000 83% 93%, transparent 94%); mask: radial-gradient(closest-side, transparent 82%, #000 83% 93%, transparent 94%); animation: r181-spin 18s linear infinite; }
+.r181b-circle > i:nth-child(3) { inset: 24%; box-shadow: 0 0 0 0.06em color-mix(in srgb, var(--st) 75%, white), inset 0 0 0.6em color-mix(in srgb, var(--st) 60%, transparent); background: radial-gradient(closest-side, color-mix(in srgb, var(--st) 45%, transparent), transparent 72%); }
+.r181b-sparks { left: 18%; right: 18%; top: 10%; height: 58%; overflow: hidden; mix-blend-mode: screen; -webkit-mask: linear-gradient(0deg, transparent, #000 25%, #000 60%, transparent); mask: linear-gradient(0deg, transparent, #000 25%, #000 60%, transparent); }
+.r181b-sparks::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 200%; background-image: radial-gradient(circle 0.05em at 20% 12%, var(--st) 40%, transparent), radial-gradient(circle 0.04em at 70% 30%, #fff 50%, transparent), radial-gradient(circle 0.05em at 46% 48%, var(--st) 40%, transparent), radial-gradient(circle 0.04em at 82% 66%, #fff 50%, transparent), radial-gradient(circle 0.05em at 30% 84%, var(--st) 40%, transparent); background-size: 100% 50%; animation: r181b-rise 3.6s linear infinite; }
+@keyframes r181b-rise { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+.r181b-obj { left: 14%; width: 72%; top: 6%; height: 56%; object-fit: contain; z-index: 1; animation: r181b-bob 3.6s ease-in-out infinite; filter: drop-shadow(0 0 0.5em color-mix(in srgb, var(--st) 75%, transparent)) drop-shadow(0 0.7em 0.5em rgb(0 0 0 / 0.5)); }
+@keyframes r181b-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.24em); } }
+.r181b-rar { position: absolute; z-index: 3; left: 0.45em; top: 0.35em; font: 700 1.05em/1 var(--font-display); letter-spacing: 0.02em; color: var(--m-hi); text-shadow: 0 0 0.35em color-mix(in srgb, var(--m-mid) 80%, transparent), 0 0.06em 0.1em rgb(0 0 0 / 0.8); }
+.r181b-plate { position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 27%; padding: 0.55em 0.65em 0.5em; display: grid; align-content: end; gap: 0.18em; background: linear-gradient(180deg, transparent, rgb(4 6 18 / 0.88) 34%, #040612); }
+.r181b-plate::before { content: ""; position: absolute; left: 0.65em; right: 0.65em; top: 22%; height: 0.06em; background: linear-gradient(90deg, var(--m-mid), transparent); }
+.r181b-plate small { font: 600 0.42em/1 var(--font-sans); color: color-mix(in srgb, var(--st) 55%, white); }
+.r181b-plate b { font: 700 0.98em/1 var(--font-display); letter-spacing: 0.02em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.r181b-st { justify-self: start; padding: 0.2em 0.42em 0.18em; font: 700 0.48em/1 var(--font-display); letter-spacing: 0.04em; color: #050812; background: color-mix(in srgb, var(--st) 82%, white); }
+
+/* (the lab's card A kept two of its loops for the display cases) */
+@keyframes r181a-beam { 0%, 100% { opacity: 0.5; } 50% { opacity: 0.95; } }
+@keyframes r181a-glint { 0%, 64% { transform: translateX(-130%); } 88%, 100% { transform: translateX(130%); } }
+/* the summon's cards stand still while they are dealt and turned (their loops start once turned) */
+.sm8-c:not(.is-up) .r181-card *, .sm56-car .r181-card * { animation-play-state: paused !important; }
+
+/* ══ the covers ══ */
+.c181-host { overflow: hidden; }
+.c181 { position: absolute; inset: 0; overflow: hidden; font-size: var(--u, 5px); color: #fff; isolation: isolate; }
+.c181 * { box-sizing: border-box; }
+.c181 i { position: absolute; display: block; pointer-events: none; }
+.c181 img { position: absolute; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.c181 canvas.c181-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+.c181.is-still *, .c181.is-still *::before, .c181.is-still *::after { animation: none !important; }
+.c181-hero { right: 2%; bottom: 0; height: 128%; width: auto; max-width: 60%; object-fit: cover; object-position: 50% 0; opacity: 0.34; -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent), linear-gradient(0deg, transparent, #000 40%); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 35%, #000 70%, transparent), linear-gradient(0deg, transparent, #000 40%); mask-composite: intersect; z-index: 1; }
+.c181-t { position: absolute; z-index: 8; left: 5%; bottom: 9%; max-width: 42%; display: grid; gap: 1.2em; }
+.c181-t small { font: 700 2.6em/1.2 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; color: color-mix(in srgb, var(--st) 60%, white); }
+.c181-t b { font: 700 10.4em/0.92 var(--font-display); letter-spacing: -0.01em; text-transform: uppercase; text-wrap: balance; }
+.c181-t span { font: 500 3em/1.35 var(--font-sans); color: rgb(255 255 255 / 0.78); }
+.c181 .c181-feat { object-fit: contain; }
+
+/* 1 · Altare */
+.c181-altar { background: radial-gradient(55% 80% at 64% 60%, color-mix(in srgb, var(--st) 18%, #0d1222), #05070e 70%); }
+.c181-vault { position: absolute; inset: 0; z-index: 1; }
+.c181-vault img { height: 26%; width: auto; opacity: 0.18; filter: grayscale(0.6) brightness(0.7) blur(0.06em); }
+.c181-vault .is-0 { left: 6%; top: 8%; } .c181-vault .is-1 { left: 17%; top: 5%; } .c181-vault .is-2 { left: 28%; top: 9%; }
+.c181-vault .is-3 { right: 3%; top: 10%; } .c181-vault .is-4 { right: 11%; top: 46%; height: 22%; } .c181-vault .is-5 { left: 36%; top: 42%; height: 20%; opacity: 0.12; }
+.c181-beam { z-index: 2; top: -8%; height: 112%; mix-blend-mode: screen; transform-origin: 50% 0; }
+.c181-beam.is-a { left: 46%; width: 36%; background: linear-gradient(180deg, rgb(255 244 214 / 0.55), rgb(255 238 200 / 0.12) 70%, transparent); clip-path: polygon(42% 0, 58% 0, 100% 100%, 0 100%); filter: blur(0.6em); animation: r181-sway 9s ease-in-out infinite; }
+.c181-beam.is-b { left: 52%; width: 24%; background: linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 80%); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); filter: blur(0.25em); animation: r181-sway 7s ease-in-out -2s infinite reverse; }
+@keyframes r181-sway { 0%, 100% { transform: rotate(-1.6deg); opacity: 0.8; } 50% { transform: rotate(1.6deg); opacity: 1; } }
+.c181-stage { position: absolute; z-index: 5; left: 47%; width: 32%; top: 5%; height: 76%; }
+.c181-altar .c181-feat { inset: 0; width: 100%; height: 100%; animation: r181-float 6s ease-in-out infinite; filter: drop-shadow(0 0 2.2em color-mix(in srgb, var(--st) 55%, transparent)) drop-shadow(0 2em 1.6em rgb(0 0 0 / 0.6)); }
+@keyframes r181-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.2%); } }
+.c181-halo { left: -10%; right: -10%; top: 10%; height: 70%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--st) 45%, transparent), transparent); filter: blur(1em); }
+.c181-refl { left: 0; width: 100%; top: 100%; height: 40%; object-fit: contain; object-position: 50% 0; transform: scaleY(-1); opacity: 0.2; -webkit-mask: linear-gradient(0deg, transparent 40%, #000); mask: linear-gradient(0deg, transparent 40%, #000); filter: blur(0.2em); }
+.c181-floor { left: 0; right: 0; bottom: 0; height: 22%; z-index: 3; background: linear-gradient(180deg, transparent, rgb(3 4 9 / 0.7)); }
+
+/* 2 · Orbita */
+.c181-orbit { background: radial-gradient(60% 75% at 63% 56%, color-mix(in srgb, var(--st) 24%, #0a0f24), #03050d 72%); }
+.c181-nebula { inset: -10%; z-index: 0; background: radial-gradient(30% 24% at 30% 30%, color-mix(in srgb, var(--st) 22%, transparent), transparent 70%), radial-gradient(24% 20% at 80% 76%, rgb(120 160 255 / 0.12), transparent 70%); animation: r181-sway 14s ease-in-out infinite; }
+.c181-core { z-index: 3; left: 49%; width: 28%; top: 22%; height: 68%; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.55), color-mix(in srgb, var(--st) 55%, transparent) 30%, transparent 72%); filter: blur(0.8em); animation: r181-pulse 4.2s ease-in-out infinite; }
+@keyframes r181-pulse { 0%, 100% { transform: scale(0.94); opacity: 0.75; } 50% { transform: scale(1.06); opacity: 1; } }
+.c181-ring { position: absolute; inset: 0; z-index: 2; }
+.c181-orb { left: 0; top: 0; width: auto; will-change: transform; filter: brightness(1); }
+.c181-orbit .c181-stage { left: 51%; width: 24%; top: 12%; height: 74%; z-index: 4; transform: translate(calc(var(--mx, 0) * -1.2em), calc(var(--my, 0) * -1em)); }
+.c181-orbit .c181-feat { inset: 0; width: 100%; height: 100%; animation: r181-float 5s ease-in-out infinite; filter: drop-shadow(0 0 2em color-mix(in srgb, var(--st) 60%, transparent)); }
+
+/* 3 · Sigillo */
+.c181-seal { background: radial-gradient(60% 70% at 63% 64%, color-mix(in srgb, var(--st) 20%, #0b0c1e), #04050b 72%); }
+.c181-dark { inset: 0; background: linear-gradient(180deg, rgb(2 3 8 / 0.6), transparent 40%); z-index: 0; }
+.c181-circlebox { position: absolute; z-index: 1; left: 30%; width: 66%; bottom: -26%; aspect-ratio: 1; transform: perspective(60em) rotateX(74deg); }
+.c181-circle { position: absolute; inset: 0; }
+.c181-circle > i { inset: 0; border-radius: 50%; }
+.c181-circle > i:nth-child(1) { box-shadow: 0 0 0 0.35em color-mix(in srgb, var(--st) 90%, white), 0 0 2em var(--st), inset 0 0 2em var(--st); }
+.c181-circle > i:nth-child(2) { inset: 6%; background: repeating-conic-gradient(color-mix(in srgb, var(--st) 90%, white) 0deg 2deg, transparent 2deg 9deg); -webkit-mask: radial-gradient(closest-side, transparent 84%, #000 85% 94%, transparent 95%); mask: radial-gradient(closest-side, transparent 84%, #000 85% 94%, transparent 95%); animation: r181-spin 26s linear infinite; }
+.c181-circle > i:nth-child(3) { inset: 20%; box-shadow: 0 0 0 0.25em color-mix(in srgb, var(--st) 80%, white), 0 0 1.4em var(--st); animation: r181-spin 40s linear infinite reverse; background: conic-gradient(from 0deg, transparent 0deg 52deg, color-mix(in srgb, var(--st) 60%, transparent) 52deg 60deg, transparent 60deg 112deg, color-mix(in srgb, var(--st) 60%, transparent) 112deg 120deg, transparent 120deg 172deg, color-mix(in srgb, var(--st) 60%, transparent) 172deg 180deg, transparent 180deg 232deg, color-mix(in srgb, var(--st) 60%, transparent) 232deg 240deg, transparent 240deg 292deg, color-mix(in srgb, var(--st) 60%, transparent) 292deg 300deg, transparent 300deg 352deg, color-mix(in srgb, var(--st) 60%, transparent) 352deg 360deg); }
+.c181-circle > i:nth-child(4) { inset: 34%; background: repeating-conic-gradient(color-mix(in srgb, var(--st) 85%, white) 0deg 1deg, transparent 1deg 15deg); -webkit-mask: radial-gradient(closest-side, transparent 70%, #000 72% 86%, transparent 88%); mask: radial-gradient(closest-side, transparent 70%, #000 72% 86%, transparent 88%); animation: r181-spin 16s linear infinite; }
+.c181-circle > i:nth-child(5) { inset: 44%; border-radius: 50%; background: radial-gradient(closest-side, #fff, color-mix(in srgb, var(--st) 80%, transparent) 40%, transparent 72%); }
+.c181-wave { inset: 0; border-radius: 50%; box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--st) 80%, white), 0 0 2.4em var(--st); opacity: 0; animation: r181-wave 4.6s cubic-bezier(0.2, 0.6, 0.3, 1) infinite; }
+@keyframes r181-wave { 0% { transform: scale(0.3); opacity: 0; } 12% { opacity: 1; } 60%, 100% { transform: scale(1.35); opacity: 0; } }
+.c181-pillar { z-index: 2; left: 52%; width: 22%; top: 0; height: 100%; background: linear-gradient(0deg, color-mix(in srgb, var(--st) 75%, white 10%) 8%, color-mix(in srgb, var(--st) 30%, transparent) 60%, transparent); -webkit-mask: linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); mask: linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent); mix-blend-mode: screen; opacity: 0.7; animation: r181-pulse 4.6s ease-in-out infinite; }
+.c181-seal .c181-stage { left: 49%; width: 28%; top: 4%; height: 70%; z-index: 5; }
+.c181-seal .c181-feat { inset: 0; width: 100%; height: 100%; animation: r181-float 4.6s ease-in-out infinite; filter: drop-shadow(0 0 2.2em color-mix(in srgb, var(--st) 75%, transparent)) drop-shadow(0 0 0.4em #fff); }
+
+/* 4 · Vetrine */
+.c181-cases { background: linear-gradient(180deg, #070912, #0c1020 60%, #05060c); }
+.c181-room { inset: 0; z-index: 0; background: radial-gradient(40% 50% at 64% 100%, color-mix(in srgb, var(--st) 16%, transparent), transparent 70%), repeating-linear-gradient(90deg, rgb(255 255 255 / 0.025) 0 0.2em, transparent 0.2em 9em); }
+.c181-row { position: absolute; z-index: 2; left: 40%; right: 3%; top: 4%; bottom: 6%; display: grid; grid-template-columns: 1fr 1.32fr 1fr; align-items: end; gap: 3%; }
+.c181-case { position: relative; height: 82%; display: grid; grid-template-rows: 1fr auto; }
+.c181-case.is-1 { height: 100%; }
+.c181-spot { left: -30%; right: -30%; top: -12%; height: 100%; background: linear-gradient(180deg, rgb(255 246 222 / 0.5), rgb(255 240 210 / 0.08) 75%, transparent); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); mix-blend-mode: screen; filter: blur(0.4em); opacity: 0; animation: r181-spot 0.9s steps(1) forwards, r181a-beam 6s ease-in-out 1.6s infinite; }
+.c181-case.is-0 .c181-spot { animation-delay: 0.25s, 1.6s; } .c181-case.is-2 .c181-spot { animation-delay: 0.55s, 2.2s; } .c181-case.is-1 .c181-spot { animation-delay: 0.95s, 2.8s; }
+@keyframes r181-spot { 0% { opacity: 0; } 8% { opacity: 1; } 14% { opacity: 0.2; } 22%, 100% { opacity: 1; } }
+.c181-glass { position: relative; z-index: 1; overflow: hidden; background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.015)); box-shadow: inset 0 0 0 0.25em rgb(255 255 255 / 0.12), inset 0 0 3em rgb(0 0 0 / 0.5); }
+.c181-glass img { left: 8%; right: 8%; top: 6%; bottom: 4%; width: 84%; height: 90%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 0 1.4em color-mix(in srgb, var(--st) 55%, transparent)) drop-shadow(0 1em 0.8em rgb(0 0 0 / 0.55)); }
+.c181-glint { inset: 0; background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.2) 47%, transparent 56%); transform: translateX(-130%); animation: r181a-glint 7.5s cubic-bezier(0.45, 0, 0.2, 1) 2s infinite; }
+.c181-case.is-2 .c181-glint { animation-delay: 2.6s; } .c181-case.is-1 .c181-glint { animation-delay: 3.2s; }
+.c181-plinth { position: relative; z-index: 2; padding: 1.4em 1em 1.2em; display: grid; gap: 0.6em; text-align: center; background: linear-gradient(180deg, var(--m-mid), var(--m-low)); box-shadow: inset 0 0.2em 0 rgb(255 255 255 / 0.35); }
+.c181-plinth b { font: 700 2.7em/1 var(--font-display); text-transform: uppercase; color: var(--m-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c181-plinth small { font: 700 1.9em/1 var(--font-sans); color: color-mix(in srgb, var(--m-ink) 82%, transparent); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c181-cases .c181-t { max-width: 34%; }
+
+/* 5 · Ventaglio */
+.c181-fan { background: radial-gradient(60% 80% at 64% 52%, color-mix(in srgb, var(--m-mid) 30%, #120d06), #070503 72%); }
+.c181-burst { z-index: 1; left: 64%; top: 52%; width: 160em; height: 160em; margin: -80em 0 0 -80em; background: repeating-conic-gradient(color-mix(in srgb, var(--m-hi) 30%, transparent) 0deg 5deg, transparent 5deg 15deg); -webkit-mask: radial-gradient(closest-side, #000 8%, transparent 40%); mask: radial-gradient(closest-side, #000 8%, transparent 40%); animation: r181-spin 50s linear infinite; }
+.c181-fanbox { position: absolute; z-index: 5; left: 64%; top: 54%; width: 0; height: 0; font-size: 3.1em; }
+.c181-fc { position: absolute; left: 0; top: 0; transform-origin: 50% 170%; }
+.c181-fc > .card { position: absolute; left: -5em; top: -7em; }
+.c181-fc.is-0 { transform: rotate(-30deg) translateY(1.2em) scale(0.82); z-index: 1; animation: r181-fanl 6s ease-in-out infinite; }
+.c181-fc.is-1 { transform: rotate(-15deg) translateY(0.4em) scale(0.9); z-index: 2; }
+.c181-fc.is-2 { transform: scale(1.08); z-index: 5; }
+.c181-fc.is-3 { transform: rotate(15deg) translateY(0.4em) scale(0.9); z-index: 2; }
+.c181-fc.is-4 { transform: rotate(30deg) translateY(1.2em) scale(0.82); z-index: 1; animation: r181-fanr 6s ease-in-out infinite; }
+@keyframes r181-fanl { 0%, 100% { transform: rotate(-30deg) translateY(1.2em) scale(0.82); } 50% { transform: rotate(-33deg) translateY(1.3em) scale(0.82); } }
+@keyframes r181-fanr { 0%, 100% { transform: rotate(30deg) translateY(1.2em) scale(0.82); } 50% { transform: rotate(33deg) translateY(1.3em) scale(0.82); } }
+.c181-fc.is-mid .card-tilt { animation: r181-flip 7s cubic-bezier(0.5, 0, 0.2, 1) infinite; transform: rotateY(180deg); }
+@keyframes r181-flip { 0%, 70% { transform: rotateY(180deg); } 85% { transform: rotateY(360deg); } 100% { transform: rotateY(540deg); } }
+
+
+/* the Database's page Reliquie: each relic summon's cover, its preview moving as players will see it */
+.g180-cvrow { display: grid; gap: 10px; }
+.g180-cv { position: relative; width: 100%; aspect-ratio: 2.13; overflow: hidden; background: #05070e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
 </style>
 </head>
 <body>
@@ -19208,6 +19343,9 @@ vein122Apply(null);
  *  · a relic held already: coins of its rarity (the Database says how many). ══════════ */
 const RELIC180_RULES = (() => {
   const RAR = ["R", "SR", "SSR", "UR", "LR"], STATS = ["hp", "atk", "def", "crit"], ID = /^[a-z0-9-]{1,40}$/, PIC = /^art\/relics\/[a-z0-9-]+\.webp$/;
+  // round 181: a relic's light (its card's colour: "" = from what it gives) and a relic summon's cover ("" = orbit), both the Database's;
+  // neither changes a draw
+  const TONES = ["fire", "grass", "water", "light", "dark"], COVERS = ["orbit", "altar", "seal", "cases", "fan"];
   const num = (v, lo, hi, d) => { const n = Number(v); return v === "" || v == null || !Number.isFinite(n) ? d : Math.min(hi, Math.max(lo, n)); };
   const str = (v, d, n = 40) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : d);
   /** Its stats: HP, ATK and DEF in % (up to 500), crit in points (up to 100), a tenth at most. */
@@ -19218,15 +19356,15 @@ const RELIC180_RULES = (() => {
     const x = X && typeof X === "object" ? X : {}, out = new Map();
     const fix = (r, was) => ({ id: was.id, name: was.hero ? was.name : str(r.name, was.name), rarity: RAR.includes(r.rarity) ? r.rarity : was.rarity,
       stats: r.stats && typeof r.stats === "object" ? cleanStats(r.stats) : was.stats, pic: typeof r.pic === "string" && (PIC.test(r.pic) || r.pic === "") ? r.pic : was.pic,
-      on: r.on === undefined ? was.on : r.on !== false, hero: was.hero });
-    for (const b of Array.isArray(D?.base) ? D.base : []) if (b && ID.test(b.id ?? "")) out.set(b.id, { id: b.id, name: str(b.name, b.id), rarity: RAR.includes(b.rarity) ? b.rarity : "R", stats: cleanStats(b.stats), pic: typeof b.pic === "string" ? b.pic : "", on: true, hero: null });
+      on: r.on === undefined ? was.on : r.on !== false, hero: was.hero, tone: TONES.includes(r.tone) ? r.tone : r.tone === "" ? "" : was.tone ?? "" });
+    for (const b of Array.isArray(D?.base) ? D.base : []) if (b && ID.test(b.id ?? "")) out.set(b.id, { id: b.id, name: str(b.name, b.id), rarity: RAR.includes(b.rarity) ? b.rarity : "R", stats: cleanStats(b.stats), pic: typeof b.pic === "string" ? b.pic : "", on: true, hero: null, tone: "" });
     for (const r of Array.isArray(x.list) ? x.list.slice(0, 300) : []) {
       if (!r || typeof r !== "object" || !ID.test(r.id ?? "") || r.id.startsWith("sp-")) continue;
-      out.set(r.id, fix(r, out.get(r.id) ?? { id: r.id, name: "New relic", rarity: "R", stats: {}, pic: "", on: true, hero: null }));
+      out.set(r.id, fix(r, out.get(r.id) ?? { id: r.id, name: "New relic", rarity: "R", stats: {}, pic: "", on: true, hero: null, tone: "" }));
     }
     for (const h of Array.isArray(D?.heroes) ? D.heroes : []) {
       if (!h || !ID.test(h.id ?? "")) continue;
-      const id = `sp-${h.id}`, o = x.specials?.[id], was = { id, name: str(h.relic, "Sacred Relic"), rarity: RAR.includes(h.rarity) ? h.rarity : "UR", stats: {}, pic: "", on: true, hero: h.id };
+      const id = `sp-${h.id}`, o = x.specials?.[id], was = { id, name: str(h.relic, "Sacred Relic"), rarity: RAR.includes(h.rarity) ? h.rarity : "UR", stats: {}, pic: "", on: true, hero: h.id, tone: "" };
       out.set(id, o && typeof o === "object" ? fix(o, was) : was);
     }
     return [...out.values()];
@@ -19237,7 +19375,7 @@ const RELIC180_RULES = (() => {
     for (const r of RAR) { const v = Math.round(num(s.rates?.[r], 0, 100, 0) * 100) / 100; if (v) rates[r] = v; }
     const t = (v) => (typeof v === "string" ? v.slice(0, 30) : "");
     return { key: s.key, name: str(s.name, "Relic Summon"), always: s.key === "relics" ? s.always !== false : !!s.always, active: s.active !== false, one: Math.round(num(s.one, 0, 999, 3)), multi: Math.round(num(s.multi, 0, 9999, 30)),
-      rates, special: typeof s.special === "string" && /^sp-[a-z0-9-]{1,40}$/.test(s.special) ? s.special : "", start: t(s.start), end: t(s.end), pic: typeof s.pic === "string" && PIC.test(s.pic) ? s.pic : "" };
+      rates, special: typeof s.special === "string" && /^sp-[a-z0-9-]{1,40}$/.test(s.special) ? s.special : "", start: t(s.start), end: t(s.end), pic: typeof s.pic === "string" && PIC.test(s.pic) ? s.pic : "", cover: COVERS.includes(s.cover) ? s.cover : "" };
   };
   /** The summons: the Database's, the standard one always among them (first, unless the Database put it elsewhere). */
   const summons = (X) => {
@@ -19283,7 +19421,7 @@ const RELIC180_RULES = (() => {
     };
     return { list: L, byId, summons: S, coins: C, live: () => S.filter(open), open, pool, specialOf, ratesOf, pull };
   };
-  return { RAR, STATS, SUMMON, list, summons, coins, cleanSummon, cleanStats, ratesOf, countOf, make };
+  return { RAR, STATS, SUMMON, TONES, COVERS, list, summons, coins, cleanSummon, cleanStats, ratesOf, countOf, make };
 })();
 /* ══════════ Round 180 · the relics (2026-12-13). The user, 11 Dec: relics «pullabili», never free, a summon of their own with base relics
  * of each rarity and the heroes' special relics, «stesse regole degli eroi … ma un contatore separato», a relic held already becomes coins;
@@ -19297,7 +19435,12 @@ const RELIC180_RULES = (() => {
  *    picker, the relic summons on the Pull page (the switch Heroes · Relics, drawn and paid on the server as the heroes' are).
  *  · the names, the rarities and the numbers are mine (the user's pictures, 13 Dec): the rarity from the picture's metal (bronze R,
  *    silver SR, gold SSR), the stat from its stone (red ATK, green HP, blue DEF, yellow crit, violet two of them), one stat R 8% / SR 14%
- *    / SSR 22%, crit half of that in points, two stats a little less each. Every number is the Database's (its page «Reliquie»). ══════════ */
+ *    / SSR 22%, crit half of that in points, two stats a little less each. Every number is the Database's (its page «Reliquie»).
+ *  · round 181 (the user, 13 Dec: «le carte delle reliquie cosi sono molto spoglie e brutte, dammi la possibilità di modificarle … anche la
+ *    summon delle reliquie fa un po pena, dammi la possibilità di cambiarla con vari effetti come hai fatto per gli eroi»; lab 181, their
+ *    picks «vai con B sigillo e 2 Orbita»): the card is lab 181's B «Sigillo» (the relic floating over a magic circle of its colour, a
+ *    column of light, sparks, a night sky; its name on dark glass), its colour the Database's (per relic, «Colore della luce»); the cover
+ *    is a scene of relic181-covers.js, «Orbita» unless the Database chose another for that summon. ══════════ */
 const RELIC180_PICS = [
  {
   "id": "azure-tome",
@@ -19494,6 +19637,7 @@ const RELIC180 = (() => {
   };
   /** The colour of its stone: red ATK, green HP, blue DEF, yellow crit, violet two or more; a special in its hero's element. */
   const toneOf = (r) => {
+    if (r.tone) return r.tone;
     if (r.hero) return heroineById(r.hero)?.attr ?? "light";
     const ks = ["hp", "atk", "def", "crit"].filter((k) => r.stats[k]);
     return ks.length > 1 ? "dark" : { atk: "fire", hp: "grass", def: "water", crit: "light" }[ks[0]] ?? "light";
@@ -19508,17 +19652,26 @@ const RELIC180 = (() => {
   };
   /** The relic as a summon shows a hero (its band, its name): its picture, rarity and stone colour. */
   const asHero = (r) => ({ id: `relic-${r.id}`, name: r.name, rarity: r.rarity, attr: toneOf(r), role: "Relic", epithet: line(r), art: picOf(r), focus: focusOf(r), relic180: r, cards: [], categories: [] });
-  /** Its card, in the game's card frame of its rarity: its picture on the light of its stone, its name, what it gives. `both`: a card
+  // round 181: the stones' colours (a relic's tone) and the rarities' metals (hi, mid, lo, and the ink that reads on them)
+  const STONE = { fire: "#ff5b4f", grass: "#45e08a", water: "#4aa9ff", light: "#ffd65c", dark: "#b98aff" };
+  const METAL = { R: ["#f6d2a8", "#c27b3d", "#5a3115", "#2b1608"], SR: ["#ffffff", "#c6cfd5", "#5d666e", "#1e2327"], SSR: ["#fff1bd", "#f2b632", "#7a4d0c", "#2a1a04"],
+    UR: ["#efe4ff", "#a27bff", "#2b1950", "#140a24"], LR: ["#fff6d6", "#ff9ed8", "#3a1d5a", "#1d0f2a"] };
+  /** Its colours as CSS variables: --st its stone, --m-* its rarity's metal. */
+  const vars = (r) => { const m = METAL[r?.rarity] ?? METAL.SSR; return `--st:${STONE[r ? toneOf(r) : "light"] ?? STONE.light};--m-hi:${m[0]};--m-mid:${m[1]};--m-low:${m[2]};--m-ink:${m[3]}`; };
+  /** Its card (round 181, lab 181's B «Sigillo»), in the game's card frame of its rarity: the relic floating over a magic circle of its
+   *  colour, a column of light, sparks rising, a night sky; its name on dark glass, what it gives on a tag of its colour. `both`: a card
    *  that turns (the summon), its back first. */
   const card = (r, { both = false, label = true } = {}) => {
-    const rar = r.rarity, hero = r.hero ? heroineById(r.hero) : null, pic = picOf(r, "s"), f = focusOf(r);
-    const img = pic ? `<img class="r180-img${r.pic ? "" : " is-hero"}" src="${e(pic)}" alt="" draggable="false"${r.pic ? "" : ` style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%"`}>` : "";
-    const badge = rar === "LR" ? `<span class="card-badge lr-badge">${LR_EMBLEM}</span>` : rar === "UR" ? `<span class="card-badge lr-badge ur-badge">${UR_EMBLEM}</span>` : `<span class="card-badge">${rar}</span>`;
-    const front = `<div class="card-face card-face--front r180-face"><div class="card-body"><div class="card-art r180-art"><i class="r180-glow" aria-hidden="true"></i>${img}</div>${badge}
-      <div class="card-plate"><span class="card-epithet">[${hero ? `${e(hero.name)}'s relic` : "Relic"}]</span><span class="card-name" style="font-size:${Math.min(1.7, 11 / Math.max(1, r.name.length)).toFixed(3)}em">${e(r.name)}</span><span class="card-meta">${e(line(r))}</span>${levelPips(RARITY_PIPS[rar] ?? 4, 6)}</div>
-      <div class="card-foil" aria-hidden="true"></div><div class="card-glare" aria-hidden="true"></div></div></div>`;
+    const rar = r.rarity, pic = picOf(r, "s"), f = focusOf(r);
+    const img = !pic ? "" : r.pic ? `<img class="r181b-obj" src="${e(pic)}" alt="" draggable="false">`
+      : `<img class="r181b-obj is-hero" src="${e(pic)}" alt="" draggable="false" style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%">`;
+    const owner = r.hero ? `${heroineById(r.hero)?.name ?? ""}'s relic` : "Relic";
+    const front = `<div class="card-face card-face--front r180-face"><div class="card-body"><div class="r181b">
+      <i class="r181b-sky"></i><i class="r181b-pillar"></i><i class="r181b-circle"><i></i><i></i><i></i></i><i class="r181b-sparks"></i>${img}
+      <span class="r181b-rar">${rar}</span>
+      <div class="r181b-plate"><small>${e(owner)}</small><b style="font-size:${Math.min(1, 14 / Math.max(1, r.name.length)).toFixed(3)}em">${e(r.name)}</b><span class="r181b-st">${e(line(r))}</span></div></div></div></div>`;
     const back = both ? `<div class="card-face card-face--back"><div class="card-body">${cardBackSVG()}</div></div>` : "";
-    return `<div class="card card--${both ? "both" : "front"} rar-${rar} r180-card" data-attr="${toneOf(r)}" style="--attr:${attrColour(toneOf(r))}"${label ? ` role="img" aria-label="${e(r.name)}, ${rar} relic: ${e(line(r))}"` : ""}><div class="card-tilt">${both ? CARD_EDGES_BOTH : CARD_EDGES}${back}${front}</div></div>`;
+    return `<div class="card card--${both ? "both" : "front"} rar-${rar} r180-card r181-card" data-attr="${toneOf(r)}" style="${vars(r)}"${label ? ` role="img" aria-label="${e(r.name)}, ${rar} relic: ${e(line(r))}"` : ""}><div class="card-tilt">${both ? CARD_EDGES_BOTH : CARD_EDGES}${back}${front}</div></div>`;
   };
 
   /* ── the slot on a hero's page, and its picker ── */
@@ -19690,19 +19843,159 @@ const RELIC180 = (() => {
   };
   /** The Pull page opens (a picker's «relic summons» opens it on the relics); the tutorial's pulls are always the heroes'. */
   const enter = () => { if (window.TUT174?.active?.()) mode = "heroes"; RELIC180.paintSw?.(); };
-  /** A relic summon's cover: its special relic (or its best ones) on the light of its stone, its name, what it gives. */
-  const cover = (el, b, o = {}) => {
-    const s = b.s, R = rules(), sp = R.specialOf(s), shown = sp ? [sp, ...R.pool("SSR").slice(0, 2)] : [...R.pool("SSR"), ...R.pool("SR")].slice(0, 3);
-    el.classList.add("r180-cv");
-    el.innerHTML = `<div class="r180-cv-in" style="--attr:${attrColour(sp ? toneOf(sp) : "light")}"><i class="r180-cv-rays" aria-hidden="true"></i>
-      <div class="r180-cv-fan">${shown.map((r, i) => `<span class="r180-cv-c is-${i}" style="font-size:var(--cvf)">${card(r, { label: false })}</span>`).join("")}</div>
-      <div class="r180-cv-t"><small>${sp ? `${e(heroineById(sp.hero)?.name ?? "")}'s relic · ${until(s)}` : `relics · ${until(s)}`}</small><b>${e(s.name)}</b><span>${sp ? `${e(sp.name)} at the relic count's 0` : "Relics of every rarity: R, SR, SSR"}</span></div></div>`;
-    if (!o.still && !REDUCED) el.querySelectorAll(".r180-cv-c").forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(18%) rotate(0deg) scale(0.9)" }, { opacity: 1 }], { duration: 520, delay: 60 + i * 90, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards", composite: "add" }));
-  };
+  /** A relic summon's cover (round 181): the scene the Database chose for it (relic181-covers.js), «Orbita» if none. */
+  const cover = (el, b, o = {}) => COVER181.mount(el, b, o, b.s?.cover || "orbit");
   const flush = (x) => { src = x ?? null; memo.key = null; };
-  return { get, list: () => L().list, rules, data, state, owns, fix, worn, wear, autoWear, add, line, toneOf, picOf, asHero, card, slot, pick, keep, api, sw, enter, cover, flush, getMode: () => mode, setMode: (v) => { mode = v === "relics" ? "relics" : "heroes"; }, summon: null, paintSw: null };
+  return { get, list: () => L().list, rules, data, state, owns, fix, worn, wear, autoWear, add, line, toneOf, picOf, asHero, card, vars, STONE, slot, pick, keep, api, sw, enter, cover, flush, getMode: () => mode, setMode: (v) => { mode = v === "relics" ? "relics" : "heroes"; }, summon: null, paintSw: null };
 })();
 window.RELIC180 = RELIC180;
+/* ══════════ Round 181 · the relic summon's cover, five scenes (lab 181; the user, 13 Dec: «dammi la possibilità di cambiarla con vari
+   effetti come hai fatto per gli eroi», their pick «2 Orbita»): «Orbita» unless the Database chose another for that summon (its page
+   Reliquie, «Copertina»). Each is a whole scene with the same weight:
+   an entrance of about a second, one signature effect, two or three slow loops, a canvas of light where it helps (dust, embers, sparks:
+   additive, never past 1.5 device pixels, stopped when the cover leaves the page), and the same words (when it is open, its name, what
+   it gives). A summon with a special relic shows it; while that relic has no picture of its own, its hero stands behind the scene.
+    altar · Altare     one shaft of light from above on the relic, dust turning in it, the collection asleep in the dark, a floor reflection
+    orbit · Orbita     the relics orbit the featured one in depth (near ones large and bright, far ones small and dim), a core of light
+    seal · Sigillo    a magic circle on the floor in perspective, a column of light, embers rising, a shock wave every few seconds
+    cases · Vetrine    three display cases, their spotlights switching on one after another, glass glints, dust in the middle light
+    fan · Ventaglio  the relic cards fanned (in the card's own look), the middle one turning to show itself, a burst behind ══════════ */
+const COVER181 = (() => {
+  const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  /** The summon's relics: its special, its best base relics, the featured one, the hero behind (a special with no picture yet). */
+  const ctxOf = (b) => {
+    const s = b.s, R = RELIC180.rules(), sp = R.specialOf(s), base = R.list.filter((r) => !r.hero && r.on);
+    const best = ["SSR", "SR", "R"].flatMap((q) => base.filter((r) => r.rarity === q));
+    const feat = sp?.pic ? sp : best[0] ?? sp;
+    return { s, R, sp, base, best, feat, hero: sp && !sp.pic ? heroineById(sp.hero) : null, rest: best.filter((r) => r !== feat) };
+  };
+  const until = (s) => { if (s.always || !s.end) return "always open"; const t = Date.parse(s.end); return Number.isFinite(t) ? `until ${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "featured"; };
+  const title = (c) => `<div class="c181-t c181-in"><small>${c.sp ? `${e(heroineById(c.sp.hero)?.name ?? "")}'s relic · ${until(c.s)}` : `Relics · ${until(c.s)}`}</small><b>${e(c.s.name)}</b><span>${c.sp ? `${e(c.sp.name)} at the relic count's 0` : "Relics of every rarity: R, SR and SSR"}</span></div>`;
+  const full = (r) => RELIC180.picOf(r) || "", mid = (r) => RELIC180.picOf(r, "m") || "";
+  const heroFig = (c) => (c.hero ? `<img class="c181-hero c181-in" src="${e(c.hero.art)}" alt="" draggable="false">` : "");
+
+  /* ── light on a canvas: dust (slow, in a beam), embers (rising, in the stone's colour), sparks (twinkling crosses) ── */
+  const fx = (cv, kind, o = {}) => {
+    const g = cv.getContext("2d"), dpr = Math.min(1.5, devicePixelRatio || 1), P = [], col = o.col ?? "#ffe7b0";
+    let W = 1, H = 1, raf = 0, last = performance.now(), alive = true;
+    const size = () => { const r = cv.getBoundingClientRect(); W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); g.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    const box = o.box ?? [0, 0, 1, 1], rnd = (a, b) => a + Math.random() * (b - a);
+    const make = (fresh) => {
+      const x = rnd(box[0], box[2]) * W, k = H / 520;
+      if (kind === "dust") return { x, y: rnd(box[1], box[3]) * H, vx: rnd(-6, 6) * k, vy: rnd(-5, 3) * k, r: rnd(0.6, 1.9) * k, a: rnd(0.2, 0.9), p: rnd(0, 6.3), life: Infinity };
+      if (kind === "ember") return { x, y: fresh ? rnd(box[1], box[3]) * H : box[3] * H, vx: rnd(-8, 8) * k, vy: rnd(-70, -28) * k, r: rnd(1, 2.6) * k, a: rnd(0.5, 1), p: rnd(0, 6.3), t: 0, life: rnd(1.6, 3.4) };
+      return { x, y: rnd(box[1], box[3]) * H, r: rnd(4, 11) * k, a: 0, p: rnd(0, 6.3), sp: rnd(0.6, 1.4), life: Infinity };
+    };
+    const n = o.n ?? (kind === "ember" ? 60 : kind === "dust" ? 46 : 14);
+    const draw = (dt) => {
+      g.clearRect(0, 0, W, H);
+      g.globalCompositeOperation = "lighter";
+      for (let i = 0; i < P.length; i++) {
+        let q = P[i];
+        if (kind === "dust") { q.p += dt * 0.9; q.x += q.vx * dt; q.y += q.vy * dt; if (q.x < box[0] * W || q.x > box[2] * W || q.y < box[1] * H || q.y > box[3] * H) P[i] = q = make(false); const a = q.a * (0.55 + 0.45 * Math.sin(q.p)); g.fillStyle = col; g.globalAlpha = a; g.beginPath(); g.arc(q.x, q.y, q.r, 0, 6.283); g.fill(); }
+        else if (kind === "ember") { q.t += dt; q.x += (q.vx + Math.sin(q.p + q.t * 3) * 10 * (H / 520)) * dt; q.y += q.vy * dt; if (q.t > q.life) { P[i] = make(false); continue; } const f = 1 - q.t / q.life; g.fillStyle = col; g.globalAlpha = q.a * f * 0.35; g.beginPath(); g.arc(q.x, q.y, q.r * 3, 0, 6.283); g.fill(); g.globalAlpha = q.a * f; g.fillStyle = "#fff"; g.beginPath(); g.arc(q.x, q.y, q.r * 0.7, 0, 6.283); g.fill(); }
+        else { q.p += dt * q.sp * 2.2; const a = Math.max(0, Math.sin(q.p)) ** 3; if (a < 0.01 && Math.random() < 0.02) P[i] = make(false); g.globalAlpha = a; g.fillStyle = col; const L = q.r * a, w = Math.max(0.6, q.r * 0.08); g.fillRect(q.x - L, q.y - w / 2, L * 2, w); g.fillRect(q.x - w / 2, q.y - L, w, L * 2); g.globalAlpha = a * 0.5; g.beginPath(); g.arc(q.x, q.y, q.r * 0.25, 0, 6.283); g.fill(); }
+      }
+      g.globalAlpha = 1;
+      g.globalCompositeOperation = "source-over";
+    };
+    size();
+    for (let i = 0; i < n; i++) P.push(make(true));
+    if (o.still) { draw(0); return () => {}; }
+    const tick = (t) => {
+      if (!alive || !cv.isConnected) return;
+      const dt = Math.min(0.05, (t - last) / 1000); last = t;
+      if (cv.width !== Math.round(cv.getBoundingClientRect().width * dpr)) size();
+      draw(dt);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { alive = false; cancelAnimationFrame(raf); };
+  };
+
+  /* ── the five ── */
+  const SCENE = {
+    altar: (c) => ({
+      html: `<div class="c181 c181-altar">
+        <div class="c181-vault">${c.rest.slice(0, 6).map((r, i) => `<img class="is-${i}" src="${e(mid(r))}" alt="" draggable="false">`).join("")}</div>${heroFig(c)}
+        <i class="c181-beam is-a c181-in"></i><i class="c181-beam is-b c181-in"></i><canvas class="c181-fx"></canvas>
+        <div class="c181-stage c181-in"><i class="c181-halo"></i><img class="c181-feat" src="${e(full(c.feat))}" alt="" draggable="false"><img class="c181-refl" src="${e(mid(c.feat))}" alt="" draggable="false"></div>
+        <i class="c181-floor"></i>${title(c)}</div>`,
+      fx: (root, still) => fx(root.querySelector(".c181-fx"), "dust", { box: [0.46, 0.02, 0.8, 0.92], col: "#fff2cf", still }),
+    }),
+    orbit: (c) => ({
+      html: `<div class="c181 c181-orbit"><i class="c181-nebula"></i><canvas class="c181-fx"></canvas>${heroFig(c)}<i class="c181-core c181-in"></i>
+        <div class="c181-ring c181-in">${c.rest.slice(0, 8).map((r, i) => `<img class="c181-orb" data-i="${i}" src="${e(mid(r))}" alt="" draggable="false">`).join("")}</div>
+        <div class="c181-stage c181-in"><img class="c181-feat" src="${e(full(c.feat))}" alt="" draggable="false"></div>${title(c)}</div>`,
+      fx: (root, still) => {
+        const stop = fx(root.querySelector(".c181-fx"), "spark", { col: "#ffffff", n: 16, still });
+        const orbs = [...root.querySelectorAll(".c181-orb")], n = orbs.length;
+        let raf = 0, t0 = performance.now(), mx = 0, my = 0, alive = true;
+        const place = (t) => {
+          const W = root.clientWidth, H = root.clientHeight, cx = W * 0.63, cy = H * 0.56, rx = Math.min(W * 0.3, H * 0.72), ry = H * 0.16;
+          orbs.forEach((o, i) => {
+            const a = t * 0.00018 + (i / n) * Math.PI * 2, z = Math.sin(a), s = 0.52 + 0.4 * (z + 1) / 2, h = H * 0.3 * s;
+            o.style.height = `${h}px`;
+            o.style.transform = `translate3d(${cx + Math.cos(a) * rx - h * 0.32 + mx * (z + 1) * 6}px, ${cy + z * ry - h / 2 + my * 4}px, 0)`;
+            o.style.zIndex = z > 0.15 ? 6 : 2;
+            o.style.opacity = (0.45 + 0.55 * (z + 1) / 2).toFixed(3);
+            o.style.filter = `brightness(${(0.55 + 0.6 * (z + 1) / 2).toFixed(2)})`;
+          });
+        };
+        if (still) { place(0); return stop; }
+        const tick = (t) => { if (!alive || !root.isConnected) return; place(t - t0); raf = requestAnimationFrame(tick); };
+        raf = requestAnimationFrame(tick);
+        const move = (ev) => { const r = root.getBoundingClientRect(); mx = (ev.clientX - r.left) / r.width - 0.5; my = (ev.clientY - r.top) / r.height - 0.5; root.style.setProperty("--mx", mx.toFixed(3)); root.style.setProperty("--my", my.toFixed(3)); };
+        root.addEventListener("pointermove", move);
+        return () => { alive = false; cancelAnimationFrame(raf); stop(); root.removeEventListener("pointermove", move); };
+      },
+    }),
+    seal: (c) => ({
+      html: `<div class="c181 c181-seal"><i class="c181-dark"></i>
+        <div class="c181-circlebox c181-in"><div class="c181-circle"><i></i><i></i><i></i><i></i><i></i></div><i class="c181-wave"></i></div>
+        <i class="c181-pillar c181-in"></i><canvas class="c181-fx"></canvas>${heroFig(c)}
+        <div class="c181-stage c181-in"><img class="c181-feat" src="${e(full(c.feat))}" alt="" draggable="false"></div>${title(c)}</div>`,
+      fx: (root, still) => fx(root.querySelector(".c181-fx"), "ember", { box: [0.42, 0.2, 0.84, 0.9], col: getComputedStyle(root).getPropertyValue("--st").trim() || "#ffd65c", still }),
+    }),
+    cases: (c) => {
+      const three = c.sp?.pic ? [c.rest[0], c.sp, c.rest[1]] : [c.best[1] ?? c.feat, c.feat, c.best[2] ?? c.feat];
+      return {
+        html: `<div class="c181 c181-cases"><i class="c181-room"></i>${heroFig(c)}
+          <div class="c181-row">${three.map((r, i) => `<div class="c181-case is-${i}" style="${RELIC180.vars(r)}"><i class="c181-spot"></i><div class="c181-glass"><img src="${e(mid(r))}" alt="" draggable="false"><i class="c181-glint"></i></div><div class="c181-plinth"><b>${e(r.name)}</b><small>${r.rarity} · ${e(RELIC180.line(r))}</small></div></div>`).join("")}</div>
+          <canvas class="c181-fx"></canvas>${title(c)}</div>`,
+        fx: (root, still) => fx(root.querySelector(".c181-fx"), "dust", { box: [0.55, 0.04, 0.73, 0.8], col: "#fff4d8", n: 34, still }),
+      };
+    },
+    fan: (c) => {
+      const five = [c.rest[2], c.rest[0], c.feat, c.rest[1], c.rest[3]].filter(Boolean);
+      return {
+        html: `<div class="c181 c181-fan"><i class="c181-burst c181-in"></i><canvas class="c181-fx"></canvas>${heroFig(c)}
+          <div class="c181-fanbox">${five.map((r, i) => `<div class="c181-fc is-${i}${r === c.feat ? " is-mid" : ""}">${RELIC180.card(r, { both: r === c.feat, label: false })}</div>`).join("")}</div>${title(c)}</div>`,
+        fx: (root, still) => fx(root.querySelector(".c181-fx"), "spark", { box: [0.4, 0.05, 0.92, 0.85], col: "#fff6dc", n: 18, still }),
+      };
+    },
+  };
+  // the scenes (orbit first: the one the user chose); the Database names them in Italian (gest-relics180.js, RL181_COVERS)
+  const LIST = ["orbit", "altar", "seal", "cases", "fan"];
+  /** Puts scene `kind` in el (a cover's box): its words, its light, its entrance; `o.still` for a carousel's peek (one frame, no loops). */
+  const mount = (el, b, o = {}, kind = "orbit") => {
+    el._c181?.();
+    const c = ctxOf(b), S = (SCENE[kind] ?? SCENE.orbit)(c), still = !!o.still;
+    el.classList.add("r180-cv", "c181-host");
+    el.innerHTML = S.html;
+    const root = el.firstElementChild;
+    root.setAttribute("style", RELIC180.vars(c.feat));
+    root.classList.toggle("is-still", still);
+    root.style.setProperty("--u", `${Math.max(2, el.clientHeight / 100)}px`);
+    const ro = new ResizeObserver(() => root.style.setProperty("--u", `${Math.max(2, el.clientHeight / 100)}px`));
+    ro.observe(el);
+    const stop = S.fx(root, still);
+    if (!still && o.enter !== false) root.querySelectorAll(".c181-in").forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(4%) scale(0.98)" }, { opacity: 1 }], { duration: 760, delay: 80 + i * 110, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards", composite: "add" }));
+    el._c181 = () => { stop(); ro.disconnect(); el._c181 = null; };
+  };
+  return { mount, LIST };
+})();
+window.COVER181 = COVER181;
 /** Her stats with gear and relic; the relic's boost counts the allies of its categories in `teamIds`. */
 const statsOf = (h, teamIds = []) => {
   const base = baseStats(h), s = { ...base }, l = loadout(h.id), gear = { atk: 0, def: 0, hp: 0 };
@@ -39461,7 +39754,7 @@ const COVER = (() => {
 /* round 180: a relic summon's cover is the relics' own (RELIC180.cover); a hero summon's as it was */
 {
   const m0 = COVER.mount, c0 = COVER.clear, t0 = COVER.tplOf;
-  const off = (el) => { if (el?.classList?.contains("r180-cv")) { el.classList.remove("r180-cv"); el.innerHTML = ""; } };
+  const off = (el) => { el?._c181?.(); if (el?.classList?.contains("r180-cv")) { el.classList.remove("r180-cv", "c181-host"); el.innerHTML = ""; } };
   COVER.mount = (el, b, o) => { if (b?.relic180) { c0(el); return RELIC180.cover(el, b, o); } off(el); return m0(el, b, o); };
   COVER.clear = (el) => { off(el); return c0(el); };
   COVER.tplOf = (b) => (b?.relic180 ? "relic" : t0(b));
@@ -44627,8 +44920,15 @@ const viewPass166 = (host) => {
     · le summon delle reliquie: la «Relic Summon» di sempre e quelle che aggiungi (con le date, il costo, le probabilità per rarità e la
       reliquia speciale, che esce solo allo 0 del contatore delle reliquie);
     · quante monete dà una reliquia che il giocatore ha già, per rarità.
-   Ogni modifica è salvata subito nella bozza; ai giocatori arriva con «Manda online». ══ */
+   Ogni modifica è salvata subito nella bozza; ai giocatori arriva con «Manda online».
+   Round 181 (l'utente: «dammi la possibilità di modificarle», «dammi la possibilità di cambiarla con vari effetti»; le sue scelte nel lab
+   181: la carta «Sigillo», la copertina «Orbita»): ogni reliquia ha il suo «Colore della luce» (quello della carta: di base viene da cosa
+   dà), ogni summon delle reliquie la sua «Copertina» fra le cinque scene, con l'anteprima che si muove. ══ */
 const RL180_RAR = ["R", "SR", "SSR", "UR", "LR"];
+// round 181: the colour of a relic's light (its card), as the game names the stones
+// the relic summons' covers, as relic181-covers.js has them (orbit, the user's pick, first)
+const RL181_COVERS = [["orbit", "Orbita: le reliquie girano attorno a quella in evidenza"], ["altar", "Altare: un fascio di luce dall'alto"], ["seal", "Sigillo: cerchio magico e braci"], ["cases", "Vetrine: tre teche coi faretti"], ["fan", "Ventaglio: le carte aperte, quella in mezzo si gira"]];
+const RL181_TONES = [["", "Automatico: da cosa dà (ATK rosso, HP verde, DEF blu, critico giallo, due statistiche viola)"], ["fire", "Rosso"], ["grass", "Verde"], ["water", "Blu"], ["light", "Giallo"], ["dark", "Viola"]];
 const RL180_STATS = [["hp", "HP", "%"], ["atk", "ATK", "%"], ["def", "DEF", "%"], ["crit", "Critico", "punti"]];
 /** The relics as the draft has them (the game's own, with the Database's changes, and the specials). */
 const rl180List = () => RELIC180_RULES.list(RELIC180.data(), D.relics);
@@ -44637,8 +44937,8 @@ const rl180Coins = () => RELIC180_RULES.coins(D.relics);
 /** Writes the draft's part «relics» whole: every relic but the specials in `list`, the specials' changes, the summons, the coins. */
 const rl180Put = (L, S, C) => {
   const specials = {};
-  for (const r of L.filter((x) => x.hero)) if (r.rarity !== (RELIC180.data().heroes.find((h) => `sp-${h.id}` === r.id)?.rarity ?? "UR") || Object.keys(r.stats).length || r.pic || r.on === false) specials[r.id] = { rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on };
-  D.relics = { list: L.filter((x) => !x.hero).map((r) => ({ id: r.id, name: r.name, rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on })), specials, summons: S, coins: C, v: 180 };
+  for (const r of L.filter((x) => x.hero)) if (r.rarity !== (RELIC180.data().heroes.find((h) => `sp-${h.id}` === r.id)?.rarity ?? "UR") || Object.keys(r.stats).length || r.pic || r.on === false || r.tone) specials[r.id] = { rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on, tone: r.tone ?? "" };
+  D.relics = { list: L.filter((x) => !x.hero).map((r) => ({ id: r.id, name: r.name, rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on, tone: r.tone ?? "" })), specials, summons: S, coins: C, v: 181 };
 };
 const rl180Say = (r) => RELIC180.line(r);
 const viewRelics180 = (host) => {
@@ -44663,6 +44963,7 @@ const viewRelics180 = (host) => {
         <label class="g-field"><span>Nome</span><input type="text" data-name maxlength="40" value="${esc(r.name)}"${h ? " disabled" : ""}></label>
         <div class="g180-two"><label class="g-field"><span>Rarità</span><select data-rar>${RL180_RAR.map((x) => `<option${x === r.rarity ? " selected" : ""}>${x}</option>`).join("")}</select></label>
           <label class="g-field"><span>Immagine</span><select data-pic>${picOpts(r)}</select></label></div>
+        <label class="g-field"><span>Colore della luce</span><select data-tone>${RL181_TONES.map(([v, t]) => `<option value="${v}"${v === (r.tone ?? "") ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <div class="g-field"><span>Cosa dà</span><div class="g-numgrid g180-st" data-st></div></div>
         <label class="g-check"><input type="checkbox" data-on${r.on ? " checked" : ""}>${h ? "Le summon con questa speciale la danno" : "Le summon la danno"}</label>
         <p class="g180-say" data-say>${esc(rl180Say(r))}</p></div></article>`;
@@ -44693,6 +44994,7 @@ const viewRelics180 = (host) => {
     if (ev.target.matches("[data-rar]")) { r.rarity = ev.target.value; save(`rl-${r.id}-rar`, `${r.name}: rarità ${r.rarity}`, ev.target); }
     else if (ev.target.matches("[data-pic]")) { r.pic = ev.target.value; save(`rl-${r.id}-pic`, `${r.name}: immagine cambiata`, ev.target); }
     else if (ev.target.matches("[data-on]")) { r.on = ev.target.checked; save(`rl-${r.id}-on`, `${r.name}: ${r.on ? "nelle summon" : "fuori dalle summon"}`, ev.target); }
+    else if (ev.target.matches("[data-tone]")) { r.tone = ev.target.value; save(`rl-${r.id}-tone`, `${r.name}: luce ${RL181_TONES.find(([v]) => v === r.tone)?.[1] ?? ""}`, ev.target); }
     else return;
     repaint(art, r);
   });
@@ -44715,6 +45017,8 @@ const viewRelics180 = (host) => {
     return `<article class="g180-s${s.active ? "" : " is-off"}" data-s="${i}">
       <div class="g180-two"><label class="g-field"><span>Nome</span><input type="text" data-sname maxlength="40" value="${esc(s.name)}"></label>
         <label class="g-field"><span>Reliquia speciale (allo 0 del contatore)</span><select data-sp><option value="">Nessuna</option>${specials.map((r) => `<option value="${esc(r.id)}"${r.id === s.special ? " selected" : ""}>${esc(r.name)} · ${esc(heroineById(r.hero)?.name ?? "")}</option>`).join("")}</select></label></div>
+      <div class="g180-cvrow"><label class="g-field"><span>Copertina</span><select data-cover>${RL181_COVERS.map(([v, t]) => `<option value="${v}"${v === (s.cover || "orbit") ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+        <div class="g180-cv" data-cvbox aria-label="Anteprima della copertina"></div></div>
       <div class="g180-two"><label class="g-check"><input type="checkbox" data-always${s.always ? " checked" : ""}>Sempre aperta</label><label class="g-check"><input type="checkbox" data-active${s.active ? " checked" : ""}>Attiva per i giocatori</label></div>
       <div class="g180-two g180-dates"${s.always ? " hidden" : ""}><label class="g-field"><span>Apre</span><input type="datetime-local" data-start value="${esc(s.start)}"></label><label class="g-field"><span>Chiude</span><input type="datetime-local" data-end value="${esc(s.end)}"></label></div>
       <div class="g-field"><span>Costo in gemme</span><div class="g-numgrid" data-cost></div></div>
@@ -44722,10 +45026,14 @@ const viewRelics180 = (host) => {
       <p class="g180-tot${ok ? "" : " is-bad"}" data-tot>${ok ? "In tutto 100%." : `In tutto ${+tot.toFixed(2)}%: la summon non si apre finché non fanno 100%.`}</p>
       ${std ? '<p class="g-note">La summon di sempre: si cambia, non si toglie.</p>' : `<button type="button" class="g-btn g-btn--ghost" data-sdel>${ic("undo")}<span>Togli questa summon</span></button>`}</article>`;
   };
+  /** A summon's cover as players will see it (its scene moving, the game's relics), in its row. */
+  const preview = (art, s) => { const box = qs("[data-cvbox]", art); if (box) COVER181.mount(box, { relic180: true, s }, {}, s.cover || "orbit"); };
   const paintSums = () => {
+    for (const b of qsa("[data-cvbox]", sums)) b._c181?.();
     sums.innerHTML = S.map(sumRow).join("");
     for (const art of qsa("[data-s]", sums)) {
       const s = S[+art.dataset.s];
+      requestAnimationFrame(() => preview(art, s));
       qs("[data-cost]", art).append(numField({ label: "Una pull", value: s.one, max: 999, step: 1, onInput: (v) => { s.one = Math.round(+v || 0); save(`rs-${s.key}-one`, `${s.name}: ${s.one} gemme a pull`, art); } }),
         numField({ label: "×11", value: s.multi, max: 9999, step: 1, onInput: (v) => { s.multi = Math.round(+v || 0); save(`rs-${s.key}-multi`, `${s.name}: ${s.multi} gemme la ×11`, art); } }));
       for (const r of RL180_RAR) qs("[data-rates]", art).append(numField({ label: r, value: s.rates[r] ?? 0, max: 100, step: 0.5, unit: "%", onInput: (v) => {
@@ -44747,7 +45055,8 @@ const viewRelics180 = (host) => {
   sums.addEventListener("change", (ev) => {
     const art = ev.target.closest("[data-s]"), s = art && S[+art.dataset.s], t = ev.target;
     if (!s) return;
-    if (t.matches("[data-sp]")) { s.special = t.value; save(`rs-${s.key}-sp`, `${s.name}: ${s.special ? `speciale ${L.find((x) => x.id === s.special)?.name}` : "nessuna speciale"}`, t); }
+    if (t.matches("[data-cover]")) { s.cover = t.value === "orbit" ? "" : t.value; save(`rs-${s.key}-cover`, `${s.name}: copertina ${RL181_COVERS.find(([v]) => v === t.value)?.[1].split(":")[0] ?? ""}`, t); preview(art, s); return; }
+    if (t.matches("[data-sp]")) { s.special = t.value; preview(art, s); save(`rs-${s.key}-sp`, `${s.name}: ${s.special ? `speciale ${L.find((x) => x.id === s.special)?.name}` : "nessuna speciale"}`, t); }
     else if (t.matches("[data-always]")) { s.always = t.checked; qs(".g180-dates", art).hidden = s.always; save(`rs-${s.key}-always`, `${s.name}: ${s.always ? "sempre aperta" : "con le date"}`, t); }
     else if (t.matches("[data-active]")) { s.active = t.checked; art.classList.toggle("is-off", !s.active); save(`rs-${s.key}-active`, `${s.name}: ${s.active ? "attiva" : "spenta"}`, t); }
     else if (t.matches("[data-start]")) { s.start = t.value; save(`rs-${s.key}-start`, `${s.name}: apre ${s.start.replace("T", " ")}`, t); }
@@ -44778,7 +45087,7 @@ const viewRelics180 = (host) => {
   paintList();
   paintSums();
   stagger(host, 0, 30);
-  return () => {};
+  return () => { for (const b of qsa("[data-cvbox]", sums)) b._c181?.(); };
 };
 /** Round 166: the sections grouped as the lab's «Guardaroba» (a group opens its pages); a section the groups don't name goes in «Altro». */
 const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
@@ -60238,7 +60547,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-13-1227";
+const BUILD = "2026-12-13-1450";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
