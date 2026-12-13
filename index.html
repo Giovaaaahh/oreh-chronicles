@@ -11215,6 +11215,97 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
    accent and the slanted cut are on the other side ══ */
 .sg83-name.is-foe179 { padding: 12px 18px 13px 26px; justify-items: end; text-align: right; box-shadow: inset -4px 0 0 var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%); }
 
+/* ══ round 180 · the relics: their card, the slot on a hero's page and its picker, the Pull page's switch and the relic summons' cover,
+   the Database's page Reliquie ══ */
+/* the card: the game's frame of its rarity, the relic whole on the light of its stone (never past its pixels: the small copy is 480 px) */
+.r180-card .r180-art { background: radial-gradient(62% 52% at 50% 46%, color-mix(in srgb, var(--attr) 46%, transparent), transparent 72%), radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--attr) 22%, #0b1020), #070a14 78%); }
+.r180-card .r180-glow { position: absolute; inset: 14% 18%; border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--attr) 70%, white 10%), transparent); opacity: 0.55; filter: blur(0.6em); animation: r180-breathe 3.6s ease-in-out infinite; pointer-events: none; }
+.r180-card .r180-img { position: absolute; inset: 5% 8% 3%; width: 84%; height: 92%; object-fit: contain; z-index: 1; filter: drop-shadow(0 0.35em 0.5em rgb(0 0 0 / 0.55)) drop-shadow(0 0 0.5em color-mix(in srgb, var(--attr) 55%, transparent)); pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.r180-card .r180-img.is-hero { inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
+.r180-card .card-plate .card-meta { color: color-mix(in srgb, var(--attr) 55%, white); font-weight: 700; }
+@keyframes r180-breathe { 0%, 100% { opacity: 0.42; transform: scale(0.94); } 50% { opacity: 0.7; transform: scale(1.04); } }
+
+/* the slot on a hero's page (round 154's PC page, round 77's pages, the phone's file): the relic's picture, its name, what it gives */
+button.r180-slot { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 14px; width: 100%; min-height: 72px; padding: 8px 14px 8px 8px; text-align: left; cursor: pointer; }
+.r180-slot .r180-slot-pic { position: relative; width: 56px; height: 56px; flex: none; display: grid; place-items: center; overflow: hidden; background: radial-gradient(closest-side, color-mix(in srgb, var(--attr) 42%, transparent), transparent), #0a0e1a; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--attr) 50%, transparent); }
+.r180-slot .r180-slot-pic img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.6)); }
+.r180-slot .r180-slot-pic img.is-hero { object-fit: cover; object-position: 50% 20%; filter: none; }
+.r180-slot .r180-slot-pic i { width: 22px; height: 22px; border: 2px dashed color-mix(in srgb, var(--attr) 60%, transparent); transform: rotate(45deg); opacity: 0.7; }
+.r180-slot .r180-slot-t { display: grid; gap: 3px; min-width: 0; }
+.r180-slot .r180-slot-t > span { overflow-wrap: anywhere; }
+.r180-slot:not(.is-on) .r180-slot-t b { opacity: 0.8; }
+.r180-slot:hover .r180-slot-pic, .r180-slot:focus-visible .r180-slot-pic { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--attr) 80%, white); }
+
+/* the picker: every relic the hero can wear, as its card, with what it gives her */
+.r180-pk { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; padding: 20px; background: rgb(3 6 14 / 0.72); backdrop-filter: blur(6px); }
+.r180-pk-in { width: min(980px, 100%); max-height: min(88vh, 900px); display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; padding: 18px 20px; background: linear-gradient(180deg, #121a2e, #0b1020); box-shadow: inset 0 3px 0 var(--hc), 0 30px 80px rgb(0 0 0 / 0.6); color: var(--foreground-on-dark); }
+.r180-pk header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.r180-pk header p { margin: 0; display: grid; gap: 2px; }
+.r180-pk header small { font: 700 12px/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--hc); }
+.r180-pk header b { font: 700 28px/1 var(--font-display); text-transform: uppercase; }
+.r180-pk-x { width: 44px; height: 44px; border: 0; background: rgb(255 255 255 / 0.06); color: inherit; font-size: 26px; cursor: pointer; }
+.r180-pk-say { margin: 0; color: var(--foreground-on-dark-muted); font-size: 15px; line-height: 1.5; }
+.r180-pk-l { overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; padding-right: 4px; overscroll-behavior: contain; }
+.r180-pk-t { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; padding: 10px; border: 0; background: rgb(255 255 255 / 0.04); color: inherit; text-align: left; cursor: pointer; transition: background 160ms ease-out, transform 160ms ease-out; }
+.r180-pk-t:hover { background: rgb(255 255 255 / 0.08); }
+.r180-pk-t:active { transform: scale(0.98); }
+.r180-pk-t.is-on { background: color-mix(in srgb, var(--hc) 16%, rgb(255 255 255 / 0.04)); box-shadow: inset 3px 0 0 var(--hc); }
+.r180-pk-c { font-size: 9px; }
+.r180-pk-n { display: grid; gap: 4px; min-width: 0; }
+.r180-pk-n b { font: 700 19px/1.1 var(--font-display); text-transform: uppercase; }
+.r180-pk-n small { color: var(--foreground-on-dark-muted); font-size: 13px; }
+.r180-pk-n span { font-size: 14px; }
+.r180-pk-n em { font-style: normal; font: 700 12px/1 var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--hc); }
+.r180-pk-n em.is-from { color: var(--rarity-ssr-light); }
+.r180-pk footer { display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+
+/* the Pull page: the switch Heroes · Relics in the page head, on the title's row (hidden while a draw plays) */
+.r180-sw { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: max-content; margin-left: auto; align-self: center; padding: 4px; background: rgb(6 10 22 / 0.78); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12); }
+html[data-sm-playing] .r180-sw { visibility: hidden; }
+.gm[data-device="phone"] .r180-sw button { min-width: 0; min-height: 36px; padding: 0 12px; font-size: 13px; }
+.r180-sw button { position: relative; z-index: 1; min-width: 120px; min-height: 40px; padding: 0 18px; border: 0; background: none; color: var(--foreground-on-dark-muted); font: 700 15px/1 var(--font-display); letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: color 200ms ease-out; }
+.r180-sw button[aria-selected="true"] { color: #071019; }
+.r180-sw i { position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); background: linear-gradient(180deg, #7ff3ff, var(--accent)); transition: transform 320ms cubic-bezier(0.2, 0, 0, 1); }
+.r180-sw.is-r180 i { transform: translateX(100%); background: linear-gradient(180deg, #ffe7a3, var(--rarity-ssr)); }
+.r180-coins { margin: 6px 0 0; font-size: 13px; color: var(--foreground-on-dark-muted); }
+
+/* a relic summon's cover: its relics fanned on the light of the special's (or the gold) colour, its name */
+.r180-cv { overflow: hidden; }
+.r180-cv-in { position: absolute; inset: 0; --cvf: clamp(9px, 1.35vw, 17px); background: radial-gradient(60% 70% at 66% 50%, color-mix(in srgb, var(--attr) 34%, transparent), transparent 70%), linear-gradient(120deg, #0a0f1d, #151d35 60%, #0a0f1d); }
+.r180-cv-rays { position: absolute; inset: -20%; background: repeating-conic-gradient(from 0deg at 66% 50%, color-mix(in srgb, var(--attr) 16%, transparent) 0deg 6deg, transparent 6deg 18deg); animation: r180-spin 40s linear infinite; opacity: 0.6; }
+@keyframes r180-spin { to { transform: rotate(360deg); } }
+.r180-cv-fan { position: absolute; right: 6%; top: 50%; width: 58%; height: 90%; transform: translateY(-50%); }
+.r180-cv-c { position: absolute; top: 50%; left: 50%; }
+.r180-cv-c .card { transform: translate(-50%, -50%); }
+.r180-cv-c.is-0 { z-index: 3; transform: scale(1.18); }
+.r180-cv-c.is-1 { z-index: 2; transform: translateX(-62%) rotate(-12deg) scale(0.92); }
+.r180-cv-c.is-2 { z-index: 1; transform: translateX(62%) rotate(12deg) scale(0.92); }
+.r180-cv-t { position: absolute; left: 5%; bottom: 9%; max-width: 44%; display: grid; gap: 6px; color: var(--foreground-on-dark); }
+.r180-cv-t small { font: 700 13px/1.2 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--attr) 60%, white); }
+.r180-cv-t b { font: 700 clamp(28px, 3.4vw, 56px)/0.95 var(--font-display); text-transform: uppercase; }
+.r180-cv-t span { font-size: 15px; color: var(--foreground-on-dark-muted); }
+.gm[data-device="phone"] .r180-cv-fan { width: 70%; right: -4%; }
+.gm[data-device="phone"] .r180-cv-t { max-width: 56%; }
+
+/* the Database's page Reliquie */
+.g180-sec { display: grid; gap: 12px; margin-top: 22px; }
+.g180-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.g180-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 12px; }
+.g180-r { display: grid; grid-template-columns: auto 1fr; gap: 16px; padding: 14px; background: var(--g-panel, rgb(255 255 255 / 0.04)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.g180-r.is-off { opacity: 0.72; }
+.g180-card { font-size: 13px; align-self: start; }
+.g180-f { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.g180-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g180-st { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g180-sp { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 14px; line-height: 1.45; }
+.g180-sp .g-ic { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.g180-say { margin: 0; font-size: 14px; opacity: 0.85; }
+.g180-sums { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 12px; }
+.g180-s { display: grid; gap: 10px; padding: 14px; background: var(--g-panel, rgb(255 255 255 / 0.04)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+.g180-s.is-off { opacity: 0.75; }
+.g180-tot { margin: 0; font-size: 14px; }
+.g180-tot.is-bad { color: #ff8a7a; font-weight: 700; }
+@media (max-width: 720px) { .g180-grid, .g180-sums { grid-template-columns: 1fr; } .g180-r { grid-template-columns: 1fr; } .g180-two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -18378,6 +18469,7 @@ const loadout = (id) => {
   // round 23: the old one-a-stat pieces become the first slot of each pair, at their rarity
   for (const [old, slot] of Object.entries(OLD_GEAR)) if (old in l) { const r = /-(\w+)$/.exec(l[old] ?? "")?.[1]?.toUpperCase(); if (r && ITEM_BY_ID[`${slot}-${r}`] && !l[slot]) l[slot] = `${slot}-${r}`; delete l[old]; }
   for (const s of ITEM_SLOTS) l[s.id] ??= null;
+  RELIC180.fix(id, l);
   return l;
 };
 /** How many of an item you hold, and how many are free for her (Admin: 999 of each, on as many heroines as you like). */
@@ -18398,8 +18490,9 @@ const unwear89 = (id, from) => { const l = gearStore()[from]; if (!l) return; fo
 const wornBy89 = (id, heroId) => { const w = wearer89(id, heroId); return w ? `<em class="is-from89">on ${heroineById(w)?.name ?? "another hero"} · tap to move it here</em>` : ""; };
 /** Puts an item in a slot, or takes it off with null. The relic slot is on or off. */
 const equip = (heroId, slot, itemId) => {
-  if (slot === "relic") loadout(heroId).relic = !!itemId;
-  else loadout(heroId)[slot] = itemId;
+  // round 180: the relic slot holds a relic («relic»: the hero's own special; null: none)
+  if (slot === "relic") { RELIC180.wear(heroId, itemId === "relic" ? `sp-${heroId}` : itemId || null); return; }
+  loadout(heroId)[slot] = itemId;
   saveGear();
 };
 /* ══ round 66 · the Smith of the Crimson Reach and the Ember Vein under it (the user's picks in lab 65: A Bancone, map 1) ══
@@ -19097,11 +19190,528 @@ const mig122 = () => {
   return had ? 3 : 0;
 };
 vein122Apply(null);
+/* ══════════ Round 180 · the relics' rules: the same file in the game (spliced in, labirinto-sito/round180.cjs) and on the server (the
+ * functions «econ», «vault» and «arena» bundle it: strumenti/econ126-deploy.cjs, vault131-deploy.cjs), so a relic summon draws the same
+ * relics on both from the same random numbers. Pure: the relics' data comes in (D: the game's base relics and its heroes with a relic of
+ * their own; X: the Database's part «relics» of the pack), the random numbers come in (rng), nothing here touches a page or a database.
+ *  · the list: the game's base relics (the user's pictures, 13 Dec 2026), then the Database's own (a new one, or one of the game's
+ *    changed: name, rarity, picture, its stats, whether summons give it), then one special relic for each hero with a relic of their own
+ *    («sp-<hero>»: worn only by that hero; the Database may change its rarity, picture and stats, never its name, the hero's own);
+ *  · a relic's stats: a share of the hero's own HP, ATK and DEF (in %), and crit in points (as a skin's +5);
+ *  · the summons: the standard «Relic Summon» (always there: the Database changes it, never removes it) and the Database's own, each
+ *    its cost, its odds by rarity and maybe its special relic, open from its start to its end;
+ *  · a draw: the rarity by the summon's odds, then one of that rarity's base relics in summons, the same chance each (none of that
+ *    rarity: the nearest that has some, SSR first). A summon with a special counts the account's relic count, one for every relic
+ *    summon, apart from the heroes' (the user, 11 Dec: «stesse regole degli eroi … ma un contatore separato»): 100 → 0, a ×11 counts 10
+ *    (its last card is a gift); at 0 the special with 50%, or for sure after a lost 50/50; lost, an SSR base relic. The special never
+ *    comes before 0;
+ *  · a relic held already: coins of its rarity (the Database says how many). ══════════ */
+const RELIC180_RULES = (() => {
+  const RAR = ["R", "SR", "SSR", "UR", "LR"], STATS = ["hp", "atk", "def", "crit"], ID = /^[a-z0-9-]{1,40}$/, PIC = /^art\/relics\/[a-z0-9-]+\.webp$/;
+  const num = (v, lo, hi, d) => { const n = Number(v); return v === "" || v == null || !Number.isFinite(n) ? d : Math.min(hi, Math.max(lo, n)); };
+  const str = (v, d, n = 40) => (typeof v === "string" && v.trim() ? v.trim().slice(0, n) : d);
+  /** Its stats: HP, ATK and DEF in % (up to 500), crit in points (up to 100), a tenth at most. */
+  const cleanStats = (o) => { const s = {}; for (const k of STATS) { const v = Math.round(num(o?.[k], 0, k === "crit" ? 100 : 500, 0) * 10) / 10; if (v) s[k] = v; } return s; };
+  const SUMMON = { key: "relics", name: "Relic Summon", always: true, active: true, one: 3, multi: 30, rates: { SSR: 5, SR: 37.5, R: 57.5 }, special: "", start: "", end: "", pic: "" };
+  /** The list: base relics, the Database's changes and its own, the specials. */
+  const list = (D, X) => {
+    const x = X && typeof X === "object" ? X : {}, out = new Map();
+    const fix = (r, was) => ({ id: was.id, name: was.hero ? was.name : str(r.name, was.name), rarity: RAR.includes(r.rarity) ? r.rarity : was.rarity,
+      stats: r.stats && typeof r.stats === "object" ? cleanStats(r.stats) : was.stats, pic: typeof r.pic === "string" && (PIC.test(r.pic) || r.pic === "") ? r.pic : was.pic,
+      on: r.on === undefined ? was.on : r.on !== false, hero: was.hero });
+    for (const b of Array.isArray(D?.base) ? D.base : []) if (b && ID.test(b.id ?? "")) out.set(b.id, { id: b.id, name: str(b.name, b.id), rarity: RAR.includes(b.rarity) ? b.rarity : "R", stats: cleanStats(b.stats), pic: typeof b.pic === "string" ? b.pic : "", on: true, hero: null });
+    for (const r of Array.isArray(x.list) ? x.list.slice(0, 300) : []) {
+      if (!r || typeof r !== "object" || !ID.test(r.id ?? "") || r.id.startsWith("sp-")) continue;
+      out.set(r.id, fix(r, out.get(r.id) ?? { id: r.id, name: "New relic", rarity: "R", stats: {}, pic: "", on: true, hero: null }));
+    }
+    for (const h of Array.isArray(D?.heroes) ? D.heroes : []) {
+      if (!h || !ID.test(h.id ?? "")) continue;
+      const id = `sp-${h.id}`, o = x.specials?.[id], was = { id, name: str(h.relic, "Sacred Relic"), rarity: RAR.includes(h.rarity) ? h.rarity : "UR", stats: {}, pic: "", on: true, hero: h.id };
+      out.set(id, o && typeof o === "object" ? fix(o, was) : was);
+    }
+    return [...out.values()];
+  };
+  const cleanSummon = (s) => {
+    if (!s || typeof s !== "object" || !ID.test(s.key ?? "")) return null;
+    const rates = {};
+    for (const r of RAR) { const v = Math.round(num(s.rates?.[r], 0, 100, 0) * 100) / 100; if (v) rates[r] = v; }
+    const t = (v) => (typeof v === "string" ? v.slice(0, 30) : "");
+    return { key: s.key, name: str(s.name, "Relic Summon"), always: s.key === "relics" ? s.always !== false : !!s.always, active: s.active !== false, one: Math.round(num(s.one, 0, 999, 3)), multi: Math.round(num(s.multi, 0, 9999, 30)),
+      rates, special: typeof s.special === "string" && /^sp-[a-z0-9-]{1,40}$/.test(s.special) ? s.special : "", start: t(s.start), end: t(s.end), pic: typeof s.pic === "string" && PIC.test(s.pic) ? s.pic : "" };
+  };
+  /** The summons: the Database's, the standard one always among them (first, unless the Database put it elsewhere). */
+  const summons = (X) => {
+    const seen = new Set(), L = [];
+    for (const s of Array.isArray(X?.summons) ? X.summons.slice(0, 40) : []) { const c = cleanSummon(s); if (c && !seen.has(c.key)) { seen.add(c.key); L.push(c); } }
+    if (!seen.has("relics")) L.unshift(cleanSummon(SUMMON));
+    return L;
+  };
+  /** How many coins of its rarity a relic held already gives. */
+  const coins = (X) => Object.fromEntries(RAR.map((r) => [r, Math.round(num(X?.coins?.[r], 1, 99, 1))]));
+  /** The summon's odds, [rarity, share of 1], when they add up to 100% (else the summon cannot be drawn). */
+  const ratesOf = (S) => { const r = RAR.map((x) => [x, (S?.rates?.[x] ?? 0) / 100]).filter(([, p]) => p > 0); return r.length && Math.abs(r.reduce((t, [, p]) => t + p, 0) - 1) < 0.001 ? r : null; };
+  const countOf = (c) => ({ left: Math.max(1, Math.min(100, Math.round(Number(c?.left) || 100))), spec: !!c?.spec });
+  /** Everything at a moment: `time` reads a start or an end (the game: Date.parse; the server: Italy's time, as its summons). */
+  const make = (D, X, rng = Math.random, now = Date.now(), time = Date.parse) => {
+    const L = list(D, X), byId = new Map(L.map((r) => [r.id, r])), S = summons(X), C = coins(X);
+    const pool = (r) => L.filter((x) => !x.hero && x.on && x.rarity === r);
+    const open = (s) => !!s && s.active && !!ratesOf(s) && (s.always || ((!s.start || time(s.start) <= now) && (!s.end || now <= time(s.end))));
+    const specialOf = (s) => { const r = s?.special ? byId.get(s.special) : null; return r?.hero ? r : null; };
+    /** One relic of summon s by its odds. */
+    const draw1 = (s) => {
+      const rates = ratesOf(s);
+      if (!rates) return null;
+      let x = rng() * rates.reduce((t, [, p]) => t + p, 0), r = rates[rates.length - 1][0];
+      for (const [q, p] of rates) if ((x -= p) < 0) { r = q; break; }
+      let P = pool(r);
+      if (!P.length) { const q = ["SSR", "SR", "R"].find((y) => pool(y).length); P = q ? pool(q) : []; }
+      return P.length ? P[Math.floor(rng() * P.length)] : null;
+    };
+    /** A pull of n (1 or 11) on summon s; `count` (the account's, { left, spec }) moves on when s has a special. Gives the relics. */
+    const pull = (s, n, count) => {
+      const got = Array.from({ length: n }, () => draw1(s)), sp = specialOf(s);
+      if (sp) for (let k = 0; k < n; k++) {
+        if (n > 1 && k === n - 1) continue;
+        count.left -= 1;
+        if (count.left > 0) continue;
+        const P = pool("SSR"), win = count.spec || !P.length || rng() < 0.5;
+        got[k] = win ? sp : P[Math.floor(rng() * P.length)];
+        count.spec = !win;
+        count.left = 100;
+      }
+      return got.filter(Boolean);
+    };
+    return { list: L, byId, summons: S, coins: C, live: () => S.filter(open), open, pool, specialOf, ratesOf, pull };
+  };
+  return { RAR, STATS, SUMMON, list, summons, coins, cleanSummon, cleanStats, ratesOf, countOf, make };
+})();
+/* ══════════ Round 180 · the relics (2026-12-13). The user, 11 Dec: relics «pullabili», never free, a summon of their own with base relics
+ * of each rarity and the heroes' special relics, «stesse regole degli eroi … ma un contatore separato», a relic held already becomes coins;
+ * 13 Dec, with nine pictures: «Ecco gli item per le pull apposite. Mettili nel gioco, crea dei valori ipotetici di statistiche che
+ * conferiscono e delle rarità ipotetiche. metti che il tutto DEVE essere modificabile da me tramite database quindi se voglio che uno dia
+ * più stats ecc lo devo poter fare»; then «procedi con quello che hai al momento a fare tutto».
+ *  · the rules (list, summons, draw) are relic180-regole.js, the same on the server; this is the game's side: what an account holds
+ *    (PLAYER.player.relics180: own { id: copies }, the relic count; the Admin holds every relic), the relic a hero wears (loadout's rl180;
+ *    one hero at a time, a special only on its own hero; the old switch «relic» now follows it: on only while the hero wears their own
+ *    special and the account holds it), what it gives (statsOf, the Arena's kitStats131), its card, the slot on the hero's page and its
+ *    picker, the relic summons on the Pull page (the switch Heroes · Relics, drawn and paid on the server as the heroes' are).
+ *  · the names, the rarities and the numbers are mine (the user's pictures, 13 Dec): the rarity from the picture's metal (bronze R,
+ *    silver SR, gold SSR), the stat from its stone (red ATK, green HP, blue DEF, yellow crit, violet two of them), one stat R 8% / SR 14%
+ *    / SSR 22%, crit half of that in points, two stats a little less each. Every number is the Database's (its page «Reliquie»). ══════════ */
+const RELIC180_PICS = [
+ {
+  "id": "azure-tome",
+  "name": "Azure Tome",
+  "rarity": "R",
+  "pic": "art/relics/azure-tome.webp",
+  "box": [
+   0.086,
+   0.02,
+   0.988,
+   0.953
+  ]
+ },
+ {
+  "id": "ember-tome",
+  "name": "Ember Tome",
+  "rarity": "R",
+  "pic": "art/relics/ember-tome.webp",
+  "box": [
+   0.129,
+   0.14,
+   0.977,
+   0.85
+  ]
+ },
+ {
+  "id": "shrine-bell",
+  "name": "Shrine Bell",
+  "rarity": "R",
+  "pic": "art/relics/shrine-bell.webp",
+  "box": [
+   0.297,
+   0,
+   0.805,
+   0.983
+  ]
+ },
+ {
+  "id": "verdant-tome",
+  "name": "Verdant Tome",
+  "rarity": "R",
+  "pic": "art/relics/verdant-tome.webp",
+  "box": [
+   0.016,
+   0.085,
+   0.992,
+   0.923
+  ]
+ },
+ {
+  "id": "dusk-katana",
+  "name": "Dusk Katana",
+  "rarity": "SR",
+  "pic": "art/relics/dusk-katana.webp",
+  "box": [
+   0.203,
+   0.013,
+   0.992,
+   1
+  ]
+ },
+ {
+  "id": "parrying-dagger",
+  "name": "Parrying Dagger",
+  "rarity": "SR",
+  "pic": "art/relics/parrying-dagger.webp",
+  "box": [
+   0.332,
+   0.038,
+   0.836,
+   0.973
+  ]
+ },
+ {
+  "id": "sanctum-key",
+  "name": "Sanctum Key",
+  "rarity": "SR",
+  "pic": "art/relics/sanctum-key.webp",
+  "box": [
+   0.199,
+   0.08,
+   0.949,
+   0.95
+  ]
+ },
+ {
+  "id": "everflowing-grail",
+  "name": "Everflowing Grail",
+  "rarity": "SSR",
+  "pic": "art/relics/everflowing-grail.webp",
+  "box": [
+   0.215,
+   0.07,
+   0.934,
+   0.87
+  ]
+ },
+ {
+  "id": "regents-blade",
+  "name": "Regent's Blade",
+  "rarity": "SSR",
+  "pic": "art/relics/regents-blade.webp",
+  "box": [
+   0.406,
+   0.073,
+   0.73,
+   0.965
+  ]
+ }
+];
+const RELIC180_BASE = [
+  { id: "shrine-bell", name: "Shrine Bell", rarity: "R", stats: { crit: 4 } },
+  { id: "verdant-tome", name: "Verdant Tome", rarity: "R", stats: { hp: 8 } },
+  { id: "ember-tome", name: "Ember Tome", rarity: "R", stats: { atk: 8 } },
+  { id: "azure-tome", name: "Azure Tome", rarity: "R", stats: { def: 8 } },
+  { id: "parrying-dagger", name: "Parrying Dagger", rarity: "SR", stats: { def: 14 } },
+  { id: "dusk-katana", name: "Dusk Katana", rarity: "SR", stats: { atk: 9, crit: 5 } },
+  { id: "sanctum-key", name: "Sanctum Key", rarity: "SR", stats: { hp: 9, def: 9 } },
+  { id: "regents-blade", name: "Regent's Blade", rarity: "SSR", stats: { atk: 22 } },
+  { id: "everflowing-grail", name: "Everflowing Grail", rarity: "SSR", stats: { hp: 22 } },
+].map((r) => ({ ...r, pic: RELIC180_PICS.find((p) => p.id === r.id)?.pic ?? "" }));
+const RELIC180 = (() => {
+  const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  /** The relics' data as the rules take it: the base relics and every hero with a relic of their own. */
+  const data = () => ({ base: RELIC180_BASE, heroes: HEROINES.filter((h) => h.relic).map((h) => ({ id: h.id, rarity: h.baseRarity ?? h.rarity, relic: h.relic.name })) });
+  /** The Database's part «relics»: the pack's for the game; the Database program shows its own draft (RELIC180.src). */
+  let src = null;
+  const X = () => src ?? (typeof PACK !== "undefined" ? PACK?.body?.relics ?? null : null);
+  let memo = { key: null, list: [], byId: new Map() };
+  const L = () => {
+    const x = X(), key = `${typeof PACK !== "undefined" ? PACK?.version ?? 0 : 0}|${HEROINES.length}|${src ? JSON.stringify(src).length : 0}`;
+    if (memo.key !== key || memo.x !== x) { const list = RELIC180_RULES.list(data(), x); memo = { key, x, list, byId: new Map(list.map((r) => [r.id, r])) }; }
+    return memo;
+  };
+  const get = (id) => (typeof id === "string" ? L().byId.get(id) ?? null : null);
+  const rules = () => RELIC180_RULES.make(data(), X(), Math.random, Date.now(), Date.parse);
+
+  /* ── what the account holds ── */
+  const ADMIN = { own: {}, count: { left: 100, spec: false } };
+  const state = () => {
+    if (isAdmin()) return ADMIN;
+    const p = PLAYER.player, r = (p.relics180 && typeof p.relics180 === "object" ? p.relics180 : (p.relics180 = {}));
+    if (!r.own || typeof r.own !== "object") r.own = {};
+    r.count = RELIC180_RULES.countOf(r.count);
+    return r;
+  };
+  const owns = (id) => !!get(id) && (isAdmin() || (state().own[id] ?? 0) > 0);
+  /** The loadout as the game reads it (loadout() calls this): the relic worn (rl180) and the old switch following it. The first time, a
+   *  switch on becomes the hero's own special (worn only once the account holds it). */
+  const fix = (heroId, l) => {
+    if (!("rl180" in l)) l.rl180 = l.relic && heroineById(heroId)?.relic ? `sp-${heroId}` : null;
+    const r = get(l.rl180);
+    l.relic = !!(r && r.hero === heroId && owns(r.id));
+    return l;
+  };
+  /** The relic a hero wears, or null: one the account holds, a special only on its own hero. */
+  const worn = (heroId) => {
+    const l = loadout(heroId), r = get(l.rl180);
+    return r && owns(r.id) && (!r.hero || r.hero === heroId) ? r : null;
+  };
+  /** Who else wears relic id (a Player holds one of each: it moves). */
+  const wearerOf = (id, but) => Object.entries(gearStore()).find(([hid, l]) => hid !== but && l?.rl180 === id)?.[0] ?? null;
+  /** Puts relic id on a hero (null: takes it off); from another hero it moves. Gives the hero it came from, if any. */
+  const wear = (heroId, id) => {
+    const r = id ? get(id) : null;
+    if (id && (!r || !owns(id) || (r.hero && r.hero !== heroId))) return null;
+    const from = id && !isAdmin() ? wearerOf(id, heroId) : null;
+    if (from) { const lf = gearStore()[from]; lf.rl180 = null; fix(from, lf); }
+    const l = loadout(heroId);
+    l.rl180 = id ?? null;
+    fix(heroId, l);
+    saveGear();
+    dispatchEvent(new Event("relic180"));
+    return from;
+  };
+  /** Auto equip: the hero's own special when the account holds it and the slot is empty. */
+  const autoWear = (heroId) => { const id = `sp-${heroId}`; if (loadout(heroId).rl180 || !owns(id)) return false; wear(heroId, id); return true; };
+  /** What a relic adds to a hero whose own numbers are `base`: its % of HP, ATK and DEF, its crit in points. */
+  const add = (r, base) => {
+    const o = { hp: 0, atk: 0, def: 0, crit: 0 };
+    if (!r) return o;
+    for (const k of ["hp", "atk", "def"]) o[k] = Math.round(((base?.[k] ?? 0) * (r.stats[k] ?? 0)) / 100);
+    o.crit = r.stats.crit ?? 0;
+    return o;
+  };
+
+  /* ── how a relic looks ── */
+  const NAMES = { hp: "HP", atk: "ATK", def: "DEF", crit: "crit" };
+  /** «ATK +22%», «HP +9% · DEF +9%», «crit +4»; a special without numbers of its own: «<hero>'s own». */
+  const line = (r) => {
+    const s = RELIC180_RULES.STATS.filter((k) => r.stats[k]).map((k) => `${NAMES[k]} +${r.stats[k]}${k === "crit" ? "" : "%"}`).join(" · ");
+    return s || (r.hero ? `power in ${heroineById(r.hero)?.gender === "m" ? "his" : "her"} kit` : "no stats yet");
+  };
+  /** The colour of its stone: red ATK, green HP, blue DEF, yellow crit, violet two or more; a special in its hero's element. */
+  const toneOf = (r) => {
+    if (r.hero) return heroineById(r.hero)?.attr ?? "light";
+    const ks = ["hp", "atk", "def", "crit"].filter((k) => r.stats[k]);
+    return ks.length > 1 ? "dark" : { atk: "fire", hp: "grass", def: "water", crit: "light" }[ks[0]] ?? "light";
+  };
+  const sized = (pic, k) => (pic ? pic.replace(/^art\//, `art/${k}/`) : "");
+  /** The picture the relic shows (a special with none: its hero's own), and where its middle is. */
+  const picOf = (r, k = "") => (r.pic ? (k ? sized(r.pic, k) : r.pic) : r.hero ? (k ? heroineById(r.hero)?.art?.replace(/^art\/(?![sm]\/)/, `art/${k}/`) : heroineById(r.hero)?.art) ?? "" : "");
+  const focusOf = (r) => {
+    if (!r.pic) return heroineById(r.hero)?.focus ?? [0.5, 0.3];
+    const b = RELIC180_PICS.find((p) => p.pic === r.pic)?.box;
+    return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : [0.5, 0.5];
+  };
+  /** The relic as a summon shows a hero (its band, its name): its picture, rarity and stone colour. */
+  const asHero = (r) => ({ id: `relic-${r.id}`, name: r.name, rarity: r.rarity, attr: toneOf(r), role: "Relic", epithet: line(r), art: picOf(r), focus: focusOf(r), relic180: r, cards: [], categories: [] });
+  /** Its card, in the game's card frame of its rarity: its picture on the light of its stone, its name, what it gives. `both`: a card
+   *  that turns (the summon), its back first. */
+  const card = (r, { both = false, label = true } = {}) => {
+    const rar = r.rarity, hero = r.hero ? heroineById(r.hero) : null, pic = picOf(r, "s"), f = focusOf(r);
+    const img = pic ? `<img class="r180-img${r.pic ? "" : " is-hero"}" src="${e(pic)}" alt="" draggable="false"${r.pic ? "" : ` style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%"`}>` : "";
+    const badge = rar === "LR" ? `<span class="card-badge lr-badge">${LR_EMBLEM}</span>` : rar === "UR" ? `<span class="card-badge lr-badge ur-badge">${UR_EMBLEM}</span>` : `<span class="card-badge">${rar}</span>`;
+    const front = `<div class="card-face card-face--front r180-face"><div class="card-body"><div class="card-art r180-art"><i class="r180-glow" aria-hidden="true"></i>${img}</div>${badge}
+      <div class="card-plate"><span class="card-epithet">[${hero ? `${e(hero.name)}'s relic` : "Relic"}]</span><span class="card-name" style="font-size:${Math.min(1.7, 11 / Math.max(1, r.name.length)).toFixed(3)}em">${e(r.name)}</span><span class="card-meta">${e(line(r))}</span>${levelPips(RARITY_PIPS[rar] ?? 4, 6)}</div>
+      <div class="card-foil" aria-hidden="true"></div><div class="card-glare" aria-hidden="true"></div></div></div>`;
+    const back = both ? `<div class="card-face card-face--back"><div class="card-body">${cardBackSVG()}</div></div>` : "";
+    return `<div class="card card--${both ? "both" : "front"} rar-${rar} r180-card" data-attr="${toneOf(r)}" style="--attr:${attrColour(toneOf(r))}"${label ? ` role="img" aria-label="${e(r.name)}, ${rar} relic: ${e(line(r))}"` : ""}><div class="card-tilt">${both ? CARD_EDGES_BOTH : CARD_EDGES}${back}${front}</div></div>`;
+  };
+
+  /* ── the slot on a hero's page, and its picker ── */
+  /** The slot's button: the relic worn (its picture, name, what it gives her now), or an empty slot. `cls` the page's own look, `attr`
+   *  the attribute the page's own tap already listens to. */
+  const slot = (h, cls, attr) => {
+    const r = worn(h.id), base = baseStats(h), a = add(r, base), gives = r ? ["atk", "def", "hp"].filter((k) => a[k]).map((k) => `+${fmt(a[k])} ${NAMES[k]}`).concat(a.crit ? [`+${a.crit} crit`] : []).join(" · ") : "";
+    const sp = h.relic ? get(`sp-${h.id}`) : null, hint = sp && !owns(sp.id) ? `${e(sp.name)} comes from Relic Summons` : "tap to choose one";
+    return `<button type="button" class="${cls} r180-slot${r ? " is-on" : ""}" ${attr} data-r180-slot="${h.id}" aria-label="Relic: ${r ? `${e(r.name)}, ${e(line(r))}` : "empty"}. Tap to choose.">
+      <span class="r180-slot-pic" style="--attr:${attrColour(r ? toneOf(r) : h.attr)}">${r ? `<img src="${e(picOf(r, "s"))}" alt="" draggable="false"${r.pic ? "" : ' class="is-hero"'}>` : '<i aria-hidden="true"></i>'}</span>
+      <span class="r180-slot-t"><small>relic${r ? ` · ${r.rarity}` : ""}</small><b>${r ? e(r.name) : "No relic"}</b><span>${r ? `${e(line(r))}${gives ? ` · ${gives}` : ""}` : hint}</span></span></button>`;
+  };
+  /** The picker: every relic this hero can wear (the account's), what each gives her, the one she wears; tap one to put it on. */
+  const pick = (heroId, done) => {
+    const h = heroineById(heroId);
+    if (!h) return;
+    document.querySelector(".r180-pk")?.remove();
+    const host = document.querySelector("section.gm[data-game]") ?? document.body, base = baseStats(h), now = worn(heroId);
+    const mine = L().list.filter((r) => owns(r.id) && (!r.hero || r.hero === heroId)).sort((a, b) => RELIC180_RULES.RAR.indexOf(b.rarity) - RELIC180_RULES.RAR.indexOf(a.rarity) || a.name.localeCompare(b.name));
+    const tile = (r) => {
+      const a = add(r, base), on = now?.id === r.id, who = !on && !isAdmin() ? wearerOf(r.id, heroId) : null;
+      const gives = ["atk", "def", "hp"].filter((k) => a[k]).map((k) => `+${fmt(a[k])} ${NAMES[k]}`).concat(a.crit ? [`+${a.crit} crit`] : []).join(" · ");
+      return `<button type="button" class="r180-pk-t${on ? " is-on" : ""}" data-r180-take="${e(r.id)}" aria-pressed="${on}"><span class="r180-pk-c">${card(r, { label: false })}</span>
+        <span class="r180-pk-n"><b>${e(r.name)}</b><small>${r.rarity} · ${e(line(r))}</small><span>${gives ? `on ${e(h.name)}: ${gives}` : r.hero ? "its power is in her kit" : ""}</span>${on ? "<em>worn</em>" : who ? `<em class="is-from">on ${e(heroineById(who)?.name ?? "another hero")} · tap to move it</em>` : ""}</span></button>`;
+    };
+    const sp = h.relic ? get(`sp-${h.id}`) : null;
+    const el = document.createElement("div");
+    el.className = "r180-pk";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", `Relics for ${h.name}`);
+    el.innerHTML = `<div class="r180-pk-in" style="--hc:${attrColour(h.attr)}"><header><p><small>relic</small><b>${e(h.name)}</b></p><button type="button" class="r180-pk-x" data-r180-x aria-label="Close">×</button></header>
+      <p class="r180-pk-say">${mine.length ? "A relic gives the hero who wears it a share of their own numbers. You hold one of each: put it on another hero and it moves." : "No relics yet. Relic Summons on the Pull page give them."}${sp && !owns(sp.id) ? ` ${e(h.name)}'s own, ${e(sp.name)}, comes from Relic Summons.` : ""}</p>
+      ${mine.length ? `<div class="r180-pk-l">${mine.map(tile).join("")}</div>` : ""}
+      <footer>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-r180-off>take it off</button>' : ""}<button type="button" class="gm-btn" data-r180-go>relic summons</button></footer></div>`;
+    host.append(el);
+    // the game makes everything but its page inert while it is open; this sits in its page, and stays live whatever is set on it
+    Object.defineProperty(el, "inert", { configurable: true, get: () => false, set: () => {} });
+    if (!REDUCED) { el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180 }); el.firstElementChild.animate([{ opacity: 0, transform: "translateY(22px) scale(0.98)" }, { opacity: 1, transform: "none" }], { duration: 320, easing: "cubic-bezier(0.2, 0, 0, 1)" }); }
+    const close = () => { removeEventListener("keydown", keys, true); el.remove(); };
+    const keys = (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); close(); } };
+    addEventListener("keydown", keys, true);
+    el.addEventListener("click", (ev) => {
+      const t = ev.target;
+      if (t === el || t.closest("[data-r180-x]")) { close(); return; }
+      const tk = t.closest("[data-r180-take]");
+      if (tk) {
+        const id = tk.dataset.r180Take, r = get(id);
+        if (now?.id === id) { close(); return; }
+        const from = wear(heroId, id);
+        close();
+        window.GM_TOAST97?.(from ? `${r.name} moved from ${heroineById(from)?.name ?? "another hero"} to ${h.name}` : `${r.name} on ${h.name}`);
+        done?.();
+        return;
+      }
+      if (t.closest("[data-r180-off]")) { wear(heroId, null); close(); window.GM_TOAST97?.("Relic taken off"); done?.(); return; }
+      if (t.closest("[data-r180-go]")) { close(); mode = "relics"; location.hash = "#/play/pull"; }
+    });
+    el.querySelector("[data-r180-take], [data-r180-x]")?.focus({ preventScroll: true });
+  };
+
+  /* ── the relic summons on the Pull page ── */
+  let mode = "heroes", rsel = null, T = {};
+  const coinOf = (r) => COIN_OF102[r.rarity] ?? (r.rarity === "Z" ? "coinL" : null);
+  /** The relics a summon gave ([{ relic: id }] or relics), kept: a new one is held, one held already (or twice in this pull) gives its
+   *  coins. `before`: what the account held before the pull. Gives what the summon shows. */
+  const keep = (got, before, n) => {
+    const p = PLAYER.player, st = state(), C = rules().coins, seen = { ...before }, out = [];
+    T.paintGems?.();
+    TRACK64.bump("summon", n);
+    for (const g of got) {
+      const r = typeof g === "string" ? get(g) : g?.relic ? get(g.relic) : g;
+      if (!r) continue;
+      if (!((seen[r.id] ?? 0) > 0)) { seen[r.id] = 1; st.own[r.id] = Math.max(1, st.own[r.id] ?? 0); out.push({ h: asHero(r), relic180: r, isNew: true, gold: 0 }); continue; }
+      seen[r.id] += 1;
+      const k = coinOf(r), c = C[r.rarity] ?? 1;
+      if (k) p.items[k] = (p.items[k] ?? 0) + c;
+      out.push({ h: asHero(r), relic180: r, isNew: false, gold: 0, coin: k, coinN: c });
+    }
+    savePlayer();
+    dispatchEvent(new Event("relic180"));
+    return out;
+  };
+  const live = () => rules().live();
+  const cur = () => { const S = live(); return S.find((s) => `relic:${s.key}` === rsel) ?? S[0] ?? null; };
+  const isR = () => mode === "relics" && !!cur();
+  const until = (s) => { if (s.always || !s.end) return "always open"; const t = Date.parse(s.end); return Number.isFinite(t) ? `until ${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "featured"; };
+  const thumbOf = (s, R) => { const sp = R.specialOf(s); if (sp) return picOf(sp, "s"); const top = R.pool("SSR")[0] ?? R.list.find((r) => !r.hero && r.on); return top ? picOf(top, "s") : ""; };
+  const countText = (s, R) => {
+    const sp = R.specialOf(s);
+    if (!sp) return "";
+    const c = state().count, n = c.left, done = 100 - n, segs = Array.from({ length: 10 }, (_, k) => `<i style="--f:${Math.max(0, Math.min(1, (done - k * 10) / 10))}"></i>`).join(""), pl = n === 1 ? "" : "s";
+    return `<div class="sm100 r180-count${c.spec ? " is-sure" : ""}" role="img" aria-label="${n} relic pulls of 100 left, then ${c.spec ? "100%" : "a 50% chance of"} ${e(sp.name)}"><div class="sm100-n"><b>${n}</b><small>pull${pl}<br>left</small></div><div class="sm100-track">${segs}</div><div class="sm100-goal"><small>at 0</small><b>${c.spec ? 100 : 50}%</b><span>${e(sp.name)}</span></div></div>
+      <p class="sm100-line">${c.spec ? `${n} more pull${pl}, then ${e(sp.name)} at 100%: you lost the last 50/50.` : `${n} more pull${pl}, then a 50% chance of ${e(sp.name)}. Lose it and an SSR relic comes instead, and the next 0 is ${e(sp.name)} at 100%.`} The relic count is its own, apart from the heroes'.</p>`;
+  };
+  const coinsLine = (R) => { const C = R.coins; return `A relic you hold already gives coins: ${["R", "SR", "SSR"].map((r) => `${r} ${C[r]} ${coinName102(COIN_OF102[r], C[r])}`).join(" · ")}.`; };
+  /** Draws here (the Admin, for show; a run that does not count online): the same rules, Math.random. */
+  const localPull = (s, n) => {
+    const R = rules(), st = state(), count = isAdmin() ? { ...st.count } : st.count, got = R.pull(s, n, count);
+    if (isAdmin()) return got.map((r) => ({ h: asHero(r), relic180: r, admin: true }));
+    const before = { ...st.own };
+    PLAYER.player.gems -= n === 1 ? s.one : s.multi;
+    for (const r of got) st.own[r.id] = (st.own[r.id] ?? 0) + 1;
+    return keep(got, before, n);
+  };
+  /** The Pull page's api with the relic summons beside the heroes': `base` the heroes' own, `tools` the page's (toast). */
+  const api = (base, tools) => (T = tools, {
+    ...base,
+    banners: () => {
+      if (mode !== "relics") return base.banners();
+      const R = rules();
+      return R.live().map((s) => ({ key: `relic:${s.key}`, name: e(s.name), when: until(s), thumb: thumbOf(s, R), tc: attrColour(R.specialOf(s) ? toneOf(R.specialOf(s)) : "light"), b: { relic180: true, key: `relic:${s.key}`, s, look: { motion: 1 } } }));
+    },
+    cur: () => (mode === "relics" ? (cur() ? `relic:${cur().key}` : "starter") : base.cur()),
+    pick: (k) => { if (String(k).startsWith("relic:")) rsel = k; else base.pick(k); },
+    cost: (n) => (isR() ? (n === 1 ? cur().one : cur().multi) : base.cost(n)),
+    title: () => (isR() ? e(cur().name) : base.title()),
+    rates: () => (isR() ? (rules().ratesOf(cur()) ?? []).map(([r, p]) => `<span><b class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></b>${+(p * 100).toFixed(1)}%</span>`).join("") : base.rates()),
+    text: () => (isR() ? "A relic gives the hero who wears it a share of their own numbers. You hold one of each." : base.text()),
+    pity: () => {
+      if (!isR()) return base.pity();
+      const R = rules(), s = cur();
+      return `${isAdmin() ? "<p>Admin: pulls are free and only for show.</p>" : ""}${countText(s, R)}<p class="r180-coins">${coinsLine(R)}</p>`;
+    },
+    whoFoot: () => {
+      if (!isR()) return base.whoFoot();
+      const R = rules(), sp = R.specialOf(cur());
+      return `<p class="sm42-foot">${coinsLine(R)}${sp ? ` ${e(sp.name)}, ${e(heroineById(sp.hero)?.name ?? "")}'s own relic, comes only at the relic count's 0: 50%, or 100% after a lost 50/50.` : ""}</p>`;
+    },
+    blank: () => (isR() ? null : base.blank()),
+    pool: () => {
+      if (!isR()) return base.pool();
+      const R = rules(), s = cur(), out = [];
+      for (const [r, p] of R.ratesOf(s) ?? []) { const P = R.pool(r); for (const x of P) out.push({ h: asHero(x), rarity: r, feat: false, odds: p / P.length, own: owns(x.id) ? 1 : null }); }
+      return out;
+    },
+    choiceDue: (n) => (isR() ? false : base.choiceDue(n)),
+    pull: (n, pickId = null) => {
+      if (!isR()) return base.pull(n, pickId);
+      const s = cur(), cost = n === 1 ? s.one : s.multi;
+      if (!isAdmin() && PLAYER.player.gems < cost) { tools.toast(`Not enough gems: ${cost} needed. Clear stages and bosses for more.`); return null; }
+      if (!isAdmin() && ECON126.on) return ECON126.relic(s.key, n, (got, before) => keep(got, before, n)).then((r) => { if (r?.error) { tools.toast(r.error); tools.paintGems?.(); return null; } return r?.cards ?? null; });
+      const out = localPull(s, n);
+      if (!isAdmin()) tools.paintGems?.();
+      return out;
+    },
+  });
+  /** The switch Heroes · Relics on the Pull page: in its head, on the title's row (hidden while a draw plays). */
+  const sw = () => {
+    const head = RELIC180.summon && (document.querySelector('[data-gm-sub="pull"] .gm-sub-head') ?? document.querySelector("[data-sm-host] [data-sm-menu]")), sm = () => document.querySelector("[data-sm-host] [data-sm]");
+    if (!head || head.querySelector(".r180-sw")) return;
+    const box = document.createElement("div");
+    box.className = "r180-sw";
+    box.setAttribute("role", "tablist");
+    box.setAttribute("aria-label", "What to summon");
+    const paint = () => { for (const b of box.querySelectorAll("[data-r180-mode]")) b.setAttribute("aria-selected", String(b.dataset.r180Mode === mode)); box.classList.toggle("is-r180", mode === "relics"); sm()?.classList.toggle("is-r180", mode === "relics"); };
+    box.innerHTML = '<button type="button" role="tab" data-r180-mode="heroes">Heroes</button><button type="button" role="tab" data-r180-mode="relics">Relics</button><i aria-hidden="true"></i>';
+    box.addEventListener("click", (ev) => {
+      const b = ev.target.closest("[data-r180-mode]");
+      if (!b || b.dataset.r180Mode === mode) return;
+      if (b.dataset.r180Mode === "relics" && !live().length) { window.GM_TOAST97?.("No relic summon is open now."); return; }
+      mode = b.dataset.r180Mode;
+      paint();
+      RELIC180.summon.enter();
+    });
+    head.append(box);
+    RELIC180.paintSw = paint;
+    paint();
+  };
+  /** The Pull page opens (a picker's «relic summons» opens it on the relics); the tutorial's pulls are always the heroes'. */
+  const enter = () => { if (window.TUT174?.active?.()) mode = "heroes"; RELIC180.paintSw?.(); };
+  /** A relic summon's cover: its special relic (or its best ones) on the light of its stone, its name, what it gives. */
+  const cover = (el, b, o = {}) => {
+    const s = b.s, R = rules(), sp = R.specialOf(s), shown = sp ? [sp, ...R.pool("SSR").slice(0, 2)] : [...R.pool("SSR"), ...R.pool("SR")].slice(0, 3);
+    el.classList.add("r180-cv");
+    el.innerHTML = `<div class="r180-cv-in" style="--attr:${attrColour(sp ? toneOf(sp) : "light")}"><i class="r180-cv-rays" aria-hidden="true"></i>
+      <div class="r180-cv-fan">${shown.map((r, i) => `<span class="r180-cv-c is-${i}" style="font-size:var(--cvf)">${card(r, { label: false })}</span>`).join("")}</div>
+      <div class="r180-cv-t"><small>${sp ? `${e(heroineById(sp.hero)?.name ?? "")}'s relic · ${until(s)}` : `relics · ${until(s)}`}</small><b>${e(s.name)}</b><span>${sp ? `${e(sp.name)} at the relic count's 0` : "Relics of every rarity: R, SR, SSR"}</span></div></div>`;
+    if (!o.still && !REDUCED) el.querySelectorAll(".r180-cv-c").forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(18%) rotate(0deg) scale(0.9)" }, { opacity: 1 }], { duration: 520, delay: 60 + i * 90, easing: "cubic-bezier(0.2, 0, 0, 1)", fill: "backwards", composite: "add" }));
+  };
+  const flush = (x) => { src = x ?? null; memo.key = null; };
+  return { get, list: () => L().list, rules, data, state, owns, fix, worn, wear, autoWear, add, line, toneOf, picOf, asHero, card, slot, pick, keep, api, sw, enter, cover, flush, getMode: () => mode, setMode: (v) => { mode = v === "relics" ? "relics" : "heroes"; }, summon: null, paintSw: null };
+})();
+window.RELIC180 = RELIC180;
 /** Her stats with gear and relic; the relic's boost counts the allies of its categories in `teamIds`. */
 const statsOf = (h, teamIds = []) => {
   const base = baseStats(h), s = { ...base }, l = loadout(h.id), gear = { atk: 0, def: 0, hp: 0 };
   // round 66: a tempered slot adds a fifth of its piece's bonus a step
   for (const sl of ITEM_SLOTS) { const it = ITEM_BY_ID[l[sl.id]]; if (it) { const v = Math.round(itemAdd(it, base[it.stat]) * (1 + 0.2 * Math.max(it.temper ?? 0, temperOf66(h.id, sl.id)))); s[it.stat] += v; gear[it.stat] += v; } }
+  // round 180: the relic worn (a base one, or the hero's own special): its % of her own numbers (crit in points), before a special's boost
+  const rl180 = RELIC180.worn(h.id), ra180 = RELIC180.add(rl180, base);
+  for (const k of ["atk", "def", "hp"]) s[k] += ra180[k];
+  if (ra180.crit) s.crit = Math.round((s.crit + ra180.crit) * 10) / 10;
   const relic = !!(l.relic && h.relic);
   let allies = [];
   if (relic) {
@@ -19109,7 +19719,7 @@ const statsOf = (h, teamIds = []) => {
     allies = teamIds.filter((id) => id !== h.id).map(heroineById).filter((a) => a?.categories?.some((c) => h.relic.boost.includes(c)));
     if (allies.length) for (const k of ["atk", "def", "hp"]) s[k] = Math.round(s[k] * (1 + 0.25 * allies.length));
   }
-  return { ...s, base, gear, relic, allies };
+  return { ...s, base, gear, relic, allies, rl180, ra180 };
 };
 /** Labyrinth: her stats at the run's level and stars, raised by the run's stones and Titan's blood. The run is its own, so no gear. */
 const mazeStats = (h, prog, mz) => {
@@ -19826,7 +20436,7 @@ const autoEquip85 = (id) => {
     const now = ITEM_BY_ID[loadout(id)[sl.id]], best = slotItems(sl.id).find((it) => it.id === now?.id || itemFree(it.id, id) > 0);
     if (best && best.id !== now?.id && best.pct >= (now?.pct ?? 0)) { equip(id, sl.id, best.id); n += 1; }
   }
-  if (h.relic && !loadout(id).relic) { equip(id, "relic", "relic"); n += 1; }
+  if (RELIC180.autoWear(id)) n += 1;
   return n;
 };
 
@@ -36276,7 +36886,7 @@ const SUMMON = (() => {
     b.className = "sm8-c";
     b.style.cssText = `width:${big.w}px;height:${big.h}px;font-size:${big.w / 10}px;--rc:${RCOL[rarOf(x)] ?? RCOL.SR}`;
     b.setAttribute("aria-label", `Card ${i + 1}, face down`);
-    b.innerHTML = x.dust ? dustCard(x) : makeCard(x.h, { face: "both", label: false }).outerHTML;
+    b.innerHTML = x.dust ? dustCard(x) : x.relic180 ? RELIC180.card(x.relic180, { both: true, label: false }) : makeCard(x.h, { face: "both", label: false }).outerHTML;
     Object.assign(b, { _w: big.w, _h: big.h, _x: x, _i: i });
     ctx.scene.append(b);
     return b;
@@ -36291,7 +36901,7 @@ const SUMMON = (() => {
     return b;
   });
   const chip = (el, gold, kind = "") => {
-    el.insertAdjacentHTML("beforeend", kind === "dust" ? `<span class="sm8-chip is-dust"><i></i>+${nf(gold)}</span>` : kind.startsWith("coin:") ? `<span class="sm8-chip is-coin">${coinIcon102(kind.slice(5))}+1</span>` : kind === "copy" ? '<span class="sm8-chip is-copy">+1 copy</span>' : gold ? `<span class="sm8-chip">${COIN()}+${nf(gold)}</span>` : '<span class="sm8-chip is-new">new</span>');
+    el.insertAdjacentHTML("beforeend", kind === "dust" ? `<span class="sm8-chip is-dust"><i></i>+${nf(gold)}</span>` : kind.startsWith("coin:") ? `<span class="sm8-chip is-coin">${coinIcon102(kind.slice(5))}+${el._x?.coinN ?? 1}</span>` : kind === "copy" ? '<span class="sm8-chip is-copy">+1 copy</span>' : gold ? `<span class="sm8-chip">${COIN()}+${nf(gold)}</span>` : '<span class="sm8-chip is-new">new</span>');
     el.lastElementChild.animate([{ opacity: 0, transform: "translateY(40%) scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 360, easing: SPRING, fill: "both" });
   };
   /** The card turns, and its rarity's light rises: rays from SSR, a pillar for UR and LR, the LR stamp. */
@@ -36324,9 +36934,9 @@ const SUMMON = (() => {
     const s = ctx.mk("sm8-band", `--c:${E.c};--d:${E.d};clip-path:${IOS125 ? band : boxP(a)}`,
       `<img class="sm8-band-bg${soft125 ? " is-soft125" : ""}" src="${soft125 ?? h.art}" alt=""><i class="sm8-band-dots"></i>${r >= 1 ? `<span class="sm8-rar" style="--rc:${RCOL[h.rarity]};font-size:${Math.round(bh * 0.95)}px;left:${W * 0.03}px;top:${cy - bh * 0.48}px">${h.rarity === "LR" ? '<img class="sm8-rar-lr" src="art/ui/lr.webp" alt="" draggable="false">' : h.rarity === "UR" ? '<img class="sm8-rar-lr" src="art/ui/ur.webp" alt="" draggable="false">' : h.rarity}</span>` : ""}<img class="sm8-band-fig" src="${h.art}" alt="" style="left:${fxp - f[0] * iw}px;top:${yT + 0.3 * bh - f[1] * ih}px;width:${iw}px;transform-origin:${f[0] * 100}% ${f[1] * 100}%">`);
     const nx = W * 0.05, size = Math.round(Math.min(46, bh * 0.2, W * 0.11));
-    const tag = x.admin ? '<span class="sm8-tag">admin · for show</span>' : x.isNew ? '<span class="sm8-tag is-new">new hero</span>' : x.copy ? '<span class="sm8-tag is-copy">copy · kept for Copies</span>' : x.coin ? `<span class="sm8-tag is-coin">copy · ${coinIcon102(x.coin)} +1 ${coinName102(x.coin)}</span>` : `<span class="sm8-tag is-gold">copy · ${COIN()} +${nf(x.gold)} gold</span>`;
+    const tag = x.admin ? '<span class="sm8-tag">admin · for show</span>' : x.isNew ? `<span class="sm8-tag is-new">${x.relic180 ? "new relic" : "new hero"}</span>` : x.copy ? '<span class="sm8-tag is-copy">copy · kept for Copies</span>' : x.coin ? `<span class="sm8-tag is-coin">${x.relic180 ? "held already" : "copy"} · ${coinIcon102(x.coin)} +${x.coinN ?? 1} ${coinName102(x.coin, x.coinN ?? 1)}</span>` : `<span class="sm8-tag is-gold">copy · ${COIN()} +${nf(x.gold)} gold</span>`;
     const nm = ctx.mk("sm8-name", `left:${nx}px;top:${cy + k * (1 - (2 * (nx + W * 0.16)) / W)}px;max-width:${W * 0.5}px;font-size:${size}px;--c:${E.c};--l:${E.l}`,
-      `<small>${h.rarity} · ${attrName(h)} · ${h.role}</small><b>${[...h.name].map((ch) => `<i>${ch}</i>`).join("")}</b><em>[${h.epithet}]</em>${tag}<i></i>`, ctx.over);
+      `<small>${h.relic180 ? `${h.rarity} · relic` : `${h.rarity} · ${attrName(h)} · ${h.role}`}</small><b>${[...h.name].map((ch) => `<i>${ch}</i>`).join("")}</b><em>[${h.epithet}]</em>${tag}<i></i>`, ctx.over);
     // round 125: an iPhone repaints the whole band every frame of a clip that moves; there it grows out of her card instead
     const fold125 = IOS125 && `translate(${a.x - W / 2}px, ${a.y - cy}px) scale(${Math.max(0.05, a.w / W)}, ${Math.max(0.05, a.h / bh)})`;
     if (IOS125) { s.style.transformOrigin = `${W / 2}px ${cy}px`; ctx.a(s, [{ transform: fold125, opacity: 0.35 }, { transform: "none", opacity: 1 }], 300, { easing: EXPO }); }
@@ -36737,7 +37347,7 @@ const SUMMON = (() => {
       const kept = list.filter((x) => x.copy).length, dust = list.reduce((t, x) => t + (x.dust ?? 0), 0);
       const e = document.createElement("div");
       e.className = "sm8-end";
-      e.innerHTML = `<b>${list.length === 1 ? list[0].h?.name ?? "Star dust" : `${list.length} pulls`}</b>${nNew ? `<span class="is-new">${nNew} new</span>` : ""}${kept ? `<span class="is-copy">${kept} cop${kept === 1 ? "y" : "ies"} kept</span>` : ""}${dust && !list.some((x) => x.admin) ? `<span class="is-dust">+${nf(dust)} star dust</span>` : ""}${coins102.length ? `<span class="is-coin">${COIN_KEYS102.filter((k) => coins102.some((x) => x.coin === k)).map((k) => { const n = coins102.filter((x) => x.coin === k).length; return `+${n} ${coinName102(k, n)}`; }).join(" · ")}</span>` : ""}${dups ? `<span class="is-gold">${dups} cop${dups === 1 ? "y" : "ies"} burned · ${COIN()} +${nf(gold)} gold</span>` : ""}${list.some((x) => x.admin) ? "<span>Admin: only for show</span>" : ""}`;
+      e.innerHTML = `<b>${list.length === 1 ? list[0].h?.name ?? "Star dust" : `${list.length} pulls`}</b>${nNew ? `<span class="is-new">${nNew} new</span>` : ""}${kept ? `<span class="is-copy">${kept} cop${kept === 1 ? "y" : "ies"} kept</span>` : ""}${dust && !list.some((x) => x.admin) ? `<span class="is-dust">+${nf(dust)} star dust</span>` : ""}${coins102.length ? `<span class="is-coin">${COIN_KEYS102.filter((k) => coins102.some((x) => x.coin === k)).map((k) => { const n = coins102.filter((x) => x.coin === k).reduce((t, x) => t + (x.coinN ?? 1), 0); return `+${n} ${coinName102(k, n)}`; }).join(" · ")}</span>` : ""}${dups ? `<span class="is-gold">${dups} cop${dups === 1 ? "y" : "ies"} burned · ${COIN()} +${nf(gold)} gold</span>` : ""}${list.some((x) => x.admin) ? "<span>Admin: only for show</span>" : ""}`;
       root.append(e);
       ctx.a(e, [{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], 420, { easing: EXPO });
       acts(ctx, [[`again ×${n} · ${GEMI()}${api.cost?.(n) ?? (n === 1 ? PULL_ONE : PULL_MULTI)}`, "again", n === 1 ? "" : "gm-btn--gold"], ["done", "done", "gm-btn--ghost"]]);
@@ -36754,8 +37364,8 @@ const SUMMON = (() => {
       sheet.className = "sm42-sheet";
       sheet.setAttribute("role", "dialog");
       sheet.setAttribute("aria-label", `Who is in the ${api.title?.() ?? "Starter banner"}`);
-      sheet.innerHTML = `<header><b>${api.title?.() ?? "Starter banner"} · who's inside</b><button type="button" class="sm42-x" data-sm-who-close aria-label="Close">×</button></header><p class="sm61-hint">Hold a card to see everything about that hero.</p>
-        ${groups.map(([r, l]) => `<section><h4><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span> ${l.length} hero${l.length === 1 ? "" : "es"} · ${pc(l.reduce((t, x) => t + x.odds, 0))} in all${l.every((x) => Math.abs(x.odds - l[0].odds) < 1e-9) ? ` · ${pc(l[0].odds)} each` : ""}</h4><div class="sm42-grid">${l.map((x) => `<div class="sm42-cell" data-sm42-id="${x.h.id}"><div class="sm42-c" tabindex="0" role="button" aria-label="${x.h.name}: hold to see everything about this hero">${makeCard(x.h).outerHTML}</div><p><b>${x.h.name}</b>${x.own == null ? '<span class="sm42-new">new</span>' : `<span class="sm42-own">yours · ${x.own}/6</span>`}</p></div>`).join("")}</div></section>`).join("")}
+      sheet.innerHTML = `<header><b>${api.title?.() ?? "Starter banner"} · who's inside</b><button type="button" class="sm42-x" data-sm-who-close aria-label="Close">×</button></header>${list[0]?.h?.relic180 ? '<p class="sm61-hint">A relic gives the hero who wears it a share of their own numbers.</p>' : '<p class="sm61-hint">Hold a card to see everything about that hero.</p>'}
+        ${groups.map(([r, l]) => `<section><h4><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span> ${l.length}${l[0]?.h?.relic180 ? ` relic${l.length === 1 ? "" : "s"}` : ` hero${l.length === 1 ? "" : "es"}`} · ${pc(l.reduce((t, x) => t + x.odds, 0))} in all${l.every((x) => Math.abs(x.odds - l[0].odds) < 1e-9) ? ` · ${pc(l[0].odds)} each` : ""}</h4><div class="sm42-grid">${l.map((x) => `<div class="sm42-cell" data-sm42-id="${x.h.id}"><div class="sm42-c" tabindex="0" role="button" aria-label="${x.h.name}: hold to see everything about this hero">${x.h.relic180 ? RELIC180.card(x.h.relic180) : makeCard(x.h).outerHTML}</div><p><b>${x.h.name}</b>${x.own == null ? '<span class="sm42-new">new</span>' : `<span class="sm42-own">${x.h.relic180 ? "yours" : `yours · ${x.own}/6`}</span>`}</p></div>`).join("")}</div></section>`).join("")}
         ${blank ? `<p class="sm42-foot"><span class="tier-${RARITY_LEVEL.R}"><span class="tier-text">R</span></span> ${pc(blank.odds)} · no R hero yet: in a ×11 each R is ${blank.dust} star dust, and a single pull turns it into an SR.</p>` : ""}
         ${api.whoFoot ? api.whoFoot() : '<p class="sm42-foot">Every 6th ×11 has a sure SSR; in this banner the first one lets you choose it.</p>'}`;
       root.append(sheet);
@@ -36765,7 +37375,7 @@ const SUMMON = (() => {
     /* round 61 · hold a card in "who's inside" (or right-click it, or press Enter on it) for everything about that hero */
     let hold = null;
     const holdEnd = () => { if (!hold) return; clearTimeout(hold.t); hold.c.classList.remove("is-holding"); hold = null; };
-    const holdOpen = (c) => { const id = c.closest("[data-sm42-id]")?.dataset.sm42Id; if (id) { root._held = performance.now(); ARCHIVE.show(id, c); } };
+    const holdOpen = (c) => { const id = c.closest("[data-sm42-id]")?.dataset.sm42Id; if (id && !id.startsWith("relic-")) { root._held = performance.now(); ARCHIVE.show(id, c); } };
     root.addEventListener("pointerdown", (ev) => {
       const c = ev.target.closest(".sm42-c");
       if (!c || ev.button > 0) return;
@@ -37899,7 +38509,7 @@ window.__ios125 = IOS125; // for code that runs before this line (the backdrop's
 if (IOS125) document.documentElement.classList.add("ios125");
 const PHONE_KIT = (() => {
   // each picture's own width: a copy exists only below it
-  const NATIVE = {"albert.webp":1312,"alfael.webp":1312,"ana.webp":1312,"clea.webp":1312,"crystal.webp":1312,"dalila.webp":1312,"ektor.webp":1312,"elian.webp":1312,"enemies/challenge-aelin-skill-1.webp":1312,"enemies/challenge-aelin-skill-2.webp":1312,"enemies/challenge-aelin-wide.webp":1312,"enemies/challenge-aelin.webp":1312,"enemies/challenge-firebird-skill-1.webp":1648,"enemies/challenge-firebird-skill-2.webp":1648,"enemies/challenge-firebird-wide.webp":1648,"enemies/challenge-firebird.webp":1312,"enemies/challenge-naeris-skill-1.webp":1312,"enemies/challenge-naeris-skill-2.webp":1312,"enemies/challenge-naeris-wide.webp":1312,"enemies/challenge-naeris.webp":1312,"enemies/challenge-phoenix-skill-1.webp":2048,"enemies/challenge-phoenix-skill-2.webp":2048,"enemies/challenge-phoenix-wide.webp":2000,"enemies/challenge-phoenix.webp":1031,"enemies/challenge-reflection-skill-1.webp":2000,"enemies/challenge-reflection-skill-2.webp":2000,"enemies/challenge-reflection-wide.webp":2048,"enemies/challenge-reflection.webp":1100,"enemies/challenge-stag-skill-2.webp":2048,"enemies/challenge-stag-wide.webp":2048,"enemies/challenge-stag.webp":1056,"enemies/crimson-ashfang.webp":1312,"enemies/crimson-bee.webp":1312,"enemies/crimson-golem.webp":1312,"enemies/crimson-imp-1.webp":1312,"enemies/crimson-imp-2.webp":1312,"enemies/crimson-imp-3.webp":1312,"enemies/crimson-imp-4.webp":1312,"enemies/crimson-maw.webp":1312,"enemies/crimson-vixen.webp":1312,"enemies/crimson-wraith.webp":1312,"enemies/ev156-frostbelly.webp":1312,"enemies/ev156-gift-gold.webp":556,"enemies/ev156-gift-green.webp":556,"enemies/ev156-gift-red.webp":562,"enemies/ev156-grumblesack-skill-1.webp":1312,"enemies/ev156-grumblesack-skill-2.webp":1312,"enemies/ev156-grumblesack.webp":1312,"enemies/ev156-krampling.webp":1312,"enemies/ev156-sackling.webp":1312,"enemies/ev156-snowgremlin.webp":1312,"enemies/ev156-tinselimp.webp":1312,"enemies/frost-aldric.webp":1312,"enemies/frost-cragfaw.webp":1312,"enemies/frost-cragmaw.webp":1312,"enemies/frost-harpy.webp":1312,"enemies/frost-heart.webp":1312,"enemies/frost-hoarwing.webp":1312,"enemies/frost-hrimna-skill-1.webp":1312,"enemies/frost-hrimna-skill-2.webp":1312,"enemies/frost-hrimna-ult.webp":1312,"enemies/frost-hrimna.webp":1312,"enemies/frost-hungerhorn.webp":1312,"enemies/frost-jarl.webp":1312,"enemies/frost-poacher.webp":1312,"enemies/frost-rimepup.webp":1312,"enemies/frost-sentry.webp":1312,"enemies/frost-skadra.webp":1312,"enemies/frost-slushling.webp":1312,"enemies/frost-verglas.webp":1312,"enemies/frost-wolfshead.webp":1312,"enemies/frost-yukina.webp":1312,"enemies/gilded-altea-skill-1.webp":1312,"enemies/gilded-altea-skill-2.webp":1312,"enemies/gilded-altea.webp":1312,"enemies/gilded-common-1.webp":1312,"enemies/gilded-common-2.webp":1312,"enemies/gilded-common-3.webp":1312,"enemies/gilded-common-4.webp":1312,"enemies/gilded-elite-1.webp":1312,"enemies/gilded-elite-2.webp":1312,"enemies/gilded-elite-3.webp":1312,"enemies/gilded-elite-4.webp":1312,"enemies/gilded-guard-x.webp":1312,"enemies/gilded-guard-y.webp":1312,"enemies/goblin-assassin-1.webp":1312,"enemies/goblin-assassin-2.webp":1312,"enemies/goblin-assassin-3.webp":1312,"enemies/goblin-beast-1.webp":1312,"enemies/goblin-beast-2.webp":1312,"enemies/goblin-brawler-1.webp":1312,"enemies/goblin-brawler-2.webp":1312,"enemies/goblin-flyer-1.webp":1312,"enemies/goblin-flyer-2.webp":1312,"enemies/goblin-flyer-3.webp":1312,"enemies/goblin-guard.webp":1312,"enemies/goblin-king-full.webp":1312,"enemies/goblin-king.webp":1312,"enemies/goblin-mage-1.webp":1312,"enemies/goblin-mage-2.webp":1312,"enemies/goblin-mage-3.webp":1312,"enemies/goblin-raider-1.webp":1312,"enemies/goblin-raider-2.webp":1312,"enemies/goblin-raider-3.webp":1312,"enemies/goblin-raider-4.webp":1312,"enemies/ignara.webp":1312,"enemies/tidal-eel.webp":1312,"enemies/tidal-gulper.webp":1312,"enemies/tidal-hag.webp":1312,"enemies/tidal-lurker.webp":1312,"enemies/tidal-maiden.webp":1312,"enemies/tidal-nerelle.webp":1312,"enemies/tidal-siren-abyss.webp":1312,"enemies/tidal-siren-pale.webp":1312,"enemies/tidal-siren-tide.webp":1312,"enemies/vale-amaranth-f-ult.webp":1312,"enemies/vale-amaranth-f.webp":1312,"enemies/vale-amaranth-m-ult.webp":1312,"enemies/vale-amaranth-m.webp":1312,"enemies/vale-asphodel.webp":1312,"enemies/vale-candlemoth.webp":1312,"enemies/vale-cocoon.webp":1312,"enemies/vale-gardener.webp":1312,"enemies/vale-goliath.webp":1312,"enemies/vale-gravecrawler.webp":1312,"enemies/vale-ilune.webp":1312,"enemies/vale-knight.webp":1312,"enemies/vale-moonstrider.webp":1312,"enemies/vale-noctua.webp":1312,"enemies/vale-nymph.webp":1312,"enemies/vale-pearlback.webp":1312,"enemies/vale-reaper.webp":1312,"enemies/vale-smokebelly.webp":1312,"enemies/vale-thurifer.webp":1312,"enemies/vale-veilweaver.webp":1312,"enemies/vale-widowgrin.webp":1312,"enemies/vein-brine.webp":1312,"enemies/vein-ember.webp":1312,"enemies/vein-gold.webp":1312,"enemies/vein-rime.webp":1312,"enemies/vein-root.webp":1312,"hela.webp":1312,"ignara-forge.webp":1282,"iris.webp":1312,"items/core-brine.webp":384,"items/core-ember.webp":384,"items/core-gold.webp":384,"items/core-rime.webp":384,"items/core-root.webp":384,"items/ember-ore.webp":384,"items/ev156-gift.webp":512,"items/gem.webp":227,"items/gruk-head.webp":512,"items/mirror-shard.webp":512,"items/potion-l.webp":384,"items/potion-m.webp":384,"items/potion-s.webp":384,"items/rank-bronze.webp":256,"items/rank-champion.webp":256,"items/rank-diamond.webp":256,"items/rank-gold.webp":256,"items/rank-platinum.webp":256,"items/rank-silver.webp":256,"johta.webp":1312,"julie.webp":1312,"kaori.webp":1312,"kayla.webp":1312,"lilith.webp":1312,"lumina-perihelion.webp":1281,"lumina.webp":1281,"marea.webp":1312,"nana.webp":1312,"npc/ambrose-chibi.webp":1312,"npc/ambrose-moved.webp":1312,"npc/ambrose.webp":1312,"npc/badulan-chibi.webp":1312,"npc/badulan-laugh.webp":1312,"npc/badulan-shock.webp":1312,"npc/badulan-sulk.webp":1312,"npc/badulan.webp":1312,"npc/barkeep-chibi.webp":1312,"npc/barkeep-shock.webp":1312,"npc/barkeep-shout.webp":1312,"npc/barkeep-smug.webp":1312,"npc/barkeep.webp":1312,"npc/bram.webp":1312,"npc/brynja-chibi.webp":1312,"npc/brynja-scared.webp":1312,"npc/brynja.webp":1312,"npc/cinder.webp":1312,"npc/clerk-chibi.webp":1312,"npc/clerk-facepalm.webp":1312,"npc/clerk-shock.webp":1312,"npc/clerk-smug.webp":1312,"npc/clerk.webp":1312,"npc/corwin-chibi.webp":1312,"npc/corwin-despair-talk.webp":1312,"npc/corwin-despair.webp":1312,"npc/corwin-talk.webp":1312,"npc/corwin.webp":1312,"npc/crier-chibi.webp":1312,"npc/crier.webp":1312,"npc/dobbin-awake.webp":1312,"npc/dobbin-chibi.webp":1312,"npc/dobbin.webp":1312,"npc/edda-chibi.webp":1312,"npc/edda-shy.webp":1312,"npc/edda.webp":1312,"npc/fennick-chibi.webp":1312,"npc/fennick-serious.webp":1312,"npc/fennick-shock.webp":1312,"npc/fennick-shy.webp":1312,"npc/fennick.webp":1312,"npc/goblin-chibi.webp":1312,"npc/heart-f.webp":1312,"npc/heart-m.webp":1312,"npc/herald.webp":1312,"npc/hilde-angry.webp":1312,"npc/hilde-chibi.webp":1312,"npc/hilde-proud.webp":1312,"npc/hilde-tired.webp":1312,"npc/hilde.webp":1312,"npc/hollis-calm.webp":1312,"npc/hollis-chibi.webp":1312,"npc/ishara-angry.webp":1312,"npc/ishara-chibi.webp":1312,"npc/ishara-sad.webp":1312,"npc/ishara.webp":1312,"npc/jin.webp":1312,"npc/johta-calm.webp":1312,"npc/kaja-chibi.webp":1312,"npc/kaja-laugh.webp":1312,"npc/kaja.webp":1312,"npc/kasim-chibi.webp":1312,"npc/kasim-glad.webp":1312,"npc/kasim.webp":1312,"npc/kira.webp":1312,"npc/love-f-angry.webp":1312,"npc/love-f-chibi.webp":1312,"npc/love-f-shock.webp":1312,"npc/love-f-shy.webp":1312,"npc/love-f-smile.webp":1312,"npc/love-f.webp":1312,"npc/love-m-chibi.webp":1312,"npc/love-m-laugh.webp":1312,"npc/love-m-serious.webp":1312,"npc/love-m-shock.webp":1312,"npc/love-m-shy.webp":1312,"npc/love-m.webp":1312,"npc/lun-chibi.webp":1312,"npc/lun-solemn.webp":1312,"npc/lun.webp":1312,"npc/maelis.webp":1312,"npc/mellie-chibi.webp":1312,"npc/mellie-sly.webp":1312,"npc/mellie.webp":1312,"npc/nell-chibi.webp":1312,"npc/nell-laugh.webp":1312,"npc/nell-shock.webp":1312,"npc/nell-stern.webp":1312,"npc/nell.webp":1312,"npc/night107.webp":1312,"npc/nyssa-chibi.webp":1312,"npc/nyssa-vision.webp":1312,"npc/nyssa.webp":1312,"npc/odile-shy.webp":1312,"npc/odile-solemn.webp":1312,"npc/odile.webp":1312,"npc/pip-calm.webp":1312,"npc/pip-chibi.webp":1312,"npc/poppy.webp":1312,"npc/pottle-calm.webp":1312,"npc/pottle-chibi.webp":1312,"npc/quill-chibi.webp":1312,"npc/quill-shock.webp":1312,"npc/quill.webp":1312,"npc/rin-calm.webp":1312,"npc/sable.webp":1312,"npc/saffi-calm.webp":1312,"npc/saffi-chibi.webp":1312,"npc/saffi-idle.webp":1312,"npc/saffi.webp":1312,"npc/samira-chibi.webp":1312,"npc/samira-shock.webp":1312,"npc/samira-whisper.webp":1312,"npc/samira.webp":1312,"npc/sekhra-chibi.webp":1312,"npc/sekhra-moved.webp":1312,"npc/sekhra-stern.webp":1312,"npc/sekhra.webp":1312,"npc/seraphine-calm.webp":1312,"npc/seraphine-idle.webp":1312,"npc/seraphine.webp":1312,"npc/seren.webp":1312,"npc/sigurd-chibi.webp":1312,"npc/sigurd-warn.webp":1312,"npc/sigurd.webp":1312,"npc/silas.webp":1312,"npc/sphinx-asleep.webp":1312,"npc/sphinx-riddle.webp":1312,"npc/sphinx.webp":1312,"npc/tariq-chibi.webp":1312,"npc/tariq-despair.webp":1312,"npc/tariq.webp":1312,"npc/tessaly-chibi.webp":1312,"npc/tessaly-drama.webp":1312,"npc/tessaly.webp":1312,"npc/thessa.webp":1312,"npc/torvald-chibi.webp":1312,"npc/torvald-wink.webp":1312,"npc/torvald.webp":1312,"npc/twelve-chibi.webp":1312,"npc/twelve.webp":1312,"npc/vela-chibi.webp":1312,"npc/vela-unmasked.webp":1312,"npc/vela.webp":1312,"npc/vesper.webp":1312,"npc/wren-chibi.webp":1312,"npc/ysolde-chibi.webp":1312,"npc/ysolde-worried.webp":1312,"npc/ysolde.webp":1312,"npc/yuzuha.webp":1312,"oreh-null.webp":1312,"oreh.webp":1312,"paul.webp":1312,"reo-buio.webp":1312,"reo-luce.webp":1312,"reo.webp":1312,"rin.webp":1281,"robin.webp":1312,"sadara.webp":1312,"skills/albert-pizza.webp":1312,"skills/albert-ramen.webp":1312,"skills/albert-ult.webp":1312,"skills/alfael-lacera.webp":1312,"skills/alfael-raggio.webp":1312,"skills/alfael-ult.webp":1312,"skills/ana-arti.webp":1312,"skills/ana-bombardamento.webp":1312,"skills/ana-ult.webp":1312,"skills/clea-giudizio.webp":1312,"skills/clea-mano-nera.webp":1312,"skills/clea-ordine.webp":1312,"skills/clea-talent.webp":1312,"skills/crystal-ether.webp":1312,"skills/crystal-shard.webp":1312,"skills/crystal-ult.webp":1312,"skills/dalila-frusta.webp":1312,"skills/dalila-furia.webp":1312,"skills/dalila-hammer.webp":1312,"skills/ektor-lance.webp":1312,"skills/ektor-sweep.webp":1312,"skills/ektor-ult.webp":1312,"skills/elian-gaze.webp":1312,"skills/elian-sky.webp":1312,"skills/elian-ult.webp":1312,"skills/hela-fiamma.webp":1312,"skills/hela-taglio.webp":1312,"skills/hela-ult.webp":1312,"skills/iris-grinder.webp":1312,"skills/iris-ripper.webp":1312,"skills/iris-vengeance.webp":1312,"skills/johta-ashen-step.webp":1312,"skills/johta-ember-power.webp":1312,"skills/johta-five-suns.webp":1312,"skills/julie-flood.webp":1312,"skills/julie-halo.webp":1312,"skills/julie-ult.webp":1312,"skills/kaori-fang-rush.webp":1312,"skills/kaori-high-kick.webp":1312,"skills/kaori-ult-fail.webp":1312,"skills/kaori-ult.webp":1312,"skills/kayla-blu.webp":1312,"skills/kayla-fatuo.webp":1312,"skills/kayla-tetro.webp":1312,"skills/lilith-curtsy.webp":1312,"skills/lilith-serve.webp":1312,"skills/lilith-ult.webp":1312,"skills/lumina-ascent.webp":1281,"skills/lumina-feast.webp":1281,"skills/lumina-lance.webp":1281,"skills/lumina-last-light.webp":1281,"skills/lumina-rain.webp":1281,"skills/lumina-verdict.webp":1281,"skills/marea-current.webp":1312,"skills/marea-riptide.webp":1312,"skills/marea-ult.webp":1312,"skills/nana-haze.webp":1312,"skills/nana-jab.webp":1312,"skills/nana-ult.webp":1312,"skills/oreh-gold-blaze.webp":1312,"skills/oreh-judgment.webp":1312,"skills/oreh-lightning-flare.webp":1312,"skills/oreh-nihil.webp":1312,"skills/oreh-shadow.webp":1312,"skills/oreh-singularity.webp":1312,"skills/paul-fire.webp":1312,"skills/paul-round.webp":1312,"skills/paul-ult.webp":1312,"skills/reo-buio-sfera.webp":1312,"skills/reo-buio-spada.webp":1312,"skills/reo-luce-sfera.webp":1312,"skills/reo-luce-spada.webp":1312,"skills/reo-profezione.webp":1312,"skills/reo-scissione.webp":1312,"skills/reo-spacca.webp":1312,"skills/reo-tempo.webp":1312,"skills/rin-crimson-sphere-1.webp":656,"skills/rin-crimson-sphere-2.webp":656,"skills/rin-crimson-sphere-3.webp":656,"skills/rin-ember-cut-1.webp":656,"skills/rin-ember-cut-2.webp":656,"skills/rin-ember-cut-3.webp":656,"skills/rin-talent.webp":656,"skills/rin-ult.webp":1004,"skills/robin-break.webp":1312,"skills/robin-prayer.webp":1312,"skills/robin-ult.webp":1312,"skills/sadara-guitar.webp":1312,"skills/sadara-sax.webp":1312,"skills/sadara-ult.webp":1312,"skills/stranger-1.webp":1312,"skills/stranger-2.webp":1312,"skills/stranger-ult.webp":1312,"skills/tachibana-queens-will-true.webp":656,"skills/tachibana-queens-will.webp":656,"skills/tachibana-royal-guard.webp":656,"skills/tachibana-true-form.webp":656,"skills/tachibana-ult-wait.webp":656,"skills/tachibana-ult.webp":1312,"skills/talon-coil.webp":1312,"skills/talon-eclipse.webp":1312,"skills/talon-heartseed.webp":1312,"skills/ymir-raggio.webp":1312,"skills/ymir-sfera.webp":1312,"skills/ymir-vipera.webp":1312,"skills/zenith-blade.webp":1312,"skills/zenith-ghosts.webp":1312,"skills/zenith-vita.webp":1312,"skins/hela-naughty-fiamma.webp":1312,"skins/hela-naughty-taglio.webp":1312,"skins/hela-naughty-ult.webp":1312,"skins/hela-naughty.webp":1312,"story/aerial.webp":1672,"story/barque107.webp":1672,"story/borrowed-night.webp":1672,"story/brackenford.webp":1672,"story/brimwick.webp":1672,"story/chapel.webp":2048,"story/cinderglass.webp":2048,"story/clouds.webp":2560,"story/crossing.webp":1920,"story/double-anchor.webp":3344,"story/ev156-midwinter.webp":1672,"story/fernwatch.webp":2048,"story/garden130.webp":1672,"story/goblin-cave-in.webp":2048,"story/goblin-cave.webp":2048,"story/hall119.webp":1672,"story/heart119.webp":1672,"story/hearth.webp":2048,"story/kettle-in.webp":2048,"story/kettle.webp":2048,"story/kolheim.webp":1672,"story/lake.webp":1672,"story/lighthouse95.webp":2048,"story/loom130.webp":1672,"story/lowtide.webp":3344,"story/moon107.webp":1672,"story/moonwell130.webp":1672,"story/mouth119.webp":1672,"story/noonfall.webp":1672,"story/pier95.webp":2048,"story/registry95.webp":2048,"story/room-seven.webp":3344,"story/sphinx107.webp":1672,"story/street.webp":1672,"story/talk-crimson-reach.webp":2048,"story/talk-frostspine.webp":2048,"story/talk-gilded-steppe.webp":2048,"story/talk-goblin-hollow.webp":2048,"story/talk-tidal-shelf.webp":2048,"story/talk-violet-vale.webp":2456,"story/tavern.webp":2048,"story/tower-view.webp":2048,"story/truck.webp":1600,"story/vents.webp":2048,"story/waxwick.webp":1672,"stranger.webp":1312,"tachibana-bg.webp":1312,"tachibana.webp":1312,"talon.webp":1312,"ui/lr-m.webp":640,"ui/lr-s.webp":256,"ui/lr.webp":1420,"ui/ur-m.webp":640,"ui/ur-s.webp":256,"ui/ur.webp":1581,"ymir.webp":1312,"you/chibi-f-fire.webp":1312,"you/chibi-f-grass.webp":1312,"you/chibi-f-water.webp":1312,"you/chibi-m-fire.webp":1312,"you/chibi-m-grass.webp":1312,"you/chibi-m-water.webp":1312,"you/f-fire.webp":1312,"you/f-grass.webp":1312,"you/f-water.webp":1312,"you/fight-f-fire.webp":1312,"you/fight-f-grass.webp":1312,"you/fight-f-water.webp":1312,"you/fight-m-fire.webp":1312,"you/fight-m-grass.webp":1312,"you/fight-m-water.webp":1312,"you/m-fire.webp":1312,"you/m-grass.webp":1312,"you/m-water.webp":1312,"you/ssr-f-fire.webp":1312,"you/ssr-f-grass.webp":1312,"you/ssr-f-water.webp":1312,"you/ssr-m-fire.webp":1312,"you/ssr-m-grass.webp":1312,"you/ssr-m-water.webp":1312,"you/ur-f-fire.webp":1312,"you/ur-f-grass.webp":1312,"you/ur-f-water.webp":1312,"you/ur-m-fire.webp":1312,"you/ur-m-grass.webp":1312,"you/ur-m-water.webp":1312,"zenith.webp":1312};
+  const NATIVE = {"albert.webp":1312,"alfael.webp":1312,"ana.webp":1312,"clea.webp":1312,"crystal.webp":1312,"dalila.webp":1312,"ektor.webp":1312,"elian.webp":1312,"enemies/challenge-aelin-skill-1.webp":1312,"enemies/challenge-aelin-skill-2.webp":1312,"enemies/challenge-aelin-wide.webp":1312,"enemies/challenge-aelin.webp":1312,"enemies/challenge-firebird-skill-1.webp":1648,"enemies/challenge-firebird-skill-2.webp":1648,"enemies/challenge-firebird-wide.webp":1648,"enemies/challenge-firebird.webp":1312,"enemies/challenge-naeris-skill-1.webp":1312,"enemies/challenge-naeris-skill-2.webp":1312,"enemies/challenge-naeris-wide.webp":1312,"enemies/challenge-naeris.webp":1312,"enemies/challenge-phoenix-skill-1.webp":2048,"enemies/challenge-phoenix-skill-2.webp":2048,"enemies/challenge-phoenix-wide.webp":2000,"enemies/challenge-phoenix.webp":1031,"enemies/challenge-reflection-skill-1.webp":2000,"enemies/challenge-reflection-skill-2.webp":2000,"enemies/challenge-reflection-wide.webp":2048,"enemies/challenge-reflection.webp":1100,"enemies/challenge-stag-skill-2.webp":2048,"enemies/challenge-stag-wide.webp":2048,"enemies/challenge-stag.webp":1056,"enemies/crimson-ashfang.webp":1312,"enemies/crimson-bee.webp":1312,"enemies/crimson-golem.webp":1312,"enemies/crimson-imp-1.webp":1312,"enemies/crimson-imp-2.webp":1312,"enemies/crimson-imp-3.webp":1312,"enemies/crimson-imp-4.webp":1312,"enemies/crimson-maw.webp":1312,"enemies/crimson-vixen.webp":1312,"enemies/crimson-wraith.webp":1312,"enemies/ev156-frostbelly.webp":1312,"enemies/ev156-gift-gold.webp":556,"enemies/ev156-gift-green.webp":556,"enemies/ev156-gift-red.webp":562,"enemies/ev156-grumblesack-skill-1.webp":1312,"enemies/ev156-grumblesack-skill-2.webp":1312,"enemies/ev156-grumblesack.webp":1312,"enemies/ev156-krampling.webp":1312,"enemies/ev156-sackling.webp":1312,"enemies/ev156-snowgremlin.webp":1312,"enemies/ev156-tinselimp.webp":1312,"enemies/frost-aldric.webp":1312,"enemies/frost-cragfaw.webp":1312,"enemies/frost-cragmaw.webp":1312,"enemies/frost-harpy.webp":1312,"enemies/frost-heart.webp":1312,"enemies/frost-hoarwing.webp":1312,"enemies/frost-hrimna-skill-1.webp":1312,"enemies/frost-hrimna-skill-2.webp":1312,"enemies/frost-hrimna-ult.webp":1312,"enemies/frost-hrimna.webp":1312,"enemies/frost-hungerhorn.webp":1312,"enemies/frost-jarl.webp":1312,"enemies/frost-poacher.webp":1312,"enemies/frost-rimepup.webp":1312,"enemies/frost-sentry.webp":1312,"enemies/frost-skadra.webp":1312,"enemies/frost-slushling.webp":1312,"enemies/frost-verglas.webp":1312,"enemies/frost-wolfshead.webp":1312,"enemies/frost-yukina.webp":1312,"enemies/gilded-altea-skill-1.webp":1312,"enemies/gilded-altea-skill-2.webp":1312,"enemies/gilded-altea.webp":1312,"enemies/gilded-common-1.webp":1312,"enemies/gilded-common-2.webp":1312,"enemies/gilded-common-3.webp":1312,"enemies/gilded-common-4.webp":1312,"enemies/gilded-elite-1.webp":1312,"enemies/gilded-elite-2.webp":1312,"enemies/gilded-elite-3.webp":1312,"enemies/gilded-elite-4.webp":1312,"enemies/gilded-guard-x.webp":1312,"enemies/gilded-guard-y.webp":1312,"enemies/goblin-assassin-1.webp":1312,"enemies/goblin-assassin-2.webp":1312,"enemies/goblin-assassin-3.webp":1312,"enemies/goblin-beast-1.webp":1312,"enemies/goblin-beast-2.webp":1312,"enemies/goblin-brawler-1.webp":1312,"enemies/goblin-brawler-2.webp":1312,"enemies/goblin-flyer-1.webp":1312,"enemies/goblin-flyer-2.webp":1312,"enemies/goblin-flyer-3.webp":1312,"enemies/goblin-guard.webp":1312,"enemies/goblin-king-full.webp":1312,"enemies/goblin-king.webp":1312,"enemies/goblin-mage-1.webp":1312,"enemies/goblin-mage-2.webp":1312,"enemies/goblin-mage-3.webp":1312,"enemies/goblin-raider-1.webp":1312,"enemies/goblin-raider-2.webp":1312,"enemies/goblin-raider-3.webp":1312,"enemies/goblin-raider-4.webp":1312,"enemies/ignara.webp":1312,"enemies/tidal-eel.webp":1312,"enemies/tidal-gulper.webp":1312,"enemies/tidal-hag.webp":1312,"enemies/tidal-lurker.webp":1312,"enemies/tidal-maiden.webp":1312,"enemies/tidal-nerelle.webp":1312,"enemies/tidal-siren-abyss.webp":1312,"enemies/tidal-siren-pale.webp":1312,"enemies/tidal-siren-tide.webp":1312,"enemies/vale-amaranth-f-ult.webp":1312,"enemies/vale-amaranth-f.webp":1312,"enemies/vale-amaranth-m-ult.webp":1312,"enemies/vale-amaranth-m.webp":1312,"enemies/vale-asphodel.webp":1312,"enemies/vale-candlemoth.webp":1312,"enemies/vale-cocoon.webp":1312,"enemies/vale-gardener.webp":1312,"enemies/vale-goliath.webp":1312,"enemies/vale-gravecrawler.webp":1312,"enemies/vale-ilune.webp":1312,"enemies/vale-knight.webp":1312,"enemies/vale-moonstrider.webp":1312,"enemies/vale-noctua.webp":1312,"enemies/vale-nymph.webp":1312,"enemies/vale-pearlback.webp":1312,"enemies/vale-reaper.webp":1312,"enemies/vale-smokebelly.webp":1312,"enemies/vale-thurifer.webp":1312,"enemies/vale-veilweaver.webp":1312,"enemies/vale-widowgrin.webp":1312,"enemies/vein-brine.webp":1312,"enemies/vein-ember.webp":1312,"enemies/vein-gold.webp":1312,"enemies/vein-rime.webp":1312,"enemies/vein-root.webp":1312,"hela.webp":1312,"ignara-forge.webp":1282,"iris.webp":1312,"items/core-brine.webp":384,"items/core-ember.webp":384,"items/core-gold.webp":384,"items/core-rime.webp":384,"items/core-root.webp":384,"items/ember-ore.webp":384,"items/ev156-gift.webp":512,"items/gem.webp":227,"items/gruk-head.webp":512,"items/mirror-shard.webp":512,"items/potion-l.webp":384,"items/potion-m.webp":384,"items/potion-s.webp":384,"items/rank-bronze.webp":256,"items/rank-champion.webp":256,"items/rank-diamond.webp":256,"items/rank-gold.webp":256,"items/rank-platinum.webp":256,"items/rank-silver.webp":256,"johta.webp":1312,"julie.webp":1312,"kaori.webp":1312,"kayla.webp":1312,"lilith.webp":1312,"lumina-perihelion.webp":1281,"lumina.webp":1281,"marea.webp":1312,"nana.webp":1312,"npc/ambrose-chibi.webp":1312,"npc/ambrose-moved.webp":1312,"npc/ambrose.webp":1312,"npc/badulan-chibi.webp":1312,"npc/badulan-laugh.webp":1312,"npc/badulan-shock.webp":1312,"npc/badulan-sulk.webp":1312,"npc/badulan.webp":1312,"npc/barkeep-chibi.webp":1312,"npc/barkeep-shock.webp":1312,"npc/barkeep-shout.webp":1312,"npc/barkeep-smug.webp":1312,"npc/barkeep.webp":1312,"npc/bram.webp":1312,"npc/brynja-chibi.webp":1312,"npc/brynja-scared.webp":1312,"npc/brynja.webp":1312,"npc/cinder.webp":1312,"npc/clerk-chibi.webp":1312,"npc/clerk-facepalm.webp":1312,"npc/clerk-shock.webp":1312,"npc/clerk-smug.webp":1312,"npc/clerk.webp":1312,"npc/corwin-chibi.webp":1312,"npc/corwin-despair-talk.webp":1312,"npc/corwin-despair.webp":1312,"npc/corwin-talk.webp":1312,"npc/corwin.webp":1312,"npc/crier-chibi.webp":1312,"npc/crier.webp":1312,"npc/dobbin-awake.webp":1312,"npc/dobbin-chibi.webp":1312,"npc/dobbin.webp":1312,"npc/edda-chibi.webp":1312,"npc/edda-shy.webp":1312,"npc/edda.webp":1312,"npc/fennick-chibi.webp":1312,"npc/fennick-serious.webp":1312,"npc/fennick-shock.webp":1312,"npc/fennick-shy.webp":1312,"npc/fennick.webp":1312,"npc/goblin-chibi.webp":1312,"npc/heart-f.webp":1312,"npc/heart-m.webp":1312,"npc/herald.webp":1312,"npc/hilde-angry.webp":1312,"npc/hilde-chibi.webp":1312,"npc/hilde-proud.webp":1312,"npc/hilde-tired.webp":1312,"npc/hilde.webp":1312,"npc/hollis-calm.webp":1312,"npc/hollis-chibi.webp":1312,"npc/ishara-angry.webp":1312,"npc/ishara-chibi.webp":1312,"npc/ishara-sad.webp":1312,"npc/ishara.webp":1312,"npc/jin.webp":1312,"npc/johta-calm.webp":1312,"npc/kaja-chibi.webp":1312,"npc/kaja-laugh.webp":1312,"npc/kaja.webp":1312,"npc/kasim-chibi.webp":1312,"npc/kasim-glad.webp":1312,"npc/kasim.webp":1312,"npc/kira.webp":1312,"npc/love-f-angry.webp":1312,"npc/love-f-chibi.webp":1312,"npc/love-f-shock.webp":1312,"npc/love-f-shy.webp":1312,"npc/love-f-smile.webp":1312,"npc/love-f.webp":1312,"npc/love-m-chibi.webp":1312,"npc/love-m-laugh.webp":1312,"npc/love-m-serious.webp":1312,"npc/love-m-shock.webp":1312,"npc/love-m-shy.webp":1312,"npc/love-m.webp":1312,"npc/lun-chibi.webp":1312,"npc/lun-solemn.webp":1312,"npc/lun.webp":1312,"npc/maelis.webp":1312,"npc/mellie-chibi.webp":1312,"npc/mellie-sly.webp":1312,"npc/mellie.webp":1312,"npc/nell-chibi.webp":1312,"npc/nell-laugh.webp":1312,"npc/nell-shock.webp":1312,"npc/nell-stern.webp":1312,"npc/nell.webp":1312,"npc/night107.webp":1312,"npc/nyssa-chibi.webp":1312,"npc/nyssa-vision.webp":1312,"npc/nyssa.webp":1312,"npc/odile-shy.webp":1312,"npc/odile-solemn.webp":1312,"npc/odile.webp":1312,"npc/pip-calm.webp":1312,"npc/pip-chibi.webp":1312,"npc/poppy.webp":1312,"npc/pottle-calm.webp":1312,"npc/pottle-chibi.webp":1312,"npc/quill-chibi.webp":1312,"npc/quill-shock.webp":1312,"npc/quill.webp":1312,"npc/rin-calm.webp":1312,"npc/sable.webp":1312,"npc/saffi-calm.webp":1312,"npc/saffi-chibi.webp":1312,"npc/saffi-idle.webp":1312,"npc/saffi.webp":1312,"npc/samira-chibi.webp":1312,"npc/samira-shock.webp":1312,"npc/samira-whisper.webp":1312,"npc/samira.webp":1312,"npc/sekhra-chibi.webp":1312,"npc/sekhra-moved.webp":1312,"npc/sekhra-stern.webp":1312,"npc/sekhra.webp":1312,"npc/seraphine-calm.webp":1312,"npc/seraphine-idle.webp":1312,"npc/seraphine.webp":1312,"npc/seren.webp":1312,"npc/sigurd-chibi.webp":1312,"npc/sigurd-warn.webp":1312,"npc/sigurd.webp":1312,"npc/silas.webp":1312,"npc/sphinx-asleep.webp":1312,"npc/sphinx-riddle.webp":1312,"npc/sphinx.webp":1312,"npc/tariq-chibi.webp":1312,"npc/tariq-despair.webp":1312,"npc/tariq.webp":1312,"npc/tessaly-chibi.webp":1312,"npc/tessaly-drama.webp":1312,"npc/tessaly.webp":1312,"npc/thessa.webp":1312,"npc/torvald-chibi.webp":1312,"npc/torvald-wink.webp":1312,"npc/torvald.webp":1312,"npc/twelve-chibi.webp":1312,"npc/twelve.webp":1312,"npc/vela-chibi.webp":1312,"npc/vela-unmasked.webp":1312,"npc/vela.webp":1312,"npc/vesper.webp":1312,"npc/wren-chibi.webp":1312,"npc/ysolde-chibi.webp":1312,"npc/ysolde-worried.webp":1312,"npc/ysolde.webp":1312,"npc/yuzuha.webp":1312,"oreh-null.webp":1312,"oreh.webp":1312,"paul.webp":1312,"relics/azure-tome.webp":1312,"relics/dusk-katana.webp":1312,"relics/ember-tome.webp":1312,"relics/everflowing-grail.webp":1312,"relics/parrying-dagger.webp":1312,"relics/regents-blade.webp":1312,"relics/sanctum-key.webp":1312,"relics/shrine-bell.webp":1312,"relics/verdant-tome.webp":1312,"reo-buio.webp":1312,"reo-luce.webp":1312,"reo.webp":1312,"rin.webp":1281,"robin.webp":1312,"sadara.webp":1312,"skills/albert-pizza.webp":1312,"skills/albert-ramen.webp":1312,"skills/albert-ult.webp":1312,"skills/alfael-lacera.webp":1312,"skills/alfael-raggio.webp":1312,"skills/alfael-ult.webp":1312,"skills/ana-arti.webp":1312,"skills/ana-bombardamento.webp":1312,"skills/ana-ult.webp":1312,"skills/clea-giudizio.webp":1312,"skills/clea-mano-nera.webp":1312,"skills/clea-ordine.webp":1312,"skills/clea-talent.webp":1312,"skills/crystal-ether.webp":1312,"skills/crystal-shard.webp":1312,"skills/crystal-ult.webp":1312,"skills/dalila-frusta.webp":1312,"skills/dalila-furia.webp":1312,"skills/dalila-hammer.webp":1312,"skills/ektor-lance.webp":1312,"skills/ektor-sweep.webp":1312,"skills/ektor-ult.webp":1312,"skills/elian-gaze.webp":1312,"skills/elian-sky.webp":1312,"skills/elian-ult.webp":1312,"skills/hela-fiamma.webp":1312,"skills/hela-taglio.webp":1312,"skills/hela-ult.webp":1312,"skills/iris-grinder.webp":1312,"skills/iris-ripper.webp":1312,"skills/iris-vengeance.webp":1312,"skills/johta-ashen-step.webp":1312,"skills/johta-ember-power.webp":1312,"skills/johta-five-suns.webp":1312,"skills/julie-flood.webp":1312,"skills/julie-halo.webp":1312,"skills/julie-ult.webp":1312,"skills/kaori-fang-rush.webp":1312,"skills/kaori-high-kick.webp":1312,"skills/kaori-ult-fail.webp":1312,"skills/kaori-ult.webp":1312,"skills/kayla-blu.webp":1312,"skills/kayla-fatuo.webp":1312,"skills/kayla-tetro.webp":1312,"skills/lilith-curtsy.webp":1312,"skills/lilith-serve.webp":1312,"skills/lilith-ult.webp":1312,"skills/lumina-ascent.webp":1281,"skills/lumina-feast.webp":1281,"skills/lumina-lance.webp":1281,"skills/lumina-last-light.webp":1281,"skills/lumina-rain.webp":1281,"skills/lumina-verdict.webp":1281,"skills/marea-current.webp":1312,"skills/marea-riptide.webp":1312,"skills/marea-ult.webp":1312,"skills/nana-haze.webp":1312,"skills/nana-jab.webp":1312,"skills/nana-ult.webp":1312,"skills/oreh-gold-blaze.webp":1312,"skills/oreh-judgment.webp":1312,"skills/oreh-lightning-flare.webp":1312,"skills/oreh-nihil.webp":1312,"skills/oreh-shadow.webp":1312,"skills/oreh-singularity.webp":1312,"skills/paul-fire.webp":1312,"skills/paul-round.webp":1312,"skills/paul-ult.webp":1312,"skills/reo-buio-sfera.webp":1312,"skills/reo-buio-spada.webp":1312,"skills/reo-luce-sfera.webp":1312,"skills/reo-luce-spada.webp":1312,"skills/reo-profezione.webp":1312,"skills/reo-scissione.webp":1312,"skills/reo-spacca.webp":1312,"skills/reo-tempo.webp":1312,"skills/rin-crimson-sphere-1.webp":656,"skills/rin-crimson-sphere-2.webp":656,"skills/rin-crimson-sphere-3.webp":656,"skills/rin-ember-cut-1.webp":656,"skills/rin-ember-cut-2.webp":656,"skills/rin-ember-cut-3.webp":656,"skills/rin-talent.webp":656,"skills/rin-ult.webp":1004,"skills/robin-break.webp":1312,"skills/robin-prayer.webp":1312,"skills/robin-ult.webp":1312,"skills/sadara-guitar.webp":1312,"skills/sadara-sax.webp":1312,"skills/sadara-ult.webp":1312,"skills/stranger-1.webp":1312,"skills/stranger-2.webp":1312,"skills/stranger-ult.webp":1312,"skills/tachibana-queens-will-true.webp":656,"skills/tachibana-queens-will.webp":656,"skills/tachibana-royal-guard.webp":656,"skills/tachibana-true-form.webp":656,"skills/tachibana-ult-wait.webp":656,"skills/tachibana-ult.webp":1312,"skills/talon-coil.webp":1312,"skills/talon-eclipse.webp":1312,"skills/talon-heartseed.webp":1312,"skills/ymir-raggio.webp":1312,"skills/ymir-sfera.webp":1312,"skills/ymir-vipera.webp":1312,"skills/zenith-blade.webp":1312,"skills/zenith-ghosts.webp":1312,"skills/zenith-vita.webp":1312,"skins/hela-naughty-fiamma.webp":1312,"skins/hela-naughty-taglio.webp":1312,"skins/hela-naughty-ult.webp":1312,"skins/hela-naughty.webp":1312,"story/aerial.webp":1672,"story/barque107.webp":1672,"story/borrowed-night.webp":1672,"story/brackenford.webp":1672,"story/brimwick.webp":1672,"story/chapel.webp":2048,"story/cinderglass.webp":2048,"story/clouds.webp":2560,"story/crossing.webp":1920,"story/double-anchor.webp":3344,"story/ev156-midwinter.webp":1672,"story/fernwatch.webp":2048,"story/garden130.webp":1672,"story/goblin-cave-in.webp":2048,"story/goblin-cave.webp":2048,"story/hall119.webp":1672,"story/heart119.webp":1672,"story/hearth.webp":2048,"story/kettle-in.webp":2048,"story/kettle.webp":2048,"story/kolheim.webp":1672,"story/lake.webp":1672,"story/lighthouse95.webp":2048,"story/loom130.webp":1672,"story/lowtide.webp":3344,"story/moon107.webp":1672,"story/moonwell130.webp":1672,"story/mouth119.webp":1672,"story/noonfall.webp":1672,"story/pier95.webp":2048,"story/registry95.webp":2048,"story/room-seven.webp":3344,"story/sphinx107.webp":1672,"story/street.webp":1672,"story/talk-crimson-reach.webp":2048,"story/talk-frostspine.webp":2048,"story/talk-gilded-steppe.webp":2048,"story/talk-goblin-hollow.webp":2048,"story/talk-tidal-shelf.webp":2048,"story/talk-violet-vale.webp":2456,"story/tavern.webp":2048,"story/tower-view.webp":2048,"story/truck.webp":1600,"story/vents.webp":2048,"story/waxwick.webp":1672,"stranger.webp":1312,"tachibana-bg.webp":1312,"tachibana.webp":1312,"talon.webp":1312,"ui/lr-m.webp":640,"ui/lr-s.webp":256,"ui/lr.webp":1420,"ui/ur-m.webp":640,"ui/ur-s.webp":256,"ui/ur.webp":1581,"ymir.webp":1312,"you/chibi-f-fire.webp":1312,"you/chibi-f-grass.webp":1312,"you/chibi-f-water.webp":1312,"you/chibi-m-fire.webp":1312,"you/chibi-m-grass.webp":1312,"you/chibi-m-water.webp":1312,"you/f-fire.webp":1312,"you/f-grass.webp":1312,"you/f-water.webp":1312,"you/fight-f-fire.webp":1312,"you/fight-f-grass.webp":1312,"you/fight-f-water.webp":1312,"you/fight-m-fire.webp":1312,"you/fight-m-grass.webp":1312,"you/fight-m-water.webp":1312,"you/m-fire.webp":1312,"you/m-grass.webp":1312,"you/m-water.webp":1312,"you/ssr-f-fire.webp":1312,"you/ssr-f-grass.webp":1312,"you/ssr-f-water.webp":1312,"you/ssr-m-fire.webp":1312,"you/ssr-m-grass.webp":1312,"you/ssr-m-water.webp":1312,"you/ur-f-fire.webp":1312,"you/ur-f-grass.webp":1312,"you/ur-f-water.webp":1312,"you/ur-m-fire.webp":1312,"you/ur-m-grass.webp":1312,"you/ur-m-water.webp":1312,"zenith.webp":1312};
   const COPIES = [["s", 480], ["m", 880]];
   const ART = /^(.*?)art\/(?:[sm]\/)?((?:skills\/|enemies\/)?[a-z0-9-]+\.webp)$/;
   // the summon, the ultimate's cut-in, the move cards and the Archive's open file keep the whole picture: the cut-in sizes
@@ -38288,7 +38898,7 @@ const COVER55 = (() => {
  * hero (their shapes come from sagome67.json, measured by bordi-arte.cjs) or by a line of text. A layout that cannot keep
  * every face clear tries its next arrangement, and at worst leaves a hero out (never the main one). Manifesto is round
  * 55's cover as the user approved it, and every summon made before round 67 stays one, its name running as it did. ══ */
-const NATIVE67 = {"albert.webp":[1312,2048],"alfael.webp":[1312,2047],"ana.webp":[1312,2048],"clea.webp":[1312,2047],"crystal.webp":[1312,2047],"dalila.webp":[1312,2048],"ektor.webp":[1312,2047],"elian.webp":[1312,2047],"enemies/challenge-aelin-skill-1.webp":[1312,2048],"enemies/challenge-aelin-skill-2.webp":[1312,2048],"enemies/challenge-aelin-wide.webp":[1312,2048],"enemies/challenge-aelin.webp":[1312,2048],"enemies/challenge-firebird-skill-1.webp":[1648,2048],"enemies/challenge-firebird-skill-2.webp":[1648,2048],"enemies/challenge-firebird-wide.webp":[1648,2048],"enemies/challenge-firebird.webp":[1312,2048],"enemies/challenge-naeris-skill-1.webp":[1312,2048],"enemies/challenge-naeris-skill-2.webp":[1312,2048],"enemies/challenge-naeris-wide.webp":[1312,2048],"enemies/challenge-naeris.webp":[1312,2048],"enemies/challenge-phoenix-skill-1.webp":[2048,1648],"enemies/challenge-phoenix-skill-2.webp":[2048,1648],"enemies/challenge-phoenix-wide.webp":[2000,1609],"enemies/challenge-phoenix.webp":[1031,1609],"enemies/challenge-reflection-skill-1.webp":[2000,1281],"enemies/challenge-reflection-skill-2.webp":[2000,1281],"enemies/challenge-reflection-wide.webp":[2048,1312],"enemies/challenge-reflection.webp":[1100,1717],"enemies/challenge-stag-skill-2.webp":[2048,1648],"enemies/challenge-stag-wide.webp":[2048,1648],"enemies/challenge-stag.webp":[1056,1648],"enemies/crimson-ashfang.webp":[1312,2048],"enemies/crimson-bee.webp":[1312,2048],"enemies/crimson-golem.webp":[1312,2048],"enemies/crimson-imp-1.webp":[1312,2048],"enemies/crimson-imp-2.webp":[1312,2048],"enemies/crimson-imp-3.webp":[1312,2048],"enemies/crimson-imp-4.webp":[1312,2048],"enemies/crimson-maw.webp":[1312,2048],"enemies/crimson-vixen.webp":[1312,2048],"enemies/crimson-wraith.webp":[1312,2048],"enemies/ev156-frostbelly.webp":[1312,2048],"enemies/ev156-gift-gold.webp":[556,567],"enemies/ev156-gift-green.webp":[556,567],"enemies/ev156-gift-red.webp":[562,664],"enemies/ev156-grumblesack-skill-1.webp":[1312,2048],"enemies/ev156-grumblesack-skill-2.webp":[1312,2048],"enemies/ev156-grumblesack.webp":[1312,2048],"enemies/ev156-krampling.webp":[1312,2048],"enemies/ev156-sackling.webp":[1312,2048],"enemies/ev156-snowgremlin.webp":[1312,2048],"enemies/ev156-tinselimp.webp":[1312,2048],"enemies/frost-aldric.webp":[1312,2048],"enemies/frost-cragfaw.webp":[1312,2048],"enemies/frost-cragmaw.webp":[1312,2048],"enemies/frost-harpy.webp":[1312,2048],"enemies/frost-heart.webp":[1312,2048],"enemies/frost-hoarwing.webp":[1312,2048],"enemies/frost-hrimna-skill-1.webp":[1312,2048],"enemies/frost-hrimna-skill-2.webp":[1312,2048],"enemies/frost-hrimna-ult.webp":[1312,2048],"enemies/frost-hrimna.webp":[1312,2048],"enemies/frost-hungerhorn.webp":[1312,2048],"enemies/frost-jarl.webp":[1312,2048],"enemies/frost-poacher.webp":[1312,2048],"enemies/frost-rimepup.webp":[1312,2048],"enemies/frost-sentry.webp":[1312,2048],"enemies/frost-skadra.webp":[1312,2048],"enemies/frost-slushling.webp":[1312,2048],"enemies/frost-verglas.webp":[1312,2048],"enemies/frost-wolfshead.webp":[1312,2048],"enemies/frost-yukina.webp":[1312,2048],"enemies/gilded-altea-skill-1.webp":[1312,2047],"enemies/gilded-altea-skill-2.webp":[1312,2047],"enemies/gilded-altea.webp":[1312,2047],"enemies/gilded-common-1.webp":[1312,2047],"enemies/gilded-common-2.webp":[1312,2047],"enemies/gilded-common-3.webp":[1312,2047],"enemies/gilded-common-4.webp":[1312,2047],"enemies/gilded-elite-1.webp":[1312,2047],"enemies/gilded-elite-2.webp":[1312,2047],"enemies/gilded-elite-3.webp":[1312,2047],"enemies/gilded-elite-4.webp":[1312,2047],"enemies/gilded-guard-x.webp":[1312,2047],"enemies/gilded-guard-y.webp":[1312,2047],"enemies/goblin-assassin-1.webp":[1312,2048],"enemies/goblin-assassin-2.webp":[1312,2048],"enemies/goblin-assassin-3.webp":[1312,2048],"enemies/goblin-beast-1.webp":[1312,2047],"enemies/goblin-beast-2.webp":[1312,2048],"enemies/goblin-brawler-1.webp":[1312,2048],"enemies/goblin-brawler-2.webp":[1312,2048],"enemies/goblin-flyer-1.webp":[1312,2047],"enemies/goblin-flyer-2.webp":[1312,2047],"enemies/goblin-flyer-3.webp":[1312,2047],"enemies/goblin-guard.webp":[1312,2047],"enemies/goblin-king-full.webp":[1312,2047],"enemies/goblin-king.webp":[1312,2047],"enemies/goblin-mage-1.webp":[1312,2048],"enemies/goblin-mage-2.webp":[1312,2048],"enemies/goblin-mage-3.webp":[1312,2048],"enemies/goblin-raider-1.webp":[1312,2048],"enemies/goblin-raider-2.webp":[1312,2048],"enemies/goblin-raider-3.webp":[1312,2048],"enemies/goblin-raider-4.webp":[1312,2048],"enemies/ignara.webp":[1312,2048],"enemies/tidal-eel.webp":[1312,2047],"enemies/tidal-gulper.webp":[1312,2047],"enemies/tidal-hag.webp":[1312,2047],"enemies/tidal-lurker.webp":[1312,2047],"enemies/tidal-maiden.webp":[1312,2047],"enemies/tidal-nerelle.webp":[1312,2047],"enemies/tidal-siren-abyss.webp":[1312,2047],"enemies/tidal-siren-pale.webp":[1312,2047],"enemies/tidal-siren-tide.webp":[1312,2047],"enemies/vale-amaranth-f-ult.webp":[1312,2048],"enemies/vale-amaranth-f.webp":[1312,2048],"enemies/vale-amaranth-m-ult.webp":[1312,2048],"enemies/vale-amaranth-m.webp":[1312,2048],"enemies/vale-asphodel.webp":[1312,2048],"enemies/vale-candlemoth.webp":[1312,2048],"enemies/vale-cocoon.webp":[1312,2048],"enemies/vale-gardener.webp":[1312,2048],"enemies/vale-goliath.webp":[1312,2048],"enemies/vale-gravecrawler.webp":[1312,2048],"enemies/vale-ilune.webp":[1312,2048],"enemies/vale-knight.webp":[1312,2048],"enemies/vale-moonstrider.webp":[1312,2048],"enemies/vale-noctua.webp":[1312,2048],"enemies/vale-nymph.webp":[1312,2048],"enemies/vale-pearlback.webp":[1312,2048],"enemies/vale-reaper.webp":[1312,2048],"enemies/vale-smokebelly.webp":[1312,2048],"enemies/vale-thurifer.webp":[1312,2048],"enemies/vale-veilweaver.webp":[1312,2048],"enemies/vale-widowgrin.webp":[1312,2048],"enemies/vein-brine.webp":[1312,2048],"enemies/vein-ember.webp":[1312,2048],"enemies/vein-gold.webp":[1312,2048],"enemies/vein-rime.webp":[1312,2048],"enemies/vein-root.webp":[1312,2048],"hela.webp":[1312,2048],"ignara-forge.webp":[1282,2000],"iris.webp":[1312,2048],"items/core-brine.webp":[384,384],"items/core-ember.webp":[384,384],"items/core-gold.webp":[384,384],"items/core-rime.webp":[384,384],"items/core-root.webp":[384,384],"items/ember-ore.webp":[384,384],"items/ev156-gift.webp":[512,507],"items/gem.webp":[227,256],"items/gruk-head.webp":[512,512],"items/mirror-shard.webp":[512,512],"items/potion-l.webp":[384,384],"items/potion-m.webp":[384,384],"items/potion-s.webp":[384,384],"items/rank-bronze.webp":[256,256],"items/rank-champion.webp":[256,256],"items/rank-diamond.webp":[256,256],"items/rank-gold.webp":[256,256],"items/rank-platinum.webp":[256,256],"items/rank-silver.webp":[256,256],"johta.webp":[1312,2048],"julie.webp":[1312,2047],"kaori.webp":[1312,2048],"kayla.webp":[1312,2048],"lilith.webp":[1312,2048],"lumina-perihelion.webp":[1281,2000],"lumina.webp":[1281,2000],"marea.webp":[1312,2048],"nana.webp":[1312,2047],"npc/ambrose-chibi.webp":[1312,2048],"npc/ambrose-moved.webp":[1312,2048],"npc/ambrose.webp":[1312,2048],"npc/badulan-chibi.webp":[1312,2047],"npc/badulan-laugh.webp":[1312,2047],"npc/badulan-shock.webp":[1312,2047],"npc/badulan-sulk.webp":[1312,2047],"npc/badulan.webp":[1312,2047],"npc/barkeep-chibi.webp":[1312,2048],"npc/barkeep-shock.webp":[1312,2048],"npc/barkeep-shout.webp":[1312,2048],"npc/barkeep-smug.webp":[1312,2048],"npc/barkeep.webp":[1312,2048],"npc/bram.webp":[1312,2048],"npc/brynja-chibi.webp":[1312,2048],"npc/brynja-scared.webp":[1312,2048],"npc/brynja.webp":[1312,2048],"npc/cinder.webp":[1312,2048],"npc/clerk-chibi.webp":[1312,2048],"npc/clerk-facepalm.webp":[1312,2048],"npc/clerk-shock.webp":[1312,2048],"npc/clerk-smug.webp":[1312,2048],"npc/clerk.webp":[1312,2048],"npc/corwin-chibi.webp":[1312,2048],"npc/corwin-despair-talk.webp":[1312,2048],"npc/corwin-despair.webp":[1312,2048],"npc/corwin-talk.webp":[1312,2048],"npc/corwin.webp":[1312,2048],"npc/crier-chibi.webp":[1312,2047],"npc/crier.webp":[1312,2047],"npc/dobbin-awake.webp":[1312,2048],"npc/dobbin-chibi.webp":[1312,2048],"npc/dobbin.webp":[1312,2048],"npc/edda-chibi.webp":[1312,2048],"npc/edda-shy.webp":[1312,2048],"npc/edda.webp":[1312,2048],"npc/fennick-chibi.webp":[1312,2048],"npc/fennick-serious.webp":[1312,2048],"npc/fennick-shock.webp":[1312,2048],"npc/fennick-shy.webp":[1312,2048],"npc/fennick.webp":[1312,2048],"npc/goblin-chibi.webp":[1312,2048],"npc/heart-f.webp":[1312,2047],"npc/heart-m.webp":[1312,2047],"npc/herald.webp":[1312,2047],"npc/hilde-angry.webp":[1312,2048],"npc/hilde-chibi.webp":[1312,2048],"npc/hilde-proud.webp":[1312,2048],"npc/hilde-tired.webp":[1312,2048],"npc/hilde.webp":[1312,2048],"npc/hollis-calm.webp":[1312,2047],"npc/hollis-chibi.webp":[1312,2047],"npc/ishara-angry.webp":[1312,2047],"npc/ishara-chibi.webp":[1312,2048],"npc/ishara-sad.webp":[1312,2047],"npc/ishara.webp":[1312,2047],"npc/jin.webp":[1312,2048],"npc/johta-calm.webp":[1312,2048],"npc/kaja-chibi.webp":[1312,2048],"npc/kaja-laugh.webp":[1312,2047],"npc/kaja.webp":[1312,2048],"npc/kasim-chibi.webp":[1312,2047],"npc/kasim-glad.webp":[1312,2047],"npc/kasim.webp":[1312,2047],"npc/kira.webp":[1312,2048],"npc/love-f-angry.webp":[1312,2047],"npc/love-f-chibi.webp":[1312,2047],"npc/love-f-shock.webp":[1312,2047],"npc/love-f-shy.webp":[1312,2047],"npc/love-f-smile.webp":[1312,2047],"npc/love-f.webp":[1312,2047],"npc/love-m-chibi.webp":[1312,2047],"npc/love-m-laugh.webp":[1312,2047],"npc/love-m-serious.webp":[1312,2047],"npc/love-m-shock.webp":[1312,2047],"npc/love-m-shy.webp":[1312,2047],"npc/love-m.webp":[1312,2047],"npc/lun-chibi.webp":[1312,2048],"npc/lun-solemn.webp":[1312,2048],"npc/lun.webp":[1312,2048],"npc/maelis.webp":[1312,2047],"npc/mellie-chibi.webp":[1312,2048],"npc/mellie-sly.webp":[1312,2048],"npc/mellie.webp":[1312,2048],"npc/nell-chibi.webp":[1312,2047],"npc/nell-laugh.webp":[1312,2047],"npc/nell-shock.webp":[1312,2047],"npc/nell-stern.webp":[1312,2047],"npc/nell.webp":[1312,2047],"npc/night107.webp":[1312,2048],"npc/nyssa-chibi.webp":[1312,2048],"npc/nyssa-vision.webp":[1312,2048],"npc/nyssa.webp":[1312,2048],"npc/odile-shy.webp":[1312,2047],"npc/odile-solemn.webp":[1312,2047],"npc/odile.webp":[1312,2047],"npc/pip-calm.webp":[1312,2047],"npc/pip-chibi.webp":[1312,2047],"npc/poppy.webp":[1312,2047],"npc/pottle-calm.webp":[1312,2047],"npc/pottle-chibi.webp":[1312,2047],"npc/quill-chibi.webp":[1312,2048],"npc/quill-shock.webp":[1312,2048],"npc/quill.webp":[1312,2048],"npc/rin-calm.webp":[1312,2047],"npc/sable.webp":[1312,2047],"npc/saffi-calm.webp":[1312,2047],"npc/saffi-chibi.webp":[1312,2048],"npc/saffi-idle.webp":[1312,2047],"npc/saffi.webp":[1312,2047],"npc/samira-chibi.webp":[1312,2047],"npc/samira-shock.webp":[1312,2047],"npc/samira-whisper.webp":[1312,2047],"npc/samira.webp":[1312,2047],"npc/sekhra-chibi.webp":[1312,2048],"npc/sekhra-moved.webp":[1312,2047],"npc/sekhra-stern.webp":[1312,2047],"npc/sekhra.webp":[1312,2047],"npc/seraphine-calm.webp":[1312,2047],"npc/seraphine-idle.webp":[1312,2047],"npc/seraphine.webp":[1312,2048],"npc/seren.webp":[1312,2047],"npc/sigurd-chibi.webp":[1312,2048],"npc/sigurd-warn.webp":[1312,2048],"npc/sigurd.webp":[1312,2048],"npc/silas.webp":[1312,2047],"npc/sphinx-asleep.webp":[1312,2047],"npc/sphinx-riddle.webp":[1312,2047],"npc/sphinx.webp":[1312,2047],"npc/tariq-chibi.webp":[1312,2048],"npc/tariq-despair.webp":[1312,2047],"npc/tariq.webp":[1312,2047],"npc/tessaly-chibi.webp":[1312,2048],"npc/tessaly-drama.webp":[1312,2048],"npc/tessaly.webp":[1312,2048],"npc/thessa.webp":[1312,2047],"npc/torvald-chibi.webp":[1312,2048],"npc/torvald-wink.webp":[1312,2048],"npc/torvald.webp":[1312,2048],"npc/twelve-chibi.webp":[1312,2048],"npc/twelve.webp":[1312,2047],"npc/vela-chibi.webp":[1312,2048],"npc/vela-unmasked.webp":[1312,2048],"npc/vela.webp":[1312,2048],"npc/vesper.webp":[1312,2047],"npc/wren-chibi.webp":[1312,2047],"npc/ysolde-chibi.webp":[1312,2048],"npc/ysolde-worried.webp":[1312,2048],"npc/ysolde.webp":[1312,2048],"npc/yuzuha.webp":[1312,2047],"oreh-null.webp":[1312,2047],"oreh.webp":[1312,2047],"paul.webp":[1312,2047],"reo-buio.webp":[1312,2047],"reo-luce.webp":[1312,2048],"reo.webp":[1312,2048],"rin.webp":[1281,2000],"robin.webp":[1312,2047],"sadara.webp":[1312,2047],"skills/albert-pizza.webp":[1312,2047],"skills/albert-ramen.webp":[1312,2047],"skills/albert-ult.webp":[1312,2047],"skills/alfael-lacera.webp":[1312,2047],"skills/alfael-raggio.webp":[1312,2047],"skills/alfael-ult.webp":[1312,2047],"skills/ana-arti.webp":[1312,2048],"skills/ana-bombardamento.webp":[1312,2048],"skills/ana-ult.webp":[1312,2048],"skills/clea-giudizio.webp":[1312,2047],"skills/clea-mano-nera.webp":[1312,2047],"skills/clea-ordine.webp":[1312,2047],"skills/clea-talent.webp":[1312,2047],"skills/crystal-ether.webp":[1312,2047],"skills/crystal-shard.webp":[1312,2047],"skills/crystal-ult.webp":[1312,2047],"skills/dalila-frusta.webp":[1312,2048],"skills/dalila-furia.webp":[1312,2048],"skills/dalila-hammer.webp":[1312,2048],"skills/ektor-lance.webp":[1312,2047],"skills/ektor-sweep.webp":[1312,2047],"skills/ektor-ult.webp":[1312,2047],"skills/elian-gaze.webp":[1312,2047],"skills/elian-sky.webp":[1312,2047],"skills/elian-ult.webp":[1312,2047],"skills/hela-fiamma.webp":[1312,2047],"skills/hela-taglio.webp":[1312,2047],"skills/hela-ult.webp":[1312,2047],"skills/iris-grinder.webp":[1312,2048],"skills/iris-ripper.webp":[1312,2048],"skills/iris-vengeance.webp":[1312,2048],"skills/johta-ashen-step.webp":[1312,2048],"skills/johta-ember-power.webp":[1312,2048],"skills/johta-five-suns.webp":[1312,2048],"skills/julie-flood.webp":[1312,2047],"skills/julie-halo.webp":[1312,2047],"skills/julie-ult.webp":[1312,2047],"skills/kaori-fang-rush.webp":[1312,2048],"skills/kaori-high-kick.webp":[1312,2047],"skills/kaori-ult-fail.webp":[1312,2048],"skills/kaori-ult.webp":[1312,2048],"skills/kayla-blu.webp":[1312,2047],"skills/kayla-fatuo.webp":[1312,2047],"skills/kayla-tetro.webp":[1312,2047],"skills/lilith-curtsy.webp":[1312,2047],"skills/lilith-serve.webp":[1312,2047],"skills/lilith-ult.webp":[1312,2047],"skills/lumina-ascent.webp":[1281,2000],"skills/lumina-feast.webp":[1281,2000],"skills/lumina-lance.webp":[1281,2000],"skills/lumina-last-light.webp":[1281,2000],"skills/lumina-rain.webp":[1281,2000],"skills/lumina-verdict.webp":[1281,2000],"skills/marea-current.webp":[1312,2047],"skills/marea-riptide.webp":[1312,2047],"skills/marea-ult.webp":[1312,2048],"skills/nana-haze.webp":[1312,2047],"skills/nana-jab.webp":[1312,2047],"skills/nana-ult.webp":[1312,2048],"skills/oreh-gold-blaze.webp":[1312,2047],"skills/oreh-judgment.webp":[1312,2047],"skills/oreh-lightning-flare.webp":[1312,2047],"skills/oreh-nihil.webp":[1312,2047],"skills/oreh-shadow.webp":[1312,2047],"skills/oreh-singularity.webp":[1312,2047],"skills/paul-fire.webp":[1312,2047],"skills/paul-round.webp":[1312,2047],"skills/paul-ult.webp":[1312,2047],"skills/reo-buio-sfera.webp":[1312,2048],"skills/reo-buio-spada.webp":[1312,2048],"skills/reo-luce-sfera.webp":[1312,2048],"skills/reo-luce-spada.webp":[1312,2048],"skills/reo-profezione.webp":[1312,2047],"skills/reo-scissione.webp":[1312,2048],"skills/reo-spacca.webp":[1312,2047],"skills/reo-tempo.webp":[1312,2048],"skills/rin-crimson-sphere-1.webp":[656,1024],"skills/rin-crimson-sphere-2.webp":[656,1024],"skills/rin-crimson-sphere-3.webp":[656,1024],"skills/rin-ember-cut-1.webp":[656,1024],"skills/rin-ember-cut-2.webp":[656,1024],"skills/rin-ember-cut-3.webp":[656,1024],"skills/rin-talent.webp":[656,1024],"skills/rin-ult.webp":[1004,1567],"skills/robin-break.webp":[1312,2047],"skills/robin-prayer.webp":[1312,2047],"skills/robin-ult.webp":[1312,2047],"skills/sadara-guitar.webp":[1312,2047],"skills/sadara-sax.webp":[1312,2047],"skills/sadara-ult.webp":[1312,2047],"skills/stranger-1.webp":[1312,2047],"skills/stranger-2.webp":[1312,2047],"skills/stranger-ult.webp":[1312,2047],"skills/tachibana-queens-will-true.webp":[656,1024],"skills/tachibana-queens-will.webp":[656,1024],"skills/tachibana-royal-guard.webp":[656,1024],"skills/tachibana-true-form.webp":[656,1024],"skills/tachibana-ult-wait.webp":[656,1024],"skills/tachibana-ult.webp":[1312,2048],"skills/talon-coil.webp":[1312,2047],"skills/talon-eclipse.webp":[1312,2047],"skills/talon-heartseed.webp":[1312,2047],"skills/ymir-raggio.webp":[1312,2047],"skills/ymir-sfera.webp":[1312,2047],"skills/ymir-vipera.webp":[1312,2047],"skills/zenith-blade.webp":[1312,2047],"skills/zenith-ghosts.webp":[1312,2047],"skills/zenith-vita.webp":[1312,2047],"skins/hela-naughty-fiamma.webp":[1312,2048],"skins/hela-naughty-taglio.webp":[1312,2048],"skins/hela-naughty-ult.webp":[1312,2048],"skins/hela-naughty.webp":[1312,2048],"story/aerial.webp":[1672,941],"story/barque107.webp":[1672,941],"story/borrowed-night.webp":[1672,941],"story/brackenford.webp":[1672,941],"story/brimwick.webp":[1672,941],"story/chapel.webp":[2048,1112],"story/cinderglass.webp":[2048,1112],"story/clouds.webp":[2560,1440],"story/crossing.webp":[1920,1440],"story/double-anchor.webp":[3344,1880],"story/ev156-midwinter.webp":[1672,941],"story/fernwatch.webp":[2048,1112],"story/garden130.webp":[1672,941],"story/goblin-cave-in.webp":[2048,1112],"story/goblin-cave.webp":[2048,1112],"story/hall119.webp":[1672,941],"story/heart119.webp":[1672,941],"story/hearth.webp":[2048,1112],"story/kettle-in.webp":[2048,1112],"story/kettle.webp":[2048,1112],"story/kolheim.webp":[1672,941],"story/lake.webp":[1672,941],"story/lighthouse95.webp":[2048,1112],"story/loom130.webp":[1672,941],"story/lowtide.webp":[3344,1880],"story/moon107.webp":[1672,941],"story/moonwell130.webp":[1672,941],"story/mouth119.webp":[1672,941],"story/noonfall.webp":[1672,941],"story/pier95.webp":[2048,1112],"story/registry95.webp":[2048,1112],"story/room-seven.webp":[3344,1880],"story/sphinx107.webp":[1672,941],"story/street.webp":[1672,941],"story/talk-crimson-reach.webp":[2048,1112],"story/talk-frostspine.webp":[2048,1112],"story/talk-gilded-steppe.webp":[2048,1112],"story/talk-goblin-hollow.webp":[2048,1112],"story/talk-tidal-shelf.webp":[2048,1112],"story/talk-violet-vale.webp":[2456,1328],"story/tavern.webp":[2048,1112],"story/tower-view.webp":[2048,1112],"story/truck.webp":[1600,1200],"story/vents.webp":[2048,1112],"story/waxwick.webp":[1672,941],"stranger.webp":[1312,2047],"tachibana-bg.webp":[1312,2048],"tachibana.webp":[1312,2048],"talon.webp":[1312,2048],"ui/lr-m.webp":[640,360],"ui/lr-s.webp":[256,144],"ui/lr.webp":[1420,799],"ui/ur-m.webp":[640,352],"ui/ur-s.webp":[256,141],"ui/ur.webp":[1581,869],"ymir.webp":[1312,2047],"you/chibi-f-fire.webp":[1312,2048],"you/chibi-f-grass.webp":[1312,2048],"you/chibi-f-water.webp":[1312,2048],"you/chibi-m-fire.webp":[1312,2048],"you/chibi-m-grass.webp":[1312,2048],"you/chibi-m-water.webp":[1312,2048],"you/f-fire.webp":[1312,2048],"you/f-grass.webp":[1312,2048],"you/f-water.webp":[1312,2048],"you/fight-f-fire.webp":[1312,2048],"you/fight-f-grass.webp":[1312,2048],"you/fight-f-water.webp":[1312,2048],"you/fight-m-fire.webp":[1312,2048],"you/fight-m-grass.webp":[1312,2048],"you/fight-m-water.webp":[1312,2048],"you/m-fire.webp":[1312,2048],"you/m-grass.webp":[1312,2048],"you/m-water.webp":[1312,2048],"you/ssr-f-fire.webp":[1312,2047],"you/ssr-f-grass.webp":[1312,2047],"you/ssr-f-water.webp":[1312,2047],"you/ssr-m-fire.webp":[1312,2047],"you/ssr-m-grass.webp":[1312,2047],"you/ssr-m-water.webp":[1312,2047],"you/ur-f-fire.webp":[1312,2047],"you/ur-f-grass.webp":[1312,2047],"you/ur-f-water.webp":[1312,2047],"you/ur-m-fire.webp":[1312,2047],"you/ur-m-grass.webp":[1312,2047],"you/ur-m-water.webp":[1312,2047],"zenith.webp":[1312,2047]};
+const NATIVE67 = {"albert.webp":[1312,2048],"alfael.webp":[1312,2047],"ana.webp":[1312,2048],"clea.webp":[1312,2047],"crystal.webp":[1312,2047],"dalila.webp":[1312,2048],"ektor.webp":[1312,2047],"elian.webp":[1312,2047],"enemies/challenge-aelin-skill-1.webp":[1312,2048],"enemies/challenge-aelin-skill-2.webp":[1312,2048],"enemies/challenge-aelin-wide.webp":[1312,2048],"enemies/challenge-aelin.webp":[1312,2048],"enemies/challenge-firebird-skill-1.webp":[1648,2048],"enemies/challenge-firebird-skill-2.webp":[1648,2048],"enemies/challenge-firebird-wide.webp":[1648,2048],"enemies/challenge-firebird.webp":[1312,2048],"enemies/challenge-naeris-skill-1.webp":[1312,2048],"enemies/challenge-naeris-skill-2.webp":[1312,2048],"enemies/challenge-naeris-wide.webp":[1312,2048],"enemies/challenge-naeris.webp":[1312,2048],"enemies/challenge-phoenix-skill-1.webp":[2048,1648],"enemies/challenge-phoenix-skill-2.webp":[2048,1648],"enemies/challenge-phoenix-wide.webp":[2000,1609],"enemies/challenge-phoenix.webp":[1031,1609],"enemies/challenge-reflection-skill-1.webp":[2000,1281],"enemies/challenge-reflection-skill-2.webp":[2000,1281],"enemies/challenge-reflection-wide.webp":[2048,1312],"enemies/challenge-reflection.webp":[1100,1717],"enemies/challenge-stag-skill-2.webp":[2048,1648],"enemies/challenge-stag-wide.webp":[2048,1648],"enemies/challenge-stag.webp":[1056,1648],"enemies/crimson-ashfang.webp":[1312,2048],"enemies/crimson-bee.webp":[1312,2048],"enemies/crimson-golem.webp":[1312,2048],"enemies/crimson-imp-1.webp":[1312,2048],"enemies/crimson-imp-2.webp":[1312,2048],"enemies/crimson-imp-3.webp":[1312,2048],"enemies/crimson-imp-4.webp":[1312,2048],"enemies/crimson-maw.webp":[1312,2048],"enemies/crimson-vixen.webp":[1312,2048],"enemies/crimson-wraith.webp":[1312,2048],"enemies/ev156-frostbelly.webp":[1312,2048],"enemies/ev156-gift-gold.webp":[556,567],"enemies/ev156-gift-green.webp":[556,567],"enemies/ev156-gift-red.webp":[562,664],"enemies/ev156-grumblesack-skill-1.webp":[1312,2048],"enemies/ev156-grumblesack-skill-2.webp":[1312,2048],"enemies/ev156-grumblesack.webp":[1312,2048],"enemies/ev156-krampling.webp":[1312,2048],"enemies/ev156-sackling.webp":[1312,2048],"enemies/ev156-snowgremlin.webp":[1312,2048],"enemies/ev156-tinselimp.webp":[1312,2048],"enemies/frost-aldric.webp":[1312,2048],"enemies/frost-cragfaw.webp":[1312,2048],"enemies/frost-cragmaw.webp":[1312,2048],"enemies/frost-harpy.webp":[1312,2048],"enemies/frost-heart.webp":[1312,2048],"enemies/frost-hoarwing.webp":[1312,2048],"enemies/frost-hrimna-skill-1.webp":[1312,2048],"enemies/frost-hrimna-skill-2.webp":[1312,2048],"enemies/frost-hrimna-ult.webp":[1312,2048],"enemies/frost-hrimna.webp":[1312,2048],"enemies/frost-hungerhorn.webp":[1312,2048],"enemies/frost-jarl.webp":[1312,2048],"enemies/frost-poacher.webp":[1312,2048],"enemies/frost-rimepup.webp":[1312,2048],"enemies/frost-sentry.webp":[1312,2048],"enemies/frost-skadra.webp":[1312,2048],"enemies/frost-slushling.webp":[1312,2048],"enemies/frost-verglas.webp":[1312,2048],"enemies/frost-wolfshead.webp":[1312,2048],"enemies/frost-yukina.webp":[1312,2048],"enemies/gilded-altea-skill-1.webp":[1312,2047],"enemies/gilded-altea-skill-2.webp":[1312,2047],"enemies/gilded-altea.webp":[1312,2047],"enemies/gilded-common-1.webp":[1312,2047],"enemies/gilded-common-2.webp":[1312,2047],"enemies/gilded-common-3.webp":[1312,2047],"enemies/gilded-common-4.webp":[1312,2047],"enemies/gilded-elite-1.webp":[1312,2047],"enemies/gilded-elite-2.webp":[1312,2047],"enemies/gilded-elite-3.webp":[1312,2047],"enemies/gilded-elite-4.webp":[1312,2047],"enemies/gilded-guard-x.webp":[1312,2047],"enemies/gilded-guard-y.webp":[1312,2047],"enemies/goblin-assassin-1.webp":[1312,2048],"enemies/goblin-assassin-2.webp":[1312,2048],"enemies/goblin-assassin-3.webp":[1312,2048],"enemies/goblin-beast-1.webp":[1312,2047],"enemies/goblin-beast-2.webp":[1312,2048],"enemies/goblin-brawler-1.webp":[1312,2048],"enemies/goblin-brawler-2.webp":[1312,2048],"enemies/goblin-flyer-1.webp":[1312,2047],"enemies/goblin-flyer-2.webp":[1312,2047],"enemies/goblin-flyer-3.webp":[1312,2047],"enemies/goblin-guard.webp":[1312,2047],"enemies/goblin-king-full.webp":[1312,2047],"enemies/goblin-king.webp":[1312,2047],"enemies/goblin-mage-1.webp":[1312,2048],"enemies/goblin-mage-2.webp":[1312,2048],"enemies/goblin-mage-3.webp":[1312,2048],"enemies/goblin-raider-1.webp":[1312,2048],"enemies/goblin-raider-2.webp":[1312,2048],"enemies/goblin-raider-3.webp":[1312,2048],"enemies/goblin-raider-4.webp":[1312,2048],"enemies/ignara.webp":[1312,2048],"enemies/tidal-eel.webp":[1312,2047],"enemies/tidal-gulper.webp":[1312,2047],"enemies/tidal-hag.webp":[1312,2047],"enemies/tidal-lurker.webp":[1312,2047],"enemies/tidal-maiden.webp":[1312,2047],"enemies/tidal-nerelle.webp":[1312,2047],"enemies/tidal-siren-abyss.webp":[1312,2047],"enemies/tidal-siren-pale.webp":[1312,2047],"enemies/tidal-siren-tide.webp":[1312,2047],"enemies/vale-amaranth-f-ult.webp":[1312,2048],"enemies/vale-amaranth-f.webp":[1312,2048],"enemies/vale-amaranth-m-ult.webp":[1312,2048],"enemies/vale-amaranth-m.webp":[1312,2048],"enemies/vale-asphodel.webp":[1312,2048],"enemies/vale-candlemoth.webp":[1312,2048],"enemies/vale-cocoon.webp":[1312,2048],"enemies/vale-gardener.webp":[1312,2048],"enemies/vale-goliath.webp":[1312,2048],"enemies/vale-gravecrawler.webp":[1312,2048],"enemies/vale-ilune.webp":[1312,2048],"enemies/vale-knight.webp":[1312,2048],"enemies/vale-moonstrider.webp":[1312,2048],"enemies/vale-noctua.webp":[1312,2048],"enemies/vale-nymph.webp":[1312,2048],"enemies/vale-pearlback.webp":[1312,2048],"enemies/vale-reaper.webp":[1312,2048],"enemies/vale-smokebelly.webp":[1312,2048],"enemies/vale-thurifer.webp":[1312,2048],"enemies/vale-veilweaver.webp":[1312,2048],"enemies/vale-widowgrin.webp":[1312,2048],"enemies/vein-brine.webp":[1312,2048],"enemies/vein-ember.webp":[1312,2048],"enemies/vein-gold.webp":[1312,2048],"enemies/vein-rime.webp":[1312,2048],"enemies/vein-root.webp":[1312,2048],"hela.webp":[1312,2048],"ignara-forge.webp":[1282,2000],"iris.webp":[1312,2048],"items/core-brine.webp":[384,384],"items/core-ember.webp":[384,384],"items/core-gold.webp":[384,384],"items/core-rime.webp":[384,384],"items/core-root.webp":[384,384],"items/ember-ore.webp":[384,384],"items/ev156-gift.webp":[512,507],"items/gem.webp":[227,256],"items/gruk-head.webp":[512,512],"items/mirror-shard.webp":[512,512],"items/potion-l.webp":[384,384],"items/potion-m.webp":[384,384],"items/potion-s.webp":[384,384],"items/rank-bronze.webp":[256,256],"items/rank-champion.webp":[256,256],"items/rank-diamond.webp":[256,256],"items/rank-gold.webp":[256,256],"items/rank-platinum.webp":[256,256],"items/rank-silver.webp":[256,256],"johta.webp":[1312,2048],"julie.webp":[1312,2047],"kaori.webp":[1312,2048],"kayla.webp":[1312,2048],"lilith.webp":[1312,2048],"lumina-perihelion.webp":[1281,2000],"lumina.webp":[1281,2000],"marea.webp":[1312,2048],"nana.webp":[1312,2047],"npc/ambrose-chibi.webp":[1312,2048],"npc/ambrose-moved.webp":[1312,2048],"npc/ambrose.webp":[1312,2048],"npc/badulan-chibi.webp":[1312,2047],"npc/badulan-laugh.webp":[1312,2047],"npc/badulan-shock.webp":[1312,2047],"npc/badulan-sulk.webp":[1312,2047],"npc/badulan.webp":[1312,2047],"npc/barkeep-chibi.webp":[1312,2048],"npc/barkeep-shock.webp":[1312,2048],"npc/barkeep-shout.webp":[1312,2048],"npc/barkeep-smug.webp":[1312,2048],"npc/barkeep.webp":[1312,2048],"npc/bram.webp":[1312,2048],"npc/brynja-chibi.webp":[1312,2048],"npc/brynja-scared.webp":[1312,2048],"npc/brynja.webp":[1312,2048],"npc/cinder.webp":[1312,2048],"npc/clerk-chibi.webp":[1312,2048],"npc/clerk-facepalm.webp":[1312,2048],"npc/clerk-shock.webp":[1312,2048],"npc/clerk-smug.webp":[1312,2048],"npc/clerk.webp":[1312,2048],"npc/corwin-chibi.webp":[1312,2048],"npc/corwin-despair-talk.webp":[1312,2048],"npc/corwin-despair.webp":[1312,2048],"npc/corwin-talk.webp":[1312,2048],"npc/corwin.webp":[1312,2048],"npc/crier-chibi.webp":[1312,2047],"npc/crier.webp":[1312,2047],"npc/dobbin-awake.webp":[1312,2048],"npc/dobbin-chibi.webp":[1312,2048],"npc/dobbin.webp":[1312,2048],"npc/edda-chibi.webp":[1312,2048],"npc/edda-shy.webp":[1312,2048],"npc/edda.webp":[1312,2048],"npc/fennick-chibi.webp":[1312,2048],"npc/fennick-serious.webp":[1312,2048],"npc/fennick-shock.webp":[1312,2048],"npc/fennick-shy.webp":[1312,2048],"npc/fennick.webp":[1312,2048],"npc/goblin-chibi.webp":[1312,2048],"npc/heart-f.webp":[1312,2047],"npc/heart-m.webp":[1312,2047],"npc/herald.webp":[1312,2047],"npc/hilde-angry.webp":[1312,2048],"npc/hilde-chibi.webp":[1312,2048],"npc/hilde-proud.webp":[1312,2048],"npc/hilde-tired.webp":[1312,2048],"npc/hilde.webp":[1312,2048],"npc/hollis-calm.webp":[1312,2047],"npc/hollis-chibi.webp":[1312,2047],"npc/ishara-angry.webp":[1312,2047],"npc/ishara-chibi.webp":[1312,2048],"npc/ishara-sad.webp":[1312,2047],"npc/ishara.webp":[1312,2047],"npc/jin.webp":[1312,2048],"npc/johta-calm.webp":[1312,2048],"npc/kaja-chibi.webp":[1312,2048],"npc/kaja-laugh.webp":[1312,2047],"npc/kaja.webp":[1312,2048],"npc/kasim-chibi.webp":[1312,2047],"npc/kasim-glad.webp":[1312,2047],"npc/kasim.webp":[1312,2047],"npc/kira.webp":[1312,2048],"npc/love-f-angry.webp":[1312,2047],"npc/love-f-chibi.webp":[1312,2047],"npc/love-f-shock.webp":[1312,2047],"npc/love-f-shy.webp":[1312,2047],"npc/love-f-smile.webp":[1312,2047],"npc/love-f.webp":[1312,2047],"npc/love-m-chibi.webp":[1312,2047],"npc/love-m-laugh.webp":[1312,2047],"npc/love-m-serious.webp":[1312,2047],"npc/love-m-shock.webp":[1312,2047],"npc/love-m-shy.webp":[1312,2047],"npc/love-m.webp":[1312,2047],"npc/lun-chibi.webp":[1312,2048],"npc/lun-solemn.webp":[1312,2048],"npc/lun.webp":[1312,2048],"npc/maelis.webp":[1312,2047],"npc/mellie-chibi.webp":[1312,2048],"npc/mellie-sly.webp":[1312,2048],"npc/mellie.webp":[1312,2048],"npc/nell-chibi.webp":[1312,2047],"npc/nell-laugh.webp":[1312,2047],"npc/nell-shock.webp":[1312,2047],"npc/nell-stern.webp":[1312,2047],"npc/nell.webp":[1312,2047],"npc/night107.webp":[1312,2048],"npc/nyssa-chibi.webp":[1312,2048],"npc/nyssa-vision.webp":[1312,2048],"npc/nyssa.webp":[1312,2048],"npc/odile-shy.webp":[1312,2047],"npc/odile-solemn.webp":[1312,2047],"npc/odile.webp":[1312,2047],"npc/pip-calm.webp":[1312,2047],"npc/pip-chibi.webp":[1312,2047],"npc/poppy.webp":[1312,2047],"npc/pottle-calm.webp":[1312,2047],"npc/pottle-chibi.webp":[1312,2047],"npc/quill-chibi.webp":[1312,2048],"npc/quill-shock.webp":[1312,2048],"npc/quill.webp":[1312,2048],"npc/rin-calm.webp":[1312,2047],"npc/sable.webp":[1312,2047],"npc/saffi-calm.webp":[1312,2047],"npc/saffi-chibi.webp":[1312,2048],"npc/saffi-idle.webp":[1312,2047],"npc/saffi.webp":[1312,2047],"npc/samira-chibi.webp":[1312,2047],"npc/samira-shock.webp":[1312,2047],"npc/samira-whisper.webp":[1312,2047],"npc/samira.webp":[1312,2047],"npc/sekhra-chibi.webp":[1312,2048],"npc/sekhra-moved.webp":[1312,2047],"npc/sekhra-stern.webp":[1312,2047],"npc/sekhra.webp":[1312,2047],"npc/seraphine-calm.webp":[1312,2047],"npc/seraphine-idle.webp":[1312,2047],"npc/seraphine.webp":[1312,2048],"npc/seren.webp":[1312,2047],"npc/sigurd-chibi.webp":[1312,2048],"npc/sigurd-warn.webp":[1312,2048],"npc/sigurd.webp":[1312,2048],"npc/silas.webp":[1312,2047],"npc/sphinx-asleep.webp":[1312,2047],"npc/sphinx-riddle.webp":[1312,2047],"npc/sphinx.webp":[1312,2047],"npc/tariq-chibi.webp":[1312,2048],"npc/tariq-despair.webp":[1312,2047],"npc/tariq.webp":[1312,2047],"npc/tessaly-chibi.webp":[1312,2048],"npc/tessaly-drama.webp":[1312,2048],"npc/tessaly.webp":[1312,2048],"npc/thessa.webp":[1312,2047],"npc/torvald-chibi.webp":[1312,2048],"npc/torvald-wink.webp":[1312,2048],"npc/torvald.webp":[1312,2048],"npc/twelve-chibi.webp":[1312,2048],"npc/twelve.webp":[1312,2047],"npc/vela-chibi.webp":[1312,2048],"npc/vela-unmasked.webp":[1312,2048],"npc/vela.webp":[1312,2048],"npc/vesper.webp":[1312,2047],"npc/wren-chibi.webp":[1312,2047],"npc/ysolde-chibi.webp":[1312,2048],"npc/ysolde-worried.webp":[1312,2048],"npc/ysolde.webp":[1312,2048],"npc/yuzuha.webp":[1312,2047],"oreh-null.webp":[1312,2047],"oreh.webp":[1312,2047],"paul.webp":[1312,2047],"relics/azure-tome.webp":[1312,2048],"relics/dusk-katana.webp":[1312,2048],"relics/ember-tome.webp":[1312,2048],"relics/everflowing-grail.webp":[1312,2048],"relics/parrying-dagger.webp":[1312,2048],"relics/regents-blade.webp":[1312,2048],"relics/sanctum-key.webp":[1312,2048],"relics/shrine-bell.webp":[1312,2048],"relics/verdant-tome.webp":[1312,2048],"reo-buio.webp":[1312,2047],"reo-luce.webp":[1312,2048],"reo.webp":[1312,2048],"rin.webp":[1281,2000],"robin.webp":[1312,2047],"sadara.webp":[1312,2047],"skills/albert-pizza.webp":[1312,2047],"skills/albert-ramen.webp":[1312,2047],"skills/albert-ult.webp":[1312,2047],"skills/alfael-lacera.webp":[1312,2047],"skills/alfael-raggio.webp":[1312,2047],"skills/alfael-ult.webp":[1312,2047],"skills/ana-arti.webp":[1312,2048],"skills/ana-bombardamento.webp":[1312,2048],"skills/ana-ult.webp":[1312,2048],"skills/clea-giudizio.webp":[1312,2047],"skills/clea-mano-nera.webp":[1312,2047],"skills/clea-ordine.webp":[1312,2047],"skills/clea-talent.webp":[1312,2047],"skills/crystal-ether.webp":[1312,2047],"skills/crystal-shard.webp":[1312,2047],"skills/crystal-ult.webp":[1312,2047],"skills/dalila-frusta.webp":[1312,2048],"skills/dalila-furia.webp":[1312,2048],"skills/dalila-hammer.webp":[1312,2048],"skills/ektor-lance.webp":[1312,2047],"skills/ektor-sweep.webp":[1312,2047],"skills/ektor-ult.webp":[1312,2047],"skills/elian-gaze.webp":[1312,2047],"skills/elian-sky.webp":[1312,2047],"skills/elian-ult.webp":[1312,2047],"skills/hela-fiamma.webp":[1312,2047],"skills/hela-taglio.webp":[1312,2047],"skills/hela-ult.webp":[1312,2047],"skills/iris-grinder.webp":[1312,2048],"skills/iris-ripper.webp":[1312,2048],"skills/iris-vengeance.webp":[1312,2048],"skills/johta-ashen-step.webp":[1312,2048],"skills/johta-ember-power.webp":[1312,2048],"skills/johta-five-suns.webp":[1312,2048],"skills/julie-flood.webp":[1312,2047],"skills/julie-halo.webp":[1312,2047],"skills/julie-ult.webp":[1312,2047],"skills/kaori-fang-rush.webp":[1312,2048],"skills/kaori-high-kick.webp":[1312,2047],"skills/kaori-ult-fail.webp":[1312,2048],"skills/kaori-ult.webp":[1312,2048],"skills/kayla-blu.webp":[1312,2047],"skills/kayla-fatuo.webp":[1312,2047],"skills/kayla-tetro.webp":[1312,2047],"skills/lilith-curtsy.webp":[1312,2047],"skills/lilith-serve.webp":[1312,2047],"skills/lilith-ult.webp":[1312,2047],"skills/lumina-ascent.webp":[1281,2000],"skills/lumina-feast.webp":[1281,2000],"skills/lumina-lance.webp":[1281,2000],"skills/lumina-last-light.webp":[1281,2000],"skills/lumina-rain.webp":[1281,2000],"skills/lumina-verdict.webp":[1281,2000],"skills/marea-current.webp":[1312,2047],"skills/marea-riptide.webp":[1312,2047],"skills/marea-ult.webp":[1312,2048],"skills/nana-haze.webp":[1312,2047],"skills/nana-jab.webp":[1312,2047],"skills/nana-ult.webp":[1312,2048],"skills/oreh-gold-blaze.webp":[1312,2047],"skills/oreh-judgment.webp":[1312,2047],"skills/oreh-lightning-flare.webp":[1312,2047],"skills/oreh-nihil.webp":[1312,2047],"skills/oreh-shadow.webp":[1312,2047],"skills/oreh-singularity.webp":[1312,2047],"skills/paul-fire.webp":[1312,2047],"skills/paul-round.webp":[1312,2047],"skills/paul-ult.webp":[1312,2047],"skills/reo-buio-sfera.webp":[1312,2048],"skills/reo-buio-spada.webp":[1312,2048],"skills/reo-luce-sfera.webp":[1312,2048],"skills/reo-luce-spada.webp":[1312,2048],"skills/reo-profezione.webp":[1312,2047],"skills/reo-scissione.webp":[1312,2048],"skills/reo-spacca.webp":[1312,2047],"skills/reo-tempo.webp":[1312,2048],"skills/rin-crimson-sphere-1.webp":[656,1024],"skills/rin-crimson-sphere-2.webp":[656,1024],"skills/rin-crimson-sphere-3.webp":[656,1024],"skills/rin-ember-cut-1.webp":[656,1024],"skills/rin-ember-cut-2.webp":[656,1024],"skills/rin-ember-cut-3.webp":[656,1024],"skills/rin-talent.webp":[656,1024],"skills/rin-ult.webp":[1004,1567],"skills/robin-break.webp":[1312,2047],"skills/robin-prayer.webp":[1312,2047],"skills/robin-ult.webp":[1312,2047],"skills/sadara-guitar.webp":[1312,2047],"skills/sadara-sax.webp":[1312,2047],"skills/sadara-ult.webp":[1312,2047],"skills/stranger-1.webp":[1312,2047],"skills/stranger-2.webp":[1312,2047],"skills/stranger-ult.webp":[1312,2047],"skills/tachibana-queens-will-true.webp":[656,1024],"skills/tachibana-queens-will.webp":[656,1024],"skills/tachibana-royal-guard.webp":[656,1024],"skills/tachibana-true-form.webp":[656,1024],"skills/tachibana-ult-wait.webp":[656,1024],"skills/tachibana-ult.webp":[1312,2048],"skills/talon-coil.webp":[1312,2047],"skills/talon-eclipse.webp":[1312,2047],"skills/talon-heartseed.webp":[1312,2047],"skills/ymir-raggio.webp":[1312,2047],"skills/ymir-sfera.webp":[1312,2047],"skills/ymir-vipera.webp":[1312,2047],"skills/zenith-blade.webp":[1312,2047],"skills/zenith-ghosts.webp":[1312,2047],"skills/zenith-vita.webp":[1312,2047],"skins/hela-naughty-fiamma.webp":[1312,2048],"skins/hela-naughty-taglio.webp":[1312,2048],"skins/hela-naughty-ult.webp":[1312,2048],"skins/hela-naughty.webp":[1312,2048],"story/aerial.webp":[1672,941],"story/barque107.webp":[1672,941],"story/borrowed-night.webp":[1672,941],"story/brackenford.webp":[1672,941],"story/brimwick.webp":[1672,941],"story/chapel.webp":[2048,1112],"story/cinderglass.webp":[2048,1112],"story/clouds.webp":[2560,1440],"story/crossing.webp":[1920,1440],"story/double-anchor.webp":[3344,1880],"story/ev156-midwinter.webp":[1672,941],"story/fernwatch.webp":[2048,1112],"story/garden130.webp":[1672,941],"story/goblin-cave-in.webp":[2048,1112],"story/goblin-cave.webp":[2048,1112],"story/hall119.webp":[1672,941],"story/heart119.webp":[1672,941],"story/hearth.webp":[2048,1112],"story/kettle-in.webp":[2048,1112],"story/kettle.webp":[2048,1112],"story/kolheim.webp":[1672,941],"story/lake.webp":[1672,941],"story/lighthouse95.webp":[2048,1112],"story/loom130.webp":[1672,941],"story/lowtide.webp":[3344,1880],"story/moon107.webp":[1672,941],"story/moonwell130.webp":[1672,941],"story/mouth119.webp":[1672,941],"story/noonfall.webp":[1672,941],"story/pier95.webp":[2048,1112],"story/registry95.webp":[2048,1112],"story/room-seven.webp":[3344,1880],"story/sphinx107.webp":[1672,941],"story/street.webp":[1672,941],"story/talk-crimson-reach.webp":[2048,1112],"story/talk-frostspine.webp":[2048,1112],"story/talk-gilded-steppe.webp":[2048,1112],"story/talk-goblin-hollow.webp":[2048,1112],"story/talk-tidal-shelf.webp":[2048,1112],"story/talk-violet-vale.webp":[2456,1328],"story/tavern.webp":[2048,1112],"story/tower-view.webp":[2048,1112],"story/truck.webp":[1600,1200],"story/vents.webp":[2048,1112],"story/waxwick.webp":[1672,941],"stranger.webp":[1312,2047],"tachibana-bg.webp":[1312,2048],"tachibana.webp":[1312,2048],"talon.webp":[1312,2048],"ui/lr-m.webp":[640,360],"ui/lr-s.webp":[256,144],"ui/lr.webp":[1420,799],"ui/ur-m.webp":[640,352],"ui/ur-s.webp":[256,141],"ui/ur.webp":[1581,869],"ymir.webp":[1312,2047],"you/chibi-f-fire.webp":[1312,2048],"you/chibi-f-grass.webp":[1312,2048],"you/chibi-f-water.webp":[1312,2048],"you/chibi-m-fire.webp":[1312,2048],"you/chibi-m-grass.webp":[1312,2048],"you/chibi-m-water.webp":[1312,2048],"you/f-fire.webp":[1312,2048],"you/f-grass.webp":[1312,2048],"you/f-water.webp":[1312,2048],"you/fight-f-fire.webp":[1312,2048],"you/fight-f-grass.webp":[1312,2048],"you/fight-f-water.webp":[1312,2048],"you/fight-m-fire.webp":[1312,2048],"you/fight-m-grass.webp":[1312,2048],"you/fight-m-water.webp":[1312,2048],"you/m-fire.webp":[1312,2048],"you/m-grass.webp":[1312,2048],"you/m-water.webp":[1312,2048],"you/ssr-f-fire.webp":[1312,2047],"you/ssr-f-grass.webp":[1312,2047],"you/ssr-f-water.webp":[1312,2047],"you/ssr-m-fire.webp":[1312,2047],"you/ssr-m-grass.webp":[1312,2047],"you/ssr-m-water.webp":[1312,2047],"you/ur-f-fire.webp":[1312,2047],"you/ur-f-grass.webp":[1312,2047],"you/ur-f-water.webp":[1312,2047],"you/ur-m-fire.webp":[1312,2047],"you/ur-m-grass.webp":[1312,2047],"you/ur-m-water.webp":[1312,2047],"zenith.webp":[1312,2047]};
 const SAGOME67 = {"art/albert.webp":"g/PAw/PA4/PA4/fA4//A8/fA8//58///4//f4//P4//H8//Hw//Hw//Dw//Dw//Dw//Dw//Dw//Dw//H4//H4//H4//H8//H+//H///H///P///P///P/9/P/9/P///Pf+/PH+/fD//fh//fj//f","art/alfael.webp":"AnfAw3gz43Az+3/x+z/w/z/w/7/w/7/g///g///h///w///x///5///9////////H///D///B///A///I///Q///o//f5//f5//fx//f1///9///7///z//f+///4//to//r4///4///4///8///","art/ana.webp":"AMfAAc3CAc/DA+/Dk//B+//B/9/B/8/B/+/B///B///f+///8//g4/PAw/fAA+/AA8/BA+/PA+//A+//A+//A+f/A8f/A4/fAw/PAw/HAg/HAw/HA4/PA8/PA8nPA8DfA+DcA+B4A+AwAfAgA/Ag","art/clea.webp":"LAsIeB+N/C/O/j/v/7/v/n+n///v/z///Y///B///7/////f///f///P8//P+//f4///w//v///////////////////////////f///f///b///x///x///z///x///j///D///D///f+///////","art/crystal.webp":"AA+BAA/DAg/DAg/HAg/HDw/HYw/H/5/X9//3///7///7///5///////7///////3f//n3//33///j///B///z///7///4/P/4/H/8/De+/Pc+/fA//fA+//A+//A8/fA8/fA8/fA8/PA4/PA4/PA","art/dalila.webp":"g3AAw/HAg/PAw/PAg/PAw/PAg/PAA/PAA/PAA/fAA/fPA//PA//fA//fA//fg//fw//fg//fw//fw//f4//f4//N4//B8//B4//D8//D4//D4//D4//D4//D4//D4//D4//D4/9A4/5Aw/5AA84A","art/ektor.webp":"AA8DAA+HAA+HAA/HAA/HAg/PAg/fAg//As//g///w///4//f4//f4//f4//H4//H4//H4//H8//H8//H+7/H+//H+9/P++/P8+/H8+/B8+/A4//A4//A4//AwfcAwfMAwPMAwPYAwD4AwDwAwAAA","art/elian.webp":"AA8AAgfBAw/CA8/DA8/HA+/HA+/HA//PA//PA//PA//PA//PA//fA///A+//A///4///8///+//////////f///////////////////////v///f///f///f///f///////////////////f///P","art/hela.webp":"AE/AA8/AAc4AA+hAA+3RA/3YA/ffv//ff//P///P///P5//f///fz///8///+///////////7///5//f5//fx//fw//f4//f8//f8///+///+///+///+7//+5/f+o/fAA9fAAw/AAA/AAA+AAA+","art/ignara-forge.webp":"A8PAA+fAA/fAA//AA//AA//Ag//Bg//BA//BA+/AA/fAg/PAg/fAg//Aw//Dw//Hw//Hw//H7//H7//H7//D7//D///f////////////////////////////////////////////////////////","art/iris.webp":"gHfcwH0xwD+f4D//6H+/6H/f4j/f6j/f5h/f7k/f/g/f/n/f///P///P///f///f///f///f///Pf7/Pf4/PP4/PP4/fPw/fP8/fH+/fH//fj//cj//Yj/fwj/fwj/fwj/Pwh/HAD/DAD/BAD+BA","art/johta.webp":"4AGaewfQO4fwO8fwK8/QY8/R48/x85/9+4/94y/Y2i/Py2/Pw//fw//f6///+//v+///+//f3//f+//f///f///f///f///f///f///////////////f///////////n///v///n///P///P///H","art/julie.webp":"AAUIAA+PAAYPAA/PAg/9fw/b/w/T/5/////n///D///D///B///hn//xm//96//e4///4///4///4///4///4///4///8f//8f8/8/8/4/4/4/w/w/B8g/BgA/BAA/DAA7HAAzPAAAPAAAOAAAMA","art/kaori.webp":"wPAAg/DAw/PA4/fA8//Aw//Aw//Bw//Bw//B4//A4//A4//A43/A83/A83/I+//c6///6///6//3o///o//fa//fS//Ps//Dc+/D+//Dm//Hi//Dg8/Dw4/Dw8/Dg//BA//BA4/AA4fAA4PAA8PA","art/kayla.webp":"AAPAgw/Qww/Yww/R44/945/54x/94//9o///w//387/f8//f+///+///+///////+///A+//g///A///w///4//34//H4//P4//H8//H8//H4//Lw//H4//H4//P4//P4//Hw//Pw//Pg//Hg//H","art/lilith.webp":"gwvDQ8/DQ+/D4//H8//H+//H+//H2//H+//H8//H+7/H+//H+//H+//T///////3///3///3////////////w//f8///8///8///8///8///8///8///8///8///4//f4//Pw//HA//HAg/HAA/H","art/lumina-perihelion.webp":"AQQAgxQAwg2BYwvBUw/JQ4/B40/B6x/DYw/nIw/zc4/H85/f4///+///7///////////////////////////////////////////////////////////////////////////7/v/z/v/z/n7z/37","art/lumina.webp":"AAcAAA/BAA/DAg/HAg/HAw/HAw/PAw/PA4/PAw/Pw4/fY8/Pe+/f////5//f////////////////////////////////////9///9//////f///H//////f+8/f+8/fA8/fA4/fA4/fA4/fAw/fA","art/marea.webp":"AAUAAA/DAAvBAg/DAg/GAw/BAw/BAw/BAw/BAw/BAw/BAg/BA8/BAw/DA4/HA4/HA+/DA//DA//BA//BA//Bg//Bg//Ag/vAw/vCg//Hg//Hg//Gg//HA//HA//HA+/HA+/DA+/Hg//Hg//Dw//H","art/nana.webp":"A8AAwfAA4/AA8/BA+/FA+/DA+/DA+/DA+/DA+/HA+/HA+/HA+/DA+/BA8/PAw/fAg//Aw//Dw//Dw//D4//D4//Dw7/Dg//DA+/DA8/BA8/DA8/DA8/DA+/DA8/DA8/DA8/HA8/HA8/PA4/PAw/P","art/oreh-null.webp":"L4/gLcoBL2Gjf2fSf0/zP8/9/9///9/3/7/////+////////////////////////////////////+///+///////////////////f///f+/9///9///////////7+//3////+///////////////","art/oreh.webp":"AwLAA4ZAAc0AAs/AA8/AC8/AI5/AcyfA8vfA8/fAw//B4//B8//D8//D8//H4//H4//Hw//PA//PA//fA//fA8/fA4/fA4//Aw//Aw/HAw/HA4/HA4/HA8/PA8/PA+/PA+/fA+/fA+/fA//fA//f","art/paul.webp":"AA4fDA4/DA8/GA+/GA+/PA+/fH8//j///x///8/////f////////////////////////////G8//A8//A8//A8//A8//A8//A+//A+//A+//A///A///A///A///A///A///A///A///A///A+//","art/reo-buio.webp":"4//f4fk/0H//4z//4x/9/w/7/w/7/4/xPw/jfw/5/w/48w/84h/+4z//4//fw//fw//Pw//X4//bw//fw//Py//P6//P4//P8//P8//f89//8//f8//f8//f8//f4//P8//P+///////////////","art/reo-luce.webp":"AQEBAQ/BA4/BAMkDAEfFAk/GA8/DAw/AAg/BEg/EG+/Yj//Yz//Rz//Tm//L8//Lf//P///f///X///X///P///f/////7///3///6//e+/f8//f2///8///8///8///9//f////////////////","art/reo.webp":"AAAAAgPAA4fAA4/AA8/AA8/BA8/AA8/AA8/AA4/AAwfAA8fAA8/AA+/BA+/DA+/Pg//fA+/fA+/fA+/fA+/fA//fA//fA//fg//fA//fg//eg//eg//eg//eg//Pg//Pg//Pg//Pg//Hg//Hg//H","art/rin.webp":"gH/fw9//S///T///3///f///O///e///////////////+///+///8///w///w///8+//U+//I+//w///w///w///4///4//+4///4///w//fg///A8/fA4//Aw//Ag//Aw//Aw//Aw//A4n/A4D/","art/robin.webp":"A+/HA//vB3/9j///3///f+//P+//P//////////////////////////f///f///D///D///HH//HD4/PBw/PAw/PA4/HA4/HA8/fA8//A+/3A//Hg//Hw/8HwP+H4A+HYA+HYA+DMA+DMA+DAA/B","art/sadara.webp":"gDAA4HfA8v/A+//B+//B+//D+//D///D///D///f////////////////////////+///4//f4//f4//f4///w//fg+/fA+/HA//BA//AA//AA//AA//AA/8AAf4AAf4AAPwBgHgBgDgDgDADgBAA","art/stranger.webp":"k///k///m///+///+///8///8///4///8////////////////////////9//7////v//+///+n//4n//w///+//////////////f///f///P///f+//f8//f4//P8//Le//Hg/vDw/HAw/DA4/AA","art/tachibana-bg.webp":"////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////","art/tachibana.webp":"AA/DAg/GAw/HAg/HAg/HAg/DAg/DAg/DAg/DAg/HAg/PAg/PA6/Pm//Pm//P6//P8//P8//P+//f+//f6//f8//H8//H6+/b6//P+//P+//H+//f+//f+//f+//f+//f+//f+///+///8///8/Pf","art/talon.webp":"AA+AAwrHAg/MAA/fAA/HAg/DAg/HAg/HAg/DA8/PAM/fA4//A4/fA8/fA8/fA+/fA//fg//P////////////////////+///8//fA//D4//B4//D8//H+//D///H///P///P////////////////","art/ymir.webp":"4/3/8+vbe//3v///3///////+///+///////////////+///+///6//f8///////+///////+///////r///3///7///////////////////////7///F///5///w///4///4///5///5///5///","art/zenith.webp":"Ag/AAw/BAw/DA4/DA4/DA4/DA4/DA4/DA4/DA4/DA4/DA4/DA4/DA8/DA+/PA+/fI+/f8+/f++/f+//f+//f///f///P///P///P+//P8//Pg//PA//PA+/PA+/PA+/PA+/PA+/PA+/PA+/HA+/H","art/skills/albert-pizza.webp":"6/BA+/DA//DO//Hf//P///v///////v///////37+/39+///////+///w///A///A///A//Hg//Hg//Pw//P4//f4//f4//P4//f8//f+//f+//f+///+///+///+///+///+///+n//+h//+g//","art/skills/albert-ramen.webp":"A8/AA+/BA+/HA//DA//jA///A///A///A///A///A///A+//A4//A///w///8//f+//P///P///f///f///P///P///H///H///P///f/w/f/4/f/4/ff4//////+///4///4///4///4///4///","art/skills/albert-ult.webp":"8//Pw//Pw//f4///4//f8//f4//f4//f4///4///8//fw//Hw//HA//DA+/fA///A+//A+//A///g///w///4///4///8///+///////////////////////////////////+///+//v+///+//f","art/skills/alfael-lacera.webp":"MAEAE4/gEcwwEEe4U8P+c6//86//84//84//Y4//Y8//Y8//Z+//x+/fx///j///j///H///P///P+//f+/7/8///4/fg//fA//fAu/fAP/fAP/Pwf+P4/8/8/5/8/z/8/H/8/f+///8///5///n","art/skills/alfael-raggio.webp":"ewfwfcwxfs/xP4fwP4/wP4/wP8/gP8/wP8/zP+/zP8/7P+//f8///+/////////////////////////////////////////////P///f////9///B///D///j//vn//////////f////////////","art/skills/alfael-ult.webp":"A8/BA+/AA//AQ//CQ//Cw//Bw//hw//hg//wA//4h/H8j//9nff9/f///f/9/f/////////////////f///f///P///f///f///f+//f4//fA//fA//fg8//4s//4///Y///s///2//f+///8///","art/skills/ana-arti.webp":"AABAAxPAAjfAA//AA//AY//BM//DQ/vHo/PHo/PP8/Pfc//fe///u///s+//++/fO//n+//3//Pz//P2//H8+/HEe+HE+8fH+8/D+9/B+//B+5/B+9/D+//D+v/D4f/H4f9H8/5H4/xHg/jPA//e","art/skills/ana-bombardamento.webp":"4x/fyJI+6RI88Z8z85dz+//n+//n+3/f///P///v+///+//n8//r/9/99+/Z9+fEc8PcN8P9P8P1P/P0//P8//Pd//vJ//3J7//Pj8//j//f////////////m///I///g///w///w///w///A///","art/skills/ana-ult.webp":"feHYP+fe/+/Pv+/Pf+/Pf+/P/+/H///Hf//H///H///Hv//Hv//HH//DH//dG//4D//wB//xB//3h///j///x///x///1///r///P+///8///8///8//+4//+4/54z/xgv/hAe/hAw/BAA/AAAfA","art/skills/clea-giudizio.webp":"38Pyn88zv067///b/+/5/+/5/5/5/7/5/5/5/4/9/4/9/8//N8/3/9/////3///z///f+///////4///g//fg//fg//f9//f///P///P///P///N///d///N///M///M///E///E///Eu//Eg//E","art/skills/clea-mano-nera.webp":"oDm//T///313/++3/8//////f8///+///+//////f//////////f///////////////f///f///f////////////////////////33//3///n///x///5//////H///H///B///B///D///D+//H","art/skills/clea-ordine.webp":"HYBAD+TAH+fgX/f8f/P8f+P+//P//+v/7+v/7/v/b/P/r/P/////////////7//f///////P///f///n7//P4//Do//Dw//P4//f///X9//f+//P///P///P///P///////////////f///P///H","art/skills/clea-talent.webp":"T8/SH81jP84j/8/z/9/7/9/7/9/7/5/5/4/5/4/5+5/9/5/d+///4//f5//vh//Hx//v8//n+//D///f///////v////Q///W//fe//fP+/fD8/////P///H//fP//f+//f8///4///5///D8//H","art/skills/crystal-ether.webp":"2/3/7/+/+f+//v/////v///P////////////////////////5///2///5///9//////f+//f+//f///////c///d///t///l+//09/f4//f88///+///8///8///8//f4/4PwfgHgfADgXAAgHAA","art/skills/crystal-shard.webp":"///s///e///////////////////////////f///f///P///f///f///X///f///f///////////////////v/3/P+z/P/x/H/5/H/8/Hf8/Hf4/DP4/DP4/Bf4/Ae8/A+8DA88AAYMAAAMAAAMAA","art/skills/crystal-ult.webp":"A8BAA+D8A/D8A/H8C/H+G/P+O/P8M/f4A/v4A//4k//46//b9//f///f///f///f///f///////v///3///P///f/v///n///n///n//+n//+j/f+v/f8t/fsD+fsD8fAL8fAZkfA4AfAgAfAAAe","art/skills/dalila-frusta.webp":"A4HAA8HAA+fA8//Ae//AG//BO//RG//9///H+3/j+3/hO//x/4/fX///+///+///8///6///////9//H///P+//N///B///BP9/BH8/BC8/BA8/BA//DQ93Hg8xFY8hDY8ADY8ADQeAGQeAAAOAA","art/skills/dalila-furia.webp":"oBw58AwzQAsnUofEC2HGi//Lq//f6//f5///p///9///5///5///9///9//f5//f5//f5//vz//v7//P7//Hj//HH//HP//HX//DP//DPe8BP+8BO+9Ad+NA58JAz8BAm5DAM4DAD5Hgc/v5A//D","art/skills/dalila-hammer.webp":"8//PyPyf//ue//f4///4///w+//g///w8//g7//n9//v9///9///////3///j///z///9///x///Q///I///E///G///m+/fm///G///E///I///I/P/A/P/A/H/A+HeA+DBA+hBA8xAA4BAA4BA","art/skills/ektor-lance.webp":"AAAAAACEAgHEAgHEAwPEA+PEA/PEA/fEw//E2//E8//E+//E/5/E+7/HCw/HAw/HAw/EA4/HA//PA//fA///A///A+//A/7/A/5/w/4/wf4OwP4E4PAc4HAc8AAecAAOOAAMOAAMHAAMDAAMDAAM","art/skills/ektor-sweep.webp":"AA4xAA8fAA8DAA+PAw//A///i////8//Hw//Dg//Hg//Ag//Ag//Ag/3Aw/xA4/wA4/4A8/oA//gw//R4//J+//D+//D///D/f/H///f///f//9f/z5PYg5fAg5fAgxfAAg/AQA+AAA8AAA4AAAw","art/skills/ektor-ult.webp":"///f///f///f///f///f///f///f///f///f///f///f///f///H///H///P///P///P///P///f+//X+//Hg//PA//PA//PA//fg/vfg//fg/fPw/ffw//Pw//P4//O4//O4//P4//P4//P4//H","art/skills/elian-gaze.webp":"AgHAAwPAA4fAA8/AG8/AH8/AH8/AP8/Af+/BP+/BP//Bv//B///P3//f////////+///+///8///8///8///+///+///+///+///+///+///+///+///+///8///8//f4///4///4///w///4///","art/skills/elian-sky.webp":"A4fAA0/BAy/DA6/HA+/HA8/HA8/HA9/HA+/HA+/PA+/Hs//H8//H8//P4//f4///w///g///g///w///w///w///w///4///4///4///4///4//f4//P4//H4//H4//H4//fw///4///8///+///","art/skills/elian-ult.webp":"j//Dx//H4//P8//f+//f+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////","art/skills/hela-fiamma.webp":"IfBAsfAD8/AD4//D4//Dw///w///g///A///A///A+//04//85//e5///8/////////f///P////////////////////+///8//fA8/PA8/HA+/DA//DA//DA//Hw/9P4f8P4H8P4A4fYAgPMAAE","art/skills/hela-taglio.webp":"6j/874oxsw/j3j/vzv/Pd///d///+//z///z///3+///+//9P//9///+///+//f///f/+///4///w///A+//A///A///A///A///A///A///A+//Aw//Ag/nAg/HAg/HAA/HAA+DAA8DAA4BAA8A","art/skills/hela-ult.webp":"/9f/f+H8P+H6f+v/P+v///v/j/v/h///B///B+//B8//B8//H8/vn3/jPv/HL//PP//fP//fr//fv//f///PP//Pv//fv//fn///3H/f/D/H/B/H/B/H/B/H/B/H/L+H/L+H/f8H/P4H/PwH/fAP","art/skills/iris-grinder.webp":"APAgAEwHYA+PMA+fMA+/Ee//C///w///+//f2//fg//Ph//Pg//PA//HA//DA+/DB+/DB+/BD8/A+/fA+/PA+/fA+//E+//J///Zyj/R+H/T6H+DnH+nHE+nPI8nPQ4/Pgx/fCgv/CA/6TA+A/R9","art/skills/iris-ripper.webp":"fxzHf4/Cf//Df5/P/9/H/5/H/9/H/9/H/8/H/9/H/5/H/5/H/z/P///H///H+//D+//D+//D+//H+//P8//P4//Py9/PA8/PA4/PA8/PA+/cB//9B//5B//xB//4D//YD//AD/fAH/PAO+PAw9HA","art/skills/iris-vengeance.webp":"4Pf/4D//95//////y/f/5/f+///8///+///////f///f///f/+/P/9/D///f///f///////////////////fv7/P/x/H/g/PfG/ffm///w//fw//e4//f4/494fA58PA88PA88HAw8DAg8BAA/AA","art/skills/johta-ashen-step.webp":"2/jB6+fGe+fMe//4P/fgP+fCP+/+X+//H///D//PD+/PD+/PD//H///P///f///////////////////////////////////f////////////////////////////////4///0//+w/b+9/ZH+/hH","art/skills/johta-ember-power.webp":"A8HAA8HAA/HAA/PAg/PAA/vAw/PAA//BA/vFA//HA8/HA8/HA+/PA//Pg//Pg//Pg//Pg//P4//P6//f6//f5///7///y///7///z///7//////////////////////////H///X///P///P///P","art/skills/johta-five-suns.webp":"A8/HgPA+oDM8wB/x4o/x8h/fM5/fM5/b+//P+//Pyz/P72/E72/3jm/vj9//39//X///P///L///b///////3///H///H///P///+///+///8//+8///8//X4//P8//D6//H4///4///8///////","art/skills/julie-flood.webp":"g///w///4///4///4///0///////////////////////////M///A///g///g//fg//Hg//PA+/fA///A///A///A///A/f+A8//A4//A4//A8//A8//A+/nA+/HA+7HA+5HA+xHA/hPA/APA/AO","art/skills/julie-halo.webp":"/nDA/9PA//fA//fA///A///A///A///D//////////////////////fe/////////////////////////7///5//P8/PA+fAA/fAA/PAg/PAw/HAw/PA4/fA+//A///Bf8/DD4/HB4/HBw+HBw9H","art/skills/julie-ult.webp":"AA/DAA/DAc//A///AJ+/A/p/A/v/g/n/A/v/g/v/u///+///////////////////////v//Pg+/zg8//A9/fA+/PA+/PA+/PA8/fAw/fA4/fA4/fA8f/A8f+A8f8A+DwA+BgAcAAAAAAAAAAAAAA","art/skills/kaori-fang-rush.webp":"ADgEwP0PwP8/4H/fwv//8//f+//f/8/f/8//+9//+///8///4///w//9g//+g+//A///w///w///w///4///w///w///g//8A/PQg/PfA/ffg//XA//DA//HA//HA+/HA+/DA8/DAE/BAA/BAA8A","art/skills/kaori-high-kick.webp":"/EAA/AAM/BAP/Bwf/Dwf/Dw//D4//H4//P4//P4//P4//P4/+v/f6//X///7/////f+/8f+/8/+/8///8///4///4//v4//B8//A+/fAm/PAm/DAs//B4/jHA/BGA+BGA+hHA8hDA4BAA4BAA4BA","art/skills/kaori-ult-fail.webp":"AA/AA8/AA8/BA4/DA4/Hc+/P++/P45/fg9/fg9/fw9/f49/fe8//H8/fD+/fB//fB//fB//fD//fH///+///8///4//+8/f88/f4+//x+//D+//H+//H+//P+//f+//f+///+/9/+///8/7/4/Hc","art/skills/kaori-ult.webp":"AAIBAA4BAA8DAA/Dwg/HQw/HYw/DYw/DM//Hw//n+//n+//v6//Pi//PA8/vI//vI///A///g7//A6f/Q8P/w+//w/fP4+fTY+fD4+/hY8/4A//4A+/Zg+/Lgf+Hgf+BgN4TADhfAMgfAAwbAAQX","art/skills/kayla-blu.webp":"/4g/P8PwH/fgj+/gR+/AZ+/5I+/9Q///M+//3//////////////f///f///f///N///P9//P///f///f///f///f///f///H+v/H8v/H8//jQ4/jx+/TB//DD//PG///h///j///+///8///M///","art/skills/kayla-fatuo.webp":"c8xBe+nDO/PCC/fMB//YF//wN//wB//xH//BH//TH//DD//HP+/f///////3///X///////D///P///P///f///f///f///////////3/n/H3y/H05/Pj//P6//P+//vu//vG//vS8/nS4/nw5/j","art/skills/kayla-tetro.webp":"gX8D8B+D8I/H8i/P8j/f9j/f5z/f/z/f/3/f/v/f+n/P+3/P///P+//P87/P8+/H4//P4//f8///8///6///6///6///q///u///4//9Y//9Y//8A/f4A//wA//AA//AA//AA//AA+/AA+/AA8/A","art/skills/lilith-curtsy.webp":"APAAI/fAo//A4///g///o///s///s///I///c///8//fe+/f++fP//fH///H///P///v/8/uO8/PM8/PA+/nA8/vA8//A4//A8//A+//A///g///g///w///4///4///8///8v/f8D4f4DA/wHA8","art/skills/lilith-serve.webp":"+3wf+/HO//P4////8///9///9///9//f9//f8//f7//f7//f//3f///f///d///d///Zn///v//vl///h///g///g///g///A///A///g///g///g///g///A//fA+/PA+/HA+/HA8/DA8/BA4/A","art/skills/lilith-ult.webp":"4OAO4bAfoPgfoPgf8fgf8P//w///w//fg//Pg//fw///47//44//Y8/7Y2/ZYn/dw//Fg//Bg//B8//Aw//A6//F6//L7//f7//f7//fy//Xy//b2//L2//J2//D+//Da//a8/fL8//B+//N+//P","art/skills/lumina-ascent.webp":"AAAAAAAAAAAAAgDAAw/fAw//g///4///8///8///8///4///4///+///x///j//////f///f+//f///f///////////////f///f///PNo/Pvg/HPw/H64/DS4/DG8/DE8/BA8/BA8/AA8fAA4PA","art/skills/lumina-feast.webp":"/3MA/vBA7tBA/NBE/HCG+PGC/veG5n/H/P/H5v/f8f/P///P+//H///P///P///fw9//8//f////2///////////////////////////////////////+///+///e//f+//f+//88/f8A8f4A8Pg","art/skills/lumina-lance.webp":"///N///b///f9//////////f///f///f///f///f///////////////f/////////f/v/P/3/z/P///P//+P//+H///z5///w//9g///B///h//////f///f4//P8//D8//D+//H+H+H+D+P/B8P","art/skills/lumina-last-light.webp":"7///9//3///3////////////+///+///////////+////////////////////////7/+v5/HA7/fA4//Q//9g///4H//4j//4x//87//85//45//44//Y4/fwg/fgg/PAg/PAg/PAA/HAA/HAA+D","art/skills/lumina-rain.webp":"ACAAACPAAifAAi/AAz/BA7/BW5/Df9/B5//D4//D///H///f///////////////P///P///P///Pz//P3//P7//f6///5h/z8A/3cg/H/w/HNx/Hdy/Hvx/Hfx/DPw/D/x/Dfg/B3g/AXA/AHA/A","art/skills/lumina-verdict.webp":"///C9/3H6//P///P///P///f////////+///6///2//f+//f////5///4///8///9//f8///8//9+//x+//B+9/B8//Bw//B4//A4/HA4/HA4/HA4/HA4/HA4/HA4/HAw/HAw/DAw/DAg/DAA/BA","art/skills/marea-current.webp":"Aw/AA8nDA0vAA//BA8/AA4/AA4/AA8/FA//zA//zw8//49//6///e8//28//3///j///7//////f+//f+//H+c/H+//Dw//DC//Di//Zg//fw//Dw//Dw//J4/fA4/ff4/v/y//////////////P","art/skills/marea-riptide.webp":"AA/HA+LMm/PQ23Dca6H8q///u+//G+/ZG+/BG+/BP8/BD+/BD//AH+/AX8/AP8/D/9/Hv//PP//PP2//fw//c4/3+9/T2//Dk//DA//bB//Q///P///f////////////8///+///+///+///8//P","art/skills/marea-ult.webp":"AAAAAAQAAAeAAAmBgA+AwD/B4i/AQw/Yw4/4w//4g//9A//5A+/xA0/nA8/Pf+/ff+//f+//H+//////7///z/////P/v/f9///8////////////////////////////////////////////////","art/skills/nana-haze.webp":"AAAAAgDAAwfAA4/AA8fAA8/AA8/AA+/BA+/BA8/BA8/DA+/BA//HA//Dg//Hg//Hg//Hw//Dw//Dg//Dg//Bg//Aw//Bw//Bw//B4//B4//D+//D8//H///P///P+//P///P///P///P+//P8//P","art/skills/nana-jab.webp":"m/E+yPH49z/g85/ze4/AO+/gG+/hC+/xB+/xh//59//4///4///8////j///g///A///A///B///g//fg//fg//vg//3w//z4//x4/f48/P88/P+8/P/8/Hf8/nO4/HD4/nB4//A4/PA4/HA4/HA","art/skills/nana-ult.webp":"4DwfY+HeM7f8E9/wG+/gG//hy//h0//B///B///j///j///jv//jv//TP//ZC/fMA4fAP8fAf+//f//wf//gf//Df//DP+/HO+/Pe//f8//f4///4//f4///4/9/4f8/gB+fYA+vwA+vg//nAH+z","art/skills/oreh-gold-blaze.webp":"AAAAAAwRAQIwAQkngE0viB8vu39v83/v4//f///P///H+//H+//P8//Ps//f4//fA///A8//A4/fA4/fAg/fAg//Aw//Q4//A8//A+//A+//A///g//Pw//P4//P+//P///f///f///f///f////","art/skills/oreh-judgment.webp":"AgHAA4fAAcwAIGgBIG/BEj/DEz/Dn//C3//L+//D///H///P+//f///f///f///P///P8//H8//H4//H4//P4//P9//f6//f+//f8///+///////////v///f+//H6//H///H9//t///4//f+//f","art/skills/oreh-lightning-flare.webp":"8fAA+DAA+XAA/fAA/PAA7MAA+HAA4BQA4BAC4AAA4AgA4hDA4xHA45PE4/fAw/PAw/HAw/fA4//Aw//Aw//Bg//DA+/Dg8/DA8/BA4/DEw/DA4/PQ8/PI8/PA8/PA+/fA//fA//fi//fw//f4//f","art/skills/oreh-nihil.webp":"AAAAAAAAAwCAAMEAA2PAE+fDC+fGG9/HA9/DA+/Hs+/H+//H+//D8//H+//D8//F+//H8//H4//H4//f4//c8//7///3///X///H///f///f///////f///f////////////////////////////","art/skills/oreh-shadow.webp":"AYAAAOAAAfFAgHAAwxPAwhPA4wPA42PA4yfA41PA4/PBw/vAw//Ag//AA//DA+/DA+/HA+/HA+/XA8/HA8/XA8/fA/Pfg/f/g///g//Pw//fg//Pg//Pw//M4//e4//fw//P8//P8//P8//D8//H","art/skills/oreh-singularity.webp":"gHfJwh/BgwFH8xfG8w/H/x/D///D///B///B///B/+/A8+/IA+/yC8/vB8//B8//D8//C8//C8//G4//M4/fE4//E4//E4//I8//5///9//+////////////////////////////////////////","art/skills/paul-fire.webp":"A8/AA8/BA+/BM//B+//D///f///f///////b///D///D///D///D///D///D///D///P///f///f///f8//cw//AA//AA4/AA4/AA4/Ag//Ag//AA//AA4/BA8/PA+/fAf/AgH3BgB3DAAnDAAHD","art/skills/paul-round.webp":"AA8PAA/fAG//AH//AH//wn//8H///z/////////////f///f///f///f///f4///A8//A8//A8//w8//8///8///8///8+//++//++//+///+///+///+///+//f8///8///8///4///4///w///","art/skills/paul-ult.webp":"AAwHAA8PAA8fAA+fAA+/Aw//Aw/fA4/fA4/fA8/fA8/fA+/fg//fg///w///w///g///w///4///8v//8v//+n///h///n//////+///+//f////f///H///H8//D4//Dw//BA//BA+/BA+/AA8/","art/skills/reo-buio-sfera.webp":"AAAAAAAAAIAEw/AEgzBAwgBEY+BE4/BG4/BOw/hPg/z/A///A/7/A+//A8//A8/fA4/fA4/fA4/fA4/fI6/fA6/fI+//I+//I+//4///4///4///8///4///6///+///8///+///+///8///8///","art/skills/reo-buio-spada.webp":"7////fA89PA4+P/g/9/J///b///3///////v///////5/5/x/4/z/4/j/4/n/4/n/8/n/8/v/8/v/8/v/9//////////////////////////////////////////////////////////////////","art/skills/reo-luce-sfera.webp":"A+wBg/hDgJBDw+BGw/DEw/HEw/LEg/fEg/fEA/fIg//Iz//c3/fe//f8+//8///////////f///B///E///H///P///H///P///f///f///////////f///f///f////////////////////////","art/skills/reo-luce-spada.webp":"vA/3zpzsxh/bzg/Pxg/P5h/H5h/P40/H/u/H+n/P+3/f+//f///f/////////////////////7/f+9/P+//P/9/////v7///5///5///+///+///////////////////////////////////////","art/skills/reo-profezione.webp":"AgkAAw/AAw/AAw/AAy/AA5/Bgx/hg5/gg8/gg8/B4+/R5+/bp//bh//X///f+//f///f////////////////////////////////////////////////////////////////////////////////","art/skills/reo-scissione.webp":"Aw/DA0/zM//78///4///8///7///7///7///////////////////////////////////////////////////////////////////////////////////////////////////////////////+///","art/skills/reo-spacca.webp":"A/H+g+/4gn/wg7/gA//gA/fwA/P4A+PcA+POA+/HA+/BA+/BA4/DA4/DA4/HA4/PA8/fA+/fA+/fA///A3//gz//ww//Y4//M8/7G8/7D8/7B+/zA+/zw///4///4///8///8///8///8///8///","art/skills/reo-tempo.webp":"IAAAAA/DAgBOOg/Ish/M+x/P/z/H/7/H/7/H///H///H///f///f///f7//fA+//A8//A8//A+//A+/fw+/fY+//o///6///+///+//f////////////////////////////////////////////","art/skills/rin-crimson-sphere-1.webp":"93EA/vPA+/+z+f+///////+///+f//+P///P///P///P+//H+//H+//H4//H+//H///P///f/3//f2//Py//Pg//Pg///n/////f///D///B///D///H0//Hw//Ew//Bw//Bw//Bw//Dwf+Dwf+D","art/skills/rin-crimson-sphere-2.webp":"AwDYA+v+A8/fA+v/A+v/A8v/A8v/A4f/A4ffA4/Z47//8///w///w//Bw//H4//H4//P4//P4//P4//H0//Di//Bz//F34/J/4/X/6/e///c/3f4/jfw/BPwfBOwsBOwgDMQgDcQgDcIAD4AAewC","art/skills/rin-crimson-sphere-3.webp":"+3NC/v/n///////+////////////////+//f///P9//P/v/H+5/De//j///z///////////f////w///4///8///8///8///8///8///4///w///A+/vA+/nA8/PA8/vA+//A//fg//Pg//Pw/9P","art/skills/rin-ember-cut-1.webp":"A8/DANiDAu/Dg//Gg//DA//CC7/DB+/DP8/9/8//+8/f+//f+//d///d///d///f///f///f///f///f///P///P+//P+///8///4//4g//Qg//Bg//Dw//Dw//Hw/+Hw/8Pwf4PwfwfwPAf4HAe","art/skills/rin-ember-cut-2.webp":"9HoA/PxA///M0//H+///x/f/6/fH8/fG+/PG//fH6/PX//f3///n////v///P///P+/4P8/9/8/j/9/H///n/7/n///z///4//fY//PE5/fAj//Aj//A///Bm//Bg//BA//BA//BA+/BA8/BA4/B","art/skills/rin-ember-cut-3.webp":"/h/A+hvA/wjBvI/Bvs/Pv//PP8/XP4/zf4/7/4///4///4/f/8/////////////////////3///v///f///////////f+//f///P9//D+//B+//A8//A8//D4//H4//P4//f8///8///8/7/+3n/","art/skills/rin-talent.webp":"/9/8/7/4P//5H+/hD+/hB//BF8/tH8/BK8/FB8/D95/D97/H5//Lx//X9//P8//f4//f8//f+//f+//f+///////////////////////+//f+//f9//95//Z9//jv//TH//jn+/nP+/n88/ng/nv","art/skills/rin-ult.webp":"A80vQ+/vw+//w//v4///4/7/k/7v2/7v2///3//vz/7/7//////f////3///8///4///4///4///4///8///8///4///4//Pw//Hg//Bw//B4//D8//D+/+H+f+H+D8H8D8HgD4PwBwfAAA/AAA+","art/skills/robin-break.webp":"wH/D45dEY8/I+u/I+//Q+9/x+5/z65/z67/z67/j+z/9+h/////////////////////3///z///r/////4/X/7/b/9/ZP//fm//E8//e+//b+//f///T///f///X///Hf/4vIO/PAvv/gHw/YGw/","art/skills/robin-prayer.webp":"AABAA8fAAsZAA33DA+/AA8/AA8fAA+/AA+/AA+/AA+/AA+/AA+/AA+/AA+fAg//Dw//Hw//Hw//Hw//H4//P4//P4//P4//Hw//Hw//Hw//H4//H4//H4//P8//P8//P8//f+//f+//f+//f++/f","art/skills/robin-ult.webp":"AA+BAg/HgA/Dgg/Pgj/DwD/D4D/D8H/D8j/D83+D7w/D/9/B///H///f///H///P///f///////P///n///3///zf+/zf+/3P///P///P///P///P//eP//3P//HO//BY//B4//T9//jm//bc+/z","art/skills/sadara-guitar.webp":"gPAAw/AA4/BA8/Bg8/Bw8/Dw8/Dw8/734/f/4///4///w///4///8///+//f+///+//////////f///H+//H///P///P///P///P///H///P///P+//f+/nf8/H88/D44/Dw8//hC/DjEyBCMyBC","art/skills/sadara-sax.webp":"AAfAAw/BAw/BA4/DA4/DA4/DA4/DA4//A4//A4//A8//A8//A+//A8//A+//A+//A///g///w///w///w///w///w///4///////////////f+//Ps/BPg/BGw9BA49DAY4HAAgHAAAnAAAHAAAG","art/skills/sadara-ult.webp":"D/DV3/3X8/v/4//9//fZ///////R////9///////////////////////////////////////////5///+///7///5//////f5//f///fw//f4//f8//f8//P9f+H9f+H8P+O8HfIghHAAADAAiDA","art/skills/stranger-1.webp":"k///k///m///+///+///8///8///4///8////////////////////////9//7////v//+///+n//4n//w///+//////////////f///f///P///f+//f8//f4//P8//Le//Hg/vDw/HAw/DA4/AA","art/skills/stranger-2.webp":"k///k///m///+///+///8///8///4///8////////////////////////9//7////v//+///+n//4n//w///+//////////////f///f///P///f+//f8//f4//P8//Le//Hg/vDw/HAw/DA4/AA","art/skills/stranger-ult.webp":"k///k///m///+///+///8///8///4///8////////////////////////9//7////v//+///+n//4n//w///+//////////////f///f///P///f+//f8//f4//P8//Le//Hg/vDw/HAw/DA4/AA","art/skills/tachibana-queens-will-true.webp":"AA8Aw45Ag8/Aw8/Iy+fMx/PI5/P8n/f8H///////+///+//9///R///B///f////////////////////////9///x+/f6//H8//P+//f+//f+//f+///////////////////////////////////","art/skills/tachibana-queens-will.webp":"XAAfJgucN43NP6/JH8/J38/de//d///P+//L///H///L///H///P///f///////////3///nj//3z//Pz//f6//f///////////////f///f///D///H///P///f///f///f///f////////////","art/skills/tachibana-royal-guard.webp":"3/gB//xD//TC+//P9//P+//f8///8///6///6///4///8///8///+///+//P///P///H+//D///B///H///P///f///f///f//7f//3////////v///P8//P9//P///P///P///H///H///P///P","art/skills/tachibana-true-form.webp":"TGAmCHOmKnfusz/cs7/dg//fh//fQ//PY+/HQ8/xQ9/x4///+///7//////////////f///f///f///////////f////////+///d//3t//ns//H+//P+//H+//P4//v9//v////////////////","art/skills/tachibana-ult-wait.webp":"w//PI//fA//fg///0///0///8///4///4///g///8///+///P///H///C+//A+/fA8/BA8/DA+/HA//PA//fA///A///A///A+//A8//A+//A///w///4///4//////////P///P///f////////","art/skills/tachibana-ult.webp":"AGAAAHAAAHMAAG/AAm/Bgn/Dgj/DAz/Dg3/DA3/Dw//D0//D6//H+//f///f+//f+//v///v///f///H///P+//P+///8///u//////////P///f///f///f////////////////////////////","art/skills/talon-coil.webp":"AARAAA+BAA/BAw8AAY/AAw/D4y/A+w/A+g/A+A/A24/AD//AD//Yn//Zv//D3//D///n///38//////////////////v////////////m///v///H///P///f///////////////////////////","art/skills/talon-eclipse.webp":"w//A4/fA4/HAM//DE//P8/7fAvv/A/P/g3f/wzf/wxf/4h//8x//+f/////////f///P///P///P///PP8/PG8/HG4/HA8/nI8/nA8/3g//Ti8/Dj//Px//f5//f+///////////////////////","art/skills/talon-heartseed.webp":"GgDH//8M/v/P///D///D+//P////7///5///9+//+9/////////////////f+//f///f///f+//fO1/f83/f8//fy//fg//PA//PE+/nE+/Dg//Dw//f4//b8//f+//P+//3/////////////v//","art/skills/ymir-raggio.webp":"A+//w//v47/f4+//w///8///+///+///+///+///+///+///+///////////////////////////////////8///8+//G///j///h///w///x///x///h///G//DH//HB/vPA+AOA+AcA8AYA8AY","art/skills/ymir-sfera.webp":"g//Hwz/nw5/Pw4/PQ8/fQ8/fE8/fU8/fC+/fi//fa//P+//P+///////////////////////////////////////////+///8///////9///////+///////////////////////////+//f4//P","art/skills/ymir-vipera.webp":"/n55Hg/3Dw/Hz8/P78/f64/f5///7////////////9///8/f///f///////////////////////////////////////////////fz//fi///G///s///4///4///8///8//f8//f///f////+///","art/skills/zenith-blade.webp":"AA8PAA+fAA+fAA//AA//Ag//Ag//Ag//A4//A//fgv/fwv/fw//f4//f8///+///+///////////+///+9//O8/fA+/fA///g///g///g//fg///w//vw//Hw//Dw//Hw//Hw//Hw//Hw+/Dw+/B","art/skills/zenith-ghosts.webp":"IwHII4fMI8/eK8/eM+/ee+/f/+/f/+/e/+/A/+/A/8/M+8/4Y8/hM+/zG//TG//DC//DC//Dm//H0//P4//P8//f8//f6//v6//n6//36//Hr//Pb//P2//P+//Pw//Hw//Hg//PA//HA//HA3/M","art/skills/zenith-vita.webp":"AwfAAw/Bg8/DA8/Dg+/HQ+/DY8/LY8/T4+/b4//X8//X8//f8///+//f+//f+//f+//f+//P+//P+//f+//f+//P+//P8//P+//P6//Py//P////////+///+///////////////////////////","art/skins/hela-naughty-fiamma.webp":"8DIAeh/D/h/Hf9/R/8/Z/8/f/8/f/5/f///Pe//fr9/fv9/f+9/f///f///f///f///f////9//P4//34///4///w///Y4//M///+///+///+///+//M+//A+//A8//B4//Bw//Bw//Dg//Dg//H","art/skins/hela-naughty-taglio.webp":"A8dAAc/AA8/BA8/HQ4/Hw8/BY8/fc///8///83v++/vy6/nA6/fYy//4///9////9//////f/7///5///w//H8//f+/+f//P////v///v///3//////////////f///P///H///Pf//fI+//A///","art/skins/hela-naughty-ult.webp":"P3r43/f2z/fkB//HN//Pg//fg///i//7G///2//7t///3////3///b+//4///9/P///P///f///f///f///f///P///H///D3//Dn//B2//Cx//Iz//xw//xz//zv//jP//xf//Rf+/Yf8fc/4vP","art/skins/hela-naughty.webp":"MI4MYYYHI4+Pc4//P4///4/fv8/f/8/P+8/f/8/f/8/P/8/Pe8/HO8/PM8/PM8//c+//8+/P8+/P4//P4//P4//P4//P4//P4//Pg//PA+/HA+/PA+/fA//fA//fA//fA+/fA8/fA8/fA4/HA4/F"};
 /* round 122 · the vein bosses' own pictures: each picture's face focus (the shares of the picture where the face is, for the crop of
  * every sheet, card and fight). strumenti/arte122.cjs makes a first guess when it makes art/enemies/vein-<vein>.webp; these were
@@ -38848,6 +39458,14 @@ const COVER = (() => {
   return { heroOf, castOf, pics, picOf, sidePic, rateUpOf, labelOf, lineOf, whenOf, until, sized, frameOf: M55.frameOf, place: M55.place, mount, clear, tplOf, duo, notesArt,
     TPL: Object.fromEntries(TPL_IDS.map((k) => [k, { max: TPL[k].max }])), TPL_IDS };
 })();
+/* round 180: a relic summon's cover is the relics' own (RELIC180.cover); a hero summon's as it was */
+{
+  const m0 = COVER.mount, c0 = COVER.clear, t0 = COVER.tplOf;
+  const off = (el) => { if (el?.classList?.contains("r180-cv")) { el.classList.remove("r180-cv"); el.innerHTML = ""; } };
+  COVER.mount = (el, b, o) => { if (b?.relic180) { c0(el); return RELIC180.cover(el, b, o); } off(el); return m0(el, b, o); };
+  COVER.clear = (el) => { off(el); return c0(el); };
+  COVER.tplOf = (b) => (b?.relic180 ? "relic" : t0(b));
+}
 
 const GEST = (() => {
 /* ══════════════════════════════════════════════════════════════════════
@@ -38964,7 +39582,7 @@ const gCard = (h, px, { big = false } = {}) => {
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
 // round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
 // them through ev156Cfg)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass"];
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -44000,10 +44618,172 @@ const viewPass166 = (host) => {
   root.api166 = { open: (i) => openPop(i), change: () => openDrawer(), get W() { return W; } };
   return () => { document.removeEventListener("keydown", key166); removeEventListener("resize", rs); };
 };
+/* ══ round 180 · la pagina Reliquie del Database (l'utente, 13 dic: «metti che il tutto DEVE essere modificabile da me tramite database
+   quindi se voglio che uno dia più stats ecc lo devo poter fare»). Tre parti, tutte nella bozza in D.relics (la parte «relics» del
+   pacchetto, letta dal gioco e dal server con relic180-regole.js):
+    · le reliquie: per ognuna nome, rarità, immagine, cosa dà (HP, ATK e DEF in % dei numeri dell'eroe che la porta, il critico in punti),
+      se le summon la danno; se ne aggiungono di nuove. Le speciali sono quelle degli eroi (si portano solo sul loro eroe): il nome è
+      quello del suo kit, il resto si cambia;
+    · le summon delle reliquie: la «Relic Summon» di sempre e quelle che aggiungi (con le date, il costo, le probabilità per rarità e la
+      reliquia speciale, che esce solo allo 0 del contatore delle reliquie);
+    · quante monete dà una reliquia che il giocatore ha già, per rarità.
+   Ogni modifica è salvata subito nella bozza; ai giocatori arriva con «Manda online». ══ */
+const RL180_RAR = ["R", "SR", "SSR", "UR", "LR"];
+const RL180_STATS = [["hp", "HP", "%"], ["atk", "ATK", "%"], ["def", "DEF", "%"], ["crit", "Critico", "punti"]];
+/** The relics as the draft has them (the game's own, with the Database's changes, and the specials). */
+const rl180List = () => RELIC180_RULES.list(RELIC180.data(), D.relics);
+const rl180Summons = () => RELIC180_RULES.summons(D.relics);
+const rl180Coins = () => RELIC180_RULES.coins(D.relics);
+/** Writes the draft's part «relics» whole: every relic but the specials in `list`, the specials' changes, the summons, the coins. */
+const rl180Put = (L, S, C) => {
+  const specials = {};
+  for (const r of L.filter((x) => x.hero)) if (r.rarity !== (RELIC180.data().heroes.find((h) => `sp-${h.id}` === r.id)?.rarity ?? "UR") || Object.keys(r.stats).length || r.pic || r.on === false) specials[r.id] = { rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on };
+  D.relics = { list: L.filter((x) => !x.hero).map((r) => ({ id: r.id, name: r.name, rarity: r.rarity, stats: r.stats, pic: r.pic, on: r.on })), specials, summons: S, coins: C, v: 180 };
+};
+const rl180Say = (r) => RELIC180.line(r);
+const viewRelics180 = (host) => {
+  host.innerHTML = `<div class="g86 g180">
+    <div class="g-pagehead"><div><h2 class="g-h2">Reliquie</h2><p class="g-hint">Le reliquie escono dalle summon delle reliquie (pagina Pull del gioco, «Relics»). Ognuna dà all'eroe che la porta una parte dei suoi numeri: HP, ATK e DEF in %, il critico in punti. Un giocatore ne ha una per tipo: un doppione diventa monete. Le speciali sono quelle degli eroi e si portano solo sul loro eroe.</p></div></div>
+    <section class="g180-sec"><div class="g180-h"><p class="g-lnc-k">Le reliquie</p><button type="button" class="g-btn g-btn--ghost" data-add>${ic("plus")}<span>Aggiungi una reliquia</span></button></div><div class="g180-grid" data-list></div></section>
+    <section class="g180-sec"><div class="g180-h"><p class="g-lnc-k">Le summon delle reliquie</p><button type="button" class="g-btn g-btn--ghost" data-sadd>${ic("plus")}<span>Aggiungi una summon</span></button></div>
+      <p class="g-hint">Costano gemme come quelle degli eroi. La reliquia speciale non esce mai a caso: esce solo quando il contatore delle reliquie (uno per tutte le summon delle reliquie, diverso da quello degli eroi) arriva a 0, al 50%; persa, la volta dopo è sicura. Una ×11 conta 10.</p><div class="g180-sums" data-sums></div></section>
+    <section class="g180-sec"><p class="g-lnc-k">Monete per un doppione</p><p class="g-hint">Una reliquia che il giocatore ha già diventa monete della sua rarità (le stesse dei doppioni degli eroi, per il Coin Shop).</p><div class="g-numgrid" data-coins></div></section></div>`;
+  const list = qs("[data-list]", host), sums = qs("[data-sums]", host), coins = qs("[data-coins]", host);
+  let L = rl180List(), S = rl180Summons(), C = rl180Coins();
+  const save = (key, text, from) => { rl180Put(L, S, C); change("Reliquie", key, text, from); };
+  const picOpts = (r) => `<option value="">${r.hero ? "Nessuna: l'immagine dell'eroe" : "Nessuna immagine"}</option>${RELIC180_PICS.map((p) => `<option value="${esc(p.pic)}"${p.pic === r.pic ? " selected" : ""}>${esc(p.name)} (${p.rarity})</option>`).join("")}`;
+
+  /* ── the relics ── */
+  const tile = (r) => {
+    const h = r.hero ? heroineById(r.hero) : null;
+    return `<article class="g180-r${r.on ? "" : " is-off"}" data-id="${esc(r.id)}">
+      <div class="g180-card" data-card>${RELIC180.card(r)}</div>
+      <div class="g180-f">
+        ${h ? `<p class="g180-sp">${ic("star")}<span>Speciale di <b>${esc(h.name)}</b>: si porta solo su ${h.gender === "m" ? "di lui" : "di lei"}. Il suo potere è nel kit dell'eroe; qui puoi dargli anche dei numeri.</span></p>` : ""}
+        <label class="g-field"><span>Nome</span><input type="text" data-name maxlength="40" value="${esc(r.name)}"${h ? " disabled" : ""}></label>
+        <div class="g180-two"><label class="g-field"><span>Rarità</span><select data-rar>${RL180_RAR.map((x) => `<option${x === r.rarity ? " selected" : ""}>${x}</option>`).join("")}</select></label>
+          <label class="g-field"><span>Immagine</span><select data-pic>${picOpts(r)}</select></label></div>
+        <div class="g-field"><span>Cosa dà</span><div class="g-numgrid g180-st" data-st></div></div>
+        <label class="g-check"><input type="checkbox" data-on${r.on ? " checked" : ""}>${h ? "Le summon con questa speciale la danno" : "Le summon la danno"}</label>
+        <p class="g180-say" data-say>${esc(rl180Say(r))}</p></div></article>`;
+  };
+  const paintList = () => {
+    list.innerHTML = L.map(tile).join("");
+    for (const art of qsa("[data-id]", list)) {
+      const r = L.find((x) => x.id === art.dataset.id), st = qs("[data-st]", art);
+      for (const [k, label, unit] of RL180_STATS) st.append(numField({ label, value: r.stats[k] ?? 0, max: k === "crit" ? 100 : 500, step: 0.5, unit, onInput: (v) => { const n = Math.round((+v || 0) * 10) / 10; if (n) r.stats[k] = n; else delete r.stats[k]; repaint(art, r); save(`rl-${r.id}-${k}`, `${r.name}: ${label} ${n}${unit === "%" ? "%" : ""}`, st); } }));
+    }
+  };
+  /** One tile again after a change: its card and its line (the fields stay as they are, the cursor too). */
+  const repaint = (art, r) => {
+    qs("[data-card]", art).innerHTML = RELIC180.card(r);
+    qs("[data-say]", art).textContent = rl180Say(r);
+    art.classList.toggle("is-off", !r.on);
+  };
+  list.addEventListener("input", (ev) => {
+    const art = ev.target.closest("[data-id]"), r = art && L.find((x) => x.id === art.dataset.id);
+    if (!r || !ev.target.matches("[data-name]")) return;
+    r.name = ev.target.value.trim().slice(0, 40) || "New relic";
+    repaint(art, r);
+    save(`rl-${r.id}-name`, `Reliquia rinominata: ${r.name}`, ev.target);
+  });
+  list.addEventListener("change", (ev) => {
+    const art = ev.target.closest("[data-id]"), r = art && L.find((x) => x.id === art.dataset.id);
+    if (!r) return;
+    if (ev.target.matches("[data-rar]")) { r.rarity = ev.target.value; save(`rl-${r.id}-rar`, `${r.name}: rarità ${r.rarity}`, ev.target); }
+    else if (ev.target.matches("[data-pic]")) { r.pic = ev.target.value; save(`rl-${r.id}-pic`, `${r.name}: immagine cambiata`, ev.target); }
+    else if (ev.target.matches("[data-on]")) { r.on = ev.target.checked; save(`rl-${r.id}-on`, `${r.name}: ${r.on ? "nelle summon" : "fuori dalle summon"}`, ev.target); }
+    else return;
+    repaint(art, r);
+  });
+  qs("[data-add]", host).addEventListener("click", (ev) => {
+    const id = `r-${Date.now().toString(36)}`;
+    // a new one waits out of the summons until it has its numbers and its picture; the specials stay last
+    L = [...L.filter((x) => !x.hero), { id, name: "New relic", rarity: "R", stats: {}, pic: "", on: false, hero: null }, ...L.filter((x) => x.hero)];
+    save(`rl-${id}-new`, "Nuova reliquia", ev.currentTarget);
+    paintList(); paintSums();
+    const art = qs(`[data-id="${id}"]`, list);
+    art?.scrollIntoView({ block: "center", behavior: "smooth" });
+    qs("[data-name]", art)?.select();
+    toast("Nuova reliquia: è fuori dalle summon finché non accendi «Le summon la danno».");
+  });
+
+  /* ── the relic summons ── */
+  const sumRow = (s, i) => {
+    const tot = RL180_RAR.reduce((t, r) => t + (s.rates[r] ?? 0), 0), ok = Math.abs(tot - 100) < 0.01, std = s.key === "relics";
+    const specials = L.filter((x) => x.hero);
+    return `<article class="g180-s${s.active ? "" : " is-off"}" data-s="${i}">
+      <div class="g180-two"><label class="g-field"><span>Nome</span><input type="text" data-sname maxlength="40" value="${esc(s.name)}"></label>
+        <label class="g-field"><span>Reliquia speciale (allo 0 del contatore)</span><select data-sp><option value="">Nessuna</option>${specials.map((r) => `<option value="${esc(r.id)}"${r.id === s.special ? " selected" : ""}>${esc(r.name)} · ${esc(heroineById(r.hero)?.name ?? "")}</option>`).join("")}</select></label></div>
+      <div class="g180-two"><label class="g-check"><input type="checkbox" data-always${s.always ? " checked" : ""}>Sempre aperta</label><label class="g-check"><input type="checkbox" data-active${s.active ? " checked" : ""}>Attiva per i giocatori</label></div>
+      <div class="g180-two g180-dates"${s.always ? " hidden" : ""}><label class="g-field"><span>Apre</span><input type="datetime-local" data-start value="${esc(s.start)}"></label><label class="g-field"><span>Chiude</span><input type="datetime-local" data-end value="${esc(s.end)}"></label></div>
+      <div class="g-field"><span>Costo in gemme</span><div class="g-numgrid" data-cost></div></div>
+      <div class="g-field"><span>Probabilità per rarità (in tutto 100%)</span><div class="g-numgrid" data-rates></div></div>
+      <p class="g180-tot${ok ? "" : " is-bad"}" data-tot>${ok ? "In tutto 100%." : `In tutto ${+tot.toFixed(2)}%: la summon non si apre finché non fanno 100%.`}</p>
+      ${std ? '<p class="g-note">La summon di sempre: si cambia, non si toglie.</p>' : `<button type="button" class="g-btn g-btn--ghost" data-sdel>${ic("undo")}<span>Togli questa summon</span></button>`}</article>`;
+  };
+  const paintSums = () => {
+    sums.innerHTML = S.map(sumRow).join("");
+    for (const art of qsa("[data-s]", sums)) {
+      const s = S[+art.dataset.s];
+      qs("[data-cost]", art).append(numField({ label: "Una pull", value: s.one, max: 999, step: 1, onInput: (v) => { s.one = Math.round(+v || 0); save(`rs-${s.key}-one`, `${s.name}: ${s.one} gemme a pull`, art); } }),
+        numField({ label: "×11", value: s.multi, max: 9999, step: 1, onInput: (v) => { s.multi = Math.round(+v || 0); save(`rs-${s.key}-multi`, `${s.name}: ${s.multi} gemme la ×11`, art); } }));
+      for (const r of RL180_RAR) qs("[data-rates]", art).append(numField({ label: r, value: s.rates[r] ?? 0, max: 100, step: 0.5, unit: "%", onInput: (v) => {
+        const n = Math.round((+v || 0) * 100) / 100;
+        if (n) s.rates[r] = n; else delete s.rates[r];
+        const tot = RL180_RAR.reduce((t, q) => t + (s.rates[q] ?? 0), 0), ok = Math.abs(tot - 100) < 0.01, el = qs("[data-tot]", art);
+        el.textContent = ok ? "In tutto 100%." : `In tutto ${+tot.toFixed(2)}%: la summon non si apre finché non fanno 100%.`;
+        el.classList.toggle("is-bad", !ok);
+        save(`rs-${s.key}-rates`, `${s.name}: probabilità cambiate`, art);
+      } }));
+    }
+  };
+  sums.addEventListener("input", (ev) => {
+    const art = ev.target.closest("[data-s]"), s = art && S[+art.dataset.s];
+    if (!s || !ev.target.matches("[data-sname]")) return;
+    s.name = ev.target.value.trim().slice(0, 40) || "Relic Summon";
+    save(`rs-${s.key}-name`, `Summon delle reliquie: ${s.name}`, ev.target);
+  });
+  sums.addEventListener("change", (ev) => {
+    const art = ev.target.closest("[data-s]"), s = art && S[+art.dataset.s], t = ev.target;
+    if (!s) return;
+    if (t.matches("[data-sp]")) { s.special = t.value; save(`rs-${s.key}-sp`, `${s.name}: ${s.special ? `speciale ${L.find((x) => x.id === s.special)?.name}` : "nessuna speciale"}`, t); }
+    else if (t.matches("[data-always]")) { s.always = t.checked; qs(".g180-dates", art).hidden = s.always; save(`rs-${s.key}-always`, `${s.name}: ${s.always ? "sempre aperta" : "con le date"}`, t); }
+    else if (t.matches("[data-active]")) { s.active = t.checked; art.classList.toggle("is-off", !s.active); save(`rs-${s.key}-active`, `${s.name}: ${s.active ? "attiva" : "spenta"}`, t); }
+    else if (t.matches("[data-start]")) { s.start = t.value; save(`rs-${s.key}-start`, `${s.name}: apre ${s.start.replace("T", " ")}`, t); }
+    else if (t.matches("[data-end]")) { s.end = t.value; save(`rs-${s.key}-end`, `${s.name}: chiude ${s.end.replace("T", " ")}`, t); }
+  });
+  sums.addEventListener("click", (ev) => {
+    const del = ev.target.closest("[data-sdel]"), art = del?.closest("[data-s]");
+    if (!art) return;
+    const i = +art.dataset.s, was = S[i];
+    S.splice(i, 1);
+    save(`rs-${was.key}-del`, `Summon delle reliquie tolta: ${was.name}`, del);
+    paintSums();
+    toast(`Tolta: ${was.name}`, () => { S.splice(i, 0, was); save(`rs-${was.key}-del`, `Summon delle reliquie rimessa: ${was.name}`); paintSums(); });
+  });
+  qs("[data-sadd]", host).addEventListener("click", (ev) => {
+    const d = new Date(), two = (n) => String(n).padStart(2, "0"), at = (x) => `${x.getFullYear()}-${two(x.getMonth() + 1)}-${two(x.getDate())}T${two(x.getHours())}:00`;
+    const s = { ...RELIC180_RULES.cleanSummon({ ...RELIC180_RULES.SUMMON, key: `rs-${Date.now().toString(36)}`, name: "New Relic Summon", always: false, active: false }), start: at(d), end: at(new Date(d.getTime() + 14 * 864e5)) };
+    S.push(s);
+    save(`rs-${s.key}-new`, "Nuova summon delle reliquie", ev.currentTarget);
+    paintSums();
+    qs(`[data-s="${S.length - 1}"]`, sums)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    toast("Nuova summon delle reliquie: è spenta finché non accendi «Attiva per i giocatori».");
+  });
+
+  /* ── the coins ── */
+  for (const r of RL180_RAR) coins.append(numField({ label: `Reliquia ${r}`, value: C[r], min: 1, max: 99, step: 1, unit: coinName102(COIN_OF102[r] ?? "coinL", 2), onInput: (v) => { C[r] = Math.max(1, Math.min(99, Math.round(+v || 1))); save(`rc-${r}`, `Doppione ${r}: ${C[r]} ${coinName102(COIN_OF102[r] ?? "coinL", C[r])}`, coins); } }));
+
+  paintList();
+  paintSums();
+  stagger(host, 0, 30);
+  return () => {};
+};
 /** Round 166: the sections grouped as the lab's «Guardaroba» (a group opens its pages); a section the groups don't name goes in «Altro». */
-const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
+const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
 const g166Groups = (tabs) => { const named = G166_GROUPS.flatMap(([, l]) => l), out = G166_GROUPS.map(([g, l]) => [g, l.map((id) => tabs.find((t) => t[0] === id)).filter(Boolean)]).filter(([, l]) => l.length), rest = tabs.filter((t) => !named.includes(t[0])); if (rest.length) out.push(["Altro", rest]); return out; };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["launch", "Lancio", "reset"]];
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -44042,7 +44822,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -44786,7 +45566,7 @@ const initGame = () => {
     if (!h) return;
     const s = statsOf(h, lineupIds()), l = loadout(h.id);
     const statCell = (k) => {
-      const relicAdd = s.relic ? h.relic.stats[k] : 0, boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
+      const relicAdd = (s.relic ? h.relic.stats[k] : 0) + (s.ra180?.[k] ?? 0), boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
       return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${progOf(h.id).lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
@@ -44794,7 +45574,7 @@ const initGame = () => {
       return `<button class="eq-slot${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${st.c}" aria-label="${st.label} ${sl.n}, ${sl.type}: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty"><b>+</b><small>${st.label} ${sl.n}</small></span>`}</button>`;
     };
     const her = frameIn(h, 1.9, 100, 50, 16);
-    const relicSlot = h.relic ? `<button class="td-slot td-slot--relic eq-relic${l.relic ? " is-on" : ""}" type="button" data-gm-slot="relic"><small>sacred relic</small><b>${h.relic.name}</b><span>${l.relic ? "equipped" : "tap to equip"}</span></button>` : "";
+    const relicSlot = RELIC180.slot(h, "td-slot td-slot--relic eq-relic", 'data-gm-slot="relic"');
     fileHost.innerHTML = `${subHead(h.gender === "m" ? "His file" : "Her file", "team")}
       <div class="td">
         <div class="td-side">
@@ -45264,7 +46044,7 @@ const initGame = () => {
     // every item you hold, whatever its slot: a tap shows that slot (the Admin's armoury holds them all, so not listed)
     const heldIds = isAdmin() ? [] : Object.entries(PLAYER.player.bag ?? {}).filter(([id, n]) => n > 0 && ITEM_BY_ID[id]).map(([id]) => id);
     const heldAll = heldIds.length ? `<div class="p77-bag-all"><p class="p77-k">in your bag</p><div class="p77-held">${heldIds.map((id) => { const it = ITEM_BY_ID[id], x = ITEM_SLOTS.find((y) => y.id === it.slot); return `<button type="button" class="p77-hold" data-p77-slot="${it.slot}" style="--sc:${ITEM_STAT[it.stat].c}" aria-label="${it.name}, ${ITEM_STAT[it.stat].label} ${x?.n ?? ""}: show that slot">${itemTile(it)}<small>${ITEM_STAT[it.stat].label} ${x?.n ?? ""}</small></button>`; }).join("")}</div></div>` : "";
-    const relic = h.relic ? `<button type="button" class="p77-relic${l.relic ? " is-on" : ""}" data-p77-relic aria-pressed="${!!l.relic}"><small>sacred relic</small><b>${h.relic.name}</b><span>${l.relic ? "equipped" : "tap to equip"}</span></button>` : "";
+    const relic = RELIC180.slot(h, "p77-relic", "data-p77-relic");
     paint77(tb3Host, `<div class="p77-it">
       <aside class="p77-list" aria-label="Your heroes">${sortBar85()}${own.map((x) => { const w = ITEM_SLOTS.filter((y) => loadout(x.id)[y.id]).length; return `<button type="button" class="p77-row${x.id === h.id ? " is-on" : ""}" data-p77-pick="${x.id}" aria-pressed="${x.id === h.id}"><span class="p77-row-c">${makeCard(x, { label: false }).outerHTML}</span><span class="p77-row-t"><b>${x.name}</b><small>Lv ${progOf(x.id).lv} · ${w ? `${w} of 6 items` : "no items yet"}</small></span></button>`; }).join("")}</aside>
       <div class="p77-doll">${fig77(h)}
@@ -45288,14 +46068,14 @@ const initGame = () => {
     if (!h) return;
     const s = statsOf(h, lineupIds()), l = loadout(h.id), p = progOf(h.id), adm = isAdmin(), cons = adm ? COPY_MAX : p.cons ?? 0, top = lvTop(h.id);
     const statCell = (k) => {
-      const relicAdd = s.relic ? h.relic.stats[k] : 0, boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
+      const relicAdd = (s.relic ? h.relic.stats[k] : 0) + (s.ra180?.[k] ?? 0), boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
       return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${p.lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
       const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[sl.stat];
       return `<button class="eq-slot p77-eq${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${st.c}" aria-label="${st.label} ${sl.n}, ${sl.type}: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty"><b>+</b><small>${st.label} ${sl.n}</small></span>`}</button>`;
     };
-    const relicSlot = h.relic ? `<button class="td-slot td-slot--relic eq-relic p77-frelic${l.relic ? " is-on" : ""}" type="button" data-gm-slot="relic"><small>sacred relic</small><b>${h.relic.name}</b><span>${l.relic ? "equipped" : "tap to equip"}</span></button>` : "";
+    const relicSlot = RELIC180.slot(h, "td-slot td-slot--relic eq-relic p77-frelic", 'data-gm-slot="relic"');
     const rung = (i) => {
       const mile = i === 2 || i === 5, perk = mile ? h.copies?.[i === 2 ? "c3" : "c6"] : null;
       return `<li class="${i < cons ? "is-on" : ""}${mile ? " is-mile" : ""}"><b>${i + 1}</b><span>${perk ? `<em>${perk.name}</em><div class="fx85">${fxHTML85(perk.effect)}</div>` : mile ? `<em>${i === 2 ? "2nd passive" : "New effect"}</em>coming soon` : `+${+(COPY_RATE[h.rarity] ?? 0).toFixed(2)}% HP, ATK and DEF`}</span></li>`;
@@ -45368,7 +46148,7 @@ const initGame = () => {
         return { line: `<b>${c}</b><small>/ ${COPY_MAX} copies</small>${w && c < COPY_MAX ? `<em class="t154-tag">+${w}</em>` : ""}`, pips: pips(c, COPY_MAX), ready: w > 0 && c < COPY_MAX, say: c >= COPY_MAX ? "all six" : w ? `${w} waiting to combine` : `+${copyPct(h, c)}% now` };
       }
       const l = loadout(h.id), worn = ITEM_SLOTS.filter((x) => l[x.id]).length;
-      return { line: `<b>${worn}</b><small>of 6 items</small>${l.relic ? '<em class="t154-tag">relic</em>' : ""}`, pips: `<span class="t154-pips is-item" aria-hidden="true">${ITEM_SLOTS.map((x) => `<i class="${l[x.id] ? "is-on" : ""}" style="--sc:${ITEM_STAT[x.stat].c}"></i>`).join("")}</span>`, ready: false, say: worn ? `${worn} worn` : "nothing on" };
+      return { line: `<b>${worn}</b><small>of 6 items</small>${l.rl180 && RELIC180.worn(h.id) ? '<em class="t154-tag">relic</em>' : ""}`, pips: `<span class="t154-pips is-item" aria-hidden="true">${ITEM_SLOTS.map((x) => `<i class="${l[x.id] ? "is-on" : ""}" style="--sc:${ITEM_STAT[x.stat].c}"></i>`).join("")}</span>`, ready: false, say: worn ? `${worn} worn` : "nothing on" };
     };
 
     /* ── a hero in the grid: her card, and what the tab says ── */
@@ -45472,7 +46252,7 @@ const initGame = () => {
         return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${st.label} · +${fmt(add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : d ? `<em class="${d > 0 ? "is-up" : "is-down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))}</em>` : ""}</button>`;
       }).join("");
       const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
-      const relic = h.relic ? `<button type="button" class="t154-relic${l.relic ? " is-on" : ""}" data-p77-relic aria-pressed="${!!l.relic}"><small>sacred relic</small><b>${esc(h.relic.name)}</b><span>${l.relic ? "equipped" : "tap to equip"}</span></button>` : "";
+      const relic = RELIC180.slot(h, "t154-relic", "data-p77-relic");
       return `<div class="t154-blk t154-stats is-four" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, s[k])).join("")}<div><small>CRIT</small><b>${s.crit}%</b></div></div>
         <div class="t154-blk t154-slots" data-t154-in>${ITEM_SLOTS.map(slot).join("")}</div>
         ${relic ? `<div class="t154-blk" data-t154-in>${relic}</div>` : ""}
@@ -45734,13 +46514,7 @@ const initGame = () => {
       if (!REDUCED) $(`[data-p77-slot="${at}"]`, tb3Host)?.animate([{ transform: "scale(1.16)", filter: "brightness(1.8)" }, { transform: "none", filter: "none" }], { duration: 480, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
       return;
     }
-    if (t.closest("[data-p77-relic]") && P77.sel) {
-      const h = heroineById(P77.sel), on = !loadout(h.id).relic;
-      equip(h.id, "relic", on ? "relic" : null);
-      toast(on ? `${h.relic.name} equipped` : "Relic taken off");
-      renderItems();
-      return;
-    }
+    if (t.closest("[data-p77-relic]") && P77.sel) { RELIC180.pick(P77.sel, () => renderItems()); return; }
     const pc102 = t.closest("[data-p77-coin]");
     if (pc102) { copiesApi.toCoin(pc102.dataset.p77Coin).then((ok) => { if (ok) renderCopies(); }); return; }
     const cb = t.closest("[data-p77-combine], [data-p77-mirror]");
@@ -45807,7 +46581,7 @@ const initGame = () => {
       const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[sl.stat];
       return `<li><small>${st.label} ${sl.n}</small><b>${it ? it.name : "empty"}</b><span>${it ? `+${it.pct}% · +${fmt(itemAdd(it, baseStats(h)[sl.stat]))}` : "—"}</span></li>`;
     };
-    const relicRow = h.relic ? `<li><small>relic</small><b>${h.relic.name}</b><span>${l.relic ? "equipped" : "not equipped"}</span></li>` : "";
+    const relicRow = (() => { const r = RELIC180.worn(h.id); return r ? `<li><small>relic</small><b>${r.name.replace(/[<>&]/g, "")}</b><span>${RELIC180.line(r)}</span></li>` : ""; })();
     const body = hs.tab === "stats"
       ? `<div class="hs-lv"><p class="lv1-lv">Lv <b>${p.lv}</b><small> / ${lvTop(h.id)}</small></p>${forged(p.stars)}</div>
         <dl class="hs-stats">${["atk", "def", "hp"].map((k) => `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd></div>`).join("")}<div><dt>crit</dt><dd>${s.crit}%</dd></div></dl>
@@ -46494,7 +47268,7 @@ const keep126 = (list, n) => {
   summon.pity();
   return out;
 };
-const summon = SUMMON.mount($("[data-sm-host]", stage), {
+const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     pity: pityText,
     /** Round 55 · the summons open now; round 169: the newest first, the Starter last; each with its tab's name, date, picture and colour. */
     banners: () => [...liveBans().map((b) => { const h = COVER.heroOf(b); return { key: escB(b.key), name: escB(b.name), when: COVER.until(b).replace("Until", "until") || "featured", thumb: h.art.replace(/^art\/(?![sm]\/)/, "art/s/"), tc: attrColour(h.attr), b }; }),
@@ -46556,7 +47330,9 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
       summon.pity();
       return out;
     },
-  });
+  }, { toast, paintGems: () => paintGems() }));
+  RELIC180.summon = summon;
+  RELIC180.sw();
   const paintPity = () => summon.pity();
   /* round 57 · the mail: the welcome gift (90 gems, once per account) and, for a beta account the launch started again,
    * "Thank you for testing" (100 gems). Both live in the save, so a new account finds the welcome again. */
@@ -48041,7 +48817,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
     for (const sub of $$("[data-gm-sub]", stage)) sub.hidden = sub.dataset.gmSub !== where;
     // the Labyrinth measures its map, so it opens once its screen is showing
     if (where === "maze") maze.enter();
-    if (where === "pull") summon.enter(); else summon.leave();
+    if (where === "pull") { RELIC180.enter(); summon.enter(); } else summon.leave();
     if (where === "shop") shop.enter(); else shop.leave();
     if (where === "archive") archive.enter(); else archive.leave();
     // round 120: the stamina's sheet can be open over a place's: both close
@@ -48328,13 +49104,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), {
     const slotBtn = t.closest("[data-gm-slot]");
     if (slotBtn) {
       const slot = slotBtn.dataset.gmSlot;
-      if (slot === "relic") {
-        const on = !loadout(fileId).relic;
-        equip(fileId, "relic", on ? "relic" : null);
-        toast(on ? `${heroineById(fileId).relic.name} equipped` : "Relic taken off");
-        renderFile();
-        return;
-      }
+      if (slot === "relic") { RELIC180.pick(fileId, () => renderFile()); return; }
       picking = slot;
       renderFile();
       return;
@@ -55581,6 +56351,8 @@ const ECON126 = (() => {
     try {
       p.gems = st.gems + waiting();
       p.pity93 = st.pity93 ?? null; p.bpity = st.bpity ?? {}; p.sixth = st.sixth ?? null; p.starter = st.starter ?? p.starter;
+      // round 180: the relics the server holds for the account, and its relic count
+      if (st.relics180 && typeof st.relics180 === "object") p.relics180 = { own: { ...(st.relics180.own ?? {}) }, count: RELIC180_RULES.countOf(st.relics180.count) };
       if (p.pity93 == null) delete p.pity93;
       if (p.sixth == null) delete p.sixth;
     } finally { applying = false; }
@@ -55638,6 +56410,21 @@ const ECON126 = (() => {
       return { cards: keep(j.got) };
     } catch (e) { return { error: e?.status === 400 ? e.message : "The summon needs the connection: try again in a moment." }; }
   });
+  /** Round 180: a relic summon on the server; `keep(relics, before)` keeps them on this device (`before`: what the account held before
+   *  it, so a relic the pull gives twice is new once) and gives what the summon shows. */
+  const relic = (summon, n, keep) => run(async () => {
+    if (!navigator.onLine) return { error: "Summons need a connection." };
+    try {
+      if (!synced) await sync();
+      const before = { ...(PLAYER.player.relics180?.own ?? {}) }, ops = q.slice(0, 100);
+      const j = await call({ action: "relic", summon, n, ops });
+      q.splice(0, ops.length);
+      keepQ();
+      take(j.state);
+      if (!j.got) return { error: j.error ?? "The summon did not happen. Try again." };
+      return { cards: keep(j.got, before) };
+    } catch (e) { return { error: e?.status === 400 ? e.message : "The summon needs the connection: try again in a moment." }; }
+  });
   /** The run starts again (a reset): here at once, on the server now or as soon as it can. */
   const reset = () => {
     q = [];
@@ -55657,7 +56444,7 @@ const ECON126 = (() => {
   }
   // a run replaced (a reset, an account's run coming in) is watched as soon as it is saved
   window.__econ126 = () => watch(PLAYER.player);
-  return { on, pull, reset, as, flush, watch, state: () => ({ queued: q.length, synced, offline }), resync: () => run(async () => { if (!on || isAdmin()) return; try { await sync(); } catch { /* the next sync */ } }) };
+  return { on, pull, relic, reset, as, flush, watch, state: () => ({ queued: q.length, synced, offline }), resync: () => run(async () => { if (!on || isAdmin()) return; try { await sync(); } catch { /* the next sync */ } }) };
 })();
 window.ECON126 = ECON126; // for the code that runs early (the launch's reset) and the tests
 /* ══ round 127 · the Arena's looks, as the user picked them in lab 127 (20 Nov): the Arena page «C · Tabellone», the rival found «A · La
@@ -56148,6 +56935,10 @@ const kitStats131 = (mode, L, kits) => {
     const fair = (it) => !it.rolled || (ITEM_ROLL[it.rarity] && it.pct >= ITEM_ROLL[it.rarity][0] && it.pct <= ITEM_ROLL[it.rarity][1]);
     const worn = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it && it.slot === sl.id && fair(it) ? [sl, it] : null; }).filter(Boolean);
     for (const [sl, it] of worn) s[it.stat] += Math.round(itemAdd(it, base[it.stat]) * (1 + 0.2 * Math.max(it.temper ?? 0, n(t[sl.id], 0, 5, 0))));
+    // round 180: the relic the server says this hero wears (held, a special only on its own hero), as statsOf counts it
+    const rl180 = RELIC180.get(l.rl180), ra180 = RELIC180.add(rl180 && (!rl180.hero || rl180.hero === id) ? rl180 : null, base);
+    for (const k2 of ["atk", "def", "hp"]) s[k2] += ra180[k2];
+    if (ra180.crit) s.crit = Math.round((s.crit + ra180.crit) * 10) / 10;
     const relic = !!(l.relic && h.relic);
     if (relic) {
       for (const [k2, v] of Object.entries(h.relic.statsRaw151 ?? h.relic.stats)) s[k2] += v;
@@ -56333,7 +57124,7 @@ const ARENA127 = (() => {
       const ver = (() => { try { return `${BUILD}|${PACK?.version ?? 0}`; } catch { return ""; } })();
       // round 131: the vault follows the run as it is this moment; the server takes each hero from it (only who is in the team goes)
       await VAULT131.check(true).catch(() => {});
-      const r = await call("queue", { v: 167, mode: st.mode, team: snapOf(st.mode).map((x) => ({ id: x.id, bench: x.bench })), ver });
+      const r = await call("queue", { v: 180, mode: st.mode, team: snapOf(st.mode).map((x) => ({ id: x.id, bench: x.bench })), ver });
       if (r.match) { play(r.match); return; }
       st.queued = { mode: st.mode, since: new Date().toISOString() };
       wait();
@@ -59447,7 +60238,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-13-1026";
+const BUILD = "2026-12-13-1227";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
