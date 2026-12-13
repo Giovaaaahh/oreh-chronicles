@@ -11211,6 +11211,10 @@ img.gm-gemimg { display: inline-block; object-fit: contain; vertical-align: midd
 @keyframes t174-nudge-s { 30% { scale: 1.08; background: rgb(2 210 227 / 0.38); color: #fff; } }
 @keyframes t174-nudge-q { 30% { scale: 1.08; border-color: #ff7a7a; background: rgb(255 90 90 / 0.24); color: #fff; } }
 
+/* ══ round 179 · an enemy's blow as a hero's (foe179.js): its figure is round 83's, its card's name stands on the figure's left, so the
+   accent and the slanted cut are on the other side ══ */
+.sg83-name.is-foe179 { padding: 12px 18px 13px 26px; justify-items: end; text-align: right; box-shadow: inset -4px 0 0 var(--c); clip-path: polygon(0 0, 100% 0, 100% 100%, 16px 100%); }
+
 </style>
 </head>
 <body>
@@ -25223,6 +25227,92 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     };
     return { move };
   })();
+  /* ══════════ Round 179 · the enemies strike as the heroes do. The user, 13 Dec: «vorrei apportare una piccola modifica alle animazioni
+   * dei nemici. Loro ora attaccano soltanto muovendo un po a caso il loro png, il che fa un po pena, non trovi? Facciamo che anche loro
+   * attaccano con la stessa animazione del player. Anche i boss per l'attacco normale devono fare cosi, per le skill e le ulti invece
+   * usano l’animazione che abbiamo deciso l’ultima volta». An enemy's blow (a boss's plain blow too) is round 84's «Dalla sua figura»
+   * from the other side: its whole figure, cut out with a white edge, comes out of its own place in the enemies' row, growing as it comes,
+   * and stands on the field with its shadow, its card's name beside it; a light on the beat; it goes back into its place as the blow
+   * leaves, and the blow leaves from there and lands on the hero. More blows in the same action (more attacks, a rage, a card on every
+   * hero) leave from its place again, without the figure. A tap hurries it, as a hero's does. Skills and ultimates are round 145's
+   * «B · Finestra» (cut145), every boss's and an enemy's ultimate. ══════════ */
+  const FOE179 = (() => {
+    const EO = "cubic-bezier(0.23, 1, 0.32, 1)", RANK = { N: 1, R: 1, SR: 2, SSR: 3 };
+    /** The field dims, and goes back from however dim it was (round 83's). */
+    const dim = (S, to, ms) => { const d = SHOW64.dim(S, to, ms); d.dataset.to83 = to; return d; };
+    const fade = (S, n, ms) => { if (n) S.a(n, [{ opacity: n.dataset?.to83 ? +n.dataset.to83 : 1 }, { opacity: 0 }], ms, { fill: "forwards", easing: "ease-out" }); };
+    /** Only a side the picture cuts gets a fade (round 83's), and the more of that side the figure fills, the longer it is: a boss's
+     *  wings or coils cut by its picture's edge melt into the field instead of ending on a straight line (a goblin cut at a hand keeps a
+     *  short one, as a hero's). */
+    const edges = (e) => {
+      const len = (k, base) => Math.round(base + 30 * Math.min(1, k));
+      const L = !e.painted && e.l > 0.04 ? len(e.l, 6) : 0, R = !e.painted && e.r > 0.04 ? len(e.r, 6) : 0, T = !e.painted && e.t > 0.04 ? Math.round(len(e.t, 3) / 2 + 3) : 0;
+      const g2 = (dir, a, b) => (a || b ? `linear-gradient(${dir}, transparent 0, #000 ${a}%, #000 ${100 - b}%, transparent 100%)` : "");
+      const css = (s) => (s ? `-webkit-mask-image:${s};mask-image:${s};` : "");
+      return { box: css(g2("to bottom", T, 0)), img: css(g2("to right", L, R)) };
+    };
+    /** Its card's name, on the figure's left (a hero's stands on her right): the card, then whose and which. */
+    const tag = (S, name, sub, right, top) => {
+      const n = S.mk("sg83-name is-foe179", `right:${right.toFixed(0)}px;top:${top.toFixed(0)}px;--c:${S.E.c};--l:${S.E.l}`, `<b>${name}</b><small>${sub}</small>`);
+      S.a(n, [{ opacity: 0, transform: "translate3d(22px, 0, 0)" }, { opacity: 1, transform: "none" }], 200, { easing: EO });
+      return n;
+    };
+    /** The last figure drawn, for the tests (strumenti/round179-test.cjs): its picture, its box and how big it could be. */
+    const seen = (o) => { window.FOE179_LAST = o; };
+    /** One blow of an enemy on a hero. `first`: its figure comes out of its place before it (once an action); `miss`: the hero dodges
+     *  it (the light flies, no burst on her). `card`: the card it plays (its name on the tag, its rarity its weight). */
+    const strike = async (e, m, o = {}) => {
+      if (REDUCED || DUEL127?.fast || !e || !m || e.duel127 != null) return false;
+      const node = foeEl(e), cb = node && $(".bt-cardbox", node);
+      if (!cb) return false;
+      const S = stage({ h: { id: e.kind, attr: e.attr, name: e.name } }), { W, H, phone, E } = S;
+      const card = o.card ?? null, rank = o.rank ?? (card ? (card.ult ? 3 : RANK[card.r] ?? 1) : e.boss ? 2 : 1);
+      const tap = () => S.fast();
+      host.addEventListener("pointerdown", tap, true);
+      try {
+        const C = within(cb), T = cardBox(m);
+        if (o.first && e.art) {
+          const X = await SHOW64.ctx(S, null, e.art, e.focus ?? [0.5, 0.3], {}), [nw, nh] = await natOf(e.art);
+          // its figure on its side of the field, as tall as a hero's (never past its pixels), its foot on the ground
+          const d = dim(S, 0.5, 120), cx = phone ? W * 0.5 : W * 0.66, foot = X.e.b > 0.04 ? H : H * 0.96;
+          const h = Math.min(H * (phone ? 0.64 : 0.82), X.cap), w = (h * nw) / nh, left = Math.max(-w * 0.04, Math.min(W - w * 0.96, cx - w / 2)), fcx = left + w / 2, fd = edges(X.e);
+          const f = S.mk("sg83-pic is-foe179", `left:${left.toFixed(1)}px;top:${(foot - h).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;${fd.box}`, `<img src="${e.art}" alt="" draggable="false" style="${fd.img}">`);
+          f.style.transformOrigin = "50% 100%";
+          seen({ src: e.art, nw, nh, cap: X.cap, x: left, y: foot - h, w, h, W, H, name: e.name });
+          const shadow = S.mk("sg83-shadow", `left:${fcx}px;top:${Math.min(H * 0.965, foot)}px;width:${w * 0.9}px`, "", true);
+          S.a(shadow, [{ opacity: 0, transform: "translate(-50%, -50%) scaleX(0.6)" }, { opacity: 1, transform: "translate(-50%, -50%) scaleX(1)" }], 170, { easing: EO });
+          // its own place in the row: the figure's foot on its place's foot, as big as it stands there; the place goes dim while it is out
+          const k = C.h / h, tx = C.x - fcx, ty = C.y + C.h / 2 - foot, atHome = `translate3d(${tx}px, ${ty}px, 0) scale(${k})`;
+          cb.style.opacity = "0.15";
+          try {
+            S.a(f, [{ transform: atHome, opacity: 0.4 }, { transform: `translate3d(${tx * 0.1}px, ${ty * 0.1}px, 0) scale(${k + (1 - k) * 0.94})`, opacity: 1, offset: 0.7 }, { transform: "none", opacity: 1 }], 300, { easing: EO });
+            const n = tag(S, o.name ?? card?.name ?? "Strike", o.sub ?? (card ? `${e.name} · ${card.r} card` : e.name), phone ? W * 0.05 : W - (fcx - w * 0.52), phone ? H * 0.06 : g.line + g.strip * 0.2);
+            await S.wait(300);
+            flash(S, E.l, 90, 0.18);
+            await S.wait(380);
+            S.a(f, [{ transform: "none", opacity: 1 }, { transform: atHome, opacity: 0.5 }], 190, { easing: "cubic-bezier(0.77, 0, 0.175, 1)", fill: "forwards" });
+            S.a(shadow, [{ opacity: 1 }, { opacity: 0 }], 130, { fill: "forwards" });
+            fade(S, n, 100);
+            fade(S, d, 150);
+            await S.wait(180);
+            fade(S, f, 40);
+          } finally { cb.style.opacity = ""; }
+        } else if (o.first) {
+          // (an enemy with no picture of its own: its card leans toward the hero, as before)
+          const p = memAt(m), ep = foeAt(e);
+          if (p && ep) node.animate([{ transform: "none" }, { transform: `translate(${(p.cx - ep.x) * 0.22}px, ${(p.cy - ep.y) * 0.22}px) scale(1.08)`, offset: 0.4 }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+          await S.wait(160);
+        }
+        // the blow leaves from its place and lands on the hero
+        gEnergy(S, { x: C.x, y: C.y + C.h * 0.2 }, T, H * 0.026, 240, { shape: 2, white: true });
+        await S.wait(200);
+        if (!o.miss) { impact(S, T, rank); if (rank === 3) shake(host, true); }
+        await S.wait(140);
+      } finally { host.removeEventListener("pointerdown", tap, true); S.end(); }
+      return true;
+    };
+    return { strike };
+  })();
   /** Round 64: every move plays as Carta gigante, every ultimate as Manifesto; a failed overdrive keeps its tear. */
   const moveShow = (m, c, target) => DUEL127?.fast ? Promise.resolve() : PERF125.time("move", () => SAGOMA83.move(m, c, target));
   const ultShow = (m, target, fail = false, c = null) => DUEL127?.fast ? Promise.resolve() : PERF125.time("ult", () => (fail ? ultShowC2(m, target, fail, c) : SHOW64.ult(m, target, c)));
@@ -26768,13 +26858,13 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     if (move === 0) {
       const tgt = mostAtk118();
       if (!tgt) return false;
-      await foeSkillShow(e, { name: "Glacier Lance", art: FOE_ART("frost-hrimna-skill-1"), focus: [0.5, 0.3], pct: 250, pal: PR112_PAL }, tgt.m);
+      await cut145(e, { name: "Glacier Lance", art: FOE_ART("frost-hrimna-skill-1"), focus: [0.5, 0.3], pct: 250, pal: PR112_PAL }, tgt.m);
       e.next = card106("Glacier Lance", 250, e.rarity, { lance118: tgt.m.id, pick106: () => { const x = pickOf118(tgt.m.id); return x ? [x] : []; } });
       logIt("foe", `${e.name}: Glacier Lance`, `250% on ${tgt.m.h.name} · ${pron(tgt.m).her} cards freeze next turn`);
       return false;
     }
     if (move === 1) {
-      await foeSkillShow(e, { name: "White Breath", art: FOE_ART("frost-hrimna-skill-2"), focus: [0.5, 0.3], pct: 150, pal: PR112_PAL }, heroes118()[0]?.m);
+      await cut145(e, { name: "White Breath", art: FOE_ART("frost-hrimna-skill-2"), focus: [0.5, 0.3], pct: 150, pal: PR112_PAL }, heroes118()[0]?.m);
       F.fireOut118 = F.turn + 2;
       logIt("foe", `${e.name}: White Breath`, "150% on every hero · the fire goes out: for 2 turns the cold bites even with a Fire hero");
       toast("White Breath: for 2 turns the cold bites even with a Fire hero on the field");
@@ -28657,7 +28747,7 @@ void main(){
     toast(`${boss.name}: ${cfg.strike}! ${pick.h.name} falls`);
     // round 96: her own big moment first (the user: «fallo capire, magari con lei grande»)
     await o78Show({ art: boss.art, cls: "is-tide96", title: boss.name, sub: cfg.strike, line: `${pick.h.name} is dragged under the tide.`, ms: 2300 });
-    await foeSkillShow(boss, { name: cfg.strike, art: boss.art, focus: boss.focus, pct: 100 }, pick);
+    await cut145(boss, { name: cfg.strike, art: boss.art, focus: boss.focus, pct: 100 }, pick);
     const i = F.team.indexOf(pick), pp = memPos(i);
     Object.assign(pick, { hp: 0, shield: 0, black: 0, endured: true, phoenixUsed: true });
     number(pp.cx, pp.cy, "slain", "is-crit");
@@ -29594,7 +29684,7 @@ void main() {
   };
   const hexSum = (m, k) => (m.hex ?? []).filter((x) => x.k === k).reduce((a, x) => a + x.v, 0);
   /** Its ultimate opens with its own picture in a band of light, the way a hero's does. */
-  const foeUltShow = async (e, card, m) => (e.art ? foeSkillShow(e, { name: card.name, art: e.art, focus: e.focus, pct: card.pct }, m) : null);
+  const foeUltShow = async (e, card, m) => (e.art ? cut145(e, { name: card.name, art: e.art, focus: e.focus, pct: card.pct }, m) : null);
 
   /* ── round 44 · the team's HP from fight to fight, in the story ── */
   const carries = () => run.kind === "battle";
@@ -31081,7 +31171,7 @@ void main() {
     if (!h || !n || n.dead || !gift147() || F.team.every((x) => x.ko)) return;
     logIt("foe", `${n.name}: Winter Antlers`, `every 3rd turn he strikes back at each ability that hits a twin · ${TW147.counter}% ATK on ${h.h.name}`);
     const p = foeAt(n), q = memAt(h);
-    if (!REDUCED && p && q) foeEl(n)?.animate([{ transform: "none" }, { transform: `translate(${(q.cx - p.x) * 0.18}px, ${(q.cy - p.y) * 0.18}px)`, offset: 0.4 }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+    if (p && q) await FOE179.strike(n, h, { first: true, name: "Winter Antlers", sub: `${n.name} · counter`, rank: 2, miss: h.evade > 0 && !ign106(n) });
     await hit147(n, h, { pct: TW147.counter, label: "Winter Antlers counter" });
   };
   /** A twin falls: the other raises them after 2 turns of yours; both down, no one raises anyone and the stag wakes. */
@@ -31246,8 +31336,9 @@ void main() {
     const m = pick147(e);
     if (!m) return;
     const x = sun147(e, take3_147(e));
-    if (!REDUCED) { const p = memPos(F.team.indexOf(m)), ep = foeAt(e); if (p && ep) foeEl(e)?.animate([{ transform: "none" }, { transform: `translate(${(p.cx - ep.x) * 0.22}px, ${(p.cy - ep.y) * 0.22}px) scale(1.06)`, offset: 0.4 }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.2, 0, 0, 1)" }); }
-    await hold(200);
+    // (round 179) a twin's blow as a hero's: its figure on the action's first blow, the next («Summer Antlers») from its place
+    await FOE179.strike(e, m, { first: !extra, name: "Strike", sub: e.name, rank: 2, miss: m.evade > 0 && !ign106(e) });
+    await hold(60);
     await hit147(e, m, { pct: TW147.blow, label: extra || "Strike", ...x });
   };
   /** Aelin's skill: Sunlit Blade, 2 blows of 120% on two heroes. */
@@ -31607,6 +31698,8 @@ void main() {
       const card = e.regal || FOE_KINDS[e.kind]?.plain142 ? null : e.next, aoeList = card?.pick106 ? card.pick106() : card?.aoe || e.unleash62 ? F.team.map((x, k) => ({ m: x, i: k })).filter(({ m: x }) => !x.ko) : null;
       if (card) logIt("foe", `${e.name}: ${card.name}`, `${card.ult ? "its ultimate" : `${card.r} card`} · ${card.pct}% ATK${card.aoe ? " on every hero" : ""}${card.fx ? ` · ${FX_SAY[card.fx](card.lvl)}` : ""}`);
       if (card?.ult && aoeList?.length) await foeUltShow(e, card, aoeList[0].m);
+      // (round 179) its figure comes out once an action; its ultimate's cut is its show already
+      let shown179 = !!(card?.ult && aoeList?.length && e.art);
       for (let blow = 0; blow < (aoeList ? aoeList.length : e.hits + (e.rage ? 1 : 0)); blow++) {
         if (e.dead || (F.fb142?.change && F.fb142.uid === e.uid)) break;
         F.stepId = (F.stepId ?? 0) + 1;
@@ -31624,9 +31717,9 @@ void main() {
         if (m.ko) continue;
         const sk = blow === 0 && e.regal ? regalSkill(e) : null, onAim = e.regal && F.aim?.id === m.id;
         const p = memPos(i), ep = foeAt(e);
-        if (sk) { logIt("foe", `${e.name}: ${sk.name}`, `${skillPct(sk)}% ATK${sk.charm ? ` · ${Math.round(sk.charm * 100)}% chance to charm` : ""}`); await foeSkillShow(e, sk, m); }
-        else if (!REDUCED) foeEl(e).animate([{ transform: "none" }, { transform: `translate(${(p.cx - ep.x) * 0.22}px, ${(p.cy - ep.y) * 0.22}px) scale(1.08)`, offset: 0.4 }, { transform: "none" }], { duration: 460, easing: "cubic-bezier(0.2, 0, 0, 1)" });
-        await hold(sk ? 60 : 220);
+        if (sk) { logIt("foe", `${e.name}: ${sk.name}`, `${skillPct(sk)}% ATK${sk.charm ? ` · ${Math.round(sk.charm * 100)}% chance to charm` : ""}`); await cut145(e, sk, m); shown179 = true; }
+        else { await FOE179.strike(e, m, { card, first: !shown179, miss: m.evade > 0 && !ign106(e) }); shown179 = true; }
+        await hold(60);
         if (isReo(m) && m.taunt > 0) { await reoCounter(m, e, true); if (e.dead) { if (F.foes.every((x) => x.dead)) break; continue; } }
         if (m.evade > 0 && !ign106(e)) { logIt("foe", `${e.name} → ${m.h.name}`, "Evasion: the blow misses", "miss"); number(p.cx, p.cy, "miss", "is-resist", "evasion"); await hold(380); continue; }
         if (sk && m.id === "lilith") buff(m, { key: "spotless-atk", atk: 0.2, turns: 2, label: "Spotless", by: "lilith", kind: "passive" });
@@ -59354,7 +59447,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-12-1902";
+const BUILD = "2026-12-13-1026";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
