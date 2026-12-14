@@ -20242,7 +20242,8 @@ const foeK = (lv) => { let a = FOE_K[0]; for (const b of FOE_K) { if (lv <= b[0]
 /** An enemy kind's stat at a level: Lv 1 to 100 as drawn, then on to three times at 200. */
 const foeLv = (kind, key, lv) => { const a = kind.lv1[key], b = kind.lv100[key]; return lv <= 100 ? a + ((b - a) * (lv - 1)) / 99 : b * (1 + (2 * (lv - 100)) / 100); };
 /** Round 151: every enemy and boss as it is made: HP ×0.315, ATK ×0.22, DEF ×0.2. */
-const spawnFoe = (token, level = 1) => foeScale151(spawnFoeRaw151(token, level));
+// round 183: a Challenge boss the Database saved as final (f182) keeps its numbers as written
+const spawnFoe = (token, level = 1) => { const e = spawnFoeRaw151(token, level); return FOE_KINDS[String(token).split(":")[0]]?.final182 ? e : foeScale151(e); };
 const spawnFoeRaw151 = (token, level = 1) => {
   const [kindId, rarity = "N"] = token.split(":"), kind = FOE_KINDS[kindId], k = kind.fixed ? 1 : FOE_RARITY[rarity] ?? 1;
   const pool = kind.faces.filter((f) => f.rarity === rarity), face = pool.length ? btPick(pool) : kind.faces.length ? btPick(kind.faces) : null;
@@ -21838,6 +21839,8 @@ FOE_KINDS.reflection = { name: "The Pale Reflection", tribe: "The Still Water", 
   // round 132: on the field, the user's picture whole and wide (fight); his card keeps the window around his head (art)
   faces: [{ art: FOE_ART("challenge-reflection"), fight: FOE_ART("challenge-reflection-wide"), focus: [0.51, 0.56], rarity: "UR" }],
   pics112: { 1: { art: FOE_ART("challenge-reflection-skill-1"), focus: [0.49, 0.52], face: [0.3, 0.12, 0.64, 0.9] }, 2: { art: FOE_ART("challenge-reflection-skill-2"), focus: [0.2, 0.45], face: [0.03, 0.08, 0.42, 0.78] } } };
+// round 183: his cards ×1.6, his ultimate 500%
+FOE_KINDS.reflection.blow183 = 1.6; FOE_KINDS.reflection.ult183 = 500;
 BOSSES.push({ id: "reflection", name: "The Pale Reflection", token: "reflection:UR", shards: [4, 6], gems: 10, level: 100,
   note: "A mirror of still water: each turn he plays your last card back at you. Break one of his four bars and you sink deeper, until the mirror breaks in the dark. Under 60% of his HP his blows always land: Evasion and dodges do not stop them." });
 const CH112 = { diff: "normal" };
@@ -22304,6 +22307,8 @@ const packLate = (P) => {
       { const K2 = K.next142 && FOE_KINDS[K.next142]; if (K2?.fixed) { K2.level = K.level; if (x.p2 && typeof x.p2 === "object") { K2.fixed = { hp: pnum(x.p2.hp, 1, 1e9, K2.fixed.hp), atk: pnum(x.p2.atk, 0, 1e8, K2.fixed.atk), def: pnum(x.p2.def, 0, 1e8, K2.fixed.def) }; if (x.p2.hits != null) K2.hits = pnum(x.p2.hits, 1, 5, 1); if (x.p2.rage != null) K2.rage = pnum(x.p2.rage, 0, 100, 0) / 100; if (x.p2.ragePower != null) K2.ragePower = pnum(x.p2.ragePower, 0, 500, 10) / 100; } } }
       // round 147: a boss with twins keeps their numbers in «tw147» (Aelin and Naeris, beside The Elder Stag); their level is the stag's
       if (K.stag147) for (const k of ["aelin", "naeris"]) { const K3 = FOE_KINDS[k], y = x.tw147?.[k]; if (!K3?.fixed) continue; K3.level = K.level; if (y && typeof y === "object") { K3.fixed = { hp: pnum(y.hp, 1, 1e9, K3.fixed.hp), atk: pnum(y.atk, 0, 1e8, K3.fixed.atk), def: pnum(y.def, 0, 1e8, K3.fixed.def) }; if (y.hits != null) K3.hits = pnum(y.hits, 1, 5, 1); } }
+      // round 183 (the user: «le stats che io metto nel database sono già quelle finali»): its second phase and its twins too
+      if (x.f182) { K.final182 = true; if (K.next142 && FOE_KINDS[K.next142]) FOE_KINDS[K.next142].final182 = true; if (K.stag147) for (const k of ["aelin", "naeris"]) if (FOE_KINDS[k]) FOE_KINDS[k].final182 = true; }
     }
   }
   for (const b of P.bosses ?? []) if (!b.gone) boss(b, b.key);
@@ -30523,7 +30528,7 @@ void main() {
     blind: (l) => `Blinded: crit chance −${l === 2 ? 45 : 30}%, 2 turns`,
     weak: (l) => `Weakened: ATK −${l === 2 ? 25 : 15}%, 2 turns`,
   };
-  const cardOf = (e, r) => { const d = deckOf(e), c = FOE_CARD[r]; return { r, name: d[r], ...c, pct: c.ult && (e.boss || e.mini) ? 320 : c.pct, fx: c.lvl ? d.fx : null }; };
+  const cardOf = (e, r) => { const d = deckOf(e), c = FOE_CARD[r], K183 = FOE_KINDS[e.kind] ?? {}; return { r, name: d[r], ...c, pct: c.ult && (e.boss || e.mini) ? K183.ult183 ?? 320 : Math.round(c.pct * (K183.blow183 ?? 1)), fx: c.lvl ? d.fx : null }; };
   /** Its next card: the ultimate when the orbs are full, else drawn by its rarity. */
   const drawCard = (e) => {
     if ((e.orbs ?? 0) >= 5) return cardOf(e, "U");
@@ -31508,12 +31513,14 @@ void main() {
   /** Arms him as he comes in (the wave he is in). */
   const pr112Arm = () => {
     const e = F.foes.find((x) => x.kind === "reflection");
-    F.pr112 = e ? { uid: e.uid, floor: run.diff === "hard" ? 2 : 1, depth: run.diff === "hard" ? 2 : 1, mult: run.diff === "easy" ? 1 : 1.5, pressN: run.diff === "hard" ? 3 : 5, press: 0, echoIn: 4, buffT: 0, cover: new Set() } : null;
+    // round 183 (the user: «Deve essere un auto una skill»): one blow a turn, whatever the Database's «Colpi»
+    if (e) e.hits = 1;
+    F.pr112 = e ? { uid: e.uid, floor: run.diff === "hard" ? 2 : 1, depth: run.diff === "hard" ? 2 : 1, mult: run.diff === "easy" ? 1.5 : run.diff === "hard" ? 3 : 2.5, pressN: run.diff === "hard" ? 3 : 5, press: 0, echoIn: 4, buffT: 0, cover: new Set() } : null;
     F.played112 = [];
     F.crit112 = false;
     if (e) logIt("state", `${e.name}: Mirror Surface`, `each turn he plays your last card back at you${F.pr112.mult > 1 ? ` at ${Math.round(F.pr112.mult * 100)}%` : ""} · the ultimate is never played back · a crit on him cracks the mirror${F.pr112.floor > 1 ? " · Hard: it starts in Twilight Water" : ""}`);
   };
-  const pr112K = () => F.pr112.mult * (F.pr112.depth >= 2 ? 1.25 : 1);
+  const pr112K = () => F.pr112.mult * (F.pr112.depth >= 2 ? 1.5 : 1);
   const pr112Dark = (c) => !!c && (!!F.veil114 || !!F.pr112?.cover?.has(c.uid) || (F.moon123 === F.turn && !c.ult));
   const pr112Back = () => pr114Back();
   /** The depth his HP has reached: each new one is said, and the Abyss breaks the mirror. */
@@ -31530,7 +31537,7 @@ void main() {
     const d = Math.max(P.floor, Math.min(4, 1 + Math.floor((1 - e.hp / e.max) * 4)));
     while (P.depth < d) {
       P.depth += 1;
-      const say = P.depth === 2 ? "his reflections hit 25% harder, and your heals are 30% weaker" : P.depth === 3 ? "two of your cards go dark, and he plays back any card of your turn, unseen" : `the mirror breaks: no more reflections, his DEF is halved, every card but the ultimate goes dark, and the pressure counts down from ${P.pressN}`;
+      const say = P.depth === 2 ? "his reflections hit 50% harder, and your heals are 30% weaker" : P.depth === 3 ? "two of your cards go dark, and he plays back any card of your turn, unseen" : `the mirror breaks: no more reflections, his DEF is halved, every card but the ultimate goes dark, and the pressure counts down from ${P.pressN}`;
       if (P.depth === 4) { e.def = Math.round(e.def / 2); P.press = P.pressN; }
       logIt("state", `${e.name}: ${PR112_DEPTH[P.depth - 1]}`, say);
       paintFoes();
@@ -31599,6 +31606,14 @@ void main() {
     paintFoes();
     await hold(320);
   };
+  /** Round 183: his own skill when there is no blow to play back: Undertow, 220% ATK on the hero with the highest ATK. */
+  const pr112Undertow = async (e) => {
+    const m = F.team.filter((x) => !x.ko).sort((a, b) => (b.atk ?? 0) - (a.atk ?? 0))[0];
+    if (!m || e.dead) return;
+    logIt("foe", `${e.name}: Undertow`, `nothing to play back · 220% ATK on ${m.h.name}, your strongest attacker`);
+    if (!(await pr112Show(e, 1, "Undertow", `220% ATK on ${m.h.name}`, m))) await banner("undertow", "is-enemy");
+    await pr112Hit(e, m, 220, 1, "Undertow");
+  };
   /** At the start of his turn: the Abyss's pressure, or the mirror (its echo every fifth turn). True when the pressure ended your team. */
   const pr112Turn = async (e) => {
     const P = F.pr112;
@@ -31619,16 +31634,18 @@ void main() {
     if (P.echoIn <= 0) {
       P.echoIn = 4;
       if (played.length) {
-        logIt("foe", `${e.name}: Abyssal Echo`, "every card of your last turn, back at 50%");
-        if (!(await pr112Show(e, 2, "Abyssal Echo", "your whole last turn, played back at 50%"))) await banner("abyssal echo", "is-enemy");
-        for (const x of played) { if (e.dead || F.team.every((m) => m.ko)) break; await pr112Reflect(e, x, pr112K() * 0.5, "echo of"); }
+        logIt("foe", `${e.name}: Abyssal Echo`, "every card of your last turn, played back in full");
+        if (!(await pr112Show(e, 2, "Abyssal Echo", "your whole last turn, played back in full"))) await banner("abyssal echo", "is-enemy");
+        for (const x of played) { if (e.dead || F.team.every((m) => m.ko)) break; await pr112Reflect(e, x, pr112K(), "echo of"); }
       }
       paintFoes();
       return false;
     }
     if (played.length && F.crit112) { const ep = foeAt(e); number(ep.x, ep.y, "mirror cracked", "is-resist"); logIt("foe", `${e.name}: the mirror cracks`, "a crit on him this turn: nothing comes back"); toast("A critical hit cracked the mirror: nothing comes back this turn"); }
-    else if (played.length) await pr112Reflect(e, P.depth >= 3 ? btPick(played) : played.at(-1), pr112K(), "reflected");
-    if (--P.echoIn === 0) { toast("The water under him glows: next turn he plays your whole turn back, at 50%"); logIt("foe", `${e.name}: the water glows`, "next turn: Abyssal Echo"); }
+    else if (played.length) { const x = P.depth >= 3 ? btPick(played) : played.at(-1); await pr112Reflect(e, x, pr112K(), "reflected"); if (pr112Kind(x.c) !== "hit" && !e.dead) await pr112Undertow(e); }
+    // round 183: nothing to play back (no card, or only the ultimate): his own skill
+    else await pr112Undertow(e);
+    if (--P.echoIn === 0) { toast("The water under him glows: next turn he plays your whole turn back, in full"); logIt("foe", `${e.name}: the water glows`, "next turn: Abyssal Echo"); }
     paintFoes();
     return false;
   };
@@ -31978,7 +31995,8 @@ void main() {
      a turn (2), and every 3rd turn (the 3rd, 6th, 9th…) ATK +35% for that turn. Naeris: Silver Mist (his sister dodges the next blow),
      Midnight Rite (200% on one hero, who cannot be healed for 2 turns); the stag's gift Winter Antlers: 30% less damage, and every 3rd
      turn, for that turn, he strikes back at each ability of yours that hits him or his sister, 120% of his ATK. ══ */
-  const TW147 = { order: ["fire", "water", "grass"], rise: 2, wake: 4, every: 3, sunUp: 0.35, moonCut: 0.3, counter: 120, ultEvery: 4, blow: 100, blade: 120, noon: 210, eclipse: 200 };
+  // round 183: blow 160 (was 100), Sunlit Blade 200 (120), Noon Verdict 360 (210), Midnight Rite 400 (200), counter 220 (120), Summer Antlers +60% (35%), the ultimate every 3rd turn (4th)
+  const TW147 = { order: ["fire", "water", "grass"], rise: 2, wake: 4, every: 3, sunUp: 0.6, moonCut: 0.3, counter: 220, ultEvery: 3, blow: 160, blade: 200, noon: 360, eclipse: 400 };
   const stag147 = () => (F.tw147 ? F.foes.find((x) => x.uid === F.tw147.stag) ?? null : null);
   const isTwin147 = (e) => !!FOE_KINDS[e?.kind]?.tw147;
   const twin147 = (k) => F.foes.find((x) => FOE_KINDS[x.kind]?.tw147 === k) ?? null;
@@ -32004,7 +32022,7 @@ void main() {
     logIt("state", "The Elder Stag sleeps", "while a twin stands it takes no damage, and it never attacks: its gifts are on its twins");
     logIt("state", "The element order", "it starts on Fire: a Fire card on a twin moves it to Water, a Water card to Grass, a Grass card to Fire again, at once · it stays where it is from one turn to the next · another element does nothing and that twin's next attack is ×3 · Light, Dark and Null always land and move the order on too");
     logIt("state", "Twin Souls", `a twin who falls is raised by the other after ${TW147.rise} turns of yours with half the HP, unless both are down`);
-    logIt("state", "The stag's gifts", `Summer Antlers on Aelin: ${a.hits ?? 1} attacks a turn, ATK +35% every 3rd turn · Winter Antlers on Naeris: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin`);
+    logIt("state", "The stag's gifts", `Each twin: one blow and one skill a turn, the ultimate every 3rd · Summer Antlers on Aelin: ATK +${Math.round(TW147.sunUp * 100)}% every 3rd turn · Winter Antlers on Naeris: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin`);
     setTimeout(() => { try { paintFoes(); } catch { /* the fight is gone */ } }, 0);
   };
   const zero147 = () => ({ dmg: 0, killed: false, over: 0, crit: false });
@@ -32233,7 +32251,7 @@ void main() {
   /** Summer Antlers' glow on Aelin's attacks every 3rd turn. */
   const sun147 = (e, x) => {
     if (FOE_KINDS[e.kind]?.tw147 !== "sun" || !gift147()) return x;
-    return { mul: x.mul * (1 + TW147.sunUp), mulLabel: [x.mulLabel, "× 1.35 Summer Antlers"].filter(Boolean).join(" ") };
+    return { mul: x.mul * (1 + TW147.sunUp), mulLabel: [x.mulLabel, `× ${+(1 + TW147.sunUp).toFixed(2)} Summer Antlers`].filter(Boolean).join(" ") };
   };
   const blow147 = async (e, extra = "") => {
     const m = pick147(e);
@@ -32323,15 +32341,16 @@ void main() {
     if (!K?.tw147) return false;
     const sun = K.tw147 === "sun";
     e.t147 = (e.t147 ?? 0) + 1;
-    const t = e.t147, ult = t % TW147.ultEvery === 0, skill = !ult && t % 2 === 0;
+    // round 183 (the user: «un auto una skill»): every turn one blow and the skill (the ultimate in its place, every third turn)
+    const t = e.t147, ult = t % TW147.ultEvery === 0, skill = !ult;
     e.ultNext147 = false;
-    if (sun && gift147()) { const p = foeAt(e); if (p) number(p.x, p.y - 50, "summer antlers", "is-crit", "ATK +35% this turn"); logIt("foe", `${e.name}: Summer Antlers`, "the stag's gift glows: ATK +35% this turn"); }
-    const acts = Math.max(1, e.hits ?? 1);
+    if (sun && gift147()) { const p = foeAt(e); if (p) number(p.x, p.y - 50, "summer antlers", "is-crit", `ATK +${Math.round(TW147.sunUp * 100)}% this turn`); logIt("foe", `${e.name}: Summer Antlers`, `the stag's gift glows: ATK +${Math.round(TW147.sunUp * 100)}% this turn`); }
+    const acts = 2;
     for (let k = 0; k < acts; k++) {
       if (e.dead || F.team.every((m) => m.ko)) break;
       if (k === 0 && ult) await (sun ? noon147(e) : eclipse147(e));
       else if (k === 0 && skill) await (sun ? blade147(e) : mist147(e));
-      else await blow147(e, k ? "Summer Antlers" : "");
+      else await blow147(e, "");
       await lavaFalls();
     }
     if (!e.dead && (t + 1) % TW147.ultEvery === 0) {
@@ -32347,8 +32366,8 @@ void main() {
   const kit147 = (e) => {
     const K = FOE_KINDS[e.kind], order = "<b>The element order</b>: it starts on Fire; a card that lands the element asked moves it on at once, Fire, then Water, then Grass, then Fire again, and it stays where it is from one turn to the next; a blow of another element does nothing and that twin's next attack is ×3; Light, Dark and Null always land, and move the order on as the element asked would.";
     if (K?.stag147) return `<b>Asleep</b> between its twins: while one stands it takes no damage, and it never attacks. ${order} <b>Twin Souls</b>: a twin who falls is raised by the other after ${TW147.rise} turns of yours with half the HP, unless both are down. When both are down it wakes: bring it down within ${TW147.wake} turns of yours, or <b>Eternal Slumber</b> puts your whole team to sleep, the bench too.`;
-    if (K?.tw147 === "sun") return `${order} <b>Sunlit Blade</b>, every other turn: 2 blows of ${TW147.blade}% ATK on two heroes. <b>Noon Verdict</b>, her ultimate every fourth turn, said the turn before: ${TW147.noon}% ATK on every hero. <b>Summer Antlers</b>, the stag's gift: ${e.hits ?? 2} attacks a turn, and every 3rd turn ATK +35% for that turn. <b>Twin Souls</b>: if she falls, Naeris raises her after ${TW147.rise} turns of yours.`;
-    return `${order} <b>Silver Mist</b>, every other turn: his sister dodges the next blow. <b>Midnight Rite</b>, his ultimate every fourth turn, said the turn before: ${TW147.eclipse}% ATK on your strongest attack, no healing for 2 turns. <b>Winter Antlers</b>, the stag's gift: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin, ${TW147.counter}% ATK. <b>Twin Souls</b>: if he falls, Aelin raises him after ${TW147.rise} turns of yours.`;
+    if (K?.tw147 === "sun") return `${order} <b>Sunlit Blade</b>, every turn: 2 blows of ${TW147.blade}% ATK on two heroes. <b>Noon Verdict</b>, her ultimate every third turn in place of the skill, said the turn before: ${TW147.noon}% ATK on every hero. <b>Summer Antlers</b>, the stag's gift: every 3rd turn ATK +${Math.round(TW147.sunUp * 100)}% for that turn. Each turn one blow of ${TW147.blow}% and her skill. <b>Twin Souls</b>: if she falls, Naeris raises her after ${TW147.rise} turns of yours.`;
+    return `${order} <b>Silver Mist</b>, every turn: his sister dodges the next blow. <b>Midnight Rite</b>, his ultimate every third turn in place of the skill, said the turn before: ${TW147.eclipse}% ATK on your strongest attack, no healing for 2 turns. <b>Winter Antlers</b>, the stag's gift: 30% less damage, and every 3rd turn he strikes back at each ability that hits a twin, ${TW147.counter}% ATK. Each turn one blow of ${TW147.blow}% and his skill. <b>Twin Souls</b>: if he falls, Aelin raises him after ${TW147.rise} turns of yours.`;
   };
   /** On their buttons: the order on the stag (awake: its count), on a twin what comes next (×3, its ultimate, rising). */
   const tw147Paint = (e, node) => {
@@ -32389,7 +32408,7 @@ void main() {
     if (!P || e.dead || (!K?.stag147 && !K?.tw147)) return;
     if (K.stag147) { s.push([P.awake ? "clock" : "shield", P.awake ? P.left : 0, P.awake ? `Awake: Eternal Slumber in ${P.left} turn${P.left === 1 ? "" : "s"} of yours` : "Asleep: while a twin stands it takes no damage"]); return; }
     s.push(["up", 0, `The order: ${elName147(need147())} now · another element does nothing and makes the next attack ×3 · Light, Dark and Null always land and move it on too`]);
-    if (K.tw147 === "sun") s.push(["sun", gift147() ? 0 : TW147.every - ((F.turn ?? 0) % TW147.every), `Summer Antlers: ${e.hits ?? 2} attacks a turn · ATK +35% every 3rd turn${gift147() ? " (this turn)" : ""}`]);
+    if (K.tw147 === "sun") s.push(["sun", gift147() ? 0 : TW147.every - ((F.turn ?? 0) % TW147.every), `Summer Antlers: ATK +${Math.round(TW147.sunUp * 100)}% every 3rd turn${gift147() ? " (this turn)" : ""}`]);
     else s.push(["ice", gift147() ? 0 : TW147.every - ((F.turn ?? 0) % TW147.every), `Winter Antlers: 30% less damage · every 3rd turn he strikes back at each ability that hits a twin${gift147() ? " (this turn)" : ""}`]);
     if (e.ultNext147) s.push(["clock", 1, `Next turn: ${K.tw147 === "sun" ? `Noon Verdict, ${TW147.noon}% ATK on every hero` : `Midnight Rite, ${TW147.eclipse}% ATK on your strongest attack`}`]);
     if (e.triple147) s.push(["fury", 3, "A wrong element hit: its next attack is ×3"]);
@@ -38290,7 +38309,7 @@ const ARCHIVE = (() => {
     const faces = [...K.faces].sort((a, b) => RANK_OF[a.rarity] - RANK_OF[b.rarity]), face = faces.at(-1), attrs = K.attr === "random" ? GOBLIN_TYPES : [].concat(K.attr), R = TRIBE_REGION[K.tribe];
     const cardOf = (f) => ({ id: `foe-${kind}`, name: K.name, epithet: K.tribe, rarity: f.rarity, attr: attrs[0], role: K.boss ? "Boss" : K.elite ? "Elite" : "Enemy", hair: R?.c ?? "#ff8a5a", shade: R?.d ?? "#2a0d0d", art: f.art, focus: f.focus,
       cards: [{ name: "Attack", art: f.art, focus: f.focus }, { name: "Rage", art: f.art, focus: f.focus }, ...(K.skills ?? []).map((s) => ({ name: s.name, art: s.art, focus: s.focus }))] });
-    const mult = FOE_RARITY[face.rarity] ?? 1, st = (v, k) => Math.round(v * mult * (k === "hp" ? K.hpBoost ?? 1 : 1) * foeK151(k)), pseudo = cardOf(face);
+    const mult = FOE_RARITY[face.rarity] ?? 1, st = (v, k) => Math.round(v * mult * (k === "hp" ? K.hpBoost ?? 1 : 1) * (K.final182 ? 1 : foeK151(k))), pseudo = cardOf(face);
     const moves = [
       { name: "Attack", label: `its blow · ${K.hits > 1 ? `${K.hits} hits` : "one hero"}`, effect: `Hits one hero for 100% of its ATK${K.hits > 1 ? `, ${K.hits} times` : ""}.\nThe damage changes a little each time, and the hero's DEF takes part of it away.`, rankable: true, art: () => face.art, html: (r = 1) => skillCard(pseudo, "Attack", { rank: r }) },
       ...(K.rage ? [{ name: "Rage", label: `boss · ${Math.round(K.rage * 100)}% a turn`, effect: `Each turn it has a ${Math.round(K.rage * 100)}% chance of Rage.\nRage: one more attack that turn, with +${Math.round((K.ragePower ?? 0.1) * 100)}% damage.`, rankable: true, art: () => face.art, html: (r = 3) => skillCard(pseudo, "Rage", { rank: r }) }] : []),
@@ -40688,7 +40707,7 @@ const p2Panel142 = (b) => {
     <p class="g-note">A 0 HP ${esc(b.name)} rinasce: questi sono i numeri della fenice a Normale. Facile ne ha il 25% in meno e Difficile il 35% in più, come la fase 1. Il livello è quello della fase 1.</p>`;
   const nums = mk("div", "g-numgrid");
   for (const [k, l, max, unit] of [["hp", "HP", 999999999, ""], ["atk", "ATK", 9999999, ""], ["def", "DEF", 9999999, ""], ["hits", "Colpi a turno", 5, ""], ["rage", "Furia", 100, "%"], ["ragePower", "Forza in furia", 500, "%"]]) {
-    nums.append(numField({ label: l, value: cur[k] ?? 0, max, min: k === "hits" ? 1 : 0, unit, step: k === "hits" || unit ? 1 : null, now151: ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { b.p2 = { ...cur, ...(b.p2 ?? {}), [k]: v }; } }));
+    nums.append(numField({ label: l, value: cur[k] ?? 0, max, min: k === "hits" ? 1 : 0, unit, step: k === "hits" || unit ? 1 : null, now151: !b.f182 && ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { b.p2 = { ...cur, ...(b.p2 ?? {}), [k]: v }; } }));
   }
   box.append(nums);
   return box;
@@ -40714,7 +40733,7 @@ const twinPanel147 = (b, kind, label) => {
     <p class="g-note">${kind === "aelin" ? "Gli attacchi a turno sono quelli di Summer Antlers (il primo è la sua mossa, gli altri colpi normali)." : "Prende il 30% di danni in meno (Winter Antlers)."} Facile e Difficile cambiano vita e attacco come per il cervo. Il livello è quello del cervo.</p>`;
   const nums = mk("div", "g-numgrid");
   for (const [k, l, max] of [["hp", "HP", 999999999], ["atk", "ATK", 9999999], ["def", "DEF", 9999999], ["hits", "Attacchi a turno", 5]]) {
-    nums.append(numField({ label: l, value: cur[k] ?? 0, max, min: k === "hits" ? 1 : 0, unit: "", step: k === "hits" ? 1 : null, now151: ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { const all = { ...(b.tw147 ?? {}) }; all[kind] = { ...cur, ...(all[kind] ?? {}), [k]: v }; b.tw147 = all; } }));
+    nums.append(numField({ label: l, value: cur[k] ?? 0, max, min: k === "hits" ? 1 : 0, unit: "", step: k === "hits" ? 1 : null, now151: !b.f182 && ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { const all = { ...(b.tw147 ?? {}) }; all[kind] = { ...cur, ...(all[kind] ?? {}), [k]: v }; b.tw147 = all; } }));
   }
   box.append(nums);
   return box;
@@ -40739,6 +40758,16 @@ const viewBosses = (host) => {
   const forge = (b0, fromEl) => {
     const isNew = !b0, mine = isNew || D.bosses.some((x) => x.key === b0.key);
     const b = b0 ? { ...b0 } : { key: `nb${Date.now().toString(36)}`, where: "mode", name: "New boss", rarity: "UR", attr: "dark", art: FACES_ALL[0].art, focus: FACES_ALL[0].focus, level: 60, hp: 250000, atk: 6000, def: 2500, hits: 1, rage: 25, ragePower: 10, crit: 0, region: 0, slot: 0 };
+    // round 183 (the user: «per i boss fai che le stats che io metto nel database sono già quelle finali»): a Challenge boss's numbers are
+    // the fight's own; one saved before (no f182) shows as the fight has it now, its second phase and its twins too, and «Salva» keeps it so
+    if (b.where === "mode" && !b.f182) {
+      const fin = (o) => { for (const k of ["hp", "atk", "def"]) if (o[k] != null) o[k] = Math.round(o[k] * foeK151(k)); return o; };
+      fin(b);
+      const k2 = P2_142[b.key];
+      if (k2) { const K = FOE_KINDS[k2], o = ORIG.kinds?.[k2]; b.p2 = fin({ ...(o?.fixed ?? K.fixed), hits: o?.hits ?? K.hits ?? 1, rage: Math.round((o?.rage ?? K.rage ?? 0) * 100), ragePower: Math.round((o?.ragePower ?? K.ragePower ?? 0.1) * 100), ...(b.p2 ?? {}) }); }
+      if (TW147_DB[b.key]) { b.tw147 = { ...(b.tw147 ?? {}) }; for (const [kind] of TW147_DB[b.key]) { const K = FOE_KINDS[kind]; b.tw147[kind] = fin({ ...K.fixed, hits: K.hits ?? 1, ...(b.tw147[kind] ?? {}) }); } }
+      b.f182 = 1;
+    }
     F.hidden = false;
     F.innerHTML = `<div class="g-forge2-scrim" data-close></div>
       <div class="g-forge2-panel" role="dialog" aria-label="${isNew ? "Crea un boss" : `Cambia ${esc(b.name)}`}">
@@ -40793,16 +40822,16 @@ const viewBosses = (host) => {
     wpaint();
     const nums = mk("div", "g-numgrid");
     const hpHint = mk("p", "g-note");
-    const hpSay = () => { hpHint.textContent = b.where !== "mode" ? "" : b.hp > 400000 ? "Più forte di ogni boss di oggi (il Re Goblin della Challenge Mode ha 200.000 HP)." : b.hp < 50000 ? "Debole per la Challenge Mode: lì il più leggero ha 150.000 HP." : "In linea con i boss della Challenge Mode."; };
+    const hpSay = () => { hpHint.textContent = b.where !== "mode" || b.f182 ? "" : b.hp > 400000 ? "Più forte di ogni boss di oggi (il Re Goblin della Challenge Mode ha 200.000 HP)." : b.hp < 50000 ? "Debole per la Challenge Mode: lì il più leggero ha 150.000 HP." : "In linea con i boss della Challenge Mode."; };
     for (const [k, l, max, unit] of [["level", "Livello", b.where === "mode" ? 100 : 200, ""], ["hp", "HP", 999999999, ""], ["atk", "ATK", 9999999, ""], ["def", "DEF", 9999999, ""], ["hits", "Colpi a turno", 5, ""], ["crit", "Critico", 100, "%"], ["rage", "Furia", 100, "%"], ["ragePower", "Forza in furia", 500, "%"]]) {
       if (b.fixedLook && k === "crit") continue;
-      nums.append(numField({ label: l, value: b[k] ?? 0, max, min: k === "level" || k === "hits" ? 1 : 0, unit, step: k === "hits" || k === "level" || unit ? 1 : null, now151: ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { b[k] = v; if (k === "hp") { hpSay(); wpaint(); } } }));
+      nums.append(numField({ label: l, value: b[k] ?? 0, max, min: k === "level" || k === "hits" ? 1 : 0, unit, step: k === "hits" || k === "level" || unit ? 1 : null, now151: !b.f182 && ["hp", "atk", "def"].includes(k) ? foeK151(k) : null, onInput: (v) => { b[k] = v; if (k === "hp") { hpSay(); wpaint(); } } }));
     }
     hpSay();
     if (TW147_DB[b.key]) form.append(where, stagLabel147(b), nums, hpHint, ...TW147_DB[b.key].map(([k, l]) => twinPanel147(b, k, l)));
     else if (P2_142[b.key]) form.append(where, p1Label142(b), nums, hpHint, p2Panel142(b));
     else form.append(where, nums, hpHint);
-    if (b.where === "mode") form.append(ch112Panel(b));
+    if (b.where === "mode") form.append(mk("p", "g-note", "Numeri finali: quelli che il boss ha in battaglia in Normale (Facile: HP ×0,6 e ATK ×0,75; Difficile: HP ×1,4 e ATK ×1,25). The Pale Reflection, Aelin e Naeris fanno sempre un colpo e una skill a turno: per loro «Colpi a turno» non conta."), ch112Panel(b));
     for (const n of form.children) n.setAttribute("data-in", "");
     stagger(form, 220, 35);
     requestAnimationFrame(() => draw("in"));
@@ -60547,7 +60576,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-14-1815";
+const BUILD = "2026-12-14-1849";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
