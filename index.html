@@ -11441,6 +11441,112 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
 /* the Database's page Reliquie: each relic summon's cover, its preview moving as players will see it */
 .g180-cvrow { display: grid; gap: 10px; }
 .g180-cv { position: relative; width: 100%; aspect-ratio: 2.13; overflow: hidden; background: #05070e; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+/* ══════════ Round 184 · lab 184: the relic summons cover (the great card), the relic reveal (the whole relic rising), a relic held in who is inside (its sheet) ══════════ */
+
+/* ── the covers (COVER184) ── */
+.c184-host { overflow: hidden; }
+.c184 { position: absolute; inset: 0; overflow: hidden; container-type: size; isolation: isolate; background: #03050d; color: #fff; }
+.c184-sky { position: absolute; inset: 0; z-index: 0;
+  background: radial-gradient(60% 80% at 70% 42%, color-mix(in srgb, var(--st) 20%, transparent), transparent 70%), radial-gradient(90% 60% at 20% 110%, color-mix(in srgb, var(--st) 10%, transparent), transparent 70%), linear-gradient(180deg, #060917, #03050d 70%); }
+.c184 .gl184.is-under { z-index: 2; }
+.c184 .gl184.is-over { z-index: 8; }
+.c184-world { position: absolute; inset: 0; z-index: 3; perspective: var(--P, 1400px); perspective-origin: 50% 50%; }
+.c184-rig, .c184-wall { position: absolute; inset: 0; transform-style: preserve-3d; }
+.c184-rig { transform: rotateY(calc(var(--lx, 0) * 7deg)) rotateX(calc(var(--ly, 0) * -4deg)); }
+.c184-card { position: absolute; left: 50%; top: 50%; width: calc(var(--ch, 300px) * 10 / 14); height: var(--ch, 300px); margin: calc(var(--ch, 300px) / -2) 0 0 calc(var(--ch, 300px) * -5 / 14); transform-style: preserve-3d; }
+.c184-card > .card { position: absolute; left: 0; top: 0; }
+/* the card's edge: three plates of its metal behind it, so a turned card shows a thickness */
+.c184-edge, .c184-edge::before, .c184-edge::after { position: absolute; inset: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1em), calc(100% - 1.1em) 100%, 0 100%);
+  background: linear-gradient(150deg, var(--m-hi), var(--m-mid) 40%, var(--m-low) 70%, var(--m-mid)); }
+.c184-edge { transform: translateZ(-0.09em); }
+.c184-edge::before { content: ""; transform: translateZ(-0.09em); filter: brightness(0.7); }
+.c184-edge::after { content: ""; transform: translateZ(-0.18em); filter: brightness(0.45); }
+/* the foil: a band of colours that slides as the light (the pointer) moves, and a glare where the light falls */
+.c184-foil, .c184-glare { position: absolute; inset: 0; pointer-events: none; transform: translateZ(0.02em);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1em), calc(100% - 1.1em) 100%, 0 100%); }
+.c184-foil { mix-blend-mode: color-dodge; opacity: 0.5;
+  background: linear-gradient(112deg, transparent 22%, rgb(255 60 170 / 0.5) 34%, rgb(255 220 60 / 0.5) 41%, rgb(60 255 190 / 0.5) 48%, rgb(70 150 255 / 0.5) 55%, rgb(190 90 255 / 0.5) 62%, transparent 74%) var(--fx, 50%) var(--fy, 50%) / 280% 280% no-repeat,
+    radial-gradient(circle 0.06em, rgb(255 255 255 / 0.9) 60%, transparent) 0 0 / 0.9em 1.3em; }
+.c184-glare { mix-blend-mode: soft-light; background: radial-gradient(70% 55% at var(--fx, 50%) var(--fy, 40%), rgb(255 255 255 / 0.85), transparent 62%); opacity: 0.7; }
+.c184-t { position: absolute; z-index: 9; left: 5.5%; bottom: 10%; max-width: 44%; display: grid; gap: 1.4cqh; text-shadow: 0 0.3cqh 2cqh rgb(0 0 0 / 0.8); pointer-events: none; }
+.c184-t small { font: 600 2.6cqh/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--st) 70%, white); }
+.c184-t b { font: 700 11cqh/0.92 var(--font-display, "Oswald"), sans-serif; text-transform: uppercase; letter-spacing: 0.005em; color: #fff; }
+.c184-t span { font: 500 3cqh/1.3 var(--font-sans, "Space Grotesk"), sans-serif; color: rgb(232 238 245 / 0.9); }
+
+
+/* the great card: the wall far behind, dark and out of focus, one card lit after another */
+.c184-queen .c184-card.is-w { filter: brightness(0.32) saturate(0.7) blur(1.8px); transition: filter 0.7s ease; }
+.c184-queen .c184-card.is-w.is-lit { filter: brightness(0.95) saturate(1) blur(1.8px); }
+.c184-queen .c184-card.is-w .c184-foil, .c184-queen .c184-card.is-w .c184-glare { display: none; }
+.c184-queen .c184-card.is-q { animation: c184-hover 7s ease-in-out infinite; }
+@keyframes c184-hover { 0%, 100% { translate: 0 0.6cqh; } 50% { translate: 0 -1.2cqh; } }
+.c184-queen .c184-card.is-q .c184-foil { opacity: 0.62; }
+.c184-queen .c184-card.is-q::after { content: ""; position: absolute; inset: -1%; transform: translateZ(-0.3em); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.1em), calc(100% - 1.1em) 100%, 0 100%);
+  background: var(--st); filter: blur(1.6em); opacity: 0.55; }
+
+.c184.is-still *, .c184.is-still *::before, .c184.is-still *::after { animation-play-state: paused !important; }
+
+/* ── the reveals (REVEAL184): over the whole window, taps go through to the stage ── */
+.rv184 { position: fixed; inset: 0; z-index: 9000; pointer-events: none; overflow: hidden; color: #fff; }
+.rv184 .gl184 { z-index: 2; }
+.rv184-dim { position: absolute; inset: 0; z-index: 0; background: radial-gradient(64% 72% at 60% 46%, color-mix(in srgb, var(--st) 14%, rgb(3 4 12 / 0.97)), rgb(1 2 6 / 0.99) 78%); }
+.rv184-ghost { position: absolute; z-index: 1; font: 700 1em/0.8 var(--font-display, "Oswald"), sans-serif; color: transparent; -webkit-text-stroke: 0.006em color-mix(in srgb, var(--m-mid) 70%, white); opacity: 0; letter-spacing: -0.02em; }
+.rv184-pic { position: absolute; z-index: 3; object-fit: contain; will-change: transform, filter; }
+.rv184-name { position: absolute; z-index: 4; translate: 0 -50%; display: grid; gap: 0.16em; justify-items: start; text-shadow: 0 0.04em 0.3em rgb(0 0 0 / 0.7); }
+.rv184-name small { font: 600 0.24em/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: color-mix(in srgb, var(--st) 70%, white); }
+.rv184-name b { display: flex; flex-wrap: wrap; font: 700 1em/0.92 var(--font-display, "Oswald"), sans-serif; text-transform: uppercase; color: #fff; perspective: 6em; }
+.rv184-name b i { display: inline-block; font-style: normal; }
+.rv184-name em { padding: 0.3em 0.5em 0.26em; font: 700 0.28em/1 var(--font-display, "Oswald"), sans-serif; font-style: normal; letter-spacing: 0.04em; color: #050812; background: color-mix(in srgb, var(--st) 84%, white); text-shadow: none; }
+.rv184-tag { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.5em 0.75em 0.45em; font: 700 0.2em/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; background: rgb(255 255 255 / 0.14); text-shadow: none; }
+.rv184-tag.is-new { color: #041018; background: #02d2e3; }
+.rv184-tag.is-coin { color: #ffe3a3; background: rgb(242 182 50 / 0.22); }
+.rv184-tag img { height: 1.4em; width: auto; }
+
+/* ── a relic held in «who's inside» (HOLD184) ── */
+.sm42-c { position: relative; }
+@property --h184p { syntax: "<number>"; inherits: false; initial-value: 0; }
+.sm42-c.is-holding::after { content: ""; position: absolute; inset: -5px; z-index: 5; pointer-events: none; --h184p: 0;
+  background: conic-gradient(from 0deg, #02d2e3 calc(var(--h184p) * 1turn), transparent 0); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 3px;
+  animation: h184-hold 0.45s linear forwards; }
+@keyframes h184-hold { to { --h184p: 1; } }
+.sm42-c.is-holding > .card { transform: scale(0.96); transition: transform 0.45s cubic-bezier(0.2, 0, 0, 1); }
+.h184 { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; container-type: size; color: #e8eef5; font-family: var(--font-sans, "Space Grotesk"), sans-serif; }
+.h184-dim { position: absolute; inset: 0; background: rgb(3 5 12 / 0.8); backdrop-filter: blur(5px); }
+.h184-panel { position: relative; z-index: 1; }
+.h184-x { position: absolute; top: 10px; right: 10px; z-index: 5; width: 44px; height: 44px; border: 0; background: rgb(255 255 255 / 0.08); color: #fff; font: 400 26px/1 system-ui, sans-serif; cursor: pointer; }
+.h184-x:hover { background: rgb(255 255 255 / 0.16); }
+.h184-x:focus-visible { outline: 2px solid #02d2e3; outline-offset: 2px; }
+.h184-kind { display: flex; align-items: center; gap: 10px; margin: 0; font: 600 14px/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: color-mix(in srgb, var(--st) 70%, white); }
+.h184-rar { padding: 5px 8px 4px; font: 700 15px/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.04em; color: var(--m-ink); background: linear-gradient(150deg, var(--m-hi), var(--m-mid)); }
+.h184 h3 { margin: 0; font: 700 46px/0.95 var(--font-display, "Oswald"), sans-serif; text-transform: uppercase; color: #fff; }
+.h184-stats { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.h184-stats li { position: relative; display: grid; grid-template-columns: 64px auto 1fr; align-items: center; gap: 14px; }
+.h184-stats span { font: 600 15px/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(232 238 245 / 0.75); }
+.h184-stats b { font: 700 40px/1 var(--font-display, "Oswald"), sans-serif; color: var(--st); text-shadow: 0 0 18px color-mix(in srgb, var(--st) 45%, transparent); }
+.h184-stats i { height: 6px; background: var(--st); transform: scaleX(var(--q)); transform-origin: left; box-shadow: 0 0 12px var(--st); }
+.h184-gain { margin: 0; font: 600 17px/1.35 var(--font-sans, "Space Grotesk"), sans-serif; color: #fff; }
+.h184-sp { margin: 0; font: 500 15px/1.4 var(--font-sans, "Space Grotesk"), sans-serif; color: color-mix(in srgb, var(--st) 50%, white); }
+.h184-status { justify-self: start; margin: 0; padding: 7px 11px 6px; font: 700 13px/1 var(--font-display, "Oswald"), sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: #ffe08a; background: rgb(242 182 50 / 0.16); }
+.h184-status.is-own { color: #041018; background: #02d2e3; }
+.h184-rule { margin: 0; max-width: 46ch; font: 400 14px/1.5 var(--font-sans, "Space Grotesk"), sans-serif; color: rgb(232 238 245 / 0.72); }
+.h184-rule img { height: 1.2em; vertical-align: -0.2em; }
+.h184-none { margin: 0; font: 600 18px/1.3 var(--font-sans, "Space Grotesk"), sans-serif; }
+/* the sheet */
+.h184-sheet { display: grid; grid-template-columns: 300px minmax(0, 460px); gap: 34px; align-items: center; padding: 30px 40px 30px 26px; background: linear-gradient(160deg, #0b0f22, #060812); box-shadow: 0 30px 80px rgb(0 0 0 / 0.6), inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.h184-sheet::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--m-hi), var(--m-mid), var(--m-low)); }
+.h184-art { position: relative; height: min(440px, 70cqh); display: grid; place-items: center; }
+.h184-art img { position: relative; inset: auto; width: auto; height: auto; z-index: 1; max-height: 100%; max-width: 100%; object-fit: contain; filter: drop-shadow(0 0 18px color-mix(in srgb, var(--st) 55%, transparent)); animation: h184-bob 4s ease-in-out infinite; }
+@keyframes h184-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+.h184-txt { display: grid; gap: 16px; align-content: center; }
+
+/* a special shown with its hero's own picture: where the picture itself cuts the figure (its sides, its foot) the cut fades, as the game's figures do */
+.rv184-pic.is-hero, .h184-art img.is-hero { -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, #000 82%, transparent); mask-composite: intersect; }
+
+/* ── a free slot (any piece goes in it): its own quiet colour while empty; a piece of another kind replacing one shows both numbers ── */
+:root { --slot184: #8796ab; }
+.is-any184 { color: var(--slot184); }
+.p77-slot-e.is-any184 small, .eq-empty.is-any184 small { letter-spacing: 0.06em; text-transform: uppercase; }
+.p77-item em.is-swap, .t154-item em.is-swap, .eq-item em.is-swap { color: #ffd98a; }
 </style>
 </head>
 <body>
@@ -14244,7 +14350,7 @@ const guestStats78 = (cfg = GUEST78) => {
   const h = HEROINES.find((x) => x.id === GUEST_ID78), prog = { lv: cfg.lv, stars: cfg.stars, cons: cfg.cons, sa: 0 }, base = baseStats(h, prog), s = { ...base }, gear = { atk: 0, def: 0, hp: 0 };
   for (const sl of ITEM_SLOTS) {
     const it = ITEM_BY_ID[cfg.items?.[sl.id]];
-    if (!it || it.slot !== sl.id) continue;
+    if (!it) continue;
     const v = Math.round(itemAdd(it, base[it.stat]) * (1 + 0.2 * (it.temper ?? Math.max(0, Math.min(5, +cfg.temper?.[sl.id] || 0)))));
     s[it.stat] += v; gear[it.stat] += v;
   }
@@ -18132,8 +18238,11 @@ const rolledItem = (slot, rarity) => ITEM_BY_ID[ITEM_ROLL[rarity] ? `${slot}-${r
 const itemRoll = (it) => { const r = it.rolled && ITEM_ROLL[it.rarity]; return r ? (it.pct - r[0]) / (r[1] - r[0]) : 1; };
 const itemRange = (it) => (it.rolled ? `range ${ITEM_ROLL[it.rarity].join("–")}%` : "fixed %");
 /** The pieces you hold for a slot, best first (Admin: one of each rarity and the Specials). */
-const slotItems = (slot) => (isAdmin() ? [...SPECIAL_ITEMS, ...STORY_ITEMS76, ...ITEMS] : Object.keys(PLAYER.player.bag ?? {}).filter((id) => PLAYER.player.bag[id] > 0).map((id) => ITEM_BY_ID[id]))
-  .filter((it) => it?.slot === slot).sort((a, b) => b.pct - a.pct || ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity) || (b.temper ?? 0) - (a.temper ?? 0));
+/** Round 184: any piece goes in any of the six slots (six ATK pieces make a pure attacker: a build of the player). A slot lists every
+ *  piece held; `kind` only the pieces of its own kind (auto equip keeps two of each kind, as the user chose). */
+const kindItems184 = (slot) => slotItems(slot, true);
+const slotItems = (slot, kind = false) => (isAdmin() ? [...SPECIAL_ITEMS, ...STORY_ITEMS76, ...ITEMS] : Object.keys(PLAYER.player.bag ?? {}).filter((id) => PLAYER.player.bag[id] > 0).map((id) => ITEM_BY_ID[id]))
+  .filter((it) => it && (!kind || it.slot === slot)).sort((a, b) => b.pct - a.pct || ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity) || (b.temper ?? 0) - (a.temper ?? 0));
 /** Round 28: the Specials, sold only in the shop, one of each a week. They never drop from chests or enemies. */
 const SPECIAL_ITEMS = [
   { id: "sp-ember", slot: "atk1", stat: "atk", n: "I", type: "Ring", rarity: "SR", name: "Ember Signet", pct: 8, special: "ember", price: 1200, fx: "15% of her hits set a Burn" },
@@ -18609,7 +18718,20 @@ const loadout = (id) => {
 };
 /** How many of an item you hold, and how many are free for her (Admin: 999 of each, on as many heroines as you like). */
 const itemHeld = (id) => (isAdmin() ? ITEM_ADMIN : PLAYER.player.bag?.[id] ?? 0);
-const itemFree = (id, heroId) => itemHeld(id) - Object.entries(gearStore()).filter(([hid, l]) => hid !== heroId && ITEM_SLOTS.some((s) => l[s.id] === id)).length;
+const itemFree = (id, heroId, slot = null) => itemHeld(id) - Object.entries(gearStore()).reduce((t, [hid, l]) => t + ITEM_SLOTS.filter((s) => l?.[s.id] === id && !(hid === heroId && (slot == null || s.id === slot))).length, 0);
+/** Round 184: a slot's name now that any piece goes in it: its number, row by row as the pages show them (the PC hero page in three
+ *  columns, the file in two, the PC doll row by row: 1 2 / 3 4 / 5 6). */
+const SLOT184 = { hp1: 1, hp2: 2, atk1: 3, atk2: 4, def1: 5, def2: 6 };
+const slotSay184 = (sl) => `slot ${SLOT184[sl.id] ?? ""}`;
+/** What a piece would change in a slot: what it gives, and against the piece there now (same kind: the difference; another kind: what
+ *  that one stops giving). `base` the hero's own numbers. */
+const swap184 = (it, now, base) => {
+  const f = (n) => Math.round(n).toLocaleString("en-US"), add = itemAdd(it, base[it.stat]), L = ITEM_STAT[it.stat].label;
+  if (!now || now.id === it.id) return { add, d: 0, say: "", cls: "" };
+  const was = itemAdd(now, base[now.stat]);
+  if (now.stat === it.stat) { const d = add - was; return { add, d, say: d ? `${d > 0 ? "+" : "−"}${f(Math.abs(d))} ${L}` : "", cls: d > 0 ? "is-up" : "is-down" }; }
+  return { add, d: 0, say: `+${f(add)} ${L} · −${f(was)} ${ITEM_STAT[now.stat].label}`, cls: "is-swap" };
+};
 /** Round 89: a piece no copy of which is free for her: the hero it can be taken from (one out of the team first). The Admin holds 999. */
 const wearer89 = (id, heroId) => {
   if (isAdmin() || itemFree(id, heroId) > 0) return null;
@@ -19844,7 +19966,7 @@ const RELIC180 = (() => {
   /** The Pull page opens (a picker's «relic summons» opens it on the relics); the tutorial's pulls are always the heroes'. */
   const enter = () => { if (window.TUT174?.active?.()) mode = "heroes"; RELIC180.paintSw?.(); };
   /** A relic summon's cover (round 181): the scene the Database chose for it (relic181-covers.js), «Orbita» if none. */
-  const cover = (el, b, o = {}) => COVER181.mount(el, b, o, b.s?.cover || "orbit");
+  const cover = (el, b, o = {}) => (b.s?.cover && b.s.cover !== "queen" ? COVER181.mount(el, b, o, b.s.cover) : COVER184.mount(el, b, o));
   const flush = (x) => { src = x ?? null; memo.key = null; };
   return { get, list: () => L().list, rules, data, state, owns, fix, worn, wear, autoWear, add, line, toneOf, picOf, asHero, card, vars, STONE, slot, pick, keep, api, sw, enter, cover, flush, getMode: () => mode, setMode: (v) => { mode = v === "relics" ? "relics" : "heroes"; }, summon: null, paintSw: null };
 })();
@@ -19996,6 +20118,566 @@ const COVER181 = (() => {
   return { mount, LIST };
 })();
 window.COVER181 = COVER181;
+/* Round 184 · the light of the relic summons cover, the relic reveal and a relic held in who is inside (lab 184):
+   so it brightens what lies under it and never darkens it). It shares the page's 3D: a point (x, y, z) in CSS pixels from the layer's
+   middle (y down, z toward the viewer) lands where an element with translate3d(x, y, z) lands under `perspective: P` — so the real
+   cards (HTML, in CSS 3D) and the light around them stand in one space. Each frame the scene says what to draw:
+     glow    a soft round light (a halo behind a card, a core)
+     spark   a four-pointed glint
+     beam    a shaft of light with slow smoke moving in it (from a point down to another, wider at the foot)
+     ring    a magic circle lying on a floor in depth (its rings, its runes, turning)
+     streak  a thin line of light (a sweep, a trail)
+     haze    the far sky: slow clouds of one or two colours
+   and its particles (GL184.swarm: dust, embers, glitter, rain, a spiral, a burst), each sized and dimmed by its distance from the
+   plane in focus (a real depth of field: near and far ones become large soft discs). Without WebGL the scene stands without light. */
+window.GL184 = (() => {
+  const VS = `#version 300 es
+in vec3 aP; in vec2 aUv; in vec4 aC; in vec4 aK;
+out vec2 vUv; out vec4 vC; out vec4 vK;
+void main(){ vUv = aUv; vC = aC; vK = aK; gl_Position = vec4(aP.xy * aP.z, 0., aP.z); }`;
+  const FS = `#version 300 es
+precision highp float;
+in vec2 vUv; in vec4 vC; in vec4 vK;
+uniform float uT;
+out vec4 o;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
+float fbm(vec2 p){ float s = 0., a = .5; for (int i = 0; i < 5; i++) { s += a * n(p); p = p * 2.02 + vec2(3.1, 1.7); a *= .5; } return s; }
+void main(){
+  int k = int(vK.x + .5);
+  vec2 q = vUv * 2. - 1.;
+  float a = 0.;
+  vec3 c = vC.rgb;
+  if (k == 0) {                       // glow: a gaussian with a hot core
+    float d = dot(q, q);
+    a = exp(-d * vK.y) + exp(-d * vK.y * 7.) * vK.z;
+    c = mix(c, vec3(1.), clamp(exp(-d * vK.y * 9.) * vK.z * .6, 0., 1.));
+  } else if (k == 1) {                // spark: two thin crossed lines and a dot
+    float x = abs(q.x), y = abs(q.y);
+    a = exp(-y * 46.) * (1. - x) * (1. - x) + exp(-x * 46.) * (1. - y) * (1. - y) + exp(-dot(q, q) * 18.) * .8;
+    c = mix(c, vec3(1.), .55);
+  } else if (k == 2) {                // beam: bright at its top, soft at its sides, smoke drifting up through it
+    float x = vUv.x, y = vUv.y;
+    float side = pow(clamp(1. - abs(x * 2. - 1.), 0., 1.), 1.6);
+    float along = mix(1., pow(1. - y, 1.3), vK.y);
+    float smoke = .55 + .65 * fbm(vec2(x * 3. + vK.w, y * 2.2 - uT * .18 + vK.w));
+    a = side * along * smoke * (.85 + .15 * sin(uT * 1.7 + vK.w * 9.));
+    c = mix(c, vec3(1.), side * side * .35 * along);
+  } else if (k == 3) {                // ring: a magic circle on the floor (q is the circle's own plane)
+    float r = length(q), ang = atan(q.y, q.x) + vK.y;
+    float edge = exp(-pow((r - .96) * 60., 2.)) + exp(-pow((r - .86) * 90., 2.)) * .8 + exp(-pow((r - .52) * 80., 2.)) * .7 + exp(-pow((r - .30) * 70., 2.)) * .45;
+    float runes = step(.86, r) * step(r, .955) * step(.55, fract(ang * 9.549)) * (.35 + .65 * step(.5, n(vec2(floor(ang * 9.549), 3.))));
+    float ticks = step(.55, r) * step(r, .84) * smoothstep(.9, 1., cos(ang * 36.)) * .35;
+    float star = 0.;
+    for (int i = 0; i < 6; i++) { float b = float(i) * 1.0472 + vK.y * -1.6; vec2 d = vec2(cos(b), sin(b)); float l = abs(dot(q, vec2(-d.y, d.x))); star += exp(-l * 140.) * step(abs(dot(q, d)), .86); }
+    float core = exp(-r * r * 9.) * .5;
+    a = (edge + runes * .9 + ticks + star * .5 * smoothstep(.3, .9, r) + core) * step(r, 1.02) * vK.z;
+    c = mix(c, vec3(1.), clamp(edge * .45, 0., 1.));
+  } else if (k == 4) {                // haze: the far sky, slow clouds
+    vec2 p = vUv * vec2(vK.y, 1.) * 2.2;
+    float f = fbm(p + vec2(uT * .012, -uT * .008)), g = fbm(p * 1.8 - vec2(uT * .02, 0.) + f);
+    a = smoothstep(.35, .95, f * .6 + g * .55) * vK.z;
+    c = mix(c, vec3(1.), g * .15);
+  } else if (k == 5) {                // streak: a line of light, soft across, fading at its ends
+    a = exp(-q.y * q.y * vK.y) * smoothstep(1., .55, abs(q.x));
+    c = mix(c, vec3(1.), exp(-q.y * q.y * vK.y * 6.) * .7);
+  }
+  a *= vC.a;
+  o = vec4(c * a, 0.);
+}`;
+  const COL = new Map();
+  /** A colour as [r, g, b] 0..1: "#rrggbb", "#rgb", or [r, g, b] already. */
+  const rgb = (x) => {
+    if (Array.isArray(x)) return x;
+    if (COL.has(x)) return COL.get(x);
+    let s = String(x || "#ffffff").trim().replace("#", "");
+    if (s.length === 3) s = [...s].map((c) => c + c).join("");
+    const v = [0, 2, 4].map((i) => parseInt(s.slice(i, i + 2), 16) / 255).map((v) => (Number.isFinite(v) ? v : 1));
+    COL.set(x, v);
+    return v;
+  };
+  const MAXQ = 9000;
+  /** A layer of light in `host` (a positioned box): `o.P` the perspective it shares with the cards (px), `o.z` its stacking order,
+   *  `o.dpr` its sharpness (at most 1.5 device pixels: light is soft). `run(draw)` starts its frames: draw(g, t, dt) each frame. */
+  const layer = (host, o = {}) => {
+    const cv = document.createElement("canvas");
+    cv.className = `gl184${o.cls ? ` ${o.cls}` : ""}`;
+    cv.setAttribute("aria-hidden", "true");
+    cv.style.cssText = `position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:${o.z ?? 1}`;
+    host.append(cv);
+    const gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
+    let W = 1, H = 1, alive = true, raf = 0, t0 = performance.now(), last = t0, fn = null, P = o.P ?? 1400;
+    const api = { cv, ok: !!gl, P: () => P, setP: (v) => { P = v; }, W: () => W, H: () => H };
+    const size = () => { const r = host.getBoundingClientRect(), d = Math.min(o.dpr ?? 1.5, window.devicePixelRatio || 1); W = Math.max(1, r.width); H = Math.max(1, r.height); cv.width = Math.round(W * d); cv.height = Math.round(H * d); if (gl) gl.viewport(0, 0, cv.width, cv.height); };
+    size();
+    const ro = new ResizeObserver(size);
+    ro.observe(host);
+    /** Where a point of the page's 3D lands: x, y on the layer (px), s its scale (1 at z = 0). */
+    const proj = (x, y, z = 0) => { const s = P / Math.max(1, P - z); return { x: W / 2 + x * s, y: H / 2 + y * s, s }; };
+    api.proj = proj;
+    if (!gl) { api.run = () => api; api.stop = () => { alive = false; ro.disconnect(); cv.remove(); }; return api; }
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
+    gl.linkProgram(pr);
+    gl.useProgram(pr);
+    const uT = gl.getUniformLocation(pr, "uT");
+    const F = 13, buf = new Float32Array(MAXQ * 6 * F), vb = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+    gl.bufferData(gl.ARRAY_BUFFER, buf.byteLength, gl.DYNAMIC_DRAW);
+    const at = (name, n, off) => { const l = gl.getAttribLocation(pr, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, F * 4, off * 4); };
+    at("aP", 3, 0); at("aUv", 2, 3); at("aC", 4, 5); at("aK", 4, 9);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE);
+    let nq = 0;
+    // one corner: its place on the layer (px) and its depth factor w (1 on the page's plane), its uv, colour, alpha and kind
+    const vert = (i, X, Y, w, u, v, c, a, K) => {
+      const b = i * F;
+      buf[b] = (X / W) * 2 - 1; buf[b + 1] = 1 - (Y / H) * 2; buf[b + 2] = w;
+      buf[b + 3] = u; buf[b + 4] = v;
+      buf[b + 5] = c[0]; buf[b + 6] = c[1]; buf[b + 7] = c[2]; buf[b + 8] = a;
+      buf[b + 9] = K[0]; buf[b + 10] = K[1]; buf[b + 11] = K[2]; buf[b + 12] = K[3];
+    };
+    /** A quad from four corners on the layer [X, Y, w] (top-left, top-right, bottom-right, bottom-left). */
+    const quad = (A, B, C, D, col, a, K) => {
+      if (nq >= MAXQ || a <= 0.002) return;
+      const c = rgb(col), i = nq * 6;
+      vert(i, A[0], A[1], A[2], 0, 0, c, a, K); vert(i + 1, B[0], B[1], B[2], 1, 0, c, a, K); vert(i + 2, C[0], C[1], C[2], 1, 1, c, a, K);
+      vert(i + 3, A[0], A[1], A[2], 0, 0, c, a, K); vert(i + 4, C[0], C[1], C[2], 1, 1, c, a, K); vert(i + 5, D[0], D[1], D[2], 0, 1, c, a, K);
+      nq++;
+    };
+    /** A square facing the viewer, centred on the page's point (x, y, z), r px wide at the page's plane. */
+    const sprite = (x, y, z, r, col, a, K, rot = 0) => {
+      const p = proj(x, y, z), R = r * p.s;
+      if (p.x + R < -40 || p.x - R > W + 40 || p.y + R < -40 || p.y - R > H + 40) return;
+      const c = Math.cos(rot) * R, s = Math.sin(rot) * R;
+      quad([p.x - c + s, p.y - s - c, 1], [p.x + c + s, p.y + s - c, 1], [p.x + c - s, p.y + s + c, 1], [p.x - c - s, p.y - s + c, 1], col, a, K);
+    };
+    const g = {
+      /** A soft round light: r its radius (px at the page's plane), hot its white core (0..1). */
+      glow: (x, y, z, r, col, a = 1, hot = 0.4) => sprite(x, y, z, r, col, a, [0, 3.2, hot, 0]),
+      /** A four-pointed glint, turned by rot. */
+      spark: (x, y, z, r, col, a = 1, rot = 0) => sprite(x, y, z, r, col, a, [1, 0, 0, 0], rot),
+      /** A shaft of light from (x, y0) down to (x, y1) at depth z, w0 wide at its top and w1 at its foot; fade: how much its foot fades. */
+      beam: (x, y0, y1, z, w0, w1, col, a = 1, fade = 1, seed = 0) => {
+        const p0 = proj(x, y0, z), p1 = proj(x, y1, z);
+        quad([p0.x - (w0 / 2) * p0.s, p0.y, 1], [p0.x + (w0 / 2) * p0.s, p0.y, 1], [p1.x + (w1 / 2) * p1.s, p1.y, 1], [p1.x - (w1 / 2) * p1.s, p1.y, 1], col, a, [2, fade, 0, seed]);
+      },
+      /** A shaft of light from (x0, y0) to (x1, y1) at depth z (a spotlight leaning in), w0 wide at its top and w1 at its foot. */
+      shaft: (x0, y0, x1, y1, z, w0, w1, col, a = 1, fade = 1, seed = 0) => {
+        const p0 = proj(x0, y0, z), p1 = proj(x1, y1, z), dx = p1.x - p0.x, dy = p1.y - p0.y, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+        const a0 = (w0 / 2) * p0.s, a1 = (w1 / 2) * p1.s;
+        quad([p0.x - nx * a0, p0.y - ny * a0, 1], [p0.x + nx * a0, p0.y + ny * a0, 1], [p1.x + nx * a1, p1.y + ny * a1, 1], [p1.x - nx * a1, p1.y - ny * a1, 1], col, a, [2, fade, 0, seed]);
+      },
+      /** A magic circle lying on the floor y = fy, centred on (x, z), R its radius; turn its angle. */
+      ring: (x, fy, z, R, col, a = 1, turn = 0) => {
+        const cr = (dx, dz) => { const p = proj(x + dx, fy, z + dz); return [p.x, p.y, 1 / p.s]; };
+        quad(cr(-R, -R), cr(R, -R), cr(R, R), cr(-R, R), col, 1, [3, turn, a, 0]);
+      },
+      /** A thin line of light from (x0, y0) to (x1, y1) on the layer itself (px), th its thickness. */
+      streak: (x0, y0, x1, y1, th, col, a = 1) => {
+        const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = (-dy / L) * th, ny = (dx / L) * th;
+        quad([x0 + nx, y0 + ny, 1], [x1 + nx, y1 + ny, 1], [x1 - nx, y1 - ny, 1], [x0 - nx, y0 - ny, 1], col, a, [5, 2.2, 0, 0]);
+      },
+      /** The far sky over the whole layer: slow clouds of col, a its strength. */
+      haze: (col, a = 0.5) => quad([0, 0, 1], [W, 0, 1], [W, H, 1], [0, H, 1], col, 1, [4, W / H, a, 0]),
+      proj, W: () => W, H: () => H,
+    };
+    api.g = g;
+    const frame = (t) => {
+      if (!alive) return;
+      if (!cv.isConnected) { api.stop(); return; }
+      raf = requestAnimationFrame(frame);
+      if (document.hidden) { last = t; return; }
+      const dt = Math.min(0.05, (t - last) / 1000);
+      last = t;
+      nq = 0;
+      fn?.(g, (t - t0) / 1000, dt);
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      if (!nq) return;
+      gl.uniform1f(uT, (t - t0) / 1000);
+      gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, buf, 0, nq * 6 * F);
+      gl.drawArrays(gl.TRIANGLES, 0, nq * 6);
+    };
+    api.run = (draw) => { fn = draw; cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); return api; };
+    /** One frame only (a still cover: a carousel's peek). */
+    api.once = (draw) => { fn = draw; frame(performance.now()); cancelAnimationFrame(raf); return api; };
+    api.stop = () => { alive = false; cancelAnimationFrame(raf); ro.disconnect(); cv.remove(); gl.getExtension("WEBGL_lose_context")?.loseContext(); };
+    return api;
+  };
+
+  /* ── particles ── */
+  const R = (a, b) => a + Math.random() * (b - a);
+  /** A cloud of particles in a box of the page's 3D: box [x0, y0, z0, x1, y1, z1] (px), n of them, `kind`:
+   *    dust     slow, in every direction, twinkling      ember   rising and fading, swaying
+   *    glitter  still, blinking glints                    rain    falling slowly
+   *    spiral   rising round an axis (x of the box's middle)   burst   thrown out from a point once, slowing
+   *  col (one or a list), size (px), focus z (the plane in focus; ±range sharp) for the depth of field. draw(g, dt) each frame. */
+  const swarm = (o) => {
+    const [x0, y0, z0, x1, y1, z1] = o.box, cols = [].concat(o.col ?? "#ffffff"), n = o.n ?? 60, kind = o.kind ?? "dust";
+    const P = [];
+    const make = (fresh) => {
+      const p = { x: R(x0, x1), y: R(y0, y1), z: R(z0, z1), c: cols[(Math.random() * cols.length) | 0], s: R(0.5, 1) * (o.size ?? 3), a: R(0.4, 1), ph: R(0, 6.283), t: 0, life: R(2, 5) };
+      if (kind === "ember") { p.y = fresh ? R(y0, y1) : y1; p.vy = -R(30, 90); p.vx = R(-10, 10); }
+      if (kind === "rain") { p.y = fresh ? R(y0, y1) : y0; p.vy = R(40, 110); p.vx = R(-6, 6); }
+      if (kind === "dust") { p.vx = R(-8, 8); p.vy = R(-8, 5); p.vz = R(-8, 8); }
+      if (kind === "spiral") { p.ang = R(0, 6.283); p.rad = R(0.25, 1) * (x1 - x0) / 2; p.y = fresh ? R(y0, y1) : y1; p.vy = -R(40, 110); }
+      if (kind === "burst") { const a = R(0, 6.283), b = R(-1, 1), sp = R(0.3, 1) * (o.speed ?? 600); p.x = o.at?.[0] ?? 0; p.y = o.at?.[1] ?? 0; p.z = o.at?.[2] ?? 0; p.vx = Math.cos(a) * sp * Math.sqrt(1 - b * b); p.vy = Math.sin(a) * sp * Math.sqrt(1 - b * b); p.vz = b * sp; p.life = R(0.6, 1.4); }
+      if (kind === "glitter") p.sp = R(0.5, 1.6);
+      return p;
+    };
+    for (let i = 0; i < n; i++) P.push(make(true));
+    const sw = {
+      P, alpha: 1, focus: o.focus ?? 0, range: o.range ?? 180, done: false,
+      draw(g, dt, k = 1) {
+        let live = 0;
+        for (let i = 0; i < P.length; i++) {
+          let p = P[i];
+          p.t += dt; p.ph += dt * (p.sp ?? 1.2);
+          if (kind === "dust") { p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; if (p.x < x0 || p.x > x1 || p.y < y0 || p.y > y1 || p.z < z0 || p.z > z1) P[i] = p = make(false); }
+          else if (kind === "ember") { p.x += (p.vx + Math.sin(p.ph * 2) * 14) * dt; p.y += p.vy * dt; if (p.t > p.life || p.y < y0) P[i] = p = make(false); }
+          else if (kind === "rain") { p.x += p.vx * dt; p.y += p.vy * dt; if (p.y > y1) P[i] = p = make(false); }
+          else if (kind === "spiral") { p.ang += dt * 1.4; p.y += p.vy * dt; if (p.y < y0) P[i] = p = make(false); }
+          else if (kind === "burst") { if (p.t > p.life) continue; const f = Math.exp(-dt * 2.6); p.vx *= f; p.vy *= f; p.vz *= f; p.vy += 60 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.z += p.vz * dt; }
+          live++;
+          let x = p.x, z = p.z;
+          if (kind === "spiral") { const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2; x = cx + Math.cos(p.ang) * p.rad; z = cz + Math.sin(p.ang) * p.rad; }
+          // the depth of field: out of focus, a particle grows and dims (its light spreads over a larger disc)
+          const b = Math.max(0, Math.abs(z - sw.focus) - sw.range) / 260, grow = 1 + b * 2.6, dim = 1 / (grow * grow);
+          let a = p.a * dim * sw.alpha * k;
+          if (kind === "ember") a *= Math.sin(Math.min(1, p.t / p.life) * Math.PI);
+          if (kind === "glitter") a *= Math.max(0, Math.sin(p.ph)) ** 4;
+          if (kind === "burst") a *= 1 - p.t / p.life;
+          if (kind === "dust" || kind === "rain") a *= 0.55 + 0.45 * Math.sin(p.ph);
+          if (kind === "spiral") a *= Math.sin(Math.min(1, (y1 - p.y) / (y1 - y0)) * Math.PI);
+          if (a < 0.01) continue;
+          if (kind === "glitter" && b < 0.4) g.spark(x, p.y, z, p.s * 3.2, p.c, a, p.ph * 0.2);
+          else g.glow(x, p.y, z, p.s * grow, p.c, a, 0.6);
+        }
+        if (kind === "burst" && !live) sw.done = true;
+      },
+    };
+    return sw;
+  };
+  return { layer, swarm, rgb };
+})();
+/* ══════════ Round 184 · the relic summons cover chosen in lab 184 (B): one great relic card, the game card «Sigillo», sharp, in the
+   page 3D, turned toward the viewer, its edge showing, its foil and glare following the pointer (by themselves when the pointer is away),
+   floating slowly; the other relics of the summon a wall far behind in the dark, out of focus, one lit after another; GL184 light under
+   and over them (a halo of its colour, a sweep of light every few seconds, glints on the card, soft lights near the eye). The words as
+   before: when it is open, its name, what it gives. A summon whose Database cover is one of round 181 still shows it (RELIC180.cover). ══════════ */
+window.COVER184 = (() => {
+  const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const REDUCE = () => typeof REDUCED !== "undefined" && REDUCED;
+  const ctxOf = (b) => {
+    const s = b.s, R = RELIC180.rules(), sp = R.specialOf(s), base = R.list.filter((r) => !r.hero && r.on);
+    const best = ["SSR", "SR", "R"].flatMap((q) => base.filter((r) => r.rarity === q));
+    const feat = sp ?? best[0];
+    return { s, R, sp, base, best, feat, rest: best.filter((r) => r !== feat) };
+  };
+  const until = (s) => { if (s.always || !s.end) return "always open"; const t = Date.parse(s.end); return Number.isFinite(t) ? `until ${new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}` : "featured"; };
+  const title = (c) => `<div class="c184-t"><small>${c.sp ? `${e(heroineById(c.sp.hero)?.name ?? "")}'s relic · ${until(c.s)}` : `Relics · ${until(c.s)}`}</small><b>${e(c.s.name)}</b><span>${c.sp ? `${e(c.sp.name)} at the relic count's 0` : "Relics of every rarity: R, SR and SSR"}</span></div>`;
+  /** A relic card in the page's 3D: the game's card, its foil and glare over it, its edge behind it (a slab, not a sheet). */
+  const BACK = () => (typeof makeCard === "function" ? makeCard(null, { face: "back", label: false }).outerHTML : "");
+  const slab = (r, cls = "", h = 300, refl = false, back = false) => `<div class="c184-card ${cls}${back ? " has-back" : ""}" style="${RELIC180.vars(r)};--ch:${h}px;font-size:${(h / 14).toFixed(2)}px"><i class="c184-edge" aria-hidden="true"></i>${RELIC180.card(r, { label: false })}<i class="c184-foil" aria-hidden="true"></i><i class="c184-glare" aria-hidden="true"></i>${back ? `<div class="c184-cback" aria-hidden="true">${BACK()}</div>` : ""}${refl ? `<div class="c184-refl" aria-hidden="true">${RELIC180.card(r, { label: false })}</div>` : ""}</div>`;
+  const put = (el, h, x, y, z, more = "") => { if (!el) return; el.style.setProperty("--ch", `${h.toFixed(1)}px`); el.style.fontSize = `${(h / 14).toFixed(2)}px`; el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z}px) ${more}`; };
+  const stoneOf = (r) => RELIC180.STONE[RELIC180.toneOf(r)] ?? "#ffd65c";
+
+  /* ── the three ── */
+  const SCENE = {
+    /* A · Trittico: the featured card in the middle, two more angled toward it, on a black mirror; a shaft of light from above on the
+       middle one, dust turning in it, a magic circle on the floor under it; the altarpiece leans slowly with the pointer */
+    queen: (c, box) => {
+      const H = box.h, ch = Math.round(H * 0.9), wall = [...c.rest, ...c.rest, ...c.rest].slice(0, 18), wh = Math.round(H * 0.3);
+      return {
+        html: `<div class="c184 c184-queen"><i class="c184-sky"></i>
+          <div class="c184-world"><div class="c184-wall">${wall.map((r, i) => slab(r, `is-w is-w${i}`, wh)).join("")}</div>
+          <div class="c184-rig">${slab(c.feat, "is-q", ch)}</div></div>${title(c)}</div>`,
+        place: (root, W, H) => {
+          put(root.querySelector(".c184-card.is-q"), H * 0.82, W * 0.2, H * 0.01, 0, "rotateY(-14deg) rotateX(4deg)");
+          root.querySelector(".c184-rig").style.transformOrigin = `calc(50% + ${W * 0.2}px) 50%`;
+          root.querySelectorAll(".c184-card.is-w").forEach((el, i) => { const c = i % 6, r = (i / 6) | 0; put(el, H * 0.34, (c - 2.5) * W * 0.29 + (r % 2 ? W * 0.07 : 0), (r - 1) * H * 0.42, -760); });
+        },
+        light: (root) => {
+          const W = () => root.clientWidth, Hh = () => root.clientHeight, st = stoneOf(c.feat);
+          const bokeh = GL184.swarm({ kind: "dust", box: [-700, -300, 380, 700, 300, 760], n: 26, col: [st, "#ffffff", "#ffe7b0"], size: 4.5, focus: 0, range: 100 });
+          const glit = GL184.swarm({ kind: "glitter", box: [W() * 0.06, -Hh() * 0.46, -40, W() * 0.36, Hh() * 0.46, 80], n: 22, col: ["#ffffff", st], size: 5, focus: 0, range: 200 });
+          return {
+            under: (g, t) => {
+              const k = Math.min(1, t / 1.2), x = W() * 0.2;
+              g.haze(st, 0.2 * k);
+              g.glow(x, 0, -300, Hh() * 0.95, st, 0.5 * k, 0.1);
+              g.glow(x, -Hh() * 0.1, -80, Hh() * 0.4, "#ffffff", 0.12 * k, 0.4);
+              // a sweep of light across the scene every 6 s
+              const ph = (t % 6) / 6;
+              if (ph < 0.3) { const q = ph / 0.3, sx = -W() * 0.1 + q * W() * 1.2; g.streak(sx - 160, Hh() * 1.05, sx + 160, -Hh() * 0.05, 1.5, st, Math.sin(q * Math.PI) * 0.7 * k); }
+            },
+            over: (g, t, dt) => { const k = Math.min(1, t / 1.6); bokeh.draw(g, dt, 0.55 * k); glit.draw(g, dt, k); },
+          };
+        },
+        move: (root) => {
+          // the wall: one card lit after another
+          const w = [...root.querySelectorAll(".c184-card.is-w")];
+          let i = 0;
+          const id = setInterval(() => { if (!root.isConnected) { clearInterval(id); return; } w.forEach((x) => x.classList.remove("is-lit")); w[(i = (i + 7) % w.length)]?.classList.add("is-lit"); }, 1500);
+          return () => clearInterval(id);
+        },
+      };
+    },
+    /* C · Pioggia: the featured card still in the middle, slowly turning; the others falling slowly through the dark at every depth,
+       turning as they fall, near ones large and soft, far ones small and soft (a real depth of field), a trail of light behind each */
+  };
+  /** Puts scene `kind` in el (a cover's box): the cards, their light under and over them, the pointer's lean, its entrance;
+   *  `o.still` for a carousel's peek (one frame of light, no loops). */
+  const mount = (el, b, o = {}, kind = "queen") => {
+    el._c181?.();
+    el._c184?.();
+    const c = ctxOf(b), box = { w: el.clientWidth || 1100, h: el.clientHeight || 520 }, S = (SCENE[kind] ?? SCENE.queen)(c, box), still = !!o.still || REDUCE();
+    el.classList.add("r180-cv", "c184-host");
+    el.innerHTML = S.html;
+    const root = el.firstElementChild;
+    root.setAttribute("style", `${RELIC180.vars(c.feat)};--P:1400px`);
+    root.classList.toggle("is-still", still);
+    const world = root.querySelector(".c184-world");
+    const fx = S.light(root, still), stops = [];
+    const under = GL184.layer(root, { z: 2, P: 1400, cls: "is-under" }), over = GL184.layer(root, { z: 8, P: 1400, cls: "is-over" });
+    world.before(under.cv);
+    if (still) { under.once(fx.under); over.once(fx.over); }
+    else { under.run(fx.under); over.run(fx.over); }
+    stops.push(() => under.stop(), () => over.stop());
+    if (S.move) stops.push(S.move(root, still));
+    const lay = () => S.place?.(root, root.clientWidth, root.clientHeight);
+    lay();
+    const ro = new ResizeObserver(lay);
+    ro.observe(root);
+    stops.push(() => ro.disconnect());
+    // the cards lean toward the pointer (the whole rig, a few degrees), and the foil follows it
+    const rig = root.querySelector(".c184-rig");
+    let mx = 0, my = 0, tx = 0, ty = 0, raf = 0, alive = true, t0 = performance.now();
+    const lean = (t) => {
+      if (!alive || !root.isConnected) return;
+      const idle = (t - (root._moved ?? 0)) > 2400, a = (t - t0) / 1000;
+      // with no pointer for a while, the foil moves by itself in a slow figure of eight
+      const gx = idle ? Math.sin(a * 0.5) * 0.6 : mx, gy = idle ? Math.sin(a * 1) * 0.35 : my;
+      tx += (gx - tx) * 0.06; ty += (gy - ty) * 0.06;
+      rig?.style.setProperty("--lx", tx.toFixed(4));
+      rig?.style.setProperty("--ly", ty.toFixed(4));
+      root.style.setProperty("--fx", `${(50 + tx * 60).toFixed(1)}%`);
+      root.style.setProperty("--fy", `${(50 + ty * 60).toFixed(1)}%`);
+      raf = requestAnimationFrame(lean);
+    };
+    const move = (ev) => { const r = root.getBoundingClientRect(); mx = ((ev.clientX - r.left) / r.width - 0.5) * 2; my = ((ev.clientY - r.top) / r.height - 0.5) * 2; root._moved = performance.now(); };
+    if (!still) { raf = requestAnimationFrame(lean); root.addEventListener("pointermove", move); stops.push(() => { alive = false; cancelAnimationFrame(raf); root.removeEventListener("pointermove", move); }); }
+    // the entrance: the cards come up out of the floor (or turn in), the words after them
+    if (!still && o.enter !== false) {
+      const E = "cubic-bezier(0.16, 1, 0.3, 1)";
+      root.querySelectorAll(".c184-rig > .c184-card, .c184-wall, .c184-fall").forEach((n, i) => n.animate(kind === "queen" && n.classList.contains("is-q")
+        ? [{ opacity: 0, transform: "rotateY(-170deg) scale(0.86)" }, { opacity: 1, offset: 0.25 }, { opacity: 1, transform: "none" }]
+        : [{ opacity: 0, transform: "translate3d(0, 70px, -80px)" }, { opacity: 1, transform: "none" }], { duration: kind === "queen" ? 1150 : 900, delay: 60 + i * 130, easing: E, fill: "backwards", composite: "add" }));
+      root.querySelectorAll(".c184-t > *").forEach((n, i) => n.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 640, delay: 380 + i * 90, easing: E, fill: "backwards" }));
+    }
+    el._c184 = () => { stops.forEach((f) => f?.()); el._c184 = null; el.classList.remove("c184-host"); };
+    el._c181 = el._c184;
+  };
+  return { mount };
+})();
+/* ══════════ Round 184 · a relic drawn in a summon, after its card turns: the reveal chosen in lab 184 (A). The heroes cut-in showed
+   a slice of the relic picture in a band; here the WHOLE picture (never cropped, never past its own pixels: at most 82% of the window
+   height) rises out of its card up a column of light of its colour, over the whole window, turns slowly in the air with sparks spiralling
+   round it, and folds back into its card. Its words come with it (rarity, name, what it gives, new or held already and its coins); a
+   special shown with its hero picture fades where that picture cuts the figure. A tap speeds it up as for the heroes (the stage clock:
+   ctx.a, ctx.wait). ══════════ */
+window.REVEAL184 = (() => {
+  const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)", EXPI = "cubic-bezier(0.7, 0, 0.84, 0)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  const ASP = 1312 / 2048;
+  const nat = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth || 1312, im.naturalHeight || 2048]); im.onerror = () => res([1312, 2048]); im.src = src; });
+  /** The words of a relic drawn: what it is, what it gives, new or held already. */
+  const words = (x, r) => {
+    const tag = x.admin ? '<span class="rv184-tag">admin · for show</span>' : x.isNew ? '<span class="rv184-tag is-new">new relic</span>'
+      : x.coin ? `<span class="rv184-tag is-coin">held already · ${coinIcon102(x.coin)} +${x.coinN ?? 1} ${coinName102(x.coin, x.coinN ?? 1)}</span>` : '<span class="rv184-tag">held already</span>';
+    const who = r.hero ? `${e(heroineById(r.hero)?.name ?? "")}'s relic` : "relic";
+    return { small: `${r.rarity} · ${who}`, name: r.name, line: RELIC180.line(r), tag };
+  };
+  const nameBlock = (w, cls = "") => `<div class="rv184-name ${cls}"><small>${e(w.small)}</small><b>${[...w.name].map((c) => `<i>${c === " " ? "&nbsp;" : e(c)}</i>`).join("")}</b><em>${e(w.line)}</em>${w.tag}</div>`;
+  /** The layer over the whole window (taps go through it to the stage: a tap speeds the summon up). */
+  const layerOf = (kind, r) => {
+    const L = document.createElement("div");
+    L.className = `rv184 rv184-${kind}`;
+    L.setAttribute("aria-hidden", "true");
+    L.setAttribute("style", RELIC180.vars(r));
+    (document.querySelector("section.gm[data-game]") ?? document.body).append(L);
+    return L;
+  };
+  const RANKK = { R: 0.62, SR: 0.85, SSR: 1, UR: 1.15, LR: 1.25 };
+
+  /** Plays the reveal `kind` for the card button el (its _x: the summon's entry, its relic180), on the stage ctx. */
+  const play = async (ctx, el, kind = "rise") => {
+    const x = el._x, r = x.relic180, pic = RELIC180.picOf(r), st = RELIC180.STONE[RELIC180.toneOf(r)] ?? "#ffd65c", w = words(x, r);
+    const [nw, nh] = await nat(pic);
+    const VW = innerWidth, VH = innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const ph = Math.min(VH * 0.82, (nh * 1.0) / dpr), pw = ph * (nw / nh);
+    const hold = (x.isNew || x.admin ? 1500 : 900) * (RANKK[r.rarity] ?? 1) * (r.hero ? 1.2 : 1);
+    const cr = el.getBoundingClientRect(), card = { x: cr.left + cr.width / 2, y: cr.top + cr.height / 2, w: cr.width, h: cr.height };
+    const L = layerOf(kind, r);
+    const gl = GL184.layer(L, { z: 2, P: 1600, dpr: 1.25 });
+    const k = { a: 0 }; // the light's strength, eased by the scene
+    const fn = SCENES[kind] ?? SCENES.rise;
+    try { await fn({ ctx, el, x, r, pic, st, w, ph, pw, VW, VH, card, hold, L, gl, k }); }
+    finally { gl.stop(); L.remove(); }
+  };
+
+  const SCENES = {
+    /* the relic rising (lab 184 A) */
+    async rise(S) {
+      const { ctx, L, gl, st, card, ph, pw, VW, VH, hold, w, r } = S;
+      const fx = VW * 0.6, fy = VH * 0.47;
+      L.innerHTML = `<i class="rv184-dim"></i><span class="rv184-ghost">${e(r.rarity)}</span><img class="rv184-pic${S.r.pic ? "" : " is-hero"}" src="${e(S.pic)}" alt="" draggable="false" style="width:${pw}px;height:${ph}px;left:${fx - pw / 2}px;top:${fy - ph / 2}px">${nameBlock(w)}`;
+      L.append(gl.cv); // the light goes back in (the words above replaced what L held)
+      const img = L.querySelector(".rv184-pic"), nm = L.querySelector(".rv184-name"), ghost = L.querySelector(".rv184-ghost");
+      ghost.style.cssText = `left:${VW * 0.04}px;top:${VH * 0.5 - VH * 0.3}px;font-size:${VH * 0.6}px`;
+      nm.style.cssText = `left:${VW * 0.07}px;top:${VH * 0.5}px;max-width:${VW * 0.36}px;font-size:${Math.min(84, VH * 0.07)}px`;
+      // the card's place, as the picture's start: the relic in its card stands about 56% of the card's height
+      const s0 = (card.h * 0.56) / ph, from = `translate(${card.x - fx}px, ${card.y - card.h * 0.12 - fy}px) scale(${s0})`;
+      const spiral = GL184.swarm({ kind: "spiral", box: [-pw * 0.7, -ph * 0.55, -pw * 0.7, pw * 0.7, ph * 0.5, pw * 0.7], n: 110, col: [st, "#ffffff", "#fff3cf"], size: 3, focus: 0, range: 260 });
+      const embers = GL184.swarm({ kind: "ember", box: [-VW * 0.5, -VH * 0.5, -400, VW * 0.5, VH * 0.55, 400], n: 70, col: [st, "#ffffff"], size: 2.6, focus: 0, range: 200 });
+      let burst = null, t0 = performance.now();
+      gl.run((g, t, dt) => {
+        const a = S.k.a, ox = fx - VW / 2, oy = fy - VH / 2, grow = Math.min(1, t / 0.6);
+        g.haze(st, 0.12 * a);
+        g.beam(ox, -VH * 0.6, oy + ph * 0.48, -80, 90 + 140 * grow, 260 + 260 * grow, st, 0.55 * a, 0.25, 1);
+        g.beam(ox, -VH * 0.6, oy + ph * 0.48, -40, 30, 60, "#ffffff", 0.35 * a, 0.3, 2);
+        g.glow(ox, oy, -120, ph * 0.62, st, 0.42 * a, 0.2);
+        g.ring(ox, oy + ph * 0.5, 0, pw * 1.15 * (0.4 + 0.6 * grow), st, 0.7 * a, t * 0.4);
+        spiral.draw({ ...g, glow: (X, Y, Z, R0, c, A, h) => g.glow(X + ox, Y + oy, Z, R0, c, A, h), spark: (X, Y, Z, R0, c, A, ro) => g.spark(X + ox, Y + oy, Z, R0, c, A, ro) }, dt, a);
+        embers.draw(g, dt, 0.6 * a);
+        burst?.draw({ ...g, glow: (X, Y, Z, R0, c, A, h) => g.glow(X + ox, Y + oy, Z, R0, c, A, h), spark: g.spark }, dt, 1);
+      });
+      // in: the room darkens, the relic flies up out of its card and grows to its whole height
+      ctx.a(L.querySelector(".rv184-dim"), [{ opacity: 0 }, { opacity: 1 }], 280, { easing: "ease-out" });
+      const ramp = (to, ms) => { const a0 = S.k.a, tA = performance.now(); const step = () => { const q = Math.min(1, ((performance.now() - tA) * ctx.speed) / ms); S.k.a = a0 + (to - a0) * (1 - Math.pow(1 - q, 3)); if (q < 1 && L.isConnected) requestAnimationFrame(step); }; step(); };
+      ramp(1, 500);
+      ctx.a(img, [{ transform: from, opacity: 0.2, filter: `brightness(3) drop-shadow(0 0 0px ${st})` }, { opacity: 1, offset: 0.3 }, { transform: "none", opacity: 1, filter: `brightness(1) drop-shadow(0 0 ${ph * 0.03}px ${st})` }], 760, { easing: EXPO });
+      ctx.wait(560).then(() => { burst = GL184.swarm({ kind: "burst", box: [0, 0, 0, 0, 0, 0], at: [0, 0, 0], n: 80, col: [st, "#ffffff"], size: 3.2, speed: 900, focus: 0, range: 400 }); });
+      ctx.a(ghost, [{ opacity: 0, transform: "translateX(-4%)" }, { opacity: 0.07, offset: 0.3 }, { opacity: 0.07, transform: "translateX(4%)" }], hold + 900, { easing: "linear" });
+      [...nm.querySelectorAll("b i")].forEach((q, i) => ctx.a(q, [{ opacity: 0, transform: "translateY(55%) rotateX(-60deg)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }], 520, { delay: 260 + i * 28, easing: EXPO }));
+      ctx.a(nm.querySelector("small"), [{ opacity: 0, letterSpacing: "0.6em" }, { opacity: 1, letterSpacing: "0.16em" }], 640, { delay: 200, easing: EXPO });
+      ctx.a(nm.querySelector("em"), [{ opacity: 0, transform: "translateY(10px)" }, { opacity: 1, transform: "none" }], 420, { delay: 520, easing: EXPO });
+      ctx.a(nm.querySelector(".rv184-tag"), [{ opacity: 0, transform: "scale(0.6)" }, { opacity: 1, transform: "scale(1.1)", offset: 0.6 }, { opacity: 1, transform: "none" }], 380, { delay: 640 });
+      await ctx.wait(760);
+      // the relic floats and turns slowly in its light
+      const bob = ctx.a(img, [{ transform: "translateY(0) rotateY(0deg)" }, { transform: `translateY(${-VH * 0.012}px) rotateY(9deg)`, offset: 0.5 }, { transform: "translateY(0) rotateY(0deg)" }], 2600, { iterations: Infinity, easing: "ease-in-out", fill: "none" });
+      await ctx.wait(hold);
+      // out: it folds back into its card
+      bob.cancel();
+      ramp(0, 320);
+      ctx.a(nm, [{ opacity: 1 }, { opacity: 0, transform: "translateX(-24px)" }], 200, { easing: EXPI });
+      ctx.a(img, [{ transform: "none", opacity: 1 }, { transform: from, opacity: 0 }], 320, { easing: EXPI });
+      ctx.a(L.querySelector(".rv184-dim"), [{ opacity: 1 }, { opacity: 0 }], 340, { delay: 60 });
+      await ctx.wait(360);
+      ctx.a(S.el, [{ transform: S.el.style.transform + " scale(1.12)" }, { transform: S.el.style.transform }], 360, { easing: SPRING, fill: "none" });
+    },
+  };
+  return { play };
+})();
+/* ══════════ Round 184 · a relic held in who is inside: the sheet chosen in lab 184 (A). Holding a relic card (a ring fills while it is
+   held), or a right click, or Enter on it, as for the heroes, opens its sheet out of the card: the relic whole on the left over a circle of
+   its light, on the right its numbers large with a bar, what it would give one of your heroes now, whether you hold it and who wears it,
+   the coins it gives when held already, a special and its own hero. It stays until a tap outside, Esc or ×; focus comes back to the card. ══════════ */
+window.HOLD184 = (() => {
+  const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const fmt = (n) => Math.round(n).toLocaleString("en-US");
+  const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)", EXPI = "cubic-bezier(0.7, 0, 0.84, 0)";
+  const NAMES = { hp: "HP", atk: "ATK", def: "DEF", crit: "Crit" };
+  /** Everything a relic's sheet says. */
+  const facts = (r) => {
+    const own = RELIC180.owns(r.id), adm = typeof isAdmin === "function" && isAdmin();
+    const wearer = Object.entries(gearStore()).find(([, l]) => l?.rl180 === r.id)?.[0] ?? null;
+    const team = (typeof lineupIds === "function" ? lineupIds() : []).filter(Boolean);
+    const can = (id) => !r.hero || r.hero === id;
+    const pickId = r.hero ? r.hero : team.find(can) ?? Object.keys(PLAYER.player?.roster ?? {}).find(can) ?? null;
+    const h = pickId ? heroineById(pickId) : null, add = h ? RELIC180.add(r, baseStats(h)) : null;
+    const stats = RELIC180_RULES.STATS.filter((k) => r.stats[k]).map((k) => ({ k, label: NAMES[k], v: r.stats[k], unit: k === "crit" ? "" : "%", gain: add?.[k] ?? 0 }));
+    const C = RELIC180.rules().coins, coinK = COIN_OF102[r.rarity] ?? null, coinN = C[r.rarity] ?? 1;
+    const hero = r.hero ? heroineById(r.hero) : null, kit = hero?.relic ?? null;
+    const kitAdd = kit ? Object.entries(kit.stats ?? {}).filter(([, v]) => v).map(([k, v]) => `+${fmt(v)} ${NAMES[k]}`).join(" · ") : "";
+    const status = adm ? "Admin: every relic is yours" : !own ? "Not yours yet" : wearer ? `Yours · ${heroineById(wearer)?.name ?? "a hero"} wears it` : "Yours · no one wears it";
+    const ownSay = adm ? "admin" : own ? "yours" : "not yours yet", wearSay = adm ? "every relic is yours" : !own ? "a summon gives it" : wearer ? `${heroineById(wearer)?.name ?? "a hero"} wears it` : "no one wears it";
+    return { own, adm, wearer, h, add, stats, coinK, coinN, hero, kit, kitAdd, status, ownSay, wearSay, tone: RELIC180.toneOf(r), pic: RELIC180.picOf(r), mpic: RELIC180.picOf(r, "m") || RELIC180.picOf(r) };
+  };
+  const RULE = "A relic gives the hero who wears it a share of their own numbers. You hold one of each: put it on another hero and it moves.";
+  const gives = (F) => (F.h && F.stats.some((s) => s.gain) ? `On ${e(F.h.name)} now: ${F.stats.filter((s) => s.gain).map((s) => `+${fmt(s.gain)} ${s.label}`).join(" · ")}` : "");
+  const coinsSay = (F) => (F.coinK ? `Held already, a new one gives ${coinIcon102(F.coinK)} ${F.coinN} ${e(coinName102(F.coinK, F.coinN))}.` : "");
+  const special = (r, F) => (F.hero ? `<p class="h184-sp">Only ${e(F.hero.name)} can wear it.${F.kitAdd ? ` On ${F.hero.gender === "m" ? "him" : "her"} it also wakes ${e(F.kit.name)}: ${F.kitAdd}${F.kit.boost?.length ? `, and ×1.25 for each ally of ${e(F.kit.boost.join(" or "))}` : ""}.` : ""}</p>` : "");
+
+  /* ── the three ── */
+  const VIEW = {
+    sheet: (r, F) => `<div class="h184-panel h184-sheet" role="document">
+        <div class="h184-art"><i class="h184-halo"></i><img src="${e(F.mpic)}" alt="" draggable="false"${r.pic ? "" : ' class="is-hero"'}></div>
+        <div class="h184-txt">
+          <p class="h184-kind"><span class="h184-rar">${r.rarity}</span>${r.hero ? `${e(F.hero?.name ?? "")}'s relic` : "Relic"}</p>
+          <h3>${e(r.name)}</h3>
+          ${F.stats.length ? `<ul class="h184-stats">${F.stats.map((s) => `<li><span>${s.label}</span><b>+${s.v}${s.unit}</b><i style="--q:${Math.min(1, s.v / 30).toFixed(3)}"></i></li>`).join("")}</ul>` : `<p class="h184-none">${e(RELIC180.line(r))}</p>`}
+          ${gives(F) ? `<p class="h184-gain">${gives(F)}</p>` : ""}${special(r, F)}
+          <p class="h184-status${F.own ? " is-own" : ""}">${e(F.status)}</p>
+          <p class="h184-rule">${RULE} ${coinsSay(F)}</p>
+        </div><button type="button" class="h184-x" data-h184-x aria-label="Close">×</button></div>`,
+  };
+  let open = null;
+  /** Opens relic r's sheet, out of the card c held in «who's inside» (root: the summon's box, where it opens). */
+  const show = (c, r, root, kind = "sheet") => {
+    if (!r) return;
+    close(true);
+    const F = facts(r), el = document.createElement("div");
+    el.className = `h184 h184-${kind}-on`;
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-modal", "true");
+    el.setAttribute("aria-label", `${r.name}: what it does`);
+    el.setAttribute("style", RELIC180.vars(r));
+    el.innerHTML = `<i class="h184-dim" data-h184-x></i>${VIEW[kind](r, F)}`;
+    (root ?? document.body).append(el);
+    Object.defineProperty(el, "inert", { configurable: true, get: () => false, set: () => {} });
+    const panel = el.querySelector(".h184-panel"), cr = c.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+    // it comes out of the card held (from the card's box to its own)
+    const from = `translate(${cr.left + cr.width / 2 - (pr.left + pr.width / 2)}px, ${cr.top + cr.height / 2 - (pr.top + pr.height / 2)}px) scale(${Math.max(0.12, cr.height / pr.height).toFixed(3)})`;
+    el.querySelector(".h184-dim").animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" });
+    let gl = null;
+    if (kind === "sheet") {
+      panel.animate([{ transform: from, opacity: 0.4, clipPath: "inset(0 60% 0 0)" }, { transform: "none", opacity: 1, clipPath: "inset(0 0 0 0)" }], { duration: 420, easing: EXPO });
+      panel.querySelectorAll(".h184-txt > *").forEach((n, i) => n.animate([{ opacity: 0, transform: "translateX(18px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 160 + i * 45, easing: EXPO, fill: "backwards" }));
+      panel.querySelectorAll(".h184-stats i").forEach((n, i) => n.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(var(--q))" }], { duration: 620, delay: 320 + i * 80, easing: EXPO, fill: "backwards" }));
+      const art = panel.querySelector(".h184-art");
+      gl = GL184.layer(art, { z: 0, P: 420 });
+      const st = RELIC180.STONE[F.tone] ?? "#ffd65c", dust = GL184.swarm({ kind: "ember", box: [-140, -200, -100, 140, 220, 100], n: 40, col: [st, "#ffffff"], size: 2.2, focus: 0, range: 160 });
+      gl.run((g, t, dt) => { const a = Math.min(1, t / 0.5), H = g.H(); g.glow(0, -H * 0.02, -60, H * 0.42, st, 0.45 * a, 0.2); g.ring(0, H * 0.36, 0, H * 0.3, st, 0.6 * a, t * 0.3); dust.draw(g, dt, a); });
+    }
+    const keys = (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); close(); } };
+    addEventListener("keydown", keys, true);
+    // a tap anywhere outside the sheet closes it (on the page around the summon too, before it can do anything else)
+    const outside = (ev) => { if (!panel.contains(ev.target)) { ev.stopPropagation(); ev.preventDefault(); close(); } };
+    setTimeout(() => { if (open?.el === el) addEventListener("pointerdown", outside, true); }, 0);
+    el.addEventListener("click", (ev) => { if (ev.target.closest("[data-h184-x]")) close(); });
+    el.querySelector(".h184-x").focus({ preventScroll: true });
+    open = { el, c, keys, gl, from, outside };
+  };
+  const close = (now = false) => {
+    if (!open) return;
+    const { el, c, keys, gl, from, outside } = open;
+    open = null;
+    removeEventListener("keydown", keys, true);
+    removeEventListener("pointerdown", outside, true);
+    const end = () => { gl?.stop(); el.remove(); };
+    if (now) { end(); return; }
+    const panel = el.querySelector(".h184-panel");
+    el.querySelector(".h184-dim").animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "forwards" });
+    panel.animate([{ transform: "none", opacity: 1 }, { transform: from, opacity: 0 }], { duration: 260, easing: EXPI, fill: "forwards" }).finished.then(end, end);
+    c?.focus?.({ preventScroll: true });
+  };
+  return { show, close };
+})();
 /** Her stats with gear and relic; the relic's boost counts the allies of its categories in `teamIds`. */
 const statsOf = (h, teamIds = []) => {
   const base = baseStats(h), s = { ...base }, l = loadout(h.id), gear = { atk: 0, def: 0, hp: 0 };
@@ -20727,8 +21409,8 @@ const autoEquip85 = (id) => {
   if (!h) return 0;
   let n = 0;
   for (const sl of ITEM_SLOTS) {
-    const now = ITEM_BY_ID[loadout(id)[sl.id]], best = slotItems(sl.id).find((it) => it.id === now?.id || itemFree(it.id, id) > 0);
-    if (best && best.id !== now?.id && best.pct >= (now?.pct ?? 0)) { equip(id, sl.id, best.id); n += 1; }
+    const now = ITEM_BY_ID[loadout(id)[sl.id]], best = kindItems184(sl.id).find((it) => it.id === now?.id || itemFree(it.id, id, sl.id) > 0);
+    if (best && best.id !== now?.id && (now?.stat !== sl.stat || best.pct >= (now?.pct ?? 0))) { equip(id, sl.id, best.id); n += 1; }
   }
   if (RELIC180.autoWear(id)) n += 1;
   return n;
@@ -37363,7 +38045,7 @@ const SUMMON = (() => {
     el.style.zIndex = 300;
     await turn(ctx, el);
     if (!live(ctx.id)) return;
-    await cutIn(ctx, el);
+    await (el._x?.relic180 ? REVEAL184.play(ctx, el) : cutIn(ctx, el));
     if (!live(ctx.id)) return;
     if (el._x.admin) { /* only for show */ } else if (el._x.isNew) chip(el, 0); else if (el._x.copy) chip(el, 0, "copy"); else if (el._x.coin) chip(el, 0, `coin:${el._x.coin}`); else await burnGold(ctx, el);
     el.style.zIndex = 100;
@@ -37676,8 +38358,8 @@ const SUMMON = (() => {
       sheet.className = "sm42-sheet";
       sheet.setAttribute("role", "dialog");
       sheet.setAttribute("aria-label", `Who is in the ${api.title?.() ?? "Starter banner"}`);
-      sheet.innerHTML = `<header><b>${api.title?.() ?? "Starter banner"} · who's inside</b><button type="button" class="sm42-x" data-sm-who-close aria-label="Close">×</button></header>${list[0]?.h?.relic180 ? '<p class="sm61-hint">A relic gives the hero who wears it a share of their own numbers.</p>' : '<p class="sm61-hint">Hold a card to see everything about that hero.</p>'}
-        ${groups.map(([r, l]) => `<section><h4><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span> ${l.length}${l[0]?.h?.relic180 ? ` relic${l.length === 1 ? "" : "s"}` : ` hero${l.length === 1 ? "" : "es"}`} · ${pc(l.reduce((t, x) => t + x.odds, 0))} in all${l.every((x) => Math.abs(x.odds - l[0].odds) < 1e-9) ? ` · ${pc(l[0].odds)} each` : ""}</h4><div class="sm42-grid">${l.map((x) => `<div class="sm42-cell" data-sm42-id="${x.h.id}"><div class="sm42-c" tabindex="0" role="button" aria-label="${x.h.name}: hold to see everything about this hero">${x.h.relic180 ? RELIC180.card(x.h.relic180) : makeCard(x.h).outerHTML}</div><p><b>${x.h.name}</b>${x.own == null ? '<span class="sm42-new">new</span>' : `<span class="sm42-own">${x.h.relic180 ? "yours" : `yours · ${x.own}/6`}</span>`}</p></div>`).join("")}</div></section>`).join("")}
+      sheet.innerHTML = `<header><b>${api.title?.() ?? "Starter banner"} · who's inside</b><button type="button" class="sm42-x" data-sm-who-close aria-label="Close">×</button></header>${list[0]?.h?.relic180 ? '<p class="sm61-hint">Hold a card to read what that relic does.</p>' : '<p class="sm61-hint">Hold a card to see everything about that hero.</p>'}
+        ${groups.map(([r, l]) => `<section><h4><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span> ${l.length}${l[0]?.h?.relic180 ? ` relic${l.length === 1 ? "" : "s"}` : ` hero${l.length === 1 ? "" : "es"}`} · ${pc(l.reduce((t, x) => t + x.odds, 0))} in all${l.every((x) => Math.abs(x.odds - l[0].odds) < 1e-9) ? ` · ${pc(l[0].odds)} each` : ""}</h4><div class="sm42-grid">${l.map((x) => `<div class="sm42-cell" data-sm42-id="${x.h.id}"><div class="sm42-c" tabindex="0" role="button" aria-label="${x.h.name}: ${x.h.relic180 ? "hold to read what this relic does" : "hold to see everything about this hero"}">${x.h.relic180 ? RELIC180.card(x.h.relic180) : makeCard(x.h).outerHTML}</div><p><b>${x.h.name}</b>${x.own == null ? '<span class="sm42-new">new</span>' : `<span class="sm42-own">${x.h.relic180 ? "yours" : `yours · ${x.own}/6`}</span>`}</p></div>`).join("")}</div></section>`).join("")}
         ${blank ? `<p class="sm42-foot"><span class="tier-${RARITY_LEVEL.R}"><span class="tier-text">R</span></span> ${pc(blank.odds)} · no R hero yet: in a ×11 each R is ${blank.dust} star dust, and a single pull turns it into an SR.</p>` : ""}
         ${api.whoFoot ? api.whoFoot() : '<p class="sm42-foot">Every 6th ×11 has a sure SSR; in this banner the first one lets you choose it.</p>'}`;
       root.append(sheet);
@@ -37687,7 +38369,7 @@ const SUMMON = (() => {
     /* round 61 · hold a card in "who's inside" (or right-click it, or press Enter on it) for everything about that hero */
     let hold = null;
     const holdEnd = () => { if (!hold) return; clearTimeout(hold.t); hold.c.classList.remove("is-holding"); hold = null; };
-    const holdOpen = (c) => { const id = c.closest("[data-sm42-id]")?.dataset.sm42Id; if (id && !id.startsWith("relic-")) { root._held = performance.now(); ARCHIVE.show(id, c); } };
+    const holdOpen = (c) => { const id = c.closest("[data-sm42-id]")?.dataset.sm42Id; if (!id) return; root._held = performance.now(); if (id.startsWith("relic-")) HOLD184.show(c, RELIC180.get(id.slice(6)), root); else ARCHIVE.show(id, c); };
     root.addEventListener("pointerdown", (ev) => {
       const c = ev.target.closest(".sm42-c");
       if (!c || ev.button > 0) return;
@@ -37708,7 +38390,7 @@ const SUMMON = (() => {
       const tb = t.closest("[data-sm-tab]");
       if (tb) { if (!playing && !choosing && tb.dataset.smTab !== api.cur?.()) { api.pick?.(tb.dataset.smTab); paintSel(true); if (!menu.hidden) acts(ctx, menuActs()); } return; }
       if (t.closest("[data-sm-who]")) { whoOpen(); return; }
-      if (t.closest("[data-sm-who-close]")) { $(".sm42-sheet", root)?.remove(); return; }
+      if (t.closest("[data-sm-who-close]")) { HOLD184.close(true); $(".sm42-sheet", root)?.remove(); return; }
       if (act === "one") { start(1); return; }
       if (act === "multi") { start(11); return; }
       if (act === "again") { start(last); return; }
@@ -37788,10 +38470,10 @@ const GOLD_SHOP = (() => {
     const heroes = () => ownedSorted85();
     const pickWho = () => { const list = heroes(); if (!list.some((h) => h.id === who)) who = (list.find((h) => h.id === (isAdmin() ? null : PLAYER.player.leader)) ?? list[0])?.id ?? null; return list; };
     /** The best piece you hold for a slot that adds more than what she wears. */
-    const better = (h, sl) => { const cur = ITEM_BY_ID[loadout(h.id)[sl.id]], pct = cur?.pct ?? 0; return slotItems(sl.id).find((it) => it.pct > pct && itemFree(it.id, h.id) > 0); };
+    const better = (h, sl) => { const cur = ITEM_BY_ID[loadout(h.id)[sl.id]], pct = cur?.stat === sl.stat ? cur.pct : 0; return kindItems184(sl.id).find((it) => it.pct > pct && itemFree(it.id, h.id, sl.id) > 0); };
     const slotHTML = (h, sl) => {
       const it = ITEM_BY_ID[loadout(h.id)[sl.id]], up = better(h, sl);
-      return `<button type="button" class="s3-slot" data-sh-slot="${sl.id}" aria-label="${ITEM_STAT[sl.stat].label} ${sl.n}: ${it ? `${it.name}, +${it.pct}%` : "empty"}. Choose what goes here">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty" style="--sc:${ITEM_STAT[sl.stat].c}"><b>${ITEM_STAT[sl.stat].label}</b><small>${sl.n}</small></span>`}
+      return `<button type="button" class="s3-slot" data-sh-slot="${sl.id}" aria-label="Slot ${SLOT184[sl.id]}: ${it ? `${it.name}, +${it.pct}% ${ITEM_STAT[it.stat].label}` : "empty"}. Any piece goes here">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty is-any184"><b>+</b><small>${slotSay184(sl)}</small></span>`}
         ${up ? `<span class="s3-up">▲ +${up.pct}% yours</span>` : `<span class="s3-up is-none">${it ? "best you hold" : "from chests"}</span>`}</button>`;
     };
     const bust = (h) => { const f = frameIn(h, 70 / 58, 230, 50, 30); return `<img src="${h.art}" alt="" style="left:${f.x}%;top:${f.y}%;width:${f.w}%">`; };
@@ -38015,16 +38697,16 @@ const GOLD_SHOP = (() => {
     const sheet = (slot) => {
       closeSheet();
       const h = heroineById(who), sl = ITEM_SLOTS.find((x) => x.id === slot), l = loadout(h.id), st = statsOf(h, lineupIds()), cur = l[slot];
-      const yours = slotItems(slot), specials = SPECIAL_ITEMS.filter((x) => x.slot === slot && !yours.includes(x));
+      const yours = slotItems(slot), specials = SPECIAL_ITEMS.filter((x) => !yours.includes(x));
       const row = (it) => {
-        const after = withItems(h, { ...l, [slot]: it.id })[it.stat], d = after - st[it.stat], on = cur === it.id, free = itemFree(it.id, h.id) > 0, week = it.special && boughtThisWeek(it.id) && !free;
+        const after = withItems(h, { ...l, [slot]: it.id })[it.stat], d = after - st[it.stat], on = cur === it.id, free = itemFree(it.id, h.id, slot) > 0, week = it.special && boughtThisWeek(it.id) && !free;
         const right = on ? '<span class="s3-up is-none">worn</span>' : free ? '<span class="s3-up">wear</span>' : it.special ? (week ? '<span class="s3-up is-none">next week</span>' : priceHTML(shopPrice(it))) : wearer89(it.id, h.id) ? `<span class="s3-up">move from ${heroineById(wearer89(it.id, h.id))?.name ?? "another hero"}</span>` : '<span class="s3-up is-none">worn by another</span>';
         return `<button type="button" class="s3-opt${it.special ? " is-sp" : ""}" data-sh-opt="${it.id}" ${on || week || (!free && !wearer89(it.id, h.id) && (!it.special || !can(shopPrice(it)))) ? "disabled" : ""}>${itemTile(it)}<span><b>${it.name} · +${it.pct}%</b><small>${ITEM_STAT[it.stat].label} ${nf(st[it.stat])} → <em>${nf(after)}</em>${d ? ` (${d > 0 ? "+" : ""}${nf(d)})` : ""} · ${it.fx ?? itemRange(it)}</small></span>${right}</button>`;
       };
       const el = document.createElement("div");
       el.className = "td-picker sh3-sheet";
-      el.innerHTML = `<div class="td-picker-in" role="dialog" aria-label="${ITEM_STAT[sl.stat].label} ${sl.n} for ${h.name}"><div class="td-picker-head"><b>${ITEM_STAT[sl.stat].label} ${sl.n}<small>${sl.type} · for ${h.name}</small></b><button type="button" data-sh-close aria-label="Close">×</button></div>
-        <div class="sh3-opts">${yours.length ? yours.map(row).join("") : `<p class="sh3-note">You hold no ${sl.type} yet: the ${ITEM_STAT[sl.stat].label} chests give one.</p>`}${specials.length ? `<p class="sh9-sub">Special · one of each a week</p>${specials.map(row).join("")}` : ""}</div>
+      el.innerHTML = `<div class="td-picker-in" role="dialog" aria-label="Slot ${SLOT184[sl.id]} for ${h.name}"><div class="td-picker-head"><b>Slot ${SLOT184[sl.id]}<small>any piece · for ${h.name}</small></b><button type="button" data-sh-close aria-label="Close">×</button></div>
+        <div class="sh3-opts">${yours.length ? yours.map(row).join("") : '<p class="sh3-note">You hold no items yet: the chests give them.</p>'}${specials.length ? `<p class="sh9-sub">Special · one of each a week</p>${specials.map(row).join("")}` : ""}</div>
         ${cur ? '<button type="button" class="td-item td-item--off" data-sh-off>take it off</button>' : ""}</div>`;
       document.querySelector(".gm")?.append(el);
       $(".td-picker-in", el).animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
@@ -38032,13 +38714,13 @@ const GOLD_SHOP = (() => {
         if (e.target === el || e.target.closest("[data-sh-close]")) { closeSheet(); return; }
         if (e.target.closest("[data-sh-off]")) { const prev = statsOf(h, lineupIds()); equip(h.id, slot, null); closeSheet(); api.toast("Taken off"); paint(prev); return; }
         const o = e.target.closest("[data-sh-opt]");
-        if (o && !o.disabled) { const id98 = o.dataset.shOpt, w98 = itemFree(id98, h.id) > 0 ? null : wearer89(id98, h.id); if (w98) { askMove98(id98, w98, h.id).then((y) => { if (y) wear(ITEM_BY_ID[id98], slot); }); return; } wear(ITEM_BY_ID[id98], slot); }
+        if (o && !o.disabled) { const id98 = o.dataset.shOpt, w98 = itemFree(id98, h.id, slot) > 0 ? null : wearer89(id98, h.id); if (w98) { askMove98(id98, w98, h.id).then((y) => { if (y) wear(ITEM_BY_ID[id98], slot); }); return; } wear(ITEM_BY_ID[id98], slot); }
       });
     };
     const closeSheet = () => { const s = document.querySelector(".sh3-sheet"); if (!s) return; s.querySelector(".td-picker-in").animate([{ transform: "none" }, { transform: "translateY(100%)" }], { duration: 220, easing: "cubic-bezier(0.7, 0, 0.84, 0)" }).onfinish = () => s.remove(); setTimeout(() => s.remove(), 260); };
     /** Puts a piece on her: one she holds, or a Special paid for here. */
     const wear = (it, slot) => {
-      const h = heroineById(who), prev = statsOf(h, lineupIds()), free = itemFree(it.id, h.id) > 0, price = shopPrice(it), from89 = free ? null : wearer89(it.id, h.id);
+      const h = heroineById(who), prev = statsOf(h, lineupIds()), free = itemFree(it.id, h.id, slot) > 0, price = shopPrice(it), from89 = free ? null : wearer89(it.id, h.id);
       if (from89) unwear89(it.id, from89);
       if (!free && !from89) {
         if (!it.special || !can(price)) { api.toast(`Not enough gold: ${nf(price - gold())} more needed.`); return; }
@@ -42653,7 +43335,7 @@ const viewGuest78 = (host) => {
   const cfg = () => ({ ...GUEST78_BASE, ...(D.guest ?? {}), items: { ...(D.guest?.items ?? {}) }, temper: { ...(D.guest?.temper ?? {}) } });
   const stagesG = STORY.stages.map((s, i) => ({ s, i })).filter(({ s, i }) => i % 25 === 24 || s.boss);
   const nameOf = (i) => `${STORY_REGIONS[Math.floor(i / 25)]?.name ?? ""} ${STORY.stages[i]?.id ?? ""}, ${STORY.stages[i]?.name ?? ""}`;
-  const pieces = (slot) => [...SPECIAL_ITEMS, ...STORY_ITEMS76, ...ITEMS].filter((it) => it.slot === slot).sort((a, b) => b.pct - a.pct || ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity));
+  const pieces = (slot) => [...SPECIAL_ITEMS, ...STORY_ITEMS76, ...ITEMS].filter((it) => it.id).sort((a, b) => b.pct - a.pct || ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity));
   host.innerHTML = `<div class="g78">
     <div class="g-pagehead"><div><h2 class="g-h2">Apparizioni</h2><p class="g-hint">Lo Sconosciuto (Oreh con il volto coperto, Erba, nel gioco «The Stranger») entra una volta sola in aiuto del giocatore, poi se ne va: non diventa un suo eroe. Qui scegli in quale combattimento, cosa fa il boss e con quale livello ed equipaggiamento arriva.</p></div>
       <button type="button" class="g-btn g-btn--ghost" data-reset>${ic("undo")}<span>Come nel gioco</span></button></div>
@@ -42711,7 +43393,7 @@ const viewGuest78 = (host) => {
     who.querySelector(".g-pick")?.remove();
     who.append(chipPick([["random", "A caso"], ["strong", "Il più forte"], ["weak", "Il più debole"]], c.who, (v) => put({ who: v }, `il boss uccide: ${{ random: "a caso", strong: "il più forte", weak: "il più debole" }[v]}`)));
     const slots = qs("[data-slots]", host);
-    slots.innerHTML = ITEM_SLOTS.map((sl) => `<div class="g78-slot" data-slot="${sl.id}"><span class="g78-tile" data-tile></span><label class="g-field"><span>${ITEM_STAT[sl.stat].label} ${sl.n} · ${sl.type}</span><select data-item><option value="">Niente</option>${pieces(sl.id).map((it) => `<option value="${it.id}">${esc(it.name)}, ${it.rarity}, +${it.pct}%${it.special ? " (speciale)" : ""}</option>`).join("")}</select></label><span data-temper></span></div>`).join("");
+    slots.innerHTML = ITEM_SLOTS.map((sl) => `<div class="g78-slot" data-slot="${sl.id}"><span class="g78-tile" data-tile></span><label class="g-field"><span>Slot ${SLOT184[sl.id]} · qualsiasi pezzo</span><select data-item><option value="">Niente</option>${pieces(sl.id).map((it) => `<option value="${it.id}">${esc(it.name)}, ${it.rarity}, +${it.pct}%${it.special ? " (speciale)" : ""}</option>`).join("")}</select></label><span data-temper></span></div>`).join("");
     for (const row of qsa(".g78-slot", slots)) {
       const id = row.dataset.slot, sel = qs("[data-item]", row), tile = qs("[data-tile]", row), t = qs("[data-temper]", row);
       const look = () => { const it = ITEM_BY_ID[cfg().items[id]]; tile.innerHTML = it ? itemTile(it) : '<span class="g78-none"></span>'; };
@@ -44956,7 +45638,7 @@ const viewPass166 = (host) => {
 const RL180_RAR = ["R", "SR", "SSR", "UR", "LR"];
 // round 181: the colour of a relic's light (its card), as the game names the stones
 // the relic summons' covers, as relic181-covers.js has them (orbit, the user's pick, first)
-const RL181_COVERS = [["orbit", "Orbita: le reliquie girano attorno a quella in evidenza"], ["altar", "Altare: un fascio di luce dall'alto"], ["seal", "Sigillo: cerchio magico e braci"], ["cases", "Vetrine: tre teche coi faretti"], ["fan", "Ventaglio: le carte aperte, quella in mezzo si gira"]];
+const RL181_COVERS = [["queen", "Carta regina: una carta enorme col riflesso olografico, le altre come un muro nel buio"], ["orbit", "Orbita: le reliquie girano attorno a quella in evidenza"], ["altar", "Altare: un fascio di luce dall'alto"], ["seal", "Sigillo: cerchio magico e braci"], ["cases", "Vetrine: tre teche coi faretti"], ["fan", "Ventaglio: le carte aperte, quella in mezzo si gira"]];
 const RL181_TONES = [["", "Automatico: da cosa dà (ATK rosso, HP verde, DEF blu, critico giallo, due statistiche viola)"], ["fire", "Rosso"], ["grass", "Verde"], ["water", "Blu"], ["light", "Giallo"], ["dark", "Viola"]];
 const RL180_STATS = [["hp", "HP", "%"], ["atk", "ATK", "%"], ["def", "DEF", "%"], ["crit", "Critico", "punti"]];
 /** The relics as the draft has them (the game's own, with the Database's changes, and the specials). */
@@ -45046,7 +45728,7 @@ const viewRelics180 = (host) => {
     return `<article class="g180-s${s.active ? "" : " is-off"}" data-s="${i}">
       <div class="g180-two"><label class="g-field"><span>Nome</span><input type="text" data-sname maxlength="40" value="${esc(s.name)}"></label>
         <label class="g-field"><span>Reliquia speciale (allo 0 del contatore)</span><select data-sp><option value="">Nessuna</option>${specials.map((r) => `<option value="${esc(r.id)}"${r.id === s.special ? " selected" : ""}>${esc(r.name)} · ${esc(heroineById(r.hero)?.name ?? "")}</option>`).join("")}</select></label></div>
-      <div class="g180-cvrow"><label class="g-field"><span>Copertina</span><select data-cover>${RL181_COVERS.map(([v, t]) => `<option value="${v}"${v === (s.cover || "orbit") ? " selected" : ""}>${t}</option>`).join("")}</select></label>
+      <div class="g180-cvrow"><label class="g-field"><span>Copertina</span><select data-cover>${RL181_COVERS.map(([v, t]) => `<option value="${v}"${v === (s.cover || "queen") ? " selected" : ""}>${t}</option>`).join("")}</select></label>
         <div class="g180-cv" data-cvbox aria-label="Anteprima della copertina"></div></div>
       <div class="g180-two"><label class="g-check"><input type="checkbox" data-always${s.always ? " checked" : ""}>Sempre aperta</label><label class="g-check"><input type="checkbox" data-active${s.active ? " checked" : ""}>Attiva per i giocatori</label></div>
       <div class="g180-two g180-dates"${s.always ? " hidden" : ""}><label class="g-field"><span>Apre</span><input type="datetime-local" data-start value="${esc(s.start)}"></label><label class="g-field"><span>Chiude</span><input type="datetime-local" data-end value="${esc(s.end)}"></label></div>
@@ -45056,7 +45738,7 @@ const viewRelics180 = (host) => {
       ${std ? '<p class="g-note">La summon di sempre: si cambia, non si toglie.</p>' : `<button type="button" class="g-btn g-btn--ghost" data-sdel>${ic("undo")}<span>Togli questa summon</span></button>`}</article>`;
   };
   /** A summon's cover as players will see it (its scene moving, the game's relics), in its row. */
-  const preview = (art, s) => { const box = qs("[data-cvbox]", art); if (box) COVER181.mount(box, { relic180: true, s }, {}, s.cover || "orbit"); };
+  const preview = (art, s) => { const box = qs("[data-cvbox]", art); if (box) RELIC180.cover(box, { relic180: true, s }, {}); };
   const paintSums = () => {
     for (const b of qsa("[data-cvbox]", sums)) b._c181?.();
     sums.innerHTML = S.map(sumRow).join("");
@@ -45084,7 +45766,7 @@ const viewRelics180 = (host) => {
   sums.addEventListener("change", (ev) => {
     const art = ev.target.closest("[data-s]"), s = art && S[+art.dataset.s], t = ev.target;
     if (!s) return;
-    if (t.matches("[data-cover]")) { s.cover = t.value === "orbit" ? "" : t.value; save(`rs-${s.key}-cover`, `${s.name}: copertina ${RL181_COVERS.find(([v]) => v === t.value)?.[1].split(":")[0] ?? ""}`, t); preview(art, s); return; }
+    if (t.matches("[data-cover]")) { s.cover = t.value === "queen" ? "" : t.value; save(`rs-${s.key}-cover`, `${s.name}: copertina ${RL181_COVERS.find(([v]) => v === t.value)?.[1].split(":")[0] ?? ""}`, t); preview(art, s); return; }
     if (t.matches("[data-sp]")) { s.special = t.value; preview(art, s); save(`rs-${s.key}-sp`, `${s.name}: ${s.special ? `speciale ${L.find((x) => x.id === s.special)?.name}` : "nessuna speciale"}`, t); }
     else if (t.matches("[data-always]")) { s.always = t.checked; qs(".g180-dates", art).hidden = s.always; save(`rs-${s.key}-always`, `${s.name}: ${s.always ? "sempre aperta" : "con le date"}`, t); }
     else if (t.matches("[data-active]")) { s.active = t.checked; art.classList.toggle("is-off", !s.active); save(`rs-${s.key}-active`, `${s.name}: ${s.active ? "attiva" : "spenta"}`, t); }
@@ -45908,8 +46590,8 @@ const initGame = () => {
       return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${progOf(h.id).lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
-      const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[sl.stat];
-      return `<button class="eq-slot${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${st.c}" aria-label="${st.label} ${sl.n}, ${sl.type}: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty"><b>+</b><small>${st.label} ${sl.n}</small></span>`}</button>`;
+      const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[it?.stat ?? sl.stat], n184 = slotSay184(sl);
+      return `<button class="eq-slot${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${it ? st.c : "var(--slot184)"}" aria-label="${n184}, any piece: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty is-any184"><b>+</b><small>${n184}</small></span>`}</button>`;
     };
     const her = frameIn(h, 1.9, 100, 50, 16);
     const relicSlot = RELIC180.slot(h, "td-slot td-slot--relic eq-relic", 'data-gm-slot="relic"');
@@ -46084,14 +46766,14 @@ const initGame = () => {
   const renderPicker = () => {
     const box = $("[data-td-picker]", fileHost), h = heroineById(fileId), l = loadout(h.id), sl = ITEM_SLOTS.find((x) => x.id === picking);
     if (!sl) return;
-    const st = ITEM_STAT[sl.stat], base = baseStats(h)[sl.stat], now = ITEM_BY_ID[l[picking]], list = slotItems(picking), any = list.length > 0;
+    const bases = baseStats(h), now = ITEM_BY_ID[l[picking]], list = slotItems(picking), any = list.length > 0;
     box.hidden = false;
-    box.innerHTML = `<div class="td-picker-in eq-sheet" role="dialog" aria-label="${st.label} ${sl.n}, ${sl.type}"><div class="td-picker-head"><b>${st.label} ${sl.n}<small>${sl.type}</small></b><button type="button" data-td-close aria-label="Close">×</button></div>
+    box.innerHTML = `<div class="td-picker-in eq-sheet" role="dialog" aria-label="${slotSay184(sl)}, any piece"><div class="td-picker-head"><b>Slot ${SLOT184[sl.id]}<small>any piece</small></b><button type="button" data-td-close aria-label="Close">×</button></div>
       <ul>${list.map((it) => {
-        const on = now?.id === it.id, free = itemFree(it.id, h.id), d = itemAdd(it, base) - (now ? itemAdd(now, base) : 0);
-        return `<li><button type="button" class="eq-item${on ? " is-on" : ""}" data-td-item="${it.id}"${!on && free < 1 ? (wearer89(it.id, h.id) ? ` data-from89="${wearer89(it.id, h.id)}"` : " disabled") : ""}>${itemTile(it)}<span class="eq-txt"><b>${it.name}</b><small>+${it.pct}% ${st.label} · +${fmt(itemAdd(it, base))} · ${it.fx ?? itemRange(it)}</small>${!on && free < 1 ? wornBy89(it.id, h.id) : ""}${on ? '<em class="is-on">equipped</em>' : d ? `<em class="${d > 0 ? "is-up" : "is-down"}">${d > 0 ? "+" : ""}${fmt(d)} ${st.label}</em>` : ""}</span><span class="eq-qty">×${Math.max(0, free)}</span></button></li>`;
+        const on = now?.id === it.id, free = itemFree(it.id, h.id, picking), sw = swap184(it, now, bases), its = ITEM_STAT[it.stat];
+        return `<li><button type="button" class="eq-item${on ? " is-on" : ""}" data-td-item="${it.id}"${!on && free < 1 ? (wearer89(it.id, h.id) ? ` data-from89="${wearer89(it.id, h.id)}"` : " disabled") : ""}>${itemTile(it)}<span class="eq-txt"><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)} · ${it.fx ?? itemRange(it)}</small>${!on && free < 1 ? wornBy89(it.id, h.id) : ""}${on ? '<em class="is-on">equipped</em>' : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</span><span class="eq-qty">×${Math.max(0, free)}</span></button></li>`;
       }).join("")}
-      ${now ? '<li><button type="button" class="td-item td-item--off" data-td-item="">take it off</button></li>' : ""}${any ? "" : `<li class="td-none">No ${sl.type} yet: the ${st.label} chests in the shop give one, and so do the chests in the story.</li>`}</ul></div>`;
+      ${now ? '<li><button type="button" class="td-item td-item--off" data-td-item="">take it off</button></li>' : ""}${any ? "" : '<li class="td-none">No items yet: the chests in the shop give them, and so do the chests in the story.</li>'}</ul></div>`;
     if (!REDUCED) $(".td-picker-in", box).animate([{ transform: "translateY(100%)" }, { transform: "none" }], { duration: 340, easing: "cubic-bezier(0.32, 0.72, 0, 1)" });
   };
   const openFile = (id) => {
@@ -46108,7 +46790,7 @@ const initGame = () => {
     training: "Potions raise a hero's level, up to the cap of the region the story has reached. Choose a hero, pick the potions, and see the new level before you confirm.",
     awaken: "Stars forged from star dust awaken a hero, and every star raises all their stats. Every enemy that falls drops dust. Seven stars at most (the 7th takes a rainbow star), and no more than the cap of the region the story has reached.",
     copies: "Pulling a hero you already have gives a copy. Combine up to six: each one raises their HP, ATK and DEF, and the 3rd and 6th open something of their own.",
-    items: "Six item slots for every hero: two for HP, two for ATK, two for DEF. Tap a hero to dress them.",
+    items: "Six item slots for every hero, and any piece goes in any slot: six ATK pieces make a pure attacker. Tap a hero to dress them.",
   };
   const tb3Host = $("[data-tb3]", stage);
   /* round 36 · Copies: the copies she was pulled again, combined one by one */
@@ -46166,7 +46848,7 @@ const initGame = () => {
       : `you hold <b>${held}</b> item${held === 1 ? "" : "s"} · the gold shop's chests and the story give them up to SSR; the Coin Shop, Challenge Mode and the Labyrinth up to UR and LR`;
     const row = (h) => {
       const l = loadout(h.id), s = statsOf(h, lineupIds()), worn = ITEM_SLOTS.filter((sl) => l[sl.id]).length;
-      const tiles = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="ti-empty" style="--sc:${ITEM_STAT[sl.stat].c}">${ITEM_STAT[sl.stat].label} ${sl.n}</span>`; }).join("");
+      const tiles = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="ti-empty is-any184" style="--sc:var(--slot184)">${slotSay184(sl)}</span>`; }).join("");
       const adds = ["atk", "def", "hp"].filter((k) => s.gear[k]).map((k) => `+${fmt(s.gear[k])} ${k.toUpperCase()}`).join(" · ");
       return `<div class="tb3-row ti-row"><button class="tb3-c" type="button" data-tb-info="${h.id}" aria-label="Everything about ${h.name}">${makeCard(h, { label: false }).outerHTML}</button>
         <div class="tb3-who"><b>${h.name}</b><span class="ti-slots">${tiles}</span><small>${worn ? `${worn} of 6 · ${adds}` : "no items yet"}</small></div>
@@ -46369,19 +47051,19 @@ const initGame = () => {
     if (!h) { tb3Host.innerHTML = '<p class="gm-sub-lede">No heroes yet.</p>'; return; }
     const l = loadout(h.id), s = statsOf(h, lineupIds()), base = baseStats(h);
     if (!ITEM_SLOTS.some((x) => x.id === P77.slot)) P77.slot = (ITEM_SLOTS.find((x) => !l[x.id]) ?? ITEM_SLOTS[0]).id;
-    const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), st = ITEM_STAT[sl.stat], now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
+    const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
     const slotBtn = (x) => {
-      const it = ITEM_BY_ID[l[x.id]], xs = ITEM_STAT[x.stat];
-      return `<button type="button" class="p77-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs.c}" aria-pressed="${x.id === sl.id}" aria-label="${xs.label} ${x.n}, ${x.type}: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : `<span class="p77-slot-e"><b>+</b><small>${xs.label} ${x.n}</small></span>`}<em>${xs.label} ${x.n} · ${x.type}</em></button>`;
+      const it = ITEM_BY_ID[l[x.id]], xs = it ? ITEM_STAT[it.stat] : null;
+      return `<button type="button" class="p77-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs ? xs.c : "var(--slot184)"}" aria-pressed="${x.id === sl.id}" aria-label="${slotSay184(x)}, any piece: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : `<span class="p77-slot-e is-any184"><b>+</b><small>${slotSay184(x)}</small></span>`}<em>${it ? `${xs.label} · ${slotSay184(x)}` : `${slotSay184(x)} · any piece`}</em></button>`;
     };
     const bag = list.map((it) => {
-      const on = now?.id === it.id, free = itemFree(it.id, h.id), add = itemAdd(it, base[sl.stat]), d = add - (now ? itemAdd(now, base[sl.stat]) : 0);
-      return `<button type="button" class="p77-item${on ? " is-on" : ""}" data-p77-item="${it.id}"${!on && free < 1 ? (wearer89(it.id, h.id) ? ` data-from89="${wearer89(it.id, h.id)}"` : " disabled") : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${st.label} · +${fmt(add)}${it.fx ? ` · ${it.fx}` : ""}</small>${!on && free < 1 ? wornBy89(it.id, h.id) : ""}${on ? '<em class="is-on">equipped</em>' : d ? `<em class="${d > 0 ? "is-up" : "is-down"}">${d > 0 ? "+" : ""}${fmt(d)} ${st.label}</em>` : ""}</span><i>×${Math.max(0, free)}</i></button>`;
+      const on = now?.id === it.id, free = itemFree(it.id, h.id, sl.id), sw = swap184(it, now, base), its = ITEM_STAT[it.stat];
+      return `<button type="button" class="p77-item${on ? " is-on" : ""}" data-p77-item="${it.id}"${!on && free < 1 ? (wearer89(it.id, h.id) ? ` data-from89="${wearer89(it.id, h.id)}"` : " disabled") : ""} style="--sc:${its.c}">${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)}${it.fx ? ` · ${it.fx}` : ""}</small>${!on && free < 1 ? wornBy89(it.id, h.id) : ""}${on ? '<em class="is-on">equipped</em>' : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</span><i>×${Math.max(0, free)}</i></button>`;
     }).join("");
     const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
     // every item you hold, whatever its slot: a tap shows that slot (the Admin's armoury holds them all, so not listed)
     const heldIds = isAdmin() ? [] : Object.entries(PLAYER.player.bag ?? {}).filter(([id, n]) => n > 0 && ITEM_BY_ID[id]).map(([id]) => id);
-    const heldAll = heldIds.length ? `<div class="p77-bag-all"><p class="p77-k">in your bag</p><div class="p77-held">${heldIds.map((id) => { const it = ITEM_BY_ID[id], x = ITEM_SLOTS.find((y) => y.id === it.slot); return `<button type="button" class="p77-hold" data-p77-slot="${it.slot}" style="--sc:${ITEM_STAT[it.stat].c}" aria-label="${it.name}, ${ITEM_STAT[it.stat].label} ${x?.n ?? ""}: show that slot">${itemTile(it)}<small>${ITEM_STAT[it.stat].label} ${x?.n ?? ""}</small></button>`; }).join("")}</div></div>` : "";
+    const heldAll = /* round 184: every piece is in the slot's own list now */ heldIds.length < 0 ? `<div class="p77-bag-all"><p class="p77-k">in your bag</p><div class="p77-held">${heldIds.map((id) => { const it = ITEM_BY_ID[id], x = ITEM_SLOTS.find((y) => y.id === it.slot); return `<button type="button" class="p77-hold" data-p77-slot="${it.slot}" style="--sc:${ITEM_STAT[it.stat].c}" aria-label="${it.name}, ${ITEM_STAT[it.stat].label} ${x?.n ?? ""}: show that slot">${itemTile(it)}<small>${ITEM_STAT[it.stat].label} ${x?.n ?? ""}</small></button>`; }).join("")}</div></div>` : "";
     const relic = RELIC180.slot(h, "p77-relic", "data-p77-relic");
     paint77(tb3Host, `<div class="p77-it">
       <aside class="p77-list" aria-label="Your heroes">${sortBar85()}${own.map((x) => { const w = ITEM_SLOTS.filter((y) => loadout(x.id)[y.id]).length; return `<button type="button" class="p77-row${x.id === h.id ? " is-on" : ""}" data-p77-pick="${x.id}" aria-pressed="${x.id === h.id}"><span class="p77-row-c">${makeCard(x, { label: false }).outerHTML}</span><span class="p77-row-t"><b>${x.name}</b><small>Lv ${progOf(x.id).lv} · ${w ? `${w} of 6 items` : "no items yet"}</small></span></button>`; }).join("")}</aside>
@@ -46392,9 +47074,9 @@ const initGame = () => {
       </div>
       <aside class="p77-bag">
         <div class="eq85"><button class="gm-btn" type="button" data-eq85="${h.id}">auto equip ${h.name}</button><button class="gm-btn gm-btn--ghost" type="button" data-eq85="team">${eqTeam120()}</button></div>
-        <p class="p77-k">${st.label} ${sl.n} · ${sl.type}</p>
+        <p class="p77-k">${slotSay184(sl)} · any piece</p>
         <p class="p77-note">${isAdmin() ? "Admin: 999 of every item, to put on as many heroes as you like." : `you hold <b>${held}</b> item${held === 1 ? "" : "s"}`}</p>
-        <div class="p77-bag-l">${bag || `<p class="p77-none">No ${sl.type} yet: the ${st.label} chests in the shop give one, and so do the chests in the story.</p>`}</div>
+        <div class="p77-bag-l">${bag || '<p class="p77-none">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div>
         ${now ? '<button type="button" class="gm-btn gm-btn--ghost p77-off" data-p77-item="">take it off</button>' : ""}
         <p class="p77-hint">The gold shop's chests and the story give items up to SSR; the Coin Shop, Challenge Mode and the Labyrinth up to UR and LR.</p>
       </aside></div>`);
@@ -46410,8 +47092,8 @@ const initGame = () => {
       return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${p.lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
-      const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[sl.stat];
-      return `<button class="eq-slot p77-eq${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${st.c}" aria-label="${st.label} ${sl.n}, ${sl.type}: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty"><b>+</b><small>${st.label} ${sl.n}</small></span>`}</button>`;
+      const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[it?.stat ?? sl.stat], n184 = slotSay184(sl);
+      return `<button class="eq-slot p77-eq${it ? " is-on" : ""}" type="button" data-gm-slot="${sl.id}" style="--sc:${it ? st.c : "var(--slot184)"}" aria-label="${n184}, any piece: ${it ? `${it.name}, +${it.pct}% ${st.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="eq-empty is-any184"><b>+</b><small>${n184}</small></span>`}</button>`;
     };
     const relicSlot = RELIC180.slot(h, "td-slot td-slot--relic eq-relic p77-frelic", 'data-gm-slot="relic"');
     const rung = (i) => {
@@ -46486,7 +47168,7 @@ const initGame = () => {
         return { line: `<b>${c}</b><small>/ ${COPY_MAX} copies</small>${w && c < COPY_MAX ? `<em class="t154-tag">+${w}</em>` : ""}`, pips: pips(c, COPY_MAX), ready: w > 0 && c < COPY_MAX, say: c >= COPY_MAX ? "all six" : w ? `${w} waiting to combine` : `+${copyPct(h, c)}% now` };
       }
       const l = loadout(h.id), worn = ITEM_SLOTS.filter((x) => l[x.id]).length;
-      return { line: `<b>${worn}</b><small>of 6 items</small>${l.rl180 && RELIC180.worn(h.id) ? '<em class="t154-tag">relic</em>' : ""}`, pips: `<span class="t154-pips is-item" aria-hidden="true">${ITEM_SLOTS.map((x) => `<i class="${l[x.id] ? "is-on" : ""}" style="--sc:${ITEM_STAT[x.stat].c}"></i>`).join("")}</span>`, ready: false, say: worn ? `${worn} worn` : "nothing on" };
+      return { line: `<b>${worn}</b><small>of 6 items</small>${l.rl180 && RELIC180.worn(h.id) ? '<em class="t154-tag">relic</em>' : ""}`, pips: `<span class="t154-pips is-item" aria-hidden="true">${ITEM_SLOTS.map((x) => `<i class="${l[x.id] ? "is-on" : ""}" style="--sc:${ITEM_STAT[ITEM_BY_ID[l[x.id]]?.stat ?? x.stat].c}"></i>`).join("")}</span>`, ready: false, say: worn ? `${worn} worn` : "nothing on" };
     };
 
     /* ── a hero in the grid: her card, and what the tab says ── */
@@ -46583,18 +47265,18 @@ const initGame = () => {
       P77.sel = h.id;
       const l = loadout(h.id), s = statsOf(h, lineupIds()), base = baseStats(h);
       if (!ITEM_SLOTS.some((x) => x.id === P77.slot)) P77.slot = (ITEM_SLOTS.find((x) => !l[x.id]) ?? ITEM_SLOTS[0]).id;
-      const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), st = ITEM_STAT[sl.stat], now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
-      const slot = (x) => { const it = ITEM_BY_ID[l[x.id]], xs = ITEM_STAT[x.stat]; return `<button type="button" class="t154-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs.c}" aria-pressed="${x.id === sl.id}" aria-label="${xs.label} ${x.n}, ${x.type}: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : '<span class="t154-slot-e">+</span>'}<span><b>${x.type}</b><small>${it ? `+${it.pct}% ${xs.label}` : `${xs.label} ${x.n} · empty`}</small></span></button>`; };
+      const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
+      const slot = (x) => { const it = ITEM_BY_ID[l[x.id]], xs = it ? ITEM_STAT[it.stat] : null; return `<button type="button" class="t154-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs ? xs.c : "var(--slot184)"}" aria-pressed="${x.id === sl.id}" aria-label="${slotSay184(x)}, any piece: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : '<span class="t154-slot-e">+</span>'}<span><b>${it ? it.type : `Slot ${SLOT184[x.id]}`}</b><small>${it ? `+${it.pct}% ${xs.label}` : "any piece · empty"}</small></span></button>`; };
       const bag = list.map((it) => {
-        const isOn = now?.id === it.id, free = itemFree(it.id, h.id), add = itemAdd(it, base[sl.stat]), d = add - (now ? itemAdd(now, base[sl.stat]) : 0);
-        return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${st.label} · +${fmt(add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : d ? `<em class="${d > 0 ? "is-up" : "is-down"}">${d > 0 ? "+" : "−"}${fmt(Math.abs(d))}</em>` : ""}</button>`;
+        const isOn = now?.id === it.id, free = itemFree(it.id, h.id, sl.id), sw = swap184(it, now, base), its = ITEM_STAT[it.stat];
+        return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</button>`;
       }).join("");
       const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
       const relic = RELIC180.slot(h, "t154-relic", "data-p77-relic");
       return `<div class="t154-blk t154-stats is-four" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, s[k])).join("")}<div><small>CRIT</small><b>${s.crit}%</b></div></div>
         <div class="t154-blk t154-slots" data-t154-in>${ITEM_SLOTS.map(slot).join("")}</div>
         ${relic ? `<div class="t154-blk" data-t154-in>${relic}</div>` : ""}
-        <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${st.label} ${sl.n} · ${sl.type} <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || `<p class="t154-note">No ${sl.type} yet: the ${st.label} chests in the shop give one, and so do the chests in the story.</p>`}</div>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-p77-item="">take it off</button>' : ""}</div>`;
+        <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${slotSay184(sl)} · any piece <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || '<p class="t154-note">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-p77-item="">take it off</button>' : ""}</div>`;
     };
     const page = (h) => {
       const all = heroes().length ? heroes() : ownedSorted85(), k = Math.max(0, all.findIndex((x) => x.id === h.id));
@@ -46916,8 +47598,8 @@ const initGame = () => {
     if (!hs) { hsHost.hidden = true; hsHost.replaceChildren(); return; }
     const h = heroineById(hs.id), p = progOf(h.id), s = statsOf(h, lineupIds()), l = loadout(h.id);
     const gearRow = (sl) => {
-      const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[sl.stat];
-      return `<li><small>${st.label} ${sl.n}</small><b>${it ? it.name : "empty"}</b><span>${it ? `+${it.pct}% · +${fmt(itemAdd(it, baseStats(h)[sl.stat]))}` : "—"}</span></li>`;
+      const it = ITEM_BY_ID[l[sl.id]];
+      return `<li><small>${it ? `${ITEM_STAT[it.stat].label} · ${slotSay184(sl)}` : slotSay184(sl)}</small><b>${it ? it.name : "empty"}</b><span>${it ? `+${it.pct}% · +${fmt(itemAdd(it, baseStats(h)[it.stat]))}` : "—"}</span></li>`;
     };
     const relicRow = (() => { const r = RELIC180.worn(h.id); return r ? `<li><small>relic</small><b>${r.name.replace(/[<>&]/g, "")}</b><span>${RELIC180.line(r)}</span></li>` : ""; })();
     const body = hs.tab === "stats"
@@ -48154,7 +48836,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
       <section class="fg66-anvil" aria-label="On the anvil">
         <div class="fg66-stage"><i class="fg66-heat"></i><span class="fg66-big">${itemTile(it, lv)}</span><i class="fg66-sparks" aria-hidden="true"></i></div>
         <div class="fg66-info">
-          <h3>${it.bname ?? it.name}<span>${h.name}'s ${ITEM_STAT[sl.stat].label} ${sl.n} · ${max ? "+5, at its best" : `+${lv} → +${lv + 1}`}</span></h3>
+          <h3>${it.bname ?? it.name}<span>${h.name}'s ${slotSay184(sl)} · ${max ? "+5, at its best" : `+${lv} → +${lv + 1}`}</span></h3>
           <ol class="fg66-steps" aria-label="Tempering, ${lv} of 5">${[1, 2, 3, 4, 5].map((k) => `<li class="${k <= lv ? "is-done" : k === lv + 1 ? "is-next" : ""}"><b>+${k}</b></li>`).join("")}</ol>
           <p class="fg66-stat">${ITEM_STAT[it.stat].label} <b>+${nf66(now)}</b>${max ? "" : ` → <em>+${nf66(next)}</em>`}</p>
           <p class="fg66-rule">Each step adds a fifth of the piece's bonus; at +5 it is doubled.${coreRule122() ? ` ${coreRule122()}` : ""} It never fails, and the slot keeps it when you change the piece.</p>
@@ -57271,7 +57953,7 @@ const kitStats131 = (mode, L, kits) => {
     const sk167 = typeof k.skin === "string" && skinById165(k.skin)?.hero === id ? k.skin : null, base = skinKit167(sk167, baseStatsRaw151(h, prog)), s = { ...base }, l = k.gear ?? {}, t = k.temper ?? {};
     // a piece counts in its own slot, a rolled one only within its rarity's range (a kit is the server's; this holds a made-up one to nothing)
     const fair = (it) => !it.rolled || (ITEM_ROLL[it.rarity] && it.pct >= ITEM_ROLL[it.rarity][0] && it.pct <= ITEM_ROLL[it.rarity][1]);
-    const worn = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it && it.slot === sl.id && fair(it) ? [sl, it] : null; }).filter(Boolean);
+    const worn = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it && fair(it) ? [sl, it] : null; }).filter(Boolean);
     for (const [sl, it] of worn) s[it.stat] += Math.round(itemAdd(it, base[it.stat]) * (1 + 0.2 * Math.max(it.temper ?? 0, n(t[sl.id], 0, 5, 0))));
     // round 180: the relic the server says this hero wears (held, a special only on its own hero), as statsOf counts it
     const rl180 = RELIC180.get(l.rl180), ra180 = RELIC180.add(rl180 && (!rl180.hero || rl180.hero === id) ? rl180 : null, base);
@@ -60576,7 +61258,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-14-1849";
+const BUILD = "2026-12-14-2302";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
