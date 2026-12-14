@@ -14156,7 +14156,7 @@ HEROINES.push(
     ],
     passive: { name: "Crystal Lattice", effect: "For each ally in the battle her base stats rise 10% and her damage 15%; her single-target attacks deal 30% more for each buff on the enemies. The battle opens with Crystal X, Y or Z on every ally on the field, and an ally hit by an enemy's skill switches to the next one (X → Y → Z → X). At the start of your turn, 2 allies with the same Crystal get its extra effect for 1 turn, and 3 give her the Diamond for 1 turn. X: base stats +15% (extra: all stats +10%). Y: max HP +10%, damage taken −30% (extra: damage taken −60%). Z: ATK +10%, crit chance +10% (extra: ATK +20%). Diamond: her cards rank up and she deals 200% more." },
     ultimate: { name: "Diamond Verdict", effect: "She takes the Diamond for 2 turns, then deals 870% ATK to every enemy." },
-    copies: { c3: { name: "Hard light", effect: "The Diamond makes her deal 300% more instead of 200%." }, c6: { name: "Flawless cut", effect: "The Diamond also cuts the damage she takes by 50% for 2 turns." } },
+    copies: { c3: { name: "Hard light", effect: "The Diamond makes her deal 200% more instead of 100%." }, c6: { name: "Flawless cut", effect: "The Diamond also cuts the damage she takes by 50% for 2 turns." } },
     quote: "Pick a colour. I'll make it cut.",
     bio: "A white-haired witch who grows crystals on her friends. Every blow they take changes the stone; line three of a kind up and she turns into the Diamond.",
   },
@@ -20786,7 +20786,7 @@ const autoEquip85 = (id) => {
     crysX: "Crystal X: ATK and DEF +15%. Extra effect: ATK and DEF +10% more.",
     crysY: "Crystal Y: max HP +10% and damage taken −30%. Extra effect: damage taken −60%.",
     crysZ: "Crystal Z: ATK +10% and crit chance +10%. Extra effect: ATK +20% more.",
-    diamond: "Diamond: Crystal's cards rank up and she deals +200% damage.",
+    diamond: "Diamond: Crystal's cards rank up and she deals +100% damage.",
     barrier: "Water Barrier: damage taken −50% and max HP +20%. An enemy that hits a barrier deals 40% less damage for 2 turns.",
     goldD: "Golden Destruction: crit chance ×3 and crit damage ×3.",
     goldA: "Golden Assault: damage ×2, crit damage ×3, and extra damage equal to all the ATK he has gained in this battle.",
@@ -21081,7 +21081,7 @@ const autoEquip85 = (id) => {
     },
     passive: L("For each ally in the battle: Crystal's ATK, DEF and HP +10%, and her damage +15%.", "Her single-target attacks deal +30% damage for each buff on the enemies.", "When the battle starts, every ally on the field gets Crystal X, Y or Z at random. An ally hit by an enemy's skill switches to the next one (X → Y → Z → X).", "At the start of your turn, 2 allies with the same Crystal get its extra effect for 1 turn. With 3 allies, Crystal also gets the Diamond for 1 turn.", D.crysX, D.crysY, D.crysZ, D.diamond),
     ult: L("Crystal gets the Diamond for 2 turns, then deals 870% of her ATK to every enemy.", D.diamond),
-    c3: "The Diamond gives +300% damage instead of +200%.",
+    c3: "The Diamond gives +200% damage instead of +100%.",
     c6: "The Diamond also gives damage taken −50% for 2 turns.",
   });
 
@@ -30656,7 +30656,7 @@ void main() {
     m.hp = d > 0 ? m.hp + d : Math.max(1, Math.min(m.hp, m.max));
   };
   const setCrys65 = (m, k, why) => { m.crys = k; crysHp65(m); logIt("buff", `${m.h.name}: Crystal ${k}`, `${CRYS_SAY[k]}${why ? ` · ${why}` : ""}`); };
-  /** The Diamond: her cards rank up, she deals 200% more (300% with Hard light); with Flawless cut she takes 50% less for 2 turns. */
+  /** The Diamond: her cards rank up, she deals 100% more (200% with Hard light; round 182, was 200% and 300%); with Flawless cut she takes 50% less for 2 turns. */
   const diamond65 = (c, turns, why) => {
     if (!c || c.ko) return;
     const fresh = !(c.diamond > 0);
@@ -30669,10 +30669,10 @@ void main() {
       paintQueue();
     }
     if (cn(c, 6)) buff(c, { key: "flawless", dr: 0.5, turns: 2, label: "Flawless cut", by: "crystal", kind: "passive" });
-    logIt("buff", "Crystal: Diamond", `${why} · her cards rank up, she deals ${cn(c, 3) ? 300 : 200}% more · ${c.diamond} turn${c.diamond === 1 ? "" : "s"}`);
+    logIt("buff", "Crystal: Diamond", `${why} · her cards rank up, she deals ${cn(c, 3) ? 200 : 100}% more · ${c.diamond} turn${c.diamond === 1 ? "" : "s"}`);
     const p = memAt(c);
     number(p.cx, p.cy - 40, "diamond", "is-crit");
-    if (fresh) toast(`Diamond: Crystal's cards rank up and she deals ${cn(c, 3) ? 300 : 200}% more`);
+    if (fresh) toast(`Diamond: Crystal's cards rank up and she deals ${cn(c, 3) ? 200 : 100}% more`);
     paintTeam();
   };
   /** A Water Barrier: damage taken −50% and max HP +20% (it comes off when the barrier ends); Healing tide heals 35%. */
@@ -30741,7 +30741,7 @@ void main() {
       if (n > 0) { d *= 1 + 0.15 * n; parts.push([`×${(1 + 0.15 * n).toFixed(2)} Crystal Lattice`, "gold"]); }
       const b = o.single ? foeBuffs65() : 0;
       if (b) { d *= 1 + 0.3 * b; parts.push([`×${(1 + 0.3 * b).toFixed(1)} ${b} enemy buff${b === 1 ? "" : "s"}`, "gold"]); }
-      if (m.diamond > 0) { const k = cn(m, 3) ? 4 : 3; d *= k; parts.push([`×${k} Diamond`, "hot"]); }
+      if (m.diamond > 0) { const k = cn(m, 3) ? 3 : 2; d *= k; parts.push([`×${k} Diamond`, "hot"]); } // round 182: +100% (Hard light +200%), was +200% (+300%)
     }
     if (m.id === "marea" && n > 0) { d *= 1 + 0.1 * n; parts.push([`×${(1 + 0.1 * n).toFixed(1)} Tidebound Grace`, "gold"]); }
     return d;
@@ -30754,7 +30754,7 @@ void main() {
   /** Her chips: the stone each ally holds, Crystal's Diamond (a barrier shows as a buff already). */
   const chips65 = (m, add) => {
     if (m.crys && !m.ko) add("spiral", m.crys, `Crystal ${m.crys}`, "crystal", "passive", `${CRYS_SAY[m.crys]}. An enemy's skill that hits ${pron(m).him} turns it into the next one. Two allies with it: ${CRYS_EXTRA[m.crys]} for 1 turn.`, "until a skill hits", "∞");
-    if (m.diamond > 0 && !m.ko) add("crown", "", "Diamond", "crystal", "passive", `Her cards rank up and she deals ${cn(m, 3) ? 300 : 200}% more.`, `${m.diamond} turn${m.diamond === 1 ? "" : "s"} left`, m.diamond);
+    if (m.diamond > 0 && !m.ko) add("crown", "", "Diamond", "crystal", "passive", `Her cards rank up and she deals ${cn(m, 3) ? 200 : 100}% more.`, `${m.diamond} turn${m.diamond === 1 ? "" : "s"} left`, m.diamond);
   };
   /** The verbs the new cards use, bound to who plays them. */
   const verbs65 = (m) => ({
@@ -60547,7 +60547,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-13-1450";
+const BUILD = "2026-12-14-1815";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
