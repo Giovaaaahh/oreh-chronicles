@@ -11573,6 +11573,32 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
 .k186-xs.ap-xs { gap: 14px; margin-top: 10px; }
 .k186 .ap-xn { font-size: 20px; }
 .k186 .ap-xt { font-size: 14.5px; }
+/* round 187 · Team › Items on a PC: the relic as its own card, larger and whole (it was a thin row with a 56 px picture); auto equip
+   back on the wall and on a hero's page */
+.t154-rl187 { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 24px; width: 100%; padding: 14px 24px 14px 16px; border: 0; color: inherit; font: inherit; text-align: left; background: var(--ink0, #0b0e16); box-shadow: inset 3px 0 0 var(--rarity-ssr); cursor: pointer; }
+.t154-rl187.is-on { background: color-mix(in srgb, var(--rarity-ssr) 9%, var(--ink0, #0b0e16)); }
+.t154-rl187 .r180-slot-card { display: block; width: 10em; height: 14em; font-size: 12px; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), filter 240ms; }
+.t154-rl187 .r180-slot-card > .card { width: 10em; height: 14em; }
+.t154-rl187 .r180-slot-pic { width: 120px; height: 168px; }
+.t154-rl187 .r180-slot-pic i { width: 34px; height: 34px; }
+.t154-rl187 .r180-slot-t { gap: 7px; }
+.t154-rl187 .r180-slot-t small { color: var(--rarity-ssr-light); font: 700 13px/1 var(--font-display); letter-spacing: 0.1em; text-transform: uppercase; }
+.t154-rl187 .r180-slot-t b { font: 700 32px/0.95 var(--font-display); text-transform: uppercase; }
+.t154-rl187 .r180-slot-t > span { color: var(--mut, #9aa3b5); font-size: 15px; line-height: 1.45; }
+.t154-rl187:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .t154-rl187:hover .r180-slot-card { transform: translateY(-5px) rotate(-1.2deg); filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.5)); }
+  .t154-rl187:hover .r180-slot-pic { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--attr) 80%, white); }
+}
+.t154-rl187:active .r180-slot-card { transform: scale(0.97); }
+/* the small picture everywhere else: what the relic's picture holds (its box) as large as the frame allows, whole */
+.r180-slot .r180-slot-pic { container-type: size; }
+.r180-slot .r180-slot-pic img.is-fit { position: absolute; max-width: none; object-fit: fill; --k: min(100cqw * 0.86 / var(--bw), 100cqh * 0.86 / var(--bh)); width: calc(var(--k) * 1312); height: calc(var(--k) * 2048); left: calc(50cqw - var(--k) * (var(--bx) + var(--bw) / 2)); top: calc(50cqh - var(--k) * (var(--by) + var(--bh) / 2)); }
+/* auto equip: on the wall at the end of its tools, on her page under her six slots */
+.t154-eqw { margin-left: auto; }
+.t154-eqw:empty { display: none; }
+.t154-eq .gm-btn { min-height: 44px; }
+.t154-acts.t154-eq { margin-top: 2px; }
 </style>
 </head>
 <body>
@@ -19835,13 +19861,23 @@ const RELIC180 = (() => {
   };
 
   /* ── the slot on a hero's page, and its picker ── */
+  /** (round 187) The slot's small picture: a relic's own picture shows what its box holds, as large as the frame allows and whole (the
+   *  CSS fits it to the frame's own size, round187.css); a special drawn from its hero's art is centred on her face. */
+  const slotImg = (r) => {
+    const src = e(picOf(r, "s"));
+    if (!r.pic) { const f = focusOf(r); return `<img class="is-hero" src="${src}" alt="" draggable="false" style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%">`; }
+    const b = RELIC180_PICS.find((p) => p.pic === r.pic)?.box ?? [0.1, 0.04, 0.9, 0.96];
+    return `<img class="is-fit" src="${src}" alt="" draggable="false" style="--bx:${Math.round(b[0] * 1312)};--by:${Math.round(b[1] * 2048)};--bw:${Math.max(1, Math.round((b[2] - b[0]) * 1312))};--bh:${Math.max(1, Math.round((b[3] - b[1]) * 2048))}">`;
+  };
   /** The slot's button: the relic worn (its picture, name, what it gives her now), or an empty slot. `cls` the page's own look, `attr`
-   *  the attribute the page's own tap already listens to. */
-  const slot = (h, cls, attr) => {
+   *  the attribute the page's own tap already listens to; `o.card` (round 187, Team › Items on a PC): the relic as its own card. */
+  const slot = (h, cls, attr, o = {}) => {
     const r = worn(h.id), base = baseStats(h), a = add(r, base), gives = r ? ["atk", "def", "hp"].filter((k) => a[k]).map((k) => `+${fmt(a[k])} ${NAMES[k]}`).concat(a.crit ? [`+${a.crit} crit`] : []).join(" · ") : "";
     const sp = h.relic ? get(`sp-${h.id}`) : null, hint = sp && !owns(sp.id) ? `${e(sp.name)} comes from Relic Summons` : "tap to choose one";
+    const pic = r && o.card ? `<span class="r180-slot-card">${card(r, { label: false })}</span>`
+      : `<span class="r180-slot-pic" style="--attr:${attrColour(r ? toneOf(r) : h.attr)}">${r ? slotImg(r) : '<i aria-hidden="true"></i>'}</span>`;
     return `<button type="button" class="${cls} r180-slot${r ? " is-on" : ""}" ${attr} data-r180-slot="${h.id}" aria-label="Relic: ${r ? `${e(r.name)}, ${e(line(r))}` : "empty"}. Tap to choose.">
-      <span class="r180-slot-pic" style="--attr:${attrColour(r ? toneOf(r) : h.attr)}">${r ? `<img src="${e(picOf(r, "s"))}" alt="" draggable="false"${r.pic ? "" : ' class="is-hero"'}>` : '<i aria-hidden="true"></i>'}</span>
+      ${pic}
       <span class="r180-slot-t"><small>relic${r ? ` · ${r.rarity}` : ""}</small><b>${r ? e(r.name) : "No relic"}</b><span>${r ? `${e(line(r))}${gives ? ` · ${gives}` : ""}` : hint}</span></span></button>`;
   };
   /** The picker: every relic this hero can wear (the account's), what each gives her, the one she wears; tap one to put it on. */
@@ -47234,13 +47270,15 @@ const initGame = () => {
       return `<div class="t154-li"><button type="button" class="t154-t" data-t154-open="${h.id}" style="${style}" aria-label="${esc(h.name)}: ${TAB[tb.tab]}, ${t.say}">${card(h)}${cap}${t.ready ? '<i class="t154-dot" aria-hidden="true"></i>' : ""}</button></div>`;
     };
     const chips = (team) => [["all", "all", "var(--accent)"], ...Object.entries(ATTRIBUTES).map(([k, a]) => [k, a.label, `var(${a.token})`])].map(([k, l, c]) => `<button type="button" ${team ? "data-tb-filter" : "data-t154-filter"}="${k}" aria-pressed="${(team ? tb.filter : S.filter) === k}" style="--chip:${c}">${l}</button>`).join("");
+    /** (round 187) Items: auto equip, as on the pages before round 154 — the whole team on the wall (her alone, or the team, on her page). */
+    const eqWall = () => (tb.tab === "items" ? `<div class="eq85 t154-eq"><button class="gm-btn" type="button" data-eq85="team">auto equip ${eqTeam120()}</button></div>` : "");
     const READY = { training: "can level up now", awaken: "can awaken now", copies: "have copies to combine" };
     const count = (list) => { const n = list.filter((h) => says(h).ready).length; return `<p class="t154-count"><b>${ownedHeroines().length}</b> heroes${READY[tb.tab] && n ? `<span><i class="t154-dot is-key" aria-hidden="true"></i>${n} ${READY[tb.tab]}</span>` : ""}</p>`; };
     const grid = () => {
       const list = heroes();
       return `<div class="t154 t154-gv" data-tab="${tb.tab}">
         <div class="t154-tools">${count(list)}
-          <div class="tb2-chips t154-chips" role="group" aria-label="Filter by element">${chips(false)}</div>${sortBar85()}</div>
+          <div class="tb2-chips t154-chips" role="group" aria-label="Filter by element">${chips(false)}</div>${sortBar85()}<div class="t154-eqw" data-t154-eqw>${eqWall()}</div></div>
         <div class="t154-grid">${list.map((h, i) => tile(h, i)).join("") || '<p class="gm-sub-lede">No hero of this element yet.</p>'}</div></div>`;
     };
     /** What the wall shows: its order (a wall kept aside comes back only in the same order) and each card's lines (the changed ones are
@@ -47322,9 +47360,10 @@ const initGame = () => {
         return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</button>`;
       }).join("");
       const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
-      const relic = RELIC180.slot(h, "t154-relic", "data-p77-relic");
+      const relic = RELIC180.slot(h, "t154-rl187", "data-p77-relic", { card: true });
       return `<div class="t154-blk t154-stats is-four" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, s[k])).join("")}<div><small>CRIT</small><b>${s.crit}%</b></div></div>
         <div class="t154-blk t154-slots" data-t154-in>${ITEM_SLOTS.map(slot).join("")}</div>
+        <div class="t154-blk t154-acts t154-eq" data-t154-in><button class="gm-btn" type="button" data-eq85="${h.id}">auto equip ${esc(h.name)}</button><button class="gm-btn gm-btn--ghost" type="button" data-eq85="team">${eqTeam120()}</button></div>
         ${relic ? `<div class="t154-blk" data-t154-in>${relic}</div>` : ""}
         <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${slotSay184(sl)} · any piece <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || '<p class="t154-note">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-p77-item="">take it off</button>' : ""}</div>`;
     };
@@ -47455,6 +47494,9 @@ const initGame = () => {
           });
           tpl.innerHTML = count(list);
           $(".t154-count", wall)?.replaceWith(tpl.content.firstElementChild);
+          // (round 187) the wall kept from another tab: auto equip shows on Items only
+          const eqw = $("[data-t154-eqw]", wall);
+          if (eqw) eqw.innerHTML = eqWall();
           S.wallSig = sig;
           kept = true;
         } else tb3Host.innerHTML = grid();
@@ -61346,7 +61388,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-15-1238";
+const BUILD = "2026-12-15-1339";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
