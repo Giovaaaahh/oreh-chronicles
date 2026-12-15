@@ -11565,6 +11565,14 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
   animation: c185-sweep 6s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
 .c184-queen .c184-card.is-q .c184-foil { opacity: 1; }
 @keyframes c185-sweep { 0%, 58% { background-position: 140% 0; } 86%, 100% { background-position: -40% 0; } }
+/* round 186 · a hero's kit in her sheet on a PC, as on her Archive page: her real cards in a hand (each opens full screen), then her
+   passive, talent and relic */
+.k186 { display: grid; }
+.k186-hand.ap-hand { padding: 30px 12px 12px; }
+.k186-mv { cursor: pointer; }
+.k186-xs.ap-xs { gap: 14px; margin-top: 10px; }
+.k186 .ap-xn { font-size: 20px; }
+.k186 .ap-xt { font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -39083,14 +39091,14 @@ const ARCHIVE = (() => {
       $(".arc-m-info", ov).animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 160, easing: EXPO, fill: "backwards" });
     });
     ov.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 });
-    const back85 = () => { ov.remove(); document.querySelector(".arc-d [data-arc-close]")?.focus({ preventScroll: true }); };
+    const back85 = () => { ov.remove(); (ov._back186?.isConnected ? ov._back186 : document.querySelector(".arc-d [data-arc-close]"))?.focus({ preventScroll: true }); };
     ov.addEventListener("keydown", (ev) => { if (ev.key === "Escape") { ev.stopPropagation(); back85(); } });
     ov.addEventListener("click", async (ev) => {
       ev.stopPropagation();
       const r = ev.target.closest("[data-arc-rank]"), s = ev.target.closest("[data-arc-step]");
       if (ev.target.closest("[data-arc-mclose]") || ev.target === ov || ev.target.classList.contains("arc-m-glow")) { ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180 }).onfinish = back85; return; }
-      if (r) { rank = +r.dataset.arcRank; const c = await paint(); c.animate([{ transform: "rotateY(90deg)" }, { transform: "none" }], { duration: 300, easing: EXPO }); return; }
-      if (s) { const d = +s.dataset.arcStep; at = (at + d + e.moves.length) % e.moves.length; rank = 1; const c = await paint(); c.animate([{ transform: `translateX(${d * 60}px) rotate(${d * 6}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: EXPO }); }
+      if (r) { rank = +r.dataset.arcRank; const c = await paint(); $(`[data-arc-rank="${rank}"]`, ov)?.focus({ preventScroll: true }); c.animate([{ transform: "rotateY(90deg)" }, { transform: "none" }], { duration: 300, easing: EXPO }); return; }
+      if (s) { const d = +s.dataset.arcStep; at = (at + d + e.moves.length) % e.moves.length; rank = 1; const c = await paint(); $(`[data-arc-step="${d}"]`, ov)?.focus({ preventScroll: true }); c.animate([{ transform: `translateX(${d * 60}px) rotate(${d * 6}deg)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 380, easing: EXPO }); }
     });
   };
 
@@ -39518,7 +39526,18 @@ const ARCHIVE = (() => {
   };
   /** Round 61 · a hero's file, opened from elsewhere (a summon's "who's inside"). */
   const show = (id, src) => { const e = entries().find((x) => x.key === `h-${id}`); if (e) open(document.querySelector(".gm") ?? document.body, e, src); };
-  return { mount, show };
+  /** Round 186 · a hero's kit as the Archive draws it, for her sheet on the Team page: her moves (the cards, then the ultimate) and
+   *  what else she does (passive, talent, relic); and one move full screen, as on her Archive page, its ranks and the next one. */
+  const heroE186 = (id) => { entries(); return HEROES.find((x) => x.key === `h-${id}`) ?? null; };
+  const kit = (id) => { const e = heroE186(id); return e ? { moves: e.moves, extras: e.extras } : null; };
+  const move = (id, i, src) => {
+    const e = heroE186(id), layer = document.querySelector(".gm") ?? document.body;
+    if (!e || !e.moves[i]) return;
+    openMove(layer, e, i, ($(".sc", src) ?? src).getBoundingClientRect());
+    const ov = layer.querySelector(".arc-m");
+    if (ov) ov._back186 = src;
+  };
+  return { mount, show, kit, move };
 })();
 
 /* ══════════ round 33 · phones only (iPhone and Android phones; never a PC, whatever its window or mode) ══════════
@@ -47170,7 +47189,8 @@ const initGame = () => {
    *  scaletta», the six copies as a tracklist. The Team tab: the field on top, every hero under it. Every button is the game's own
    *  (the same data-… taps and checks as round 77); the phone keeps its pages. ══ */
   const T154 = (() => {
-    const S = { open: null, filter: "all", cons: {}, lv: {}, back: null, from: null, dir: 0, team: null, key: "", shown: null, wallSig: null };
+    // (round 186) via: her page came from her sheet on the Team tab, and «← team» goes back there
+    const S = { open: null, filter: "all", cons: {}, lv: {}, back: null, from: null, dir: 0, team: null, key: "", shown: null, wallSig: null, via: null };
     const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
     const his = (h) => (h.gender === "m" ? "his" : "her");
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -47312,7 +47332,7 @@ const initGame = () => {
       const all = heroes().length ? heroes() : ownedSorted85(), k = Math.max(0, all.findIndex((x) => x.id === h.id));
       const body = tb.tab === "training" ? training(h) : tb.tab === "awaken" ? awaken(h) : tb.tab === "copies" ? copies(h) : items(h);
       return `<div class="t154 t154-hv" data-tab="${tb.tab}" style="--hc:${attrColour(h.attr)}">
-        <nav class="t154-nav" aria-label="Heroes"><button type="button" class="t154-back" data-t154-back><span aria-hidden="true">←</span>all heroes</button>
+        <nav class="t154-nav" aria-label="Heroes"><button type="button" class="t154-back" data-t154-back${S.via ? ' aria-label="Back to the team"' : ""}><span aria-hidden="true">←</span>${S.via ? "team" : "all heroes"}</button>
           <span class="t154-pos">${k + 1} of ${all.length}</span><button type="button" class="t154-arw" data-t154-step="-1" aria-label="The hero before">‹</button><button type="button" class="t154-arw" data-t154-step="1" aria-label="The next hero">›</button></nav>
         <div class="t154-fig" data-t154-fig="${h.id}">${skinFig165(h, "t154-cv") ?? card(h)}</div>
         <section class="t154-panel" aria-label="${esc(h.name)}, ${TAB[tb.tab]}">${head(h)}<div class="t154-body">${body}</div></section></div>`;
@@ -47484,12 +47504,28 @@ const initGame = () => {
     const open = (id) => {
       const t = $(`[data-t154-open="${id}"]`, tb3Host);
       S.from = t ? $(".t154-cv", t)?.getBoundingClientRect() : null;
-      S.open = id; tb.focus = id; grow = null; P77.slot = null;
+      S.open = id; S.via = null; tb.focus = id; grow = null; P77.slot = null;
       paintTab();
       $(".t154-back", tb3Host)?.focus({ preventScroll: true });
     };
+    /** (round 186) From her sheet on the Team tab: her own page in the tab the sheet's button names, her card flying there from the
+     *  sheet, never the wall of every hero; the caller draws the tab. */
+    const go = (id, from) => {
+      S.open = id; S.via = "team"; S.from = from?.width ? from : null; S.dir = 0; S.back = null; S.key = "";
+      tb.focus = id; grow = null; P77.slot = null;
+    };
     const back = () => {
       if (!S.open) return;
+      if (S.via) {
+        // (round 186) her page came from her sheet: back to the Team tab, where it started, her card there in focus
+        const id = S.open;
+        S.open = null; S.via = null; S.key = ""; tb.focus = null; tb.sel = null; grow = null;
+        tb.tab = "team";
+        setAddress("#/play/team");
+        renderTabs();
+        $(`.t154-t[data-tb-id="${id}"]`, tbHost)?.focus({ preventScroll: true });
+        return;
+      }
       S.back = { id: S.open, card: $(".t154-fig .t154-cv", tb3Host)?.getBoundingClientRect() };
       S.open = null; tb.focus = null; grow = null;
       paintTab();
@@ -47518,7 +47554,7 @@ const initGame = () => {
       else if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); step(e.key === "ArrowLeft" ? -1 : 1); }
     }, true);
     // coming to the Team page from elsewhere: every tab starts on the wall
-    addEventListener("hashchange", (e) => { if (!/#\/play\/team/.test(e.oldURL ?? "")) { S.open = null; S.key = ""; } });
+    addEventListener("hashchange", (e) => { if (!/#\/play\/team/.test(e.oldURL ?? "")) { S.open = null; S.via = null; S.key = ""; } });
     // the page under the sheet holds still: overflow hidden still lets the browser scroll it to show a focused button, so it goes back up
     tb3Host.closest(".gm-sub")?.addEventListener("scroll", (e) => { const sc = e.currentTarget; if (sc.classList.contains("t154-hero") && sc.scrollTop) sc.scrollTop = 0; }, { passive: true });
     // the window resized with a hero's page open: the sheet takes the new height of the screen (the page under it scrolled back up)
@@ -47534,7 +47570,7 @@ const initGame = () => {
       });
     });
     window.addEventListener("sk165", () => { if (S.open) paintTab(); requestAnimationFrame(() => skinPill165()); });
-    return { tab: paintTab, team: paintTeam };
+    return { tab: paintTab, team: paintTeam, go };
   })();
   /** A page drawn for one device is drawn again when the game switches to the other. */
   const rerender77 = () => { if (current === "team") renderTabs(); else if (current === "file" && fileId) renderFile(); else if (current === "deep") renderUnder122(true); };
@@ -47624,6 +47660,23 @@ const initGame = () => {
   const HOLD_MS = 450;
   const hsHost = $("[data-hs]", stage);
   let hs = null, hsFrom = null;
+  /** Round 186 · on a PC her kit opens as on her Archive page: her real cards in a hand (a tap shows one full screen, its three ranks,
+   *  the one before and the next), then her passive, talent and relic. The phone keeps its list. */
+  const kit186 = (h) => {
+    const k = ARCHIVE.kit(h.id), n = k.moves.length;
+    const hand = k.moves.map((m, i) => { const d = i - (n - 1) / 2; return `<button type="button" class="ap-mv k186-mv" data-k186-move="${i}" style="--i:${d};--a:${Math.abs(d)}" aria-label="${m.name}, ${m.label}: full screen">${m.html(1)}</button>`; }).join("");
+    const xs = k.extras.map((x) => `<div class="ap-xb"><p class="ap-xk">${x.label}</p><p class="ap-xn">${x.name}</p><div class="ap-xt fx85">${fxHTML85(x.effect)}</div></div>`).join("");
+    return `<div class="k186" style="--ec:${attrColour(h.attr)}"><div class="ap-hand k186-hand" data-k186-hand>${hand}</div>${xs ? `<div class="ap-xs k186-xs">${xs}</div>` : ""}</div>`;
+  };
+  /** Her hand as wide as the sheet allows (as the Archive fits its own); the cards rise in when the kit opens. */
+  const fit186 = () => {
+    const hand = hs && $("[data-k186-hand]", hsHost), was = hsHost._k186;
+    hsHost._k186 = hs?.tab ?? null;
+    if (!hand?.clientWidth) return;
+    const mv = $$(".ap-mv", hand);
+    hand.style.fontSize = `${Math.max(8, Math.min(15, (hand.clientWidth - 24) / (mv.length * 7.8 + 3.4)))}px`;
+    if (was !== "kit" && !REDUCED) mv.forEach((m, i) => m.animate([{ transform: "translateY(60%)", opacity: 0 }, { opacity: 1 }], { duration: 520, delay: 40 + i * 80, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)", fill: "backwards" }));
+  };
   const renderHold = () => {
     if (!hs) { hsHost.hidden = true; hsHost.replaceChildren(); return; }
     const h = heroineById(hs.id), p = progOf(h.id), s = statsOf(h, lineupIds()), l = loadout(h.id);
@@ -47637,10 +47690,10 @@ const initGame = () => {
         <dl class="hs-stats">${["atk", "def", "hp"].map((k) => `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd></div>`).join("")}<div><dt>crit</dt><dd>${s.crit}%</dd></div></dl>
         <div class="hs-pass fx85"><b>${h.passive.name}</b>${fxHTML85(h.passive.effect)}</div>`
       : hs.tab === "kit"
-        ? `<div class="td-kit">${h.cards.map((c) => kitRow(skillCard(h, c.name, { rank: 1 }), "card · ranks I / II / III", c.name, c.effect)).join("")}
+        ? pc77() && ARCHIVE.kit(h.id) ? kit186(h) : `<div class="td-kit">${h.cards.map((c) => kitRow(skillCard(h, c.name, { rank: 1 }), "card · ranks I / II / III", c.name, c.effect)).join("")}
           ${kitRow(skillCard(h, h.ultimate.name, { ult: true }), "ultimate · five orbs", h.ultimate.name, h.ultimate.effect)}
           ${h.talent ? kitRow(null, talentKind85(h.talent), h.talent.name, talentText85(h.talent)) : ""}</div>`
-        : `<ul class="hs-gear">${ITEM_SLOTS.map(gearRow).join("")}${relicRow}</ul><button class="gm-btn gm-btn--ghost" type="button" data-gm-file="${h.id}" data-gm-file-at="items">change ${h.gender === "m" ? "his" : "her"} items ${gameIcon("arrow")}</button>`;
+        : `<ul class="hs-gear">${ITEM_SLOTS.map(gearRow).join("")}${relicRow}</ul><button class="gm-btn gm-btn--ghost" type="button" ${pc77() ? 'data-hs-go="items"' : `data-gm-file="${h.id}" data-gm-file-at="items"`}>change ${h.gender === "m" ? "his" : "her"} items ${gameIcon("arrow")}</button>`;
     hsHost.hidden = false;
     hsHost.innerHTML = `<div class="hs-in" role="dialog" aria-modal="true" aria-label="${h.name}">
       <div class="hs-card" data-hs-card></div>
@@ -47660,6 +47713,7 @@ const initGame = () => {
       $("[data-hs-card]", hsHost).append(card);
       if (FINE_POINTER) holoTilt(card, { max: 12, area: $("[data-hs-card]", hsHost) });
     }
+    fit186();
   };
   window.addEventListener("sk165", () => { if (hs) renderHold(); });
   const openHold = (id, from = null) => {
@@ -50002,9 +50056,13 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     if (t.closest("[data-hs-close]") || t === hsHost) { closeHold(); return; }
     const hsTab = t.closest("[data-hs-tab]");
     if (hsTab && hs) { hs.tab = hsTab.dataset.hsTab; renderHold(); $(`[data-hs-tab="${hs.tab}"]`, hsHost)?.focus(); return; }
+    const k186 = t.closest("[data-k186-move]");
+    if (k186 && hs) { ARCHIVE.move(hs.id, +k186.dataset.k186Move, k186); return; }
     const hsGo = t.closest("[data-hs-go]");
     if (hsGo && hs) {
       const id = hs.id;
+      // round 186: on a PC her own page in that tab opens at once, her card flying there from the sheet (it used to be every hero's wall)
+      if (pc77()) T154.go(id, $(".hs-card .card", hsHost)?.getBoundingClientRect());
       tb.tab = hsGo.dataset.hsGo;
       tb.focus = id;
       grow = tb.tab === "training" && !isAdmin() && progOf(id).lv < lvTop(id) ? { s: 0, m: 0, l: 0 } : null;
@@ -61288,7 +61346,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-15-0822";
+const BUILD = "2026-12-15-1238";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
