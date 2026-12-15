@@ -11547,6 +11547,24 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
 .is-any184 { color: var(--slot184); }
 .p77-slot-e.is-any184 small, .eq-empty.is-any184 small { letter-spacing: 0.06em; text-transform: uppercase; }
 .p77-item em.is-swap, .t154-item em.is-swap, .eq-item em.is-swap { color: #ffd98a; }
+/* ══════════ Round 185 · the relic card on the heroes' background, the relic larger; the great card's foil a sweep of white light ══════════ */
+/* the background: the heroes' own («Eclissi», round 25): a glow of the relic's colour, the dots, the rings, an eclipse of that colour */
+.r185 { background: var(--raw-color-ink-900, #070a14); }
+.r185 .r185-art { --hair: color-mix(in srgb, var(--st) 82%, white); --shade: color-mix(in srgb, var(--st) 32%, #05060f); height: 74%; }
+/* as on the heroes, up and to the right, so the relic stands half on its light; its dark disc a little lighter, so a dark relic still reads */
+.r185 { --ed: color-mix(in srgb, var(--st) 26%, #0c0e20); }
+.r185 .cx-eclipse { left: 60%; top: 27%; width: 78%; }
+/* the relic over it, whole, as large as its card allows (its place set by fitOf), alive as before */
+.r185-obj { z-index: 1; max-width: none; object-fit: fill; animation: r181b-bob 3.6s ease-in-out infinite;
+  filter: drop-shadow(0 0 0.42em color-mix(in srgb, var(--st) 70%, transparent)) drop-shadow(0 0.55em 0.45em rgb(0 0 0 / 0.55)); }
+.r185-obj.is-hero { animation: none; }
+.r185 .r181b-rar { z-index: 3; }
+.r185 .r181b-plate { z-index: 3; }
+/* the cover's great card: no more rainbow; a sweep of white light crosses it now and then, the glare still follows the pointer */
+.c184-foil { mix-blend-mode: screen; opacity: 1; background: linear-gradient(104deg, transparent 40%, rgb(255 255 255 / 0.18) 46%, rgb(255 252 240 / 0.55) 50%, rgb(255 255 255 / 0.18) 54%, transparent 60%) no-repeat 140% 0 / 260% 100%;
+  animation: c185-sweep 6s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.c184-queen .c184-card.is-q .c184-foil { opacity: 1; }
+@keyframes c185-sweep { 0%, 58% { background-position: 140% 0; } 86%, 100% { background-position: -40% 0; } }
 </style>
 </head>
 <body>
@@ -19783,13 +19801,25 @@ const RELIC180 = (() => {
   /** Its card (round 181, lab 181's B «Sigillo»), in the game's card frame of its rarity: the relic floating over a magic circle of its
    *  colour, a column of light, sparks rising, a night sky; its name on dark glass, what it gives on a tag of its colour. `both`: a card
    *  that turns (the summon), its back first. */
+  /** Round 185: where the relic's picture sits on its card (em of the 10 × 14 em card): what the picture holds (its box, the clear edges
+   *  left out) as large as it fits in the card's upper part, whole and centred. The s/ copy (480 × 749) is never shown past its pixels:
+   *  even the cover's great card gives it about 300 px. A picture with no box (one the Database added before arte180 boxed it) keeps
+   *  a tenth of each side as margin. */
+  const fitOf = (r) => {
+    const b = RELIC180_PICS.find((p) => p.pic === r.pic)?.box ?? [0.1, 0.04, 0.9, 0.96], NW = 1312, NH = 2048, A = { x: 0.55, y: 0.45, w: 8.9, h: 9.35 };
+    const bw = Math.max(1, (b[2] - b[0]) * NW), bh = Math.max(1, (b[3] - b[1]) * NH), k = Math.min(A.w / bw, A.h / bh), pw = NW * k, ph = NH * k;
+    const left = A.x + (A.w - bw * k) / 2 - b[0] * pw, top = A.y + (A.h - bh * k) / 2 - b[1] * ph;
+    return `left:${left.toFixed(3)}em;top:${top.toFixed(3)}em;width:${pw.toFixed(3)}em;height:${ph.toFixed(3)}em`;
+  };
+  /** Round 185: the card has the heroes' own background (their «Eclissi»: a glow of the relic's colour, the dots, the rings, an eclipse
+   *  behind the relic), the relic larger over it; its rarity, its name on dark glass and what it gives as in round 181. */
   const card = (r, { both = false, label = true } = {}) => {
     const rar = r.rarity, pic = picOf(r, "s"), f = focusOf(r);
-    const img = !pic ? "" : r.pic ? `<img class="r181b-obj" src="${e(pic)}" alt="" draggable="false">`
-      : `<img class="r181b-obj is-hero" src="${e(pic)}" alt="" draggable="false" style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%">`;
+    const img = !pic ? "" : r.pic ? `<img class="r185-obj" src="${e(pic)}" alt="" draggable="false" style="${fitOf(r)}">`
+      : `<img class="r185-obj is-hero" src="${e(pic)}" alt="" draggable="false" style="object-position:${(f[0] * 100).toFixed(1)}% ${(f[1] * 100).toFixed(1)}%">`;
     const owner = r.hero ? `${heroineById(r.hero)?.name ?? ""}'s relic` : "Relic";
-    const front = `<div class="card-face card-face--front r180-face"><div class="card-body"><div class="r181b">
-      <i class="r181b-sky"></i><i class="r181b-pillar"></i><i class="r181b-circle"><i></i><i></i><i></i></i><i class="r181b-sparks"></i>${img}
+    const front = `<div class="card-face card-face--front r180-face"><div class="card-body"><div class="r181b r185">
+      <div class="card-art r185-art"><div class="card-art-dots"></div><svg class="card-art-rings" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="70" cy="38" r="16"/><circle cx="70" cy="38" r="27"/><circle cx="70" cy="38" r="38"/><circle cx="70" cy="38" r="49"/><circle cx="70" cy="38" r="60"/></svg><i class="cx-eclipse" aria-hidden="true"></i><div class="card-art-field"></div></div>${img}
       <span class="r181b-rar">${rar}</span>
       <div class="r181b-plate"><small>${e(owner)}</small><b style="font-size:${Math.min(1, 14 / Math.max(1, r.name.length)).toFixed(3)}em">${e(r.name)}</b><span class="r181b-st">${e(line(r))}</span></div></div></div></div>`;
     const back = both ? `<div class="card-face card-face--back"><div class="card-body">${cardBackSVG()}</div></div>` : "";
@@ -61258,7 +61288,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-14-2302";
+const BUILD = "2026-12-15-0822";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
