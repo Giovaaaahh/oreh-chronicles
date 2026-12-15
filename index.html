@@ -11599,6 +11599,124 @@ html[data-sm-playing] .r180-sw { visibility: hidden; }
 .t154-eqw:empty { display: none; }
 .t154-eq .gm-btn { min-height: 44px; }
 .t154-acts.t154-eq { margin-top: 2px; }
+/* ══ round 188 · a hero's affinity: Team › Affinity on a PC (lab 188's C «Vetrina»), the result screen's block, the light, the Database page ══ */
+@property --grow { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* the phone is paused: Team › Affinity is a PC page */
+.gm[data-device="phone"] [data-tb-tab="affinity"] { display: none; }
+
+/* ── the light over the window, the gems and stats in flight ── */
+.fx188 { position: fixed; inset: 0; z-index: 2147482000; pointer-events: none; }
+.fly188 { position: fixed; z-index: 2147482100; pointer-events: none; object-fit: contain; will-change: transform, opacity; filter: drop-shadow(0 0 10px rgb(127 220 255 / 0.85)); }
+.fly188-st { width: 120px; padding: 9px 0; text-align: center; white-space: nowrap; font: 700 20px/1 var(--font-display); color: #fff; background: rgb(10 11 14 / 0.86); box-shadow: inset 0 0 0 2px var(--sc), 0 0 18px var(--sc); filter: none; }
+
+/* ── a gift: the gem picture and how many, or the three stats and their share ── */
+.g188 { position: relative; display: inline-grid; place-items: center; flex: none; }
+.g188 img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.55)); }
+.g188 > b { position: absolute; right: -10%; bottom: -6%; font: 700 1em/1 var(--font-display); color: #fff; text-shadow: 0 0 12px rgb(127 220 255 / 0.95), 0 2px 0 rgb(0 0 0 / 0.7); }
+.g188.is-st { display: inline-grid; justify-items: center; gap: 0.22em; width: auto !important; height: auto !important; }
+.g188-st { display: flex; gap: 0.2em; }
+.g188-st i { padding: 0.36em 0.42em 0.3em; font: 700 0.56em/1 var(--font-display); font-style: normal; color: #0b0c0e; background: var(--sc); }
+.g188.is-st > b { position: static; font-size: 1em; text-shadow: 0 0 12px rgb(255 143 208 / 0.9); }
+.g188.is-xs { width: 30px; height: 30px; font-size: 12px; }
+.g188.is-xs.is-st { font-size: 11px; }
+/* never past the gem picture's own pixels (227 × 256), on a screen at 150% too */
+.g188.is-big { width: 150px; height: 168px; font-size: 46px; }
+.g188.is-big.is-st { font-size: 40px; }
+.t188-day { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--mut); }
+.t188-day i { position: relative; display: block; width: 150px; height: 6px; background: var(--ink2); overflow: hidden; }
+.t188-day i::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f)); background: var(--hc); }
+.t188-day b { font: 700 15px/1 var(--font-display); color: #fff; }
+
+/* ── her page: the gift in focus, huge on its light; the ten levels below ── */
+.c188 { display: grid; gap: 22px; }
+.c188-show { position: relative; isolation: isolate; display: grid; grid-template-columns: 320px minmax(0, 1fr); align-items: center; gap: 30px; min-height: 330px; padding: 16px 36px; overflow: hidden; background: radial-gradient(110% 100% at 18% 50%, color-mix(in srgb, var(--gc) 30%, #0d1016), #0a0c11 72%); }
+.c188-show.is-ready { background: radial-gradient(110% 100% at 18% 50%, color-mix(in srgb, #ffcf5a 30%, #120f0a), #0b0a08 72%); }
+.c188-num { position: absolute; right: 1%; top: 50%; z-index: -1; translate: 0 -50%; font: 700 400px/0.8 var(--font-display); color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--gc) 40%, transparent); pointer-events: none; }
+.c188-show.is-ready .c188-num { -webkit-text-stroke-color: rgb(255 207 90 / 0.4); }
+.c188-rays { position: absolute; left: 196px; top: 50%; z-index: -1; width: 620px; height: 620px; margin: -310px 0 0 -310px; background: repeating-conic-gradient(color-mix(in srgb, var(--gc) 34%, transparent) 0deg 6deg, transparent 6deg 18deg); mask-image: radial-gradient(closest-side, #000 18%, transparent 100%); animation: c188-spin 46s linear infinite; pointer-events: none; }
+.c188-show.is-ready .c188-rays { background: repeating-conic-gradient(rgb(255 207 90 / 0.4) 0deg 6deg, transparent 6deg 18deg); }
+.c188-gift { display: grid; place-items: center; animation: c188-float 4.2s ease-in-out infinite; }
+.c188-show.is-locked .c188-gift { filter: grayscale(0.7) brightness(0.65); }
+.c188-show.is-claimed .c188-gift { filter: saturate(0.5); opacity: 0.7; }
+.c188-tx { display: grid; justify-items: start; gap: 4px; }
+.c188-tx .t154-k, .c188-tx .t154-note { margin: 0; }
+.c188-name { margin: 2px 0 8px; font: 700 46px/1.02 var(--font-display); }
+.c188-tx .gm-btn { margin-top: 12px; }
+.c188-tx .gm-btn + .gm-btn { margin-top: 6px; }
+.c188-meter { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 22px; }
+.c188-meter p { margin: 0; }
+.c188-meter p b { font: 700 40px/1 var(--font-display); }
+.c188-meter p small { margin-left: 8px; color: var(--mut); font-size: 14px; }
+.c188-bar { position: relative; display: block; height: 10px; overflow: hidden; background: rgb(255 255 255 / 0.08); }
+.c188-bar::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(calc(var(--f) * var(--grow))); background: linear-gradient(90deg, var(--hc), var(--gc, #76d8ff)); box-shadow: 0 0 14px var(--gc, #76d8ff); }
+.c188-bar::before { content: ""; position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 3px), #0a0c11 calc(10% - 3px) 10%); }
+.c188-strip { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 10px; }
+.c188-s { position: relative; display: grid; justify-items: center; gap: 7px; padding: 12px 4px 14px; border: 0; color: inherit; font: inherit; background: var(--ink2); cursor: pointer; box-shadow: inset 0 0 0 2px transparent; transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, background-color 0.2s; }
+.c188-s:hover { transform: translateY(-4px); }
+.c188-s:active { transform: scale(0.96); }
+.c188-s:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.c188-s.is-sel { background: color-mix(in srgb, var(--gc, #76d8ff) 16%, var(--ink2)); box-shadow: inset 0 0 0 2px var(--gc, #76d8ff); }
+.c188-s.is-ready { box-shadow: inset 0 0 0 2px #ffcf5a, 0 0 16px rgb(255 207 90 / 0.35); }
+.c188-s.is-ready small { color: #ffd36a; font-weight: 700; }
+.c188-s.is-claimed { opacity: 0.6; }
+.c188-s.is-locked { opacity: 0.45; }
+.c188-s.is-great .c188-sn { color: #ffd36a; }
+.c188-sn { font: 700 22px/1 var(--font-display); }
+.c188-s small { min-height: 1em; color: var(--mut); font-size: 11.5px; }
+.c188-s > i { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgb(255 255 255 / 0.1); }
+.c188-s > i::after { content: ""; position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(var(--f)); background: var(--gc, #76d8ff); }
+@keyframes c188-float { 50% { transform: translateY(-14px) rotate(1.5deg); } }
+@keyframes c188-spin { to { rotate: 360deg; } }
+/* the wall: under each card, the bar to the next level and its gift */
+.c188-wl { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; }
+
+/* ── the result screen of a fight won ── */
+.r188 { display: flex; justify-content: center; align-items: flex-start; gap: 30px; margin: 4px 0 2px; }
+.r188-cd { display: block; }
+.r188-c { flex-direction: column; align-items: center; gap: 20px; }
+.r188-star { display: grid; grid-template-columns: auto minmax(0, 440px) auto; align-items: center; gap: 30px; padding: 18px 30px; text-align: left; background: radial-gradient(100% 120% at 15% 50%, color-mix(in srgb, var(--hc) 22%, #0e1014), #0a0b0e 75%); }
+.r188-star .r188-cd .card { font-size: 13px; }
+.bt-over .r188-star .t154-k { margin: 0; font-size: 14px; color: #ffd36a; }
+.bt-over .r188-big { margin: 6px 0 12px; font: 700 36px/1 var(--font-display); letter-spacing: 0; color: #fff; }
+.r188-st-tx small { display: block; margin-top: 10px; color: var(--mut); font-size: 14px; letter-spacing: 0; }
+.r188-star.is-up .r188-st-tx small { color: #ffd36a; }
+.r188-gift { position: relative; isolation: isolate; display: grid; justify-items: center; gap: 10px; width: 230px; }
+.r188-gift .c188-rays { left: 50%; top: 44%; width: 380px; height: 380px; margin: -190px 0 0 -190px; --gc: #76d8ff; }
+.r188-gift.is-ready .c188-rays { background: repeating-conic-gradient(rgb(255 207 90 / 0.4) 0deg 6deg, transparent 6deg 18deg); }
+.r188-gift small { color: #ffd36a; font-size: 14px; font-weight: 700; letter-spacing: 0; }
+.r188-rest { display: flex; justify-content: center; gap: 24px; }
+.r188-chip { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto auto; align-items: center; column-gap: 12px; row-gap: 4px; min-width: 190px; padding: 10px 16px 10px 10px; text-align: left; background: rgb(255 255 255 / 0.05); }
+.r188-chip .f188 { grid-row: 1 / 4; }
+.r188-chip b { font: 700 16px/1 var(--font-display); color: #fff; }
+.r188-chip small { color: var(--mut); font-size: 12.5px; letter-spacing: 0; }
+.r188-chip.is-up small { color: #ffd36a; font-weight: 700; }
+.r188-chip .t154-bar { width: 100%; }
+.f188 { position: relative; display: block; overflow: hidden; border-radius: 50%; background: #111; box-shadow: 0 0 0 3px #0b0c0e; }
+.f188 img { position: absolute; max-width: none; }
+/* a phone: one line among the loot's */
+.bt-loot .aff188-line { color: #ffd36a; }
+
+/* ── the Database's page Affinità ── */
+.g188db-sec { margin-top: 26px; padding: 18px 20px 20px; background: var(--g-raise); box-shadow: inset 0 0 0 1px var(--g-line2); }
+.g188db-sec .g-hint { margin: 6px 0 14px; }
+.g188db-how { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g188db-sum { margin: 16px 0 0; max-width: 92ch; font-size: 15px; line-height: 1.55; }
+.g188db-sum b { color: var(--g-acc); }
+.g188db-lvs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.g188db-lv { display: grid; align-content: start; gap: 10px; padding: 14px; background: var(--g-bg); box-shadow: inset 0 0 0 1px var(--g-line2); }
+.g188db-lv header { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 56px; }
+.g188db-lv h3 { margin: 0; font: 600 20px/1 var(--font-display); text-transform: uppercase; }
+.g188db-pic { position: relative; display: inline-grid; place-items: center; width: 52px; height: 52px; }
+.g188db-pic img { width: 100%; height: 100%; object-fit: contain; }
+.g188db-pic b { position: absolute; right: -6px; bottom: -4px; font: 700 15px/1 var(--font-display); color: #fff; text-shadow: 0 0 8px #7fdcff, 0 1px 0 #000; }
+.g188db-pic.is-st { width: auto; height: auto; gap: 4px; }
+.g188db-pic.is-st b { position: static; text-shadow: none; color: var(--g-acc); }
+.g188db-st { display: flex; gap: 2px; }
+.g188db-st i { padding: 3px 4px; font: 700 10px/1 var(--font-display); font-style: normal; color: #0b0c0e; background: #6fe08f; }
+.g188db-st i:nth-child(2) { background: #ff6a4f; }
+.g188db-st i:nth-child(3) { background: #4aa9ff; }
+.g188db-lv .g-seg { width: 100%; }
+@media (max-width: 1100px) { .g188db-lvs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g188db-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -20752,6 +20870,416 @@ window.HOLD184 = (() => {
   };
   return { show, close };
 })();
+/* ══ round 188 · a hero's affinity (the user, 15 Dec 2026: ten levels; gifts of 1, 1, 1, 1, 3, 1, 1, 1 gems, level 9 +1.5% to the
+   stats, level 10 5 gems; the user's picks: it rises only from fights won together, about two weeks to level 10 for a hero who fights every
+   day, the +1.5% never in the Arena; lab 188, the user's pick C, the showcase).
+   A hero's affinity is a count of points: each level needs its own share (1,400 in all), each fight won gives the heroes of the team
+   their points (the bench its share, a boss more), and no hero takes more than the day's cap (the game's day, from 05:00): a daily player
+   reaches level 10 in two weeks, and no endless boss can rush it. Each level reached waits for its gift to be claimed (Team › Affinity,
+   on a PC). Every number is the Database's (its page of the affinity, the pack's part «affinity»), checked here. The Arena never counts
+   it (its kits are kitStats131's), nor the Labyrinth (its run is its own). ══ */
+const AFF188 = (() => {
+  const DEF = { need: [60, 80, 100, 120, 140, 150, 160, 180, 200, 210], win: 10, boss: 10, bench: 50, cap: 100,
+    rw: [{ g: 1 }, { g: 1 }, { g: 1 }, { g: 1 }, { g: 3 }, { g: 1 }, { g: 1 }, { g: 1 }, { s: 1.5 }, { g: 5 }] };
+  const MAX = () => DEF.need.length;
+  const num = (v, d, lo, hi) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  let memo = null, memoOf;
+  /** The rules: the Database's (the pack's part «affinity», or a draft given), each value checked, else the game's own. */
+  const R = (src = typeof PACK !== "undefined" ? PACK?.body?.affinity : null) => {
+    if (memo && src === memoOf) return memo;
+    const o = src && typeof src === "object" ? src : {};
+    const need = DEF.need.map((d, i) => Math.round(num(o.need?.[i], d, 1, 1e6)));
+    const rw = DEF.rw.map((d, i) => {
+      const x = o.rw?.[i];
+      if (!x || typeof x !== "object") return { ...d };
+      return x.s != null ? { s: Math.round(num(x.s, 1.5, 0, 100) * 10) / 10 } : { g: Math.round(num(x.g, d.g ?? 1, 0, 1000)) };
+    });
+    memo = { need, rw, win: Math.round(num(o.win, DEF.win, 0, 1e4)), boss: Math.round(num(o.boss, DEF.boss, 0, 1e4)), bench: Math.round(num(o.bench, DEF.bench, 0, 100)), cap: Math.round(num(o.cap, DEF.cap, 0, 1e5)) };
+    memoOf = src;
+    return memo;
+  };
+  const total = (r = R()) => r.need.reduce((a, b) => a + b, 0);
+  const pointsFor = (lv, r = R()) => r.need.slice(0, lv).reduce((a, b) => a + b, 0);
+  /** Where p points stand: the level reached, the points into the next one, what the next one needs. */
+  const at = (p, r = R()) => {
+    let lv = 0, acc = 0;
+    while (lv < r.need.length && p >= acc + r.need[lv]) { acc += r.need[lv]; lv++; }
+    return { lv, into: p - acc, need: r.need[lv] ?? 0, from: acc };
+  };
+  const one = (id) => ((PLAYER.player.aff188 ??= {})[id] ??= { p: 0, c: [] });
+  /** Everything about a hero's affinity: level, points, the gifts waiting, today's share (the Admin: every level, nothing to claim). */
+  const of = (id) => {
+    const r = R();
+    if (isAdmin()) return { lv: MAX(), into: 0, need: 0, from: total(r), p: total(r), c: Array.from({ length: MAX() }, (_, i) => i + 1), ready: [], today: 0, cap: r.cap, max: true, f: 1, admin: true };
+    const s = PLAYER.player.aff188?.[id] ?? { p: 0, c: [] }, a = at(s.p, r), ready = [];
+    for (let l = 1; l <= a.lv; l++) if (!s.c.includes(l)) ready.push(l);
+    return { ...a, p: s.p, c: s.c.slice(), ready, today: s.d === DAY64() ? s.t ?? 0 : 0, cap: r.cap, max: a.lv >= MAX(), f: a.lv >= MAX() ? 1 : a.into / a.need };
+  };
+  /** A fight won: its points to the heroes of the team (the bench its share), each within the day's cap. What changed, hero by hero. */
+  const gain = (team, bench, o = {}) => {
+    const r = R(), base = r.win + (o.boss ? r.boss : 0), out = [], day = DAY64(), T = total(r);
+    for (const [id, k] of [...team.filter(Boolean).map((id) => [id, 100]), ...(bench ? [[bench, r.bench]] : [])]) {
+      if (!heroineById(id) || !owned(id) || out.some((x) => x.id === id)) continue;
+      const s = one(id);
+      if (s.d !== day) { s.d = day; s.t = 0; }
+      const was = at(s.p, r), want = Math.round((base * k) / 100), add = Math.max(0, Math.min(want, r.cap - s.t, T - s.p));
+      s.p += add; s.t += add;
+      const now = at(s.p, r);
+      out.push({ id, add, want, capped: add < want, from: was, to: now, up: now.lv - was.lv, bench: k !== 100 });
+    }
+    return out;
+  };
+  /** From the payout (a Player's win): whether it was a boss (as the Season Pass counts one), and the team as it fought. */
+  const fight = (run, lineup) => {
+    try {
+      if (isAdmin() || !PLAYER.player?.started) return [];
+      const story = run.kind === "battle" && !run.town69 && !run.smith && !run.deep && !run.mini && !run.skirm;
+      const boss = (story && !!run.stage?.boss) || (run.kind !== "battle" && !!run.boss) || (run.town69 === "ev156" && (run.ev156?.i ?? 0) >= 8);
+      return gain([...(lineup?.team ?? [])], lineup?.bench ?? null, { boss });
+    } catch { return []; }
+  };
+  /** A level's gift claimed: gems to the purse, or the lasting stats. Gives back the gift (null: not reached, claimed, or the Admin). */
+  const claim = (id, lv) => {
+    if (isAdmin()) return null;
+    const s = one(id), r = R();
+    if (lv < 1 || lv > at(s.p, r).lv || s.c.includes(lv)) return null;
+    const rw = r.rw[lv - 1];
+    s.c.push(lv);
+    if (rw.g) PLAYER.player.gems = (PLAYER.player.gems ?? 0) + rw.g;
+    savePlayer();
+    return rw;
+  };
+  /** The lasting share of HP, ATK and DEF from the stat gifts claimed (level 9: +1.5%); never the Admin's. */
+  const bonus = (id) => {
+    if (isAdmin()) return 0;
+    const s = PLAYER.player?.aff188?.[id];
+    if (!s?.c?.length) return 0;
+    const r = R();
+    let k = 0;
+    for (const lv of s.c) { const rw = r.rw[lv - 1]; if (rw?.s) k += rw.s / 100; }
+    return k;
+  };
+  /** For statsOf: her HP, ATK and DEF raised by that share; gives back what it added (the stats' lines name it). */
+  const add = (id, s) => {
+    const k = bonus(id);
+    if (!k) return null;
+    const o = {};
+    for (const key of ["atk", "def", "hp"]) { const v = Math.round(s[key] * k); s[key] += v; o[key] = v; }
+    return o;
+  };
+  return { DEF, R, MAX, total, pointsFor, at, of, gain, fight, claim, bonus, add };
+})();
+/* ══ round 188 · a hero's affinity on the screen, lab 188's C, the showcase (the user's pick, 15 Dec): Team › Affinity on a PC (the
+   wall: under each card her level, the bar to the next one and its gift, a dot when a gift waits; her page: the gift of the level in
+   focus huge on its light, its number giant behind it, the bar of the ten levels, the strip of the ten below; a claim sends the gems
+   flying to the count at the top, level 9 sends HP, ATK and DEF into her card); the result screen of a fight won (the hero who went up a
+   level in the showcase, with her gift; the others in a row). Its light is WebGL (the game's GL184): one layer over the window, alive
+   only while something shines. On a phone (paused) the points still rise; the result screen says them in a line. ══ */
+const AFF188UI = (() => {
+  const L = { just: null, sel: {}, tab: "", enterAt: 0 };
+  const GEM = "art/items/gem.webp";
+  const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
+  const HEX = { fire: "#ff6a4f", grass: "#4fe08f", water: "#4aa9ff", light: "#ffd65c", dark: "#b98aff" };
+  const hexOf = (h) => HEX[h?.attr] ?? "#ffd65c";
+  const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  const nf = (n) => Math.round(n).toLocaleString("en-US");
+  const N = () => AFF188.MAX();
+  const rwOf = (lv) => AFF188.R().rw[lv - 1];
+  const great = (rw) => !!rw.s || rw.g >= 3;
+  const stOf = (a, lv) => (a.c.includes(lv) ? "claimed" : lv <= a.lv ? "ready" : lv === a.lv + 1 ? "next" : "locked");
+  const STATS = [["hp", "HP"], ["atk", "ATK"], ["def", "DEF"]];
+  const isPC = () => document.querySelector(".gm")?.dataset.device === "pc";
+  /** A level's gift: the user's gem picture and how many, or the three stats and their share. */
+  const gift = (rw, cls = "") => (rw.s
+    ? `<span class="g188 is-st ${cls}"><span class="g188-st">${STATS.map(([k, t]) => `<i style="--sc:${ITEM_STAT[k].c}">${t}</i>`).join("")}</span><b>+${rw.s}%</b></span>`
+    : `<span class="g188 ${cls}"><img src="${GEM}" alt="" draggable="false" decoding="async"><b>×${rw.g}</b></span>`);
+  const giftSay = (rw) => (rw.s ? `+${rw.s}% HP, ATK and DEF, for good` : rw.g ? `${rw.g} gem${rw.g === 1 ? "" : "s"}` : "no gift");
+  const benchSay = (r) => (r.bench >= 100 ? "as much to the bench" : r.bench === 50 ? "half to the bench" : r.bench ? `${r.bench}% of it to the bench` : "none to the bench");
+  const how = () => { const r = AFF188.R(); return `Every fight won together: +${r.win} affinity to each hero on the field and ${benchSay(r)}${r.boss ? `, +${r.boss} more against a boss` : ""}. At most ${r.cap} a day for each hero.`; };
+  /** Team › Affinity's line at the top of the page (the Database's numbers). */
+  const lede = () => { const r = AFF188.R(), s = r.rw.find((x) => x.s), at = r.rw.findIndex((x) => x.s) + 1; return `Every fight won together brings a hero closer. Ten levels of affinity, each with a gift${s ? `: gems, and at level ${at} a lasting +${s.s}% to HP, ATK and DEF (not in the Arena)` : ""}. A hero gains at most ${r.cap} a day.`; };
+  const sayNext = (a) => (a.max ? "every level reached" : `${a.into} / ${a.need} to level ${a.lv + 1}`);
+  const posOf = (a) => Math.min(1, (a.lv + (a.max ? 0 : a.f)) / N());
+  const today = (a) => `<span class="t188-day"><small>today</small><i style="--f:${(a.cap ? a.today / a.cap : 0).toFixed(3)}"></i><b>${a.today}</b><small>/ ${a.cap}</small></span>`;
+
+  /* ── under her card on the wall ── */
+  const says = (h) => {
+    const a = AFF188.of(h.id), n = a.ready.length;
+    const line = `<b>${a.lv}</b><small>/ ${N()} affinity</small>${n ? `<em class="t154-tag">${n === 1 ? "a gift" : `${n} gifts`}</em>` : ""}`;
+    const say = a.admin ? "Admin: every level" : a.max ? (n ? "all ten · gifts waiting" : "all ten levels") : n ? `${n === 1 ? "a gift" : `${n} gifts`} to claim · ${a.into} / ${a.need}` : `${a.into} / ${a.need} to level ${a.lv + 1}`;
+    return { line, pips: `<span class="c188-wl"><i class="t154-bar" style="--f:${(a.max ? 1 : a.f).toFixed(3)}"></i>${a.max ? "" : gift(rwOf(a.lv + 1), "is-xs")}</span>`, ready: n > 0, say };
+  };
+
+  /* ── her page: the gift in focus, the bar of the ten levels, the strip ── */
+  const page = (h) => {
+    const a = AFF188.of(h.id), n = N(), sel = Math.max(1, Math.min(n, L.sel[h.id] ?? a.ready[0] ?? Math.min(a.lv + 1, n)));
+    const rw = rwOf(sel), st = stOf(a, sel);
+    const strip = Array.from({ length: n }, (_, i) => {
+      const lv = i + 1, r = rwOf(lv), s = stOf(a, lv);
+      return `<button type="button" class="c188-s is-${s}${great(r) ? " is-great" : ""}${lv === sel ? " is-sel" : ""}" data-c188-pick="${lv}" aria-pressed="${lv === sel}" aria-label="Level ${lv}: ${giftSay(r)}, ${s}">
+        <b class="c188-sn">${lv}</b>${gift(r, "is-xs")}<small>${s === "claimed" ? "claimed" : s === "ready" ? "claim" : s === "next" ? `${Math.round(a.f * 100)}%` : ""}</small>${s === "next" ? `<i style="--f:${a.f.toFixed(3)}"></i>` : ""}</button>`;
+    }).join("");
+    const note = a.admin ? "Admin: affinity is the Players'. Switch to Player in your profile to see it rise." : st === "claimed" ? "claimed" : st === "ready" ? "reached: the gift is yours" : st === "next" ? `${a.into} / ${a.need} affinity to go` : `at ${nf(AFF188.pointsFor(sel))} affinity`;
+    return `<div class="t154-blk c188" data-t154-in style="--gc:${rw.s ? "#ff8fd0" : "#76d8ff"}">
+        <div class="c188-show is-${a.admin ? "claimed" : st}${great(rw) ? " is-great" : ""}" data-c188-show="${sel}">
+          <b class="c188-num" aria-hidden="true">${sel}</b><span class="c188-rays" aria-hidden="true"></span>
+          <div class="c188-gift">${gift(rw, "is-big")}</div>
+          <div class="c188-tx"><p class="t154-k">level ${sel}${great(rw) ? " · great gift" : ""}</p><p class="c188-name">${giftSay(rw)}</p><p class="t154-note">${note}</p>
+            ${st === "ready" ? `<button class="gm-btn gm-btn--gold c188-go" type="button" data-af188-claim="${h.id}:${sel}">claim</button>` : ""}${a.ready.length > 1 ? `<button class="gm-btn gm-btn--ghost" type="button" data-af188-all="${h.id}">claim all ${a.ready.length}</button>` : ""}</div>
+        </div>
+        <div class="c188-meter"><p><b data-t154-tick="${a.lv}">${a.lv}</b><small>/ ${n} affinity · ${sayNext(a)}</small></p><i class="c188-bar" style="--f:${posOf(a).toFixed(4)}"></i>${today(a)}</div>
+        <div class="c188-strip" role="group" aria-label="The ten levels">${strip}</div>
+      </div>
+      <p class="t154-blk t154-note" data-t154-in>${how()}</p>`;
+  };
+
+  /* ── the light: one WebGL layer over the window, alive only while something shines (the gift at rest, a burst, gems in flight) ── */
+  const FX = (() => {
+    let layer = null, host = null, idle = null, rects = null, rectsAt = 0, quiet = 0;
+    const motes = [], bursts = [], flights = [];
+    const R = (a, b) => a + Math.random() * (b - a);
+    const covered = () => [...document.querySelectorAll(".hs:not([hidden]), .nw66, [role='dialog'][aria-modal='true']")].some((d) => (d.checkVisibility ? d.checkVisibility() : !!d.offsetParent));
+    const ensure = () => {
+      if (layer || !window.GL184) return;
+      host = document.createElement("div");
+      host.className = "fx188";
+      host.setAttribute("aria-hidden", "true");
+      document.body.append(host);
+      layer = GL184.layer(host, { P: 1400, z: 1, dpr: 1 });
+      if (layer.ok) layer.run(draw);
+      else { layer.stop(); host.remove(); layer = null; host = null; }
+    };
+    const drop = () => { if (idle || motes.length || bursts.length || flights.length) return; layer?.stop(); host?.remove(); layer = null; host = null; };
+    const measure = (t) => {
+      if (rects && t - rectsAt < 0.25) return rects;
+      rectsAt = t;
+      const panel = idle.root.querySelector(".t154-panel"), clip = panel?.getBoundingClientRect(), gf = idle.root.querySelector(".c188-gift .g188")?.getBoundingClientRect();
+      rects = { clip, gift: gf && clip && gf.width && gf.bottom > clip.top + 8 && gf.top < clip.bottom - 8 ? gf : null, ready: !!idle.root.querySelector(".c188-show.is-ready") };
+      return rects;
+    };
+    function draw(g, t, dt) {
+      const W = g.W(), H = g.H(), P = (x, y) => [x - W / 2, y - H / 2];
+      if (idle && !(idle.root.isConnected && (idle.root.checkVisibility ? idle.root.checkVisibility() : true))) idle = null;
+      if (idle && L.tab === "affinity" && !covered()) {
+        const m = measure(t);
+        if (m.gift) {
+          const cx = m.gift.left + m.gift.width / 2, cy = m.gift.top + m.gift.height / 2, [x, y] = P(cx, cy), col = m.ready ? "#ffd36a" : "#76d8ff";
+          g.glow(x, y, 0, m.gift.width * 0.78, col, 0.32 + 0.06 * Math.sin(t * 1.8), 0.15);
+          g.glow(x, y, 0, m.gift.width * 0.34, "#ffffff", 0.22, 0.6);
+          if (Math.random() < dt * 14) motes.push({ x: cx + R(-1, 1) * m.gift.width * 0.7, y: cy + R(0.1, 0.6) * m.gift.height, vy: -R(22, 60), vx: R(-10, 10), t: 0, life: R(1.4, 2.6), c: Math.random() < 0.6 ? col : "#ffffff", s: R(1.6, 3.6), glint: Math.random() < 0.3 });
+        }
+      } else if (!idle) motes.length = 0;
+      for (let i = motes.length - 1; i >= 0; i--) {
+        const p = motes[i]; p.t += dt;
+        if (p.t > p.life) { motes.splice(i, 1); continue; }
+        p.x += (p.vx + Math.sin(p.t * 3 + i) * 8) * dt; p.y += p.vy * dt;
+        const a = Math.sin((p.t / p.life) * Math.PI), [x, y] = P(p.x, p.y);
+        if (p.glint) g.spark(x, y, 0, p.s * 3, p.c, a * 0.8, p.t); else g.glow(x, y, 0, p.s, p.c, a * 0.85, 0.7);
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const b = bursts[i]; b.t += dt;
+        const k = b.t / b.life;
+        if (k >= 1 && b.sw.done) { bursts.splice(i, 1); continue; }
+        if (k < 1) {
+          const e = 1 - k;
+          g.glow(b.x, b.y, 0, b.r * (0.6 + 1.4 * k), b.col, e * e * 1.1, 0.8);
+          g.glow(b.x, b.y, 0, b.r * 0.4, "#ffffff", e * e * e, 1);
+          for (let j = 0; j < 6; j++) { const a = j * 1.047 + b.t * 1.4, d = b.r * (0.3 + 1.9 * Math.sqrt(k)); g.spark(b.x + Math.cos(a) * d, b.y + Math.sin(a) * d, 0, 22 * e + 6, b.col, e, a); }
+          g.streak(b.x - b.r * 2.4 * (0.4 + k) + W / 2, b.y + H / 2, b.x + b.r * 2.4 * (0.4 + k) + W / 2, b.y + H / 2, 1.6 * e + 0.4, "#ffffff", e * 0.7);
+        }
+        b.sw.draw(g, dt);
+      }
+      for (let i = flights.length - 1; i >= 0; i--) {
+        const f = flights[i];
+        if (!f.el.isConnected) { f.fade = (f.fade ?? 1) - dt * 4; if (f.fade <= 0) { flights.splice(i, 1); continue; } }
+        else { const r = f.el.getBoundingClientRect(); f.trail.push(P(r.left + r.width / 2, r.top + r.height / 2)); if (f.trail.length > 16) f.trail.shift(); }
+        const tr = f.trail, fa = f.fade ?? 1;
+        for (let j = 1; j < tr.length; j++) { const a = (j / tr.length) * fa; g.streak(tr[j - 1][0] + W / 2, tr[j - 1][1] + H / 2, tr[j][0] + W / 2, tr[j][1] + H / 2, 1 + 4 * a, f.col, a * 0.8); }
+        const hd = tr[tr.length - 1];
+        if (hd && f.el.isConnected) { g.glow(hd[0], hd[1], 0, 30, f.col, 0.7, 0.8); g.spark(hd[0], hd[1], 0, 22, "#ffffff", 0.8, i); }
+      }
+      // nothing shines for a second and a half: the layer goes (it comes back with the next light)
+      if (idle || motes.length || bursts.length || flights.length) quiet = 0;
+      else if (!quiet) quiet = t;
+      else if (t - quiet > 1.5) { quiet = 0; setTimeout(drop); }
+    }
+    return {
+      rest(root) { idle = root ? { root } : null; rects = null; if (idle) ensure(); },
+      burst(rect, col, big = 1) {
+        if (!rect?.width) return;
+        ensure();
+        if (!layer?.ok) return;
+        const W = layer.W(), H = layer.H(), x = rect.left + rect.width / 2 - W / 2, y = rect.top + rect.height / 2 - H / 2;
+        bursts.push({ x, y, col, r: 70 * big, t: 0, life: 0.9, sw: GL184.swarm({ box: [0, 0, 0, 0, 0, 0], n: Math.round(54 * big), kind: "burst", at: [x, y, 0], speed: 560 * big, col: [col, "#ffffff", "#ffe7a6"], size: 3.4, focus: 0, range: 600 }) });
+      },
+      fly(el, col) { ensure(); if (layer?.ok) flights.push({ el, col, trail: [] }); },
+    };
+  })();
+
+  /* ── her page drawn (by the Team page's own painter): the way in, the light at rest, a gift just claimed or a level picked ── */
+  const enter = (root) => {
+    root.querySelector(".c188-num")?.animate([{ opacity: 0, transform: "translateX(140px) scale(1.2)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 380, easing: OUT, fill: "backwards" });
+    root.querySelector(".c188-gift")?.animate([{ opacity: 0, transform: "translateY(60px) scale(0.5) rotate(-10deg)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 520, easing: SPRING, fill: "backwards" });
+    root.querySelector(".c188-rays")?.animate([{ opacity: 0, transform: "scale(0.4)" }, { opacity: 1, transform: "none" }], { duration: 1100, delay: 560, easing: OUT, fill: "backwards" });
+    root.querySelectorAll(".c188-tx > *").forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(18px)", filter: "blur(6px)" }, { opacity: 1, transform: "none", filter: "none" }], { duration: 560, delay: 640 + i * 70, easing: OUT, fill: "backwards" }));
+    root.querySelectorAll(".c188-s").forEach((s, i) => s.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 700 + i * 40, easing: OUT, fill: "backwards" }));
+    root.querySelector(".c188-bar")?.animate([{ "--grow": 0 }, { "--grow": 1 }], { duration: 1200, delay: 600, easing: OUT, fill: "backwards" });
+  };
+  const landed = (root) => {
+    root.querySelector(".c188-gift")?.animate([{ opacity: 0, transform: "translateX(160px) scale(0.6)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: SPRING });
+    root.querySelector(".c188-num")?.animate([{ opacity: 0, transform: "translateX(90px)" }, { opacity: 1, transform: "none" }], { duration: 620, easing: OUT });
+    root.querySelectorAll(".c188-tx > *").forEach((e, i) => e.animate([{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], { duration: 420, delay: 120 + i * 50, easing: OUT, fill: "backwards" }));
+  };
+  /** Called each time the Team page draws (the wall or her page): `tab` its tab, `same` the same page drawn again. */
+  const painted = (root, h, same, tab) => {
+    L.tab = tab;
+    if (tab !== "affinity" || !h || !root) { FX.rest(null); return; }
+    FX.rest(root);
+    if (!same && !REDUCED) { enter(root); L.enterAt = performance.now(); }
+    if (L.just?.id === h.id) { if (!REDUCED) landed(root); L.just = null; }
+  };
+
+  /* ── a gift claimed ── */
+  const pill = () => document.querySelector("[data-gm-gems]");
+  const tickPill = (to) => {
+    const p = pill();
+    if (!p) return;
+    const from = +(p.textContent || "0").replace(/[^\d]/g, "") || 0, t0 = performance.now();
+    const run = (t) => { const k = Math.min(1, (t - t0) / 600); p.textContent = nf(from + (to - from) * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(run); else window.__paintGems188?.(); };
+    requestAnimationFrame(run);
+    p.closest(".gm-pill")?.animate([{ transform: "scale(1.25)", filter: "brightness(1.8) drop-shadow(0 0 14px #7fdcff)" }, { transform: "none", filter: "none" }], { duration: 600, easing: SPRING });
+  };
+  /** The gems fly from the gift to the gem count at the top, one after the other, each with its trail of light. */
+  const flyGems = (from, n) => new Promise((done) => {
+    const tr = pill()?.getBoundingClientRect(), to = tr?.width ? tr : null, layer = document.querySelector("section.gm[data-game]") ?? document.body;
+    if (!to || REDUCED || !n) { done(); return; }
+    let left = n;
+    for (let i = 0; i < n; i++) {
+      const img = document.createElement("img");
+      img.src = GEM; img.alt = ""; img.className = "fly188";
+      const s = 56, x0 = from.left + from.width / 2 - s / 2 + (i - (n - 1) / 2) * 26, y0 = from.top + from.height / 2 - s / 2, x1 = to.left + to.width / 2 - s / 2 - 30, y1 = to.top + to.height / 2 - s / 2;
+      img.style.cssText = `left:${x0}px;top:${y0}px;width:${s}px;height:${s}px`;
+      layer.append(img);
+      FX.fly(img, "#7fdcff");
+      const mx = x0 + (x1 - x0) * 0.4 + (i % 2 ? 70 : -70), my = Math.max(60, y0 + (y1 - y0) * 0.45 + 90);
+      img.animate([
+        { transform: "translate(0,0) scale(0.4) rotate(0deg)", opacity: 0 },
+        { transform: "translate(0px,-40px) scale(1.25) rotate(-12deg)", opacity: 1, offset: 0.18 },
+        { transform: `translate(${mx - x0}px,${my - y0}px) scale(0.9) rotate(20deg)`, offset: 0.55 },
+        { transform: `translate(${x1 - x0}px,${y1 - y0}px) scale(0.4) rotate(40deg)`, opacity: 0.9 },
+      ], { duration: 1050, delay: 160 + i * 130, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "both" }).finished.then(() => { img.remove(); if (--left === 0) done(); });
+    }
+  });
+  /** A stat gift (level 9): HP, ATK and DEF leave the gift for her card, and the card lights up. */
+  const flyStats = (from, h, rw) => new Promise((done) => {
+    const card = document.querySelector(".t154-hv .t154-fig .card")?.getBoundingClientRect(), layer = document.querySelector("section.gm[data-game]") ?? document.body;
+    if (!card || REDUCED) { done(); return; }
+    let left = 3;
+    STATS.forEach(([k, t], i) => {
+      const el = document.createElement("b");
+      el.className = "fly188 fly188-st"; el.textContent = `+${rw.s}% ${t}`; el.style.setProperty("--sc", ITEM_STAT[k].c);
+      const x0 = from.left + from.width / 2 - 60, y0 = from.top + from.height / 2 - 18;
+      el.style.left = `${x0}px`; el.style.top = `${y0}px`;
+      layer.append(el);
+      FX.fly(el, hexOf(h));
+      const tx = card.left + card.width * (0.3 + 0.2 * i) - x0, ty = card.top + card.height * 0.45 - y0;
+      el.animate([{ transform: "translate(0,0) scale(0.6)", opacity: 0 }, { transform: `translate(${(i - 1) * 90}px,-70px) scale(1.15)`, opacity: 1, offset: 0.25 }, { transform: `translate(${tx}px,${ty}px) scale(0.7)`, opacity: 0.2 }], { duration: 1100, delay: i * 120, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "both" }).finished.then(() => {
+        el.remove();
+        if (--left) return;
+        // her page was drawn again meanwhile: her card is the one in the page now
+        const live = document.querySelector(".t154-hv .t154-fig");
+        live?.querySelector(".t154-cv")?.animate([{ filter: `brightness(1.9) drop-shadow(0 0 40px ${hexOf(h)})` }, { filter: "none" }], { duration: 1100, easing: OUT });
+        FX.burst(live?.querySelector(".card")?.getBoundingClientRect(), hexOf(h), 2.2);
+        done();
+      });
+    });
+  });
+  const claimOne = async (id, lv, paint) => {
+    const h = heroineById(id), src = document.querySelector(".t154-hv .c188-gift .g188")?.getBoundingClientRect() ?? document.querySelector(".t154-hv")?.getBoundingClientRect();
+    const rw = AFF188.claim(id, lv);
+    if (!rw) return null;
+    FX.burst(src, rw.s ? hexOf(h) : "#76d8ff", great(rw) ? 1.6 : 1.1);
+    L.just = { id, lv };
+    // the showcase moves on to the next gift waiting (or the next level)
+    const a = AFF188.of(id);
+    L.sel[id] = a.ready[0] ?? Math.min(a.lv + 1, N());
+    const flight = rw.s ? flyStats(src, h, rw) : flyGems(src, rw.g);
+    paint();
+    await flight;
+    if (rw.g) tickPill(PLAYER.player.gems);
+    else window.GM_TOAST97?.(`${h.name}: +${rw.s}% HP, ATK and DEF, for good`);
+    return rw;
+  };
+  let busy = false;
+  /** The taps of her page: claim one, claim all, a level of the strip. `paint` draws the tab again. */
+  const bind = (host, paint) => {
+    host.addEventListener("click", async (e) => {
+      const t = e.target, idOpen = () => host.querySelector(".t154-hv [data-t154-fig]")?.dataset.t154Fig;
+      const c = t.closest("[data-af188-claim]");
+      if (c) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true; c.disabled = true;
+        try { const [id, lv] = c.dataset.af188Claim.split(":"); await claimOne(id, +lv, paint); } finally { busy = false; }
+        return;
+      }
+      const all = t.closest("[data-af188-all]");
+      if (all) {
+        e.preventDefault();
+        if (busy) return;
+        busy = true; all.disabled = true;
+        try { const id = all.dataset.af188All; for (const lv of AFF188.of(id).ready) { await claimOne(id, lv, paint); await new Promise((r) => setTimeout(r, 120)); } } finally { busy = false; }
+        return;
+      }
+      const pk = t.closest("[data-c188-pick]");
+      if (pk) {
+        const id = idOpen();
+        if (!id || L.sel[id] === +pk.dataset.c188Pick) return;
+        L.sel[id] = +pk.dataset.c188Pick;
+        L.just = { id, lv: L.sel[id] };
+        paint();
+        host.querySelector(`[data-c188-pick="${L.sel[id]}"]`)?.focus({ preventScroll: true });
+      }
+    });
+  };
+
+  /* ── a fight won: the result screen's block (a PC), or a line (a phone) ── */
+  const face = (h, size) => {
+    const zoom = 3.1, w = size * zoom, hh = (w * 2048) / 1312, [fx, fy] = h.focus ?? [0.5, 0.3];
+    return `<span class="f188" style="width:${size}px;height:${size}px"><img src="${h.art ?? ""}" alt="" draggable="false" style="width:${w.toFixed(1)}px;height:${hh.toFixed(1)}px;left:${(size / 2 - fx * w).toFixed(1)}px;top:${(size * 0.5 - fy * hh).toFixed(1)}px"></span>`;
+  };
+  const block = (gains) => {
+    if (!gains?.length) return "";
+    if (!isPC()) {
+      const up = gains.filter((x) => x.up), added = gains.filter((x) => x.add);
+      const each = added.length ? `affinity: ${added.map((x) => `${heroineById(x.id).name} +${x.add}`).join(", ")}` : "affinity: today's share is full";
+      return `<span class="aff188-line">${each}${up.length ? ` · ${up.map((x) => `${heroineById(x.id).name} level ${x.to.lv}`).join(", ")}: a gift waits` : ""}</span>`;
+    }
+    const star = gains.find((x) => x.up) ?? gains[0], rest = gains.filter((x) => x !== star);
+    const h = heroineById(star.id), a = AFF188.of(star.id), rw = star.up ? rwOf(a.lv) : a.max ? null : rwOf(a.lv + 1);
+    return `<div class="r188 r188-c" style="--hc:${hexOf(h)}"><div class="r188-star${star.up ? " is-up" : ""}" data-r188-id="${star.id}">
+        <span class="r188-cd">${makeCard(h, { label: false }).outerHTML}</span>
+        <div class="r188-st-tx"><p class="t154-k">${star.up ? "affinity up" : "affinity"}</p><p class="r188-big">${esc(h.name)} · level ${a.lv}</p>
+          <i class="c188-bar" style="--f:${posOf(a).toFixed(4)}"></i><small>${star.add ? `+${star.add} affinity` : "today's share is full"} · ${star.up ? "a gift waits in Team › Affinity" : a.max ? "every level reached" : `${a.into} / ${a.need} to level ${a.lv + 1}`}</small></div>
+        ${rw ? `<div class="r188-gift${star.up ? " is-ready" : ""}"><span class="c188-rays" aria-hidden="true"></span>${gift(rw, "is-big")}<small>${star.up ? "yours to claim" : `at level ${a.lv + 1}`}</small></div>` : ""}</div>
+      ${rest.length ? `<div class="r188-rest">${rest.map((x) => { const hh = heroineById(x.id), aa = AFF188.of(x.id); return `<span class="r188-chip${x.up ? " is-up" : ""}" data-r188-id="${x.id}">${face(hh, 54)}<b>${esc(hh.name)}</b><small>${x.add ? `+${x.add}` : "full"} · lv ${aa.lv}</small><i class="t154-bar" style="--f:${(aa.max ? 1 : aa.f).toFixed(3)};--hc:${hexOf(hh)}"></i></span>`; }).join("")}</div>` : ""}</div>`;
+  };
+  /** The result screen is up: the block leaves the loot's lines for a place of its own under them, and comes in. */
+  const res = (over) => {
+    const box = over?.querySelector(".r188");
+    if (!box) return;
+    over.querySelector("[data-bt-over-l]")?.after(box);
+    if (REDUCED) return;
+    const star = box.querySelector(".r188-star");
+    star?.animate([{ opacity: 0, transform: "translateX(-60px)", clipPath: "inset(0 100% 0 0)" }, { opacity: 1, transform: "none", clipPath: "inset(0 0 0 0)" }], { duration: 760, delay: 480, easing: OUT, fill: "backwards" });
+    star?.querySelector(".c188-bar")?.animate([{ "--grow": 0 }, { "--grow": 1 }], { duration: 1200, delay: 900, easing: OUT, fill: "backwards" });
+    const gf = star?.querySelector(".r188-gift .g188");
+    gf?.animate([{ opacity: 0, transform: "translateY(50px) scale(0.4)" }, { opacity: 1, transform: "none" }], { duration: 900, delay: 1100, easing: SPRING, fill: "backwards" });
+    if (star?.classList.contains("is-up")) setTimeout(() => { if (gf?.isConnected && gf.checkVisibility?.() !== false) FX.burst(gf.getBoundingClientRect(), "#ffd36a", 1.6); }, 1700);
+    box.querySelectorAll(".r188-chip").forEach((c, i) => c.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 900 + i * 90, easing: OUT, fill: "backwards" }));
+  };
+  return { L, says, page, lede, painted, bind, block, res, FX };
+})();
 /** Her stats with gear and relic; the relic's boost counts the allies of its categories in `teamIds`. */
 const statsOf = (h, teamIds = []) => {
   const base = baseStats(h), s = { ...base }, l = loadout(h.id), gear = { atk: 0, def: 0, hp: 0 };
@@ -20768,7 +21296,8 @@ const statsOf = (h, teamIds = []) => {
     allies = teamIds.filter((id) => id !== h.id).map(heroineById).filter((a) => a?.categories?.some((c) => h.relic.boost.includes(c)));
     if (allies.length) for (const k of ["atk", "def", "hp"]) s[k] = Math.round(s[k] * (1 + 0.25 * allies.length));
   }
-  return { ...s, base, gear, relic, allies, rl180, ra180 };
+  const af188 = AFF188.add(h.id, s);
+  return { ...s, base, gear, relic, allies, rl180, ra180, af188 };
 };
 /** Labyrinth: her stats at the run's level and stars, raised by the run's stones and Titan's blood. The run is its own, so no gear. */
 const mazeStats = (h, prog, mz) => {
@@ -33626,6 +34155,7 @@ void main() {
     $("[data-bt-over-s]", el.over).innerHTML = "<i></i>".repeat(stars);
     $("[data-bt-over-p]", el.over).textContent = note;
     $("[data-bt-over-l]", el.over).innerHTML = loot;
+    AFF188UI.res(el.over);
     $("[data-bt-over-a]", el.over).innerHTML = actions.map(([label, act, ghost]) => `<button class="bt-btn${ghost ? " bt-btn--ghost" : ""}" type="button" data-bt-act="${act}">${label}</button>`).join("");
     if (!REDUCED) {
       el.over.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400 });
@@ -33639,6 +34169,7 @@ void main() {
     if (isAdmin()) return "";
     const p = PLAYER.player, got = [], ups = [], items = [];
     { const l160 = pass160Fight(run); if (l160) got.push(l160); }
+    const af188 = AFF188.fight(run, F.lineup);
     const ids = [...F.lineup.team], benchId = F.lineup.bench;
     let xp = 0;
     if (run.smith || run.deep) {
@@ -33755,7 +34286,7 @@ void main() {
     for (const id of ids) { const n = addXp(id, xp); if (n) ups.push(`${heroineById(id).name} lv ${progOf(id).lv}`); }
     if (benchId) { const n = addXp(benchId, xp / 2); if (n) ups.push(`${heroineById(benchId).name} lv ${progOf(benchId).lv}`); }
     savePlayer();
-    return `<span>${got.join(" · ")}</span>${items.length ? `<span class="loot-items">${items.map(itemTile).join("")}</span><span>${items.map((i) => i.name).join(" · ")}</span>` : ""}<span>+${fmt(xp)} XP each${benchId ? ", half to the bench" : ""}</span>${ups.length ? `<span class="up">level up: ${ups.join(" · ")}</span>` : ""}`;
+    return `<span>${got.join(" · ")}</span>${items.length ? `<span class="loot-items">${items.map(itemTile).join("")}</span><span>${items.map((i) => i.name).join(" · ")}</span>` : ""}<span>+${fmt(xp)} XP each${benchId ? ", half to the bench" : ""}</span>${ups.length ? `<span class="up">level up: ${ups.join(" · ")}</span>` : ""}${AFF188UI.block(af188)}`;
   };
   const finish = (won) => {
     if (DUEL127?.on) { duelEnd127(won ? DUEL127.active : 1 - DUEL127.active); return; }
@@ -40661,7 +41192,7 @@ const gCard = (h, px, { big = false } = {}) => {
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
 // round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
 // them through ev156Cfg)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics"];
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics", "affinity"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -45885,10 +46416,91 @@ const viewRelics180 = (host) => {
   stagger(host, 0, 30);
   return () => { for (const b of qsa("[data-cvbox]", sums)) b._c181?.(); };
 };
+/* ══ round 188 · la pagina Affinità del Database (l'utente, 15 dic: «iniziamo il discorso delle affinità dei personaggi. Ci sono 10
+   livelli in totale»; i premi 1, 1, 1, 1, 3, 1, 1, 1 gemme, al 9 statistiche +1,5%, al 10 5 gemme; sale solo vincendo, circa due
+   settimane per arrivare al 10, il +1,5% mai nell'Arena). Due parti, tutte nella bozza in D.affinity (la parte «affinity» del pacchetto,
+   letta dal gioco con aff188.js):
+    · come sale: i punti di una vittoria per ogni eroe in campo, quelli in più contro un boss, la parte della panchina, il tetto al giorno;
+    · i 10 livelli: per ognuno i punti che servono (dal livello prima) e il premio (gemme, oppure HP, ATK e DEF in %).
+   Sotto, il conto: quanti punti in tutto, in quanti giorni si arriva al 10, quante gemme dà un eroe. Ogni modifica è salvata subito
+   nella bozza; ai giocatori arriva con «Manda online». ══ */
+ICON.heart ??= '<path d="M12 20.5C12 20.5 3.5 15.2 3.5 9.3C3.5 6.5 5.6 4.5 8.1 4.5C9.8 4.5 11.1 5.4 12 6.8C12.9 5.4 14.2 4.5 15.9 4.5C18.4 4.5 20.5 6.5 20.5 9.3C20.5 15.2 12 20.5 12 20.5Z"/>';
+const viewAff188 = (host) => {
+  const nf = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pf = (n) => String(Math.round(n * 10) / 10).replace(".", ",");
+  // a working copy of the rules as the game reads them (the draft's, else the game's own), written whole at every change
+  const load = () => { const r = AFF188.R(D.affinity ?? null); return { need: r.need.slice(), win: r.win, boss: r.boss, bench: r.bench, cap: r.cap, rw: r.rw.map((x) => ({ ...x })) }; };
+  let W = load();
+  const save = (key, text, from) => { D.affinity = { need: W.need.slice(), win: W.win, boss: W.boss, bench: W.bench, cap: W.cap, rw: W.rw.map((x) => (x.s != null ? { s: x.s } : { g: x.g })), v: 188 }; change("Affinità", key, text, from); sum(); resetBtn(); };
+  host.innerHTML = `<div class="g86 g188db">
+    <div class="g-pagehead"><div><h2 class="g-h2">Affinità</h2><p class="g-hint">Ogni eroe ha 10 livelli di affinità. Sale solo vincendo i combattimenti con lui in squadra (mai nell'Arena), e ogni livello ha un premio che il giocatore ritira nel Team, scheda «Affinity» (sul PC). Il premio in statistiche vale per sempre, fuori dall'Arena.</p></div><div data-reset></div></div>
+    <section class="g188db-sec"><p class="g-lnc-k">Come sale</p><p class="g-hint">I punti di ogni vittoria. Il tetto al giorno conta per ogni eroe: con lui un giocatore che gioca ogni giorno non può correre, nemmeno battendo i boss della Challenge all'infinito.</p><div class="g-numgrid g188db-how" data-how></div><p class="g188db-sum" data-sum></p></section>
+    <section class="g188db-sec"><p class="g-lnc-k">I 10 livelli</p><p class="g-hint">Per ogni livello: i punti che servono dal livello prima, e il premio. Le gemme arrivano subito quando il giocatore lo ritira; le statistiche (HP, ATK e DEF in %) restano all'eroe per sempre.</p><div class="g188db-lvs" data-lvs></div></section></div>`;
+  const how = qs("[data-how]", host), lvs = qs("[data-lvs]", host), sumEl = qs("[data-sum]", host);
+  how.append(
+    numField({ label: "Vittoria, ogni eroe in campo", value: W.win, max: 10000, step: 1, unit: "punti", onInput: (v) => { W.win = Math.round(+v || 0); save("aff-win", `Affinità: ${W.win} punti a vittoria`, how); } }),
+    numField({ label: "In più contro un boss", value: W.boss, max: 10000, step: 1, unit: "punti", onInput: (v) => { W.boss = Math.round(+v || 0); save("aff-boss", `Affinità: ${W.boss} punti in più contro un boss`, how); } }),
+    numField({ label: "La panchina prende", value: W.bench, max: 100, step: 5, unit: "%", onInput: (v) => { W.bench = clamp(Math.round(+v || 0), 0, 100); save("aff-bench", `Affinità: la panchina prende il ${W.bench}%`, how); } }),
+    numField({ label: "Tetto al giorno, ogni eroe", value: W.cap, max: 100000, step: 10, unit: "punti", onInput: (v) => { W.cap = Math.round(+v || 0); save("aff-cap", `Affinità: al massimo ${W.cap} punti al giorno`, how); } }),
+  );
+  /** A number field as the Database's (its look, ± and typing) that keeps one decimal: the stats' share (1,5%). */
+  const decField = ({ label, value, max, step, unit, onInput }) => {
+    const w = mk("div", "g-num"), id = `g-n-${Math.random().toString(36).slice(2, 8)}`, r1 = (v) => Math.round(clamp(+v || 0, 0, max) * 10) / 10;
+    w.innerHTML = `<label for="${id}" class="g-num-l">${label}</label><div class="g-num-row"><button type="button" class="g-num-b" data-d="-1" aria-label="Meno ${label}">${ic("minus")}</button><input id="${id}" type="number" inputmode="decimal" min="0" max="${max}" step="0.1" value="${r1(value)}"><span class="g-num-u">${unit}</span><button type="button" class="g-num-b" data-d="1" aria-label="Più ${label}">${ic("plus")}</button></div>`;
+    const inp = qs("input", w), set = (v) => { const n = r1(v); inp.value = n; onInput(n); };
+    inp.addEventListener("input", () => { if (inp.value !== "") onInput(r1(inp.value)); });
+    inp.addEventListener("change", () => set(String(inp.value).replace(",", ".")));
+    for (const b of qsa("[data-d]", w)) b.addEventListener("click", () => { set((+inp.value || 0) + step * +b.dataset.d); anim(b, [{ transform: "scale(0.86)" }, { transform: "scale(1)" }], 220, { easing: SPR }); });
+    return w;
+  };
+  const picOf = (r) => (r.s != null ? `<span class="g188db-st"><i>HP</i><i>ATK</i><i>DEF</i></span><b>+${pf(r.s)}%</b>` : `<img src="art/items/gem.webp" alt="" draggable="false"><b>×${r.g}</b>`);
+  const lvCard = (i) => {
+    const r = W.rw[i], art = mk("article", "g188db-lv");
+    art.dataset.in = "";
+    art.innerHTML = `<header><h3>Livello ${i + 1}</h3><span class="g188db-pic${r.s != null ? " is-st" : ""}" data-pic>${picOf(r)}</span></header><div data-need></div><div data-kind></div><div data-n></div>`;
+    qs("[data-need]", art).append(numField({ label: "Punti dal livello prima", value: W.need[i], min: 1, max: 1000000, step: 10, unit: "punti", onInput: (v) => { W.need[i] = Math.max(1, Math.round(+v || 1)); save(`aff-need-${i + 1}`, `Affinità: il livello ${i + 1} chiede ${W.need[i]} punti`, art); } }));
+    const amount = () => {
+      const box = qs("[data-n]", art), cur = W.rw[i];
+      box.replaceChildren(cur.s != null
+        ? decField({ label: "HP, ATK e DEF", value: cur.s, max: 100, step: 0.5, unit: "%", onInput: (v) => { cur.s = v; paintPic(); save(`aff-rw-${i + 1}`, `Affinità: livello ${i + 1}, statistiche +${pf(cur.s)}%`, art); } })
+        : numField({ label: "Gemme", value: cur.g, max: 1000, step: 1, unit: "gemme", onInput: (v) => { cur.g = clamp(Math.round(+v || 0), 0, 1000); paintPic(); save(`aff-rw-${i + 1}`, `Affinità: livello ${i + 1}, ${cur.g} gemme`, art); } }));
+    };
+    const paintPic = () => { const p = qs("[data-pic]", art); p.innerHTML = picOf(W.rw[i]); p.classList.toggle("is-st", W.rw[i].s != null); };
+    qs("[data-kind]", art).append(segG([["g", "Gemme"], ["s", "Statistiche"]], r.s != null ? "s" : "g", (v) => {
+      W.rw[i] = v === "s" ? { s: 1.5 } : { g: 1 };
+      amount(); paintPic();
+      save(`aff-rw-${i + 1}`, `Affinità: livello ${i + 1}, ${v === "s" ? "statistiche +1,5%" : "1 gemma"}`, art);
+    }));
+    amount();
+    return art;
+  };
+  const paintLevels = () => { lvs.replaceChildren(...W.need.map((_, i) => lvCard(i))); stagger(lvs, 60, 30); };
+  const sum = () => {
+    const T = W.need.reduce((a, b) => a + b, 0), gems = W.rw.reduce((a, r) => a + (r.g ?? 0), 0), st = W.rw.reduce((a, r) => a + (r.s ?? 0), 0);
+    const days = W.cap ? Math.ceil(T / W.cap) : null, wins = W.win ? Math.ceil(W.cap / W.win) : null;
+    sumEl.innerHTML = `In tutto servono <b>${nf(T)} punti</b> per arrivare al livello 10. ${days ? `Con il tetto di ${nf(W.cap)} al giorno, un eroe che vince ogni giorno ci arriva in <b>${nf(days)} giorni</b>${wins ? ` (bastano ${nf(wins)} vittorie al giorno con lui in campo, contro un boss meno)` : ""}.` : "Senza tetto al giorno: si sale quanto si vince."} Ogni eroe dà in tutto <b>${nf(gems)} gemme</b>${st ? ` e <b>+${pf(st)}%</b> a HP, ATK e DEF` : ""}.`;
+  };
+  const resetBtn = () => {
+    const box = qs("[data-reset]", host);
+    box.innerHTML = D.affinity && Object.keys(D.affinity).length ? `<button type="button" class="g-btn g-btn--ghost" data-aff-reset>${ic("undo")}<span>Torna com'era</span></button>` : "";
+  };
+  host.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-aff-reset]");
+    if (!b) return;
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; qs("span", b).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; } }, 4000); return; }
+    delete D.affinity;
+    change("Affinità", "aff-all", "Affinità: com'era", b);
+    toast("L'affinità torna com'era: i numeri del gioco.");
+    viewAff188(host);
+  });
+  paintLevels();
+  sum();
+  resetBtn();
+};
 /** Round 166: the sections grouped as the lab's «Guardaroba» (a group opens its pages); a section the groups don't name goes in «Altro». */
-const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
+const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow", "affinity"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
 const g166Groups = (tabs) => { const named = G166_GROUPS.flatMap(([, l]) => l), out = G166_GROUPS.map(([g, l]) => [g, l.map((id) => tabs.find((t) => t[0] === id)).filter(Boolean)]).filter(([, l]) => l.length), rest = tabs.filter((t) => !named.includes(t[0])); if (rest.length) out.push(["Altro", rest]); return out; };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["launch", "Lancio", "reset"]];
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["affinity", "Affinità", "heart"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -45927,7 +46539,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "affinity" ? viewAff188(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -46043,7 +46655,7 @@ const initGame = () => {
   ST94.paint = () => paintStam94();
   ST94.ask = (need, go) => stamAsk94(need, go);
   addEventListener("econ126", () => { try { paintGems(); } catch { /* the page is not drawn yet */ } });
-  const paintGems = () => {
+  const paintGems = window.__paintGems188 = () => {
     $("[data-gm-gems]", stage).textContent = isAdmin() ? "∞" : PLAYER.player.gems.toLocaleString("en-US");
     $("[data-gm-gold]", stage).textContent = isAdmin() ? "∞" : (PLAYER.player.gold ?? 0).toLocaleString("en-US");
     paintStam94();
@@ -46106,7 +46718,7 @@ const initGame = () => {
     </section>
     <section class="gm-sub" data-gm-sub="bossmaker" hidden aria-label="Create a boss"><div data-bf></div></section>
     <section class="gm-sub" data-gm-sub="team" hidden aria-label="Team">${subHead("Team")}
-      <div class="tb3-seg" role="tablist" aria-label="Team, Training, Awakening, Copies and Items"><button type="button" role="tab" data-tb-tab="team" aria-selected="true">team</button><button type="button" role="tab" data-tb-tab="training" aria-selected="false">training</button><button type="button" role="tab" data-tb-tab="awaken" aria-selected="false">awakening</button><button type="button" role="tab" data-tb-tab="copies" aria-selected="false">copies</button><button type="button" role="tab" data-tb-tab="items" aria-selected="false">items</button></div>
+      <div class="tb3-seg" role="tablist" aria-label="Team, Training, Awakening, Copies and Items"><button type="button" role="tab" data-tb-tab="team" aria-selected="true">team</button><button type="button" role="tab" data-tb-tab="training" aria-selected="false">training</button><button type="button" role="tab" data-tb-tab="awaken" aria-selected="false">awakening</button><button type="button" role="tab" data-tb-tab="copies" aria-selected="false">copies</button><button type="button" role="tab" data-tb-tab="items" aria-selected="false">items</button><button type="button" role="tab" data-tb-tab="affinity" aria-selected="false">affinity</button></div>
       <p class="gm-sub-lede" data-tb-lede></p>
       <div class="tb2" data-tb2></div>
       <div class="tb3" data-tb3 hidden></div>
@@ -46672,7 +47284,7 @@ const initGame = () => {
     const s = statsOf(h, lineupIds()), l = loadout(h.id);
     const statCell = (k) => {
       const relicAdd = (s.relic ? h.relic.stats[k] : 0) + (s.ra180?.[k] ?? 0), boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
-      return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${progOf(h.id).lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
+      return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${progOf(h.id).lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.af188?.[k] ? ` · +${fmt(s.af188[k])} affinity` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
       const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[it?.stat ?? sl.stat], n184 = slotSay184(sl);
@@ -46871,6 +47483,7 @@ const initGame = () => {
 
   /* T3 · the Team page has three tabs: the team, Training and Awakening */
   const TB_LEDE = {
+    get affinity() { return AFF188UI.lede(); },
     team: "Three on the field, one on the bench, up to five teams: the one in use fights, and a hero can stand in several. Drag a hero onto a place, or tap one and then the place. Hold a card to see everything about them.",
     training: "Potions raise a hero's level, up to the cap of the region the story has reached. Choose a hero, pick the potions, and see the new level before you confirm.",
     awaken: "Stars forged from star dust awaken a hero, and every star raises all their stats. Every enemy that falls drops dust. Seven stars at most (the 7th takes a rainbow star), and no more than the cap of the region the story has reached.",
@@ -46916,6 +47529,7 @@ const initGame = () => {
   const renderCopies = () => (pc77() ? T154.tab() : copiesView.paint());
   let grow = null;
   const renderTabs = () => {
+    if (tb.tab === "affinity" && document.querySelector(".gm")?.dataset.device !== "pc") tb.tab = "team";
     for (const b of $$("[data-tb-tab]", stage)) b.setAttribute("aria-selected", String(b.dataset.tbTab === tb.tab));
     $("[data-tb-lede]", stage).textContent = TB_LEDE[tb.tab];
     tbHost.hidden = tb.tab !== "team";
@@ -47174,7 +47788,7 @@ const initGame = () => {
     const s = statsOf(h, lineupIds()), l = loadout(h.id), p = progOf(h.id), adm = isAdmin(), cons = adm ? COPY_MAX : p.cons ?? 0, top = lvTop(h.id);
     const statCell = (k) => {
       const relicAdd = (s.relic ? h.relic.stats[k] : 0) + (s.ra180?.[k] ?? 0), boost = s.allies.length ? ` · ×${(1 + 0.25 * s.allies.length).toFixed(2)}` : "";
-      return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${p.lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.relic ? boost : ""}</small></div>`;
+      return `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd><small>${fmt(s.base[k])} at lv ${p.lv}${s.gear[k] ? ` · +${fmt(s.gear[k])} items` : ""}${relicAdd ? ` · +${fmt(relicAdd)} relic` : ""}${s.af188?.[k] ? ` · +${fmt(s.af188[k])} affinity` : ""}${s.relic ? boost : ""}</small></div>`;
     };
     const eqSlot = (sl) => {
       const it = ITEM_BY_ID[l[sl.id]], st = ITEM_STAT[it?.stat ?? sl.stat], n184 = slotSay184(sl);
@@ -47230,7 +47844,7 @@ const initGame = () => {
     const OUT = "cubic-bezier(0.23, 1, 0.32, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
     const his = (h) => (h.gender === "m" ? "his" : "her");
     const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-    const TAB = { training: "Training", awaken: "Awakening", copies: "Copies", items: "Items" };
+    const TAB = { training: "Training", awaken: "Awakening", copies: "Copies", items: "Items", affinity: "Affinity" };
     const heroes = () => ownedSorted85().filter((h) => S.filter === "all" || h.attr === S.filter || h.attr2 === S.filter);
     const card = (h) => `<span class="t154-cv">${makeCard(h, { label: false }).outerHTML}</span>`;
     const letters = (t) => `<h3 class="t154-name" aria-label="${esc(t)}">${[...t].map((c) => `<span aria-hidden="true">${c === " " ? "&nbsp;" : esc(c)}</span>`).join("")}</h3>`;
@@ -47240,6 +47854,7 @@ const initGame = () => {
     /* ── what each tab says about a hero, under her card ── */
     const pips = (n, of, cls = "") => `<span class="t154-pips${cls}" aria-hidden="true">${Array.from({ length: of }, (_, i) => `<i class="${i < n ? "is-on" : ""}"></i>`).join("")}</span>`;
     const says = (h) => {
+      if (tb.tab === "affinity") return AFF188UI.says(h);
       const p = progOf(h.id), adm = isAdmin();
       if (tb.tab === "training") {
         const top = lvTop(h.id), cap = p.lv >= top, f = cap ? 1 : p.xp / XP_NEED(p.lv);
@@ -47272,7 +47887,7 @@ const initGame = () => {
     const chips = (team) => [["all", "all", "var(--accent)"], ...Object.entries(ATTRIBUTES).map(([k, a]) => [k, a.label, `var(${a.token})`])].map(([k, l, c]) => `<button type="button" ${team ? "data-tb-filter" : "data-t154-filter"}="${k}" aria-pressed="${(team ? tb.filter : S.filter) === k}" style="--chip:${c}">${l}</button>`).join("");
     /** (round 187) Items: auto equip, as on the pages before round 154 — the whole team on the wall (her alone, or the team, on her page). */
     const eqWall = () => (tb.tab === "items" ? `<div class="eq85 t154-eq"><button class="gm-btn" type="button" data-eq85="team">auto equip ${eqTeam120()}</button></div>` : "");
-    const READY = { training: "can level up now", awaken: "can awaken now", copies: "have copies to combine" };
+    const READY = { training: "can level up now", awaken: "can awaken now", copies: "have copies to combine", affinity: "have a gift waiting" };
     const count = (list) => { const n = list.filter((h) => says(h).ready).length; return `<p class="t154-count"><b>${ownedHeroines().length}</b> heroes${READY[tb.tab] && n ? `<span><i class="t154-dot is-key" aria-hidden="true"></i>${n} ${READY[tb.tab]}</span>` : ""}</p>`; };
     const grid = () => {
       const list = heroes();
@@ -47369,7 +47984,7 @@ const initGame = () => {
     };
     const page = (h) => {
       const all = heroes().length ? heroes() : ownedSorted85(), k = Math.max(0, all.findIndex((x) => x.id === h.id));
-      const body = tb.tab === "training" ? training(h) : tb.tab === "awaken" ? awaken(h) : tb.tab === "copies" ? copies(h) : items(h);
+      const body = tb.tab === "affinity" ? AFF188UI.page(h) : tb.tab === "training" ? training(h) : tb.tab === "awaken" ? awaken(h) : tb.tab === "copies" ? copies(h) : items(h);
       return `<div class="t154 t154-hv" data-tab="${tb.tab}" style="--hc:${attrColour(h.attr)}">
         <nav class="t154-nav" aria-label="Heroes"><button type="button" class="t154-back" data-t154-back${S.via ? ' aria-label="Back to the team"' : ""}><span aria-hidden="true">←</span>${S.via ? "team" : "all heroes"}</button>
           <span class="t154-pos">${k + 1} of ${all.length}</span><button type="button" class="t154-arw" data-t154-step="-1" aria-label="The hero before">‹</button><button type="button" class="t154-arw" data-t154-step="1" aria-label="The next hero">›</button></nav>
@@ -47525,6 +48140,7 @@ const initGame = () => {
       } else if (!same || S.back) {
         if (S.back) backIn(root, S.back); else wallIn(root);
       }
+      AFF188UI.painted(root, h, same, tb.tab);
       S.from = null; S.dir = 0; S.back = null;
     };
     const paintTeam = () => {
@@ -47588,6 +48204,7 @@ const initGame = () => {
       const f = t.closest("[data-t154-filter]");
       if (f) { S.filter = f.dataset.t154Filter; S.key = ""; paintTab(); }
     });
+    AFF188UI.bind(tb3Host, () => paintTab());
     document.addEventListener("keydown", (e) => {
       if (!pc77() || current !== "team" || tb.tab === "team" || !S.open || e.defaultPrevented) return;
       // (not while something is open over the page: her sheet, a dialog, the patch notes; the site's menu waits hidden in the page)
@@ -49926,7 +50543,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     if (where === "home") duo.update();
     // round 120: the Team page opens on the team in use; back from a hero's file, or from one of its own tabs, it keeps the team shown
     if (where === "team" && was64 !== "team" && was64 !== "file") { tb.team = null; tb.naming = null; tb.draft = null; }
-    if (where === "team") { if (["team", "training", "awaken", "copies", "items"].includes(id)) { tb.tab = id; tb.focus = null; grow = null; } renderTabs(); }
+    if (where === "team") { if (["team", "training", "awaken", "copies", "items", "affinity"].includes(id)) { tb.tab = id; tb.focus = null; grow = null; } renderTabs(); }
     if (where === "boss") { bm.confirm = null; renderBosses(); }
     if (where === "bossmaker") openBf(id);
     if (where === "profile") renderProfile();
@@ -61388,7 +62005,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-15-1339";
+const BUILD = "2026-12-15-1825";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
