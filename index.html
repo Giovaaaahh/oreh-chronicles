@@ -12118,6 +12118,15 @@ img.gm-goldimg { display: inline-block; object-fit: contain; vertical-align: mid
 @container (max-width: 1750px) { .g191-cols { grid-template-columns: minmax(400px, 1fr) minmax(0, 1.4fr); } .g191-cols > :last-child { grid-column: 1 / -1; } .g191-prizes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
 @container (max-width: 1150px) { .g191-cols { grid-template-columns: minmax(0, 1fr); } .g191-minis { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
 @container (max-width: 560px) { .g191-prizes { grid-template-columns: minmax(0, 1fr); } .g191-u { flex-wrap: wrap; } }
+/* ══ round 192 · the Database's page Colpi ══ */
+.g192 .g166-band { margin-top: 18px; }
+.g192-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 16px; }
+.g192-mz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 16px; }
+.g192-fl { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--g-line); background: var(--g-bg); }
+.g192-fl h3 { font-size: 22px; }
+.g192-fl > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.g192 [data-sum] { font-size: 16px; }
+.g192 [data-sum] b { color: var(--g-text); }
 </style>
 </head>
 <body>
@@ -24732,9 +24741,9 @@ const MAZE191 = (() => {
   // against the plain one: HP and ATK of a floor's enemies row by row (the team grows faster than the levels say: the first tiles are for one
   // hero at Lv 1, a floor later there are four), then what a tile adds: [HP, ATK]. Measured with whole fights: strumenti/round191-bilancia.cjs
   const CURVE = {
-    hp: [[0.4, 0.6, 0.9, 1.1, 1.25, 1.4, 1.5, 1.6], [1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4], [2.4, 2.5, 2.7, 2.8, 2.9, 3.1, 3.2, 3.4]],
-    atk: [[0.4, 0.6, 0.85, 1, 1.1, 1.2, 1.3, 1.35], [1.65, 1.7, 1.75, 1.8, 1.9, 1.95, 2, 2.1], [2.1, 2.2, 2.25, 2.3, 2.4, 2.5, 2.6, 2.7]],
-    fight: [1, 1], elite: [1.5, 1.2], mini: [3.2, 1.45], call: [0.5, 0.7], boss: [[8, 2.3], [13, 3.5], [20, 4.4]],
+    hp: [[0.28, 0.42, 0.62, 0.74, 0.85, 0.95, 1.02, 1.08], [1.35, 1.4, 1.5, 1.6, 1.7, 1.75, 1.8, 1.9], [1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6]],
+    atk: [[0.4, 0.6, 0.85, 1, 1.1, 1.2, 1.3, 1.35], [1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6], [1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85]],
+    fight: [1, 1], elite: [1.5, 1.2], mini: [3.2, 1.45], call: [0.5, 0.7], boss: [[6, 1.9], [9.5, 2.4], [14, 2.9]],
   };
   // a boss whose own rules weigh more than its numbers: Ashfang's hide gives back a share of its HP, the Nymph comes back twice, the Firebird
   // once, others call for help or cover themselves: [HP, ATK] so that each is a fair guard (a fit team is left with about half its HP)
@@ -24779,6 +24788,42 @@ const MAZE191 = (() => {
     return { rw, lines };
   };
   return { POOL, FLOOR, CURVE, cfg, level, placeable, can, who, tile, eliteAt, nums, put, auto, taken, give, plain };
+})();
+/* ══════════ round 192 · an enemy's normal blows bite (the user, 20 Dec 2026: «Gli auto attacchi o attacchi normali dei nemici non fanno un cavolo di
+ * danno. Dobbiamo buffarli»; on +50%: «non basta … al lv1 mi tolgono 18 quando ho 1k di vita»). Everywhere an enemy fights: the maps, the mini
+ * bosses, the veins, the events, the Labyrinth. Not in the Challenge (its bosses were raised in round 183), nor in the Arena (heroes only).
+ *  · each normal blow is stronger by the enemy's level (k1 at Lv 1, k100 at Lv 100; a boss b1 and b100), an ultimate or a boss's skill by `u`;
+ *  · and it takes at least a share of the hero's max HP, whatever the DEF: `fl` by the enemy's rarity (`mz` by the Labyrinth's floor: first
+ *    row, last row, guard), before the card's own percent, the element, and what the team does to take less. A hero far above the enemy's level
+ *    feels it less, by the two levels;
+ *  · from the fourth turn of a wave it grows (a boss's from the eighth: its fight is long by nature, and its blows were heavy already):
+ *    +`up`% a turn, up to +`cap`%, so nobody heals for ever.
+ * The ATK the Database shows stays as it is written. Every number here is the Database's (the pack's «hits», page Colpi). ══════════ */
+const HIT192 = (() => {
+  const DEF = { k1: 1.4, k100: 1.4, b1: 1, b100: 1.1, u: 1.1, fl: { N: 8, R: 9, SR: 11, SSR: 15, UR: 17, LR: 19, mini: 20, boss: 22 }, mz: [[7, 8, 10], [8, 10, 13], [10, 13, 17]], from: 4, fromB: 8, up: 10, cap: 100 };
+  const cfg = (src = PACK?.body?.hits) => {
+    const o = src && typeof src === "object" ? src : {}, n = (v, lo, hi, d) => pnum(v, lo, hi, d);
+    return { k1: n(o.k1, 0.1, 20, DEF.k1), k100: n(o.k100, 0.1, 20, DEF.k100), b1: n(o.b1, 0.1, 20, DEF.b1), b100: n(o.b100, 0.1, 20, DEF.b100), u: n(o.u, 0.1, 20, DEF.u),
+      fl: Object.fromEntries(Object.entries(DEF.fl).map(([k, v]) => [k, n(o.fl?.[k], 0, 100, v)])), mz: DEF.mz.map((r, i) => r.map((v, j) => n(o.mz?.[i]?.[j], 0, 100, v))), from: Math.round(n(o.from, 2, 99, DEF.from)), fromB: Math.round(n(o.fromB, 2, 99, DEF.fromB)), up: n(o.up, 0, 100, DEF.up), cap: n(o.cap, 0, 1000, DEF.cap) };
+  };
+  const off = (run) => !run || !!run.ch112;
+  /** How much the wave has gone on: what its enemies' blows grow by (0.2 = +20%). */
+  const anger = (F, run, e) => { if (off(run)) return 0; const c = cfg(), from = e?.boss ? c.fromB : c.from, age = (F.turn ?? 1) - (F.from192 ?? 1) + 1; return age < from ? 0 : Math.min(c.cap, (age - from + 1) * c.up) / 100; };
+  /** The least a blow of 100% takes, as a share of the hero's max HP. */
+  const least = (e, lv, run, c) => {
+    const M = run.mz191; let s;
+    if (M) { const r = c.mz[M.fi]; s = M.type === "boss" ? (e.boss ? r[2] : r[0]) : r[0] + ((r[1] - r[0]) * Math.min(7, M.step)) / 7; s *= (M.type === "elite" ? (M.mini >= 0 ? 1.5 : 1.2) : 1) * (MAZE191.cfg(M.fi).pow / 100); }
+    else s = e.boss ? c.fl.boss : e.mini ? c.fl.mini : c.fl[e.rarity] ?? c.fl.SR;
+    return (s / 100) * Math.min(1, (e.level ?? 1) / Math.max(1, lv));
+  };
+  /** A blow: `how` "n" a normal one, "u" an ultimate or a boss's skill; `d` what ATK, element and DEF make of it, `k` the element. */
+  const blow = (e, m, run, how, d, k, F) => {
+    if (off(run) || e.duel127 != null || !(e.atk > 5)) return null;
+    const c = cfg(), t = Math.min(1, Math.max(0, ((e.level ?? 1) - 1) / 99)), x = how === "u" ? c.u : e.boss ? c.b1 + (c.b100 - c.b1) * t : c.k1 + (c.k100 - c.k1) * t;
+    const a = d * x, b = m.max * least(e, m.lv, run, c) * k, g = 1 + anger(F, run, e);
+    return { d: Math.max(a, b) * g, say: [a >= b ? `× ${x.toFixed(2)} heavy blow` : `→ at least ${((b / m.max) * 100).toFixed(1)}% of max HP`, g > 1 && `× ${g.toFixed(1)} the fight drags on`].filter(Boolean) };
+  };
+  return { DEF, cfg, blow, anger, least };
 })();
 /** An enemy as a fight makes it: on the Labyrinth's tiles it takes the tile's strength, anywhere else its own. */
 const foeMade191 = (token, lv, run) => MAZE191.put(spawnFoe(token, lv), run);
@@ -26435,6 +26480,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     if (e.defDown) s.push(["weak", e.defDown.t, `DEF −${pc(e.defDown.k)} · ${turnsLeft(e.defDown.t)}`]);
     if (e.hpDown) s.push(["heart", e.hpDown.t, `Grace Collapse: max HP −15% · ${turnsLeft(e.hpDown.t)}`]);
     if (e.mini) s.push(["fury", 0, "Mini boss: HP ×2, ATK ×1.5, only SR cards or better"]);
+    { const a192 = HIT192.anger(F, run, e); if (a192 > 0 && !e.dead) s.push(["fury", Math.round(a192 * 100), `The fight drags on: its blows deal +${Math.round(a192 * 100)}%, more every turn`]); }
     if (packHunt(e)) s.push(["fury", packHunt(e), `Pack Hunt: ATK +${8 * packHunt(e)}%, ${packHunt(e)} other goblin${packHunt(e) === 1 ? "" : "s"} standing`]);
     if (e.court && e.calling) s.push(["clock", e.summonIn, `She calls 2 creatures of the shelf in ${e.summonIn} enemy turn${e.summonIn === 1 ? "" : "s"}`]);
     return s;
@@ -27030,11 +27076,12 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   };
   const beatenBy = (attr) => Object.keys(TYPE_BEATS).find((k) => TYPE_BEATS[k] === attr);
   /** An enemy's blow on one heroine before the dice. */
-  const foeHitMath = (e, m) => {
+  const foeHitMath = (e, m, how = null) => {
     const k = (isReo(m) && m.form === "luce") || (isOreh(m) && m.relic) ? Math.min(0.75, btMult(e.attr, m.h.attr)) : btMult(e.attr, m.h.attr), gd = btGuard(guard151(defOf(m), "hero"), e.level), bits = [`${fmt(e.atk)} ATK`];
     if (k !== 1) bits.push(`× ${k} type`);
     bits.push(`× ${gd.toFixed(2)} defence`);
     let d = e.atk * k * gd;
+    { const h192 = how ? HIT192.blow(e, m, run, how, d, k, F) : null; if (h192) { d = h192.d; bits.push(...h192.say); } }
     const mul = (v, label) => { d *= v; bits.push(`× ${+v.toFixed(2)} ${label}`); };
     if (e.rage) mul(1 + e.ragePower, "rage");
     if (e.weaken) mul(0.7, "weakened");
@@ -27152,7 +27199,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     F.goalsHTML62 = r.html;
     return r.n;
   };
-  const foeHitOn = (e, m) => foeHitMath(e, m).d;
+  const foeHitOn = (e, m) => foeHitMath(e, m, "n").d;
   const FOE_NOTES = {
     raider: "Quick and many: Raiders come in packs and hit about as hard as they take.",
     assassin: "Hits hard and breaks fast: few HP, the strongest blow of the goblins.",
@@ -28215,6 +28262,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     return m;
   };
   const spawn = (enter = true) => {
+    F.from192 = F.turn ?? 1;
     // the Labyrinth: from halfway up floor 1 its enemies are 30% stronger, and an elite has half again its HP
     const used = new Set();
     const pick = (t) => { if (!t.startsWith("?")) return t; const opts = t.slice(1).split(","), free = opts.filter((k) => !used.has(k)), k = btPick(free.length ? free : opts); used.add(k); return `${k}:${FOE_KINDS[k].faces[0].rarity}`; };
@@ -34525,7 +34573,7 @@ void main() {
         if (isReo(m) && m.taunt > 0) { await reoCounter(m, e, true); if (e.dead) { if (F.foes.every((x) => x.dead)) break; continue; } }
         if (m.evade > 0 && !ign106(e)) { logIt("foe", `${e.name} → ${m.h.name}`, "Evasion: the blow misses", "miss"); number(p.cx, p.cy, "miss", "is-resist", "evasion"); await hold(380); continue; }
         if (sk && m.id === "lilith") buff(m, { key: "spotless-atk", atk: 0.2, turns: 2, label: "Spotless", by: "lilith", kind: "passive" });
-        const fm = foeHitMath(e, m), dice = 0.9 + Math.random() * 0.2;
+        const fm = foeHitMath(e, m, sk || card?.ult || e.unleash62 ? "u" : "n"), dice = 0.9 + Math.random() * 0.2;
         let d = Math.round(fm.d * dice);
         if (sk) d = Math.round((d * skillPct(sk)) / 100);
         if (card && !sk) d = Math.round((d * card.pct) / 100);
@@ -41910,7 +41958,7 @@ const gCard = (h, px, { big = false } = {}) => {
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
 // round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
 // them through ev156Cfg)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics", "affinity", "maze"];
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics", "affinity", "maze", "hits"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -47507,10 +47555,44 @@ const viewMaze191 = (host) => {
   root.api191 = { get W() { return W; } }; // for the tests
   return () => document.removeEventListener("keydown", esc191);
 };
+/* ══ round 192 · la pagina Colpi del Database (l'utente, 20 dicembre: «Gli auto attacchi o attacchi normali dei nemici non fanno un cavolo di
+   danno. Dobbiamo buffarli»). Le regole dei colpi normali dei nemici, per tutto il gioco tranne Challenge e Arena: quanto sono più forti, quanto
+   tolgono almeno della vita di un eroe, e la rabbia quando lo scontro va per le lunghe. Nella bozza in D.hits, letta da colpi192.js. ══ */
+ICON.blow ??= '<path d="M13.5 2.5L5 13.5H11L9.5 21.5L19 9.5H12.5Z"/>';
+const viewColpi192 = (host) => {
+  const load = () => HIT192.cfg(D.hits ?? null); let W = load();
+  const save = (key, text, from) => { D.hits = JSON.parse(JSON.stringify(W)); change("Colpi", `hits-${key}`, `Colpi dei nemici: ${text}`, from); back(); sum(); };
+  host.innerHTML = `<div class="g166 g192" data-lenis-prevent><div class="g166-in">
+    <section class="g166-head"><div class="g166-title"><h1>Colpi dei nemici</h1><p class="g191-lede" style="margin:0">Valgono per gli attacchi normali di mappe, mini-boss, vene, eventi e Labirinto. La Challenge e l'Arena restano come sono. L'ATK che scrivi nelle altre pagine non cambia: qui decidi quanto pesa.</p></div><button type="button" class="g166-btn" data-back192 hidden><span>Torna com'era</span></button></section>
+    <section class="g166-band"><h2>Quanto tolgono almeno <small>% della vita massima dell'eroe, con qualunque difesa</small></h2><div class="g192-grid" data-fl></div><p class="g191-say">È il minimo di un colpo al 100% di ATK: le carte più forti del nemico (130%, 170%) tolgono di più. Scudi, schivate e riduzioni del danno degli eroi valgono ancora. Se l'eroe è di livello molto più alto del nemico, il minimo scende in proporzione.</p></section>
+    <section class="g166-band"><h2>Nel Labirinto <small>lì conta la casella, non la rarità</small></h2><div class="g192-mz" data-mz></div></section>
+    <section class="g166-band"><h2>Quanto sono più forti <small>l'ATK del nemico per questo numero, in %</small></h2><div class="g192-grid" data-k></div></section>
+    <section class="g166-band"><h2>La rabbia <small>ogni ondata che dura troppo</small></h2><div class="g192-grid" data-rage></div></section>
+    <p class="g191-say" data-sum></p></div></div>`;
+  const root = qs(".g192", host);
+  const back = () => { qs("[data-back192]", root).hidden = !(D.hits && Object.keys(D.hits).length); };
+  const add = (box, label, get, set, key, { min = 0, max = 100, step = 1, unit = "%" } = {}) => box.append(numField({ label, value: get(), min, max, step, unit, onInput: (v) => { if (v === get()) return; set(v); save(key, `${label.toLowerCase()} ${v}${unit}`, box); } }));
+  const paint = () => {
+    const fl = qs("[data-fl]", root), k = qs("[data-k]", root), r = qs("[data-rage]", root), mz = qs("[data-mz]", root);
+    for (const x of [fl, k, r, mz]) x.replaceChildren();
+    for (const [id, t] of [["N", "Nemico N"], ["R", "Nemico R"], ["SR", "Nemico SR"], ["SSR", "Nemico SSR"], ["UR", "Nemico UR"], ["LR", "Nemico LR"], ["mini", "Mini-boss"], ["boss", "Boss"]]) add(fl, t, () => W.fl[id], (v) => { W.fl[id] = v; }, `fl-${id}`);
+    [0, 1, 2].forEach((i) => { const c = mk("div", "g192-fl", `<h3>Piano ${i + 1}</h3><div></div>`); mz.append(c); ["Prime caselle", "Ultime caselle", "Boss"].forEach((t, j) => add(qs("div", c), t, () => W.mz[i][j], (v) => { W.mz[i][j] = v; }, `mz-${i}-${j}`)); });
+    for (const [id, t] of [["k1", "Nemici al livello 1"], ["k100", "Nemici dal livello 100"], ["b1", "Boss al livello 1"], ["b100", "Boss dal livello 100"], ["u", "Ultimate e abilità dei boss"]]) add(k, t, () => Math.round(W[id] * 100), (v) => { W[id] = v / 100; }, id, { min: 10, max: 2000, step: 10 });
+    add(r, "Comincia dal turno", () => W.from, (v) => { W.from = v; }, "from", { min: 2, max: 99, unit: "" }); add(r, "I boss cominciano dal turno", () => W.fromB, (v) => { W.fromB = v; }, "fromB", { min: 2, max: 99, unit: "" }); add(r, "Danno in più a ogni turno", () => W.up, (v) => { W.up = v; }, "up"); add(r, "Al massimo", () => W.cap, (v) => { W.cap = v; }, "cap", { max: 1000, step: 10 });
+    back(); sum();
+  };
+  const sum = () => { qs("[data-sum]", root).innerHTML = `Un esempio: un eroe con 10.000 HP, colpito da un nemico SSR del suo livello con una carta da 170%, perde almeno <b>${String(Math.round(10000 * (W.fl.SSR / 100) * 1.7)).replace(/\B(?=(\d{3})+$)/g, ".")}</b> HP, prima di scudi e riduzioni.`; };
+  root.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-back192]"); if (!b) return;
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; qs("span", b).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; } }, 4000); return; }
+    b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; delete D.hits; change("Colpi", "hits-all", "Colpi dei nemici: com'erano", b); toast("I colpi dei nemici tornano com'erano."); W = load(); paint();
+  });
+  paint();
+};
 /** Round 166: the sections grouped as the lab's «Guardaroba» (a group opens its pages); a section the groups don't name goes in «Altro». */
-const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow", "affinity"]], ["Il mondo", ["story", "deep", "guest", "maze"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
+const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "hits", "cards", "glow", "affinity"]], ["Il mondo", ["story", "deep", "guest", "maze"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
 const g166Groups = (tabs) => { const named = G166_GROUPS.flatMap(([, l]) => l), out = G166_GROUPS.map(([g, l]) => [g, l.map((id) => tabs.find((t) => t[0] === id)).filter(Boolean)]).filter(([, l]) => l.length), rest = tabs.filter((t) => !named.includes(t[0])); if (rest.length) out.push(["Altro", rest]); return out; };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["affinity", "Affinità", "heart"], ["maze", "Labirinto", "maze"], ["launch", "Lancio", "reset"]];
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["affinity", "Affinità", "heart"], ["maze", "Labirinto", "maze"], ["hits", "Colpi", "blow"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -47549,7 +47631,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "affinity" ? viewAff188(page) : tab === "maze" ? viewMaze191(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "affinity" ? viewAff188(page) : tab === "maze" ? viewMaze191(page) : tab === "hits" ? viewColpi192(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -51358,6 +51440,12 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-12-20-hits192", date: "20 December", title: "Enemies hit back", heroes: [], items: [
+      { t: "Their normal attacks hurt", s: "Every enemy's normal attack is stronger, on every map, in the events and in the Labyrinth.", ic: "boss" },
+      { t: "No hero is untouchable", s: "However high the DEF, a normal attack takes at least a part of a hero's max HP. Shields, dodges and healers matter more.", ic: "team" },
+      { t: "Don't let it drag on", s: "From the fourth turn of a wave, enemies hit 10% harder every turn. Bosses start from the eighth.", ic: "week" },
+      { t: "Where nothing changes", s: "Challenge Mode and the Arena stay as they were.", ic: "story" },
+    ] },
     { id: "2026-12-20-maze191", date: "20 December", title: "The Labyrinth opens", heroes: [], items: [
       { t: "The Labyrinth is open", s: "Three floors to climb tile by tile, starting with one hero at Lv 1. Its team, levels and stars are its own.", ic: "maze" },
       { t: "Choose your way", s: "Every tile shows what waits on it: fights, potions, angels, a cart, summons, and a guard at the end of each floor.", ic: "story" },
@@ -63024,7 +63112,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-20-1045";
+const BUILD = "2026-12-20-1149";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
