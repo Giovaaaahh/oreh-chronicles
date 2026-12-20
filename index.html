@@ -11809,6 +11809,306 @@ img.gm-goldimg { display: inline-block; object-fit: contain; vertical-align: mid
 .ch112-nums input:focus { border-color: var(--g-acc); outline: 0; }
 .ch112-tabs .g-btn[aria-selected="true"] { border-color: var(--g-acc); color: var(--g-acc); }
 @media (max-width: 900px) { .g189-tr { grid-template-columns: 84px repeat(3, minmax(0, 1fr)); gap: 6px; } .g-tiles:is([data-g="mode"], [data-g="event"]) { grid-template-columns: 1fr; } }
+/* ══ round 191 · the Labyrinth in relief: the page around the world. The world fills the window; the words sit on it. PC only. ══ */
+.gm[data-device="pc"] .gm-sub--maze { padding: 0; -webkit-mask-image: none; mask-image: none; background: #090a0b; }
+.m9-gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.mz3-bg { position: absolute; inset: 0; overflow: hidden; background: #090a0b; }
+.mz3-bg[hidden] { display: none; }
+.mz3-bg > * { transition: opacity 240ms; }
+.mz3-bg.is-dip > * { opacity: 0; }
+.mz[data-mz3="pick"] .mz3-bg::after { content: ""; position: absolute; inset: 0; background: rgb(9 10 11 / 0.8); }
+.mz-run.is-mz3 { background: #090a0b; cursor: grab; }
+.mz-run.is-mz3:active { cursor: grabbing; }
+.mz-run.is-mz3.is-moving { cursor: default; }
+.mz3-names, .mz3-cards, .mz3-layer, .mz3-over, .mz3-veil { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+/* a calm shade under the floor's name and the team */
+.mz-run.is-mz3 .mz3-layer::before { content: ""; position: absolute; left: 0; top: 0; width: 900px; height: 520px; background: radial-gradient(90% 90% at 12% 22%, rgb(9 10 11 / 0.86), rgb(9 10 11 / 0.5) 46%, transparent 76%); }
+/* not quite solid: what is under it is drawn, and ready, before it opens */
+.mz3-veil { background: rgb(9 10 11 / 0.995); transition: opacity 900ms cubic-bezier(0.23, 1, 0.32, 1); }
+.mz3-veil.is-open { opacity: 0; }
+.mz3-veil p { position: absolute; left: 0; right: 0; top: 50%; display: grid; justify-items: center; gap: 10px; transform: translateY(-50%); color: #f4f7f8; animation: mz3-up 700ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-veil span { font: 500 22px/1 var(--font-sans); color: #b6c1c8; }
+.mz3-veil b { font: 700 clamp(64px, 6vw, 150px)/0.9 var(--font-display); text-transform: uppercase; letter-spacing: -0.01em; }
+
+/* the game's card, standing: its body (thickness, light, shadow, foot) is in the world, here is only its face, flat and sharp */
+.mz3-card { position: absolute; left: 0; top: 0; width: 10em; height: 14em; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mz3-card[hidden] { display: none; }
+.mz3-card .card { filter: none !important; animation: none !important; perspective: none; }
+.mz3-card .card *, .mz3-card .card *::before, .mz3-card .card *::after { animation: none !important; transition: none !important; }
+.mz3-card .card.rar-UR .card-face--front { animation: ur-sheen 3s ease-in-out infinite alternate !important; }
+.mz3-card .card.rar-LR .card-face--front { animation: lr-turn 5s linear infinite !important; }
+.mz3-card .card.rar-Z .card-face--front { animation: lr-turn 3.6s linear infinite !important; }
+.mz3-card :is(.card-aura, .card-holo, .card-foil, .card-glare, .card-sparks) { display: none; }
+.mz3-card .card-tilt { transform-style: flat; transform: none !important; }
+.mz3-card .card-edge { display: none; }
+.mz3-card .card-face { backface-visibility: visible; -webkit-backface-visibility: visible; }
+
+/* a tile: the hexagon and its mark are in the world; here its button and its name, always upright */
+.mz3-t { position: absolute; left: 0; top: 0; width: 0; height: 0; padding: 0; border: 0; background: none; display: none; pointer-events: none; }
+.mz3-t .mz-hex-floor { left: -118px; top: -112px; width: 236px; height: 214px; clip-path: none; background: none !important; animation: none !important; pointer-events: auto; transition: none; }
+.mz3-t .mz-hex-floor::after { content: none; }
+.mz3-t.is-reach .mz-hex-floor { cursor: pointer; }
+.mz3-t:focus { outline: none; }
+.mz3-lab { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform, opacity; font-size: 17px; transition: opacity 180ms; }
+.mz3-lab b { display: block; padding: 0.3em 0.65em; transform: translate(-50%, -30%); background: rgb(9 10 11 / 0.82); color: #aab3b9; font: 500 1em/1 var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; transition: background-color 160ms, color 160ms; }
+.mz3-lab.is-reach b { color: #fff; }
+.mz3-lab.is-seen b { color: #7f8990; }
+.mz3-lab.is-reach.is-hot b { background: var(--accent); color: #041416; }
+.mz3-t.is-reach:focus-visible .mz-hex-floor { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mz-run.is-event .mz3-names { visibility: hidden; }
+.mz3-tip { position: absolute; left: 0; top: 0; z-index: 6; width: 340px; padding: 18px 20px; background: rgb(14 16 20 / 0.94); box-shadow: inset 0 3px 0 var(--tc), inset 0 0 0 1px var(--border-on-dark); color: #e9eef1; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); opacity: 0; transition: opacity 160ms; }
+.mz3-tip.is-on { opacity: 1; }
+.mz-run.is-event .mz3-tip, .mz-run.is-moving .mz3-tip { opacity: 0; }
+.mz3-tip > b { display: block; font: 700 30px/1 var(--font-display); text-transform: uppercase; color: #fff; }
+.mz3-tip p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #b6c1c8; }
+.mz3-tip small { display: block; margin-top: 8px; font: 600 15px/1 var(--font-sans); color: #f4f7f8; }
+.mz3-foes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.mz3-foes span { display: grid; gap: 6px; align-content: start; }
+.mz3-foes img { display: block; width: 100%; aspect-ratio: 0.6406; }
+.mz3-foes i { font: 500 13px/1.2 var(--font-sans); font-style: normal; color: #dfe6ea; }
+
+/* the floor plan */
+.mz3-plan { position: absolute; right: 40px; top: 188px; z-index: 12; width: 214px; padding: 16px 15px 12px; background: rgb(9 10 11 / 0.8); box-shadow: inset 0 0 0 1px var(--border-on-dark); cursor: default; transition: opacity 260ms; }
+.mz3-plan h3 { margin: 0; padding: 0; font: 600 17px/1 var(--font-display); text-transform: uppercase; color: #f1f5f7; }
+.mz3-plan svg { display: block; width: 100%; margin-top: 10px; overflow: visible; }
+.mz3-plan path { fill: none; stroke: #4d4d4d; stroke-width: 1.3; }
+.mz3-plan path.is-way { stroke: var(--accent); stroke-width: 3; }
+.mz3-plan g { cursor: pointer; }
+.mz3-plan .hit { fill: transparent; }
+.mz3-plan .dot { fill: #0e0f14; stroke: var(--tc); stroke-width: 1.8; }
+.mz3-plan g.is-past .dot { stroke: #4d5358; }
+.mz3-plan g.is-next .dot { fill: var(--tc); stroke: #fff; }
+.mz3-plan g:hover .dot { stroke: #fff; stroke-width: 2.4; }
+.mz3-plan .me { fill: none; stroke: #fff; stroke-width: 2.4; pointer-events: none; animation: mz3-me 1.8s cubic-bezier(0.23, 1, 0.32, 1) infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes mz3-me { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+.mz-run.is-event .mz3-plan, .mz-run.is-moving .mz3-plan { opacity: 0.25; }
+.gm-stage.is-mz-focus .mz3-plan { opacity: 0; pointer-events: none; }
+
+/* the run's own line: floor, team, coins */
+.gm[data-device="pc"] .is-mz3 .mz-hud { left: 40px; right: 40px; top: 104px; gap: 16px; }
+.is-mz3 .mz-hud-top { gap: 18px; }
+.is-mz3 .mz-hud-floor { text-shadow: 0 2px 18px rgb(0 0 0 / 0.7); }
+.is-mz3 .mz-hud-floor small { font: 500 15px/1.2 var(--font-sans); letter-spacing: 0.06em; color: #b6c1c8; }
+.is-mz3 .mz-hud-floor b { font-size: 46px; line-height: 0.95; }
+.is-mz3 .mz-purse-hud { padding: 9px 16px 9px 12px; }
+.is-mz3 .mz-purse-hud b { font-size: 26px; }
+.is-mz3 .mz-hud-g { width: 24px; height: 24px; }
+.is-mz3 .mz-quit { min-height: 46px; padding: 0 18px; font-size: 17px; }
+.is-mz3 .mz-mem { width: 74px; padding: 7px 0 8px; gap: 5px; background: rgb(9 10 11 / 0.9); }
+.is-mz3 .mz-squad-edit { background: rgb(9 10 11 / 0.9); }
+.is-mz3 .mz-mem .mz-chip { width: 54px; height: 70px; }
+.is-mz3 .mz-mem b { font-size: 14px; }
+.is-mz3 .mz-mem i { width: 56px; height: 4px; }
+.is-mz3 .mz-extras { font-size: 15px; text-shadow: 0 1px 8px #000; }
+
+/* the home of the mode */
+.mz-screen.is-mz3 { padding: 0; overflow: hidden; background: none; }
+.mz-screen.is-mz3::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(9 10 11 / 0.9), rgb(9 10 11 / 0.62) 30%, transparent 54%), linear-gradient(0deg, rgb(9 10 11 / 0.86), transparent 36%); pointer-events: none; }
+.mz3-home { position: absolute; inset: 104px 56px 118px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; }
+.mz3-say { align-self: center; max-width: 760px; }
+.gm[data-device="pc"] .mz3-say .gm-sub-title { font-size: clamp(96px, 8.6vw, 210px); line-height: 0.86; letter-spacing: -0.02em; text-shadow: 0 6px 60px rgb(0 0 0 / 0.45); animation: mz3-up 900ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-say > p { margin-top: 24px; max-width: 34em; font-size: 20px; line-height: 1.5; color: #dfe6ea; text-shadow: 0 1px 16px rgb(0 0 0 / 0.6); animation: mz3-up 900ms 90ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-cta { display: flex; align-items: center; gap: 26px; margin-top: 30px; animation: mz3-up 900ms 180ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-cta .gm-btn { margin: 0; min-height: 64px; padding: 0 34px; font-size: 24px; transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+.mz3-cta .gm-btn:active { transform: scale(0.97); }
+.mz3-how { padding: 12px 2px; border: 0; background: none; color: #f1f5f7; font: 600 18px/1 var(--font-sans); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; cursor: pointer; }
+.mz3-how::first-letter { text-transform: uppercase; }
+.mz3-end { margin-top: 22px; max-width: 620px; padding: 16px 20px; background: rgb(14 16 20 / 0.86); box-shadow: inset 0 3px 0 var(--accent); }
+.mz3-end.is-lost { box-shadow: inset 0 3px 0 #ff3d5a; }
+.mz3-end b { font: 700 28px/1 var(--font-display); text-transform: uppercase; }
+.mz3-end p { margin-top: 8px; font-size: 16px; line-height: 1.5; color: #b6c1c8; }
+.mz3-rules { position: absolute; right: 0; top: 10px; width: min(620px, 42vw); display: grid; gap: 2px; padding: 22px 26px; background: rgb(14 16 20 / 0.95); box-shadow: inset 0 0 0 1px var(--border-on-dark); z-index: 3; animation: mz3-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-rules[hidden] { display: none; }
+.mz3-rules li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 16px; padding: 10px 0; }
+.mz3-rules .mz-rules-g { width: 32px; height: 32px; }
+.mz3-rules b { font: 700 20px/1.1 var(--font-display); text-transform: uppercase; color: #fff; }
+.mz3-rules span { font-size: 15.5px; line-height: 1.45; color: #b6c1c8; }
+.mz3-floors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; animation: mz3-up 900ms 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.mz3-floors > button { display: grid; grid-template-columns: 118px minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 6px 22px; padding: 14px 24px 14px 14px; border: 0; background: rgb(14 16 20 / 0.82); box-shadow: inset 0 0 0 1px var(--border-on-dark); color: #f4f7f8; text-align: left; cursor: pointer; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 18px), calc(100% - 18px) 100%, 0 100%); transition: background-color 180ms; }
+.mz3-floors > button[aria-pressed="true"] { background: rgb(21 23 30 / 0.95); box-shadow: inset 0 4px 0 var(--accent), inset 0 0 0 1px var(--border-on-dark); }
+.mz3-fpic { grid-row: 1 / 3; display: block; width: 118px; aspect-ratio: 0.6406; overflow: hidden; }
+.mz3-fpic img { display: block; width: 100%; height: 100%; transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1); }
+.mz3-ft { align-self: center; display: grid; gap: 6px; }
+.mz3-ft small { font: 500 16px/1 var(--font-sans); color: #b6c1c8; }
+.mz3-ft b { font: 700 34px/0.98 var(--font-display); text-transform: uppercase; }
+.mz3-ft i { font: 500 16px/1.2 var(--font-sans); font-style: normal; color: #b6c1c8; }
+.mz3-floors ul { grid-column: 3; align-self: center; display: flex; gap: 14px; }
+.mz3-floors ul li { display: grid; justify-items: center; gap: 4px; }
+.mz3-floors ul img { width: 58px; height: 58px; object-fit: contain; }
+.mz3-floors ul b { font: 700 19px/1 var(--font-display); }
+.mz3-floors em { grid-column: 2 / 4; font: 600 16px/1.2 var(--font-sans); font-style: normal; color: var(--accent); }
+.mz3-floors em.is-got { color: #8a949c; }
+.mz3-floors > button:has(.is-got) ul { opacity: 0.4; }
+@media (hover: hover) and (pointer: fine) { .mz3-floors > button:hover { background: rgb(24 27 35 / 0.95); } .mz3-floors > button:hover .mz3-fpic img { transform: scale(1.035); } .mz3-how:hover { color: var(--accent); } }
+.mz3-floors > button:active { background: rgb(27 30 39 / 0.96); }
+.mz3-floors > button:focus-visible, .mz3-how:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+@keyframes mz3-up { from { opacity: 0; transform: translateY(26px); } }
+@keyframes mz3-in { from { opacity: 0; transform: translateX(18px); } }
+
+/* the first hero: the world stays behind, the cards fill the page */
+.gm[data-device="pc"] .mz[data-mz3="pick"] .mz-screen[data-mz-pick] { padding: 112px 56px 120px; display: grid; align-content: center; background: none; }
+.gm[data-device="pc"] .mz[data-mz3="pick"] .mz-screen[data-mz-pick][hidden] { display: none; }
+.mz[data-mz3="pick"] .st-pick { background: rgb(9 10 11 / 0.78); }
+.mz[data-mz3="pick"] .gm-sub-lede { max-width: 46em; font-size: 19px; color: #dfe6ea; }
+
+/* the guard's entrance on a wide screen: the picture on the right, its name on the left */
+.mz-ev-over.is-k5w .mz-scrim { background: linear-gradient(90deg, rgb(0 0 0 / 0.72), rgb(0 0 0 / 0.4) 34%, transparent 52%); }
+.mz-ev-over.is-k5w .mz-title { left: 5%; right: 53%; bottom: auto; top: 50%; translate: 0 -50%; }
+.mz-ev-over.is-k5w .mz-title-hp { width: 100%; }
+
+/* the week's reward: its pictures on the home, and the plate when a guard falls */
+.mz3-floors ul li { justify-items: center; align-content: start; }
+.mz3-floors ul .p159-ic { width: 58px; height: 58px; }
+.mz3-floors ul .p159-ic .c102 { width: 56px; height: 56px; transform: none; }
+.mz3-floors ul .p159-ic.is-chest svg { width: 100%; height: 100%; }
+.mz3-floors ul .p159-ic.is-gear { --gs: 6.4px; }
+.mz3-gift { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px 30px; margin: 24px 0 8px; padding: 0; list-style: none; }
+.mz3-gift li { display: grid; justify-items: center; align-content: start; gap: 12px; min-width: 120px; max-width: 190px; text-align: center; animation: mz3-gift 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both; animation-delay: calc(var(--i) * 110ms + 160ms); }
+.mz3-gift .p159-ic.is-xl { width: 112px; height: 112px; }
+.mz3-gift b { font: 700 22px/1.1 var(--font-display); text-transform: uppercase; color: #fff; }
+.mz3-inside { text-align: center; color: #fff; }
+@keyframes mz3-gift { from { opacity: 0; transform: translateY(30px) scale(0.6); } }
+
+/* the plates of a tile, at a PC's size and over the middle of the map */
+.gm[data-device="pc"] .is-mz3 .mz-sheet { padding-bottom: 132px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-in { width: min(640px, 100%); padding: 28px 30px 28px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-in:has(.mz3-gift) { width: min(900px, 100%); }
+.gm[data-device="pc"] .is-mz3 .mz-squad .mz-sheet-in { width: min(760px, 100%); }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-g { width: 54px; height: 54px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-top { gap: 16px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-top small { font-size: 15px; letter-spacing: 0.04em; text-transform: none; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-top small::first-letter { text-transform: uppercase; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-top b { font-size: 38px; }
+.gm[data-device="pc"] .is-mz3 .mz-gain { margin-top: 16px; font-size: 17px; }
+.gm[data-device="pc"] .is-mz3 .mz-passives { gap: 10px; margin-top: 18px; }
+.gm[data-device="pc"] .is-mz3 .mz-passive { padding: 16px 18px; }
+.gm[data-device="pc"] .is-mz3 .mz-passive b { font-size: 24px; }
+.gm[data-device="pc"] .is-mz3 .mz-passive small { margin-top: 5px; font-size: 16px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-acts { gap: 12px; margin-top: 22px; }
+.gm[data-device="pc"] .is-mz3 .mz-sheet-acts .mz-btn { min-height: 52px; padding: 0 26px; font-size: 19px; }
+
+/* the first hero's button stays in sight over the bar, however long the page */
+.gm[data-device="pc"] .mz[data-mz3="pick"] .st-acts { position: sticky; bottom: -24px; z-index: 5; margin: 0; padding: 16px 0 8px; }
+@media (max-height: 1000px) { .gm[data-device="pc"] .mz[data-mz3="pick"] .st-acts { bottom: -28px; margin: 10px -18px 0; padding: 10px 18px; background: rgb(9 10 11 / 0.96); box-shadow: inset 0 1px 0 var(--border-on-dark), inset 0 -1px 0 var(--border-on-dark); } }
+
+/* smaller windows: the home's title, words and floors come down together, so nothing meets anything */
+.gm[data-device="pc"] .mz3-say .gm-sub-title { font-size: clamp(60px, min(8.6vw, 15.5vh), 210px); }
+@media (max-width: 1800px) {
+  .mz3-floors > button { grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 4px 18px; padding: 12px 16px 12px 12px; align-items: start; }
+  .mz3-fpic { grid-row: 1 / 4; width: 96px; }
+  .mz3-floors ul { grid-column: 2; justify-content: start; gap: 16px; }
+  .mz3-floors em { grid-column: 2; align-self: end; font-size: 15px; }
+  .mz3-ft b { font-size: 28px; }
+  .mz3-ft { gap: 4px; }
+  .mz3-ft small, .mz3-ft i { font-size: 15px; }
+  .mz3-floors ul li { grid-template-columns: auto auto; align-items: center; gap: 6px; }
+  .mz3-floors ul .p159-ic, .mz3-floors ul img { width: 38px; height: 38px; }
+  .mz3-floors ul .p159-ic .c102 { width: 38px; height: 38px; }
+}
+@media (max-height: 980px) {
+  .mz3-home { inset: 92px 48px 104px; gap: 12px; }
+  .mz3-say > p { margin-top: 14px; font-size: 18px; }
+  .mz3-cta { margin-top: 18px; }
+  .mz3-cta .gm-btn { min-height: 54px; padding: 0 28px; font-size: 21px; }
+  .mz3-end { margin-top: 12px; padding: 10px 16px; }
+}
+@media (max-height: 820px) {
+  .mz3-home { inset: 76px 36px 92px; gap: 8px; }
+  .mz3-top { height: 0; }
+  .mz3-say > p { font-size: 16px; line-height: 1.4; max-width: 38em; }
+  .mz3-fpic { width: 74px; }
+  .mz3-floors > button { grid-template-columns: 74px minmax(0, 1fr); gap: 2px 14px; padding: 9px 12px 9px 9px; }
+  .mz3-ft b { font-size: 24px; }
+  .mz3-ft small, .mz3-ft i, .mz3-floors em { font-size: 14px; }
+  .mz3-floors ul .p159-ic, .mz3-floors ul img, .mz3-floors ul .p159-ic .c102 { width: 30px; height: 30px; }
+  .mz3-rules { padding: 14px 20px; }
+  .mz3-rules li { padding: 6px 0; }
+}
+/* … and the run's own line too: the team never covers the ways */
+@media (max-height: 980px) {
+  .gm[data-device="pc"] .is-mz3 .mz-hud { left: 28px; right: 28px; top: 84px; gap: 10px; }
+  .is-mz3 .mz-hud-floor b { font-size: 34px; }
+  .is-mz3 .mz-mem { width: 58px; padding: 5px 0 6px; gap: 3px; }
+  .is-mz3 .mz-mem .mz-chip { width: 40px; height: 52px; }
+  .is-mz3 .mz-mem b { font-size: 12px; }
+  .is-mz3 .mz-mem i { width: 42px; }
+  .is-mz3 .mz-squad-btn { transform-origin: 0 0; }
+  .mz3-plan { right: 28px; top: 156px; width: 168px; padding: 12px 12px 8px; }
+  .mz3-tip { width: 290px; padding: 14px 16px; }
+  .mz3-tip > b { font-size: 24px; }
+  .gm[data-device="pc"] .is-mz3 .mz-sheet { padding-bottom: 104px; }
+}
+@media (max-height: 820px) {
+  .gm[data-device="pc"] .is-mz3 .mz-hud { top: 78px; gap: 8px; }
+  .is-mz3 .mz-hud-floor b { font-size: 28px; }
+  .is-mz3 .mz-mem { width: 48px; }
+  .is-mz3 .mz-mem .mz-chip { width: 32px; height: 42px; }
+  .is-mz3 .mz-mem i { width: 34px; }
+  .is-mz3 .mz-mem b { font-size: 11px; }
+  .mz3-plan { top: 140px; width: 144px; }
+  .gm[data-device="pc"] .is-mz3 .mz-sheet { padding-bottom: 12px; }
+  .gm[data-device="pc"] .is-mz3 .mz-sheet-in { padding: 20px 24px; }
+}
+/* ══ round 191 · the Database's page Labirinto ══ */
+.g191 .g191-lede { max-width: 92ch; margin: 0 0 26px; color: #c9d0db; font-size: 17px; line-height: 1.5; }
+.g191-floor { margin-top: 0; margin-bottom: 22px; }
+.g191-h { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 44px; margin-bottom: 18px; }
+.g191-h h2 { margin: 0 !important; font-size: 34px !important; }
+.g191-cols { display: grid; grid-template-columns: minmax(440px, 1fr) minmax(0, 1.9fr) minmax(520px, 1.25fr); gap: 18px; align-items: stretch; }
+.g191-box { display: grid; align-content: start; gap: 16px; min-width: 0; padding: 20px; border: 1px solid var(--g-line); background: var(--g-bg); }
+.g191-box h3 { font-size: 22px; line-height: 1.15; }
+.g191-box h3 small { display: block; margin-top: 5px; font: 400 14px/1.3 var(--font-sans); letter-spacing: 0; color: var(--g-muted); }
+.g191-u { display: flex; gap: 18px; align-items: flex-start; }
+.g191-pic { flex: none; display: block; aspect-ratio: 0.6406; overflow: hidden; background: var(--g-raise); }
+.g191-pic img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.g191-ut { display: grid; gap: 10px; min-width: 0; align-content: start; }
+.g191-ut h4 { font-size: 26px; line-height: 1.05; overflow-wrap: anywhere; }
+.g191-mini .g191-ut h4 { font-size: 20px; }
+.g191-ut p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.g191-ub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.g191-nums { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.g191-mini .g191-nums { grid-template-columns: 1fr; margin-top: 14px; }
+.g191-say { margin: 12px 0 0; font-size: 14px; line-height: 1.45; color: var(--g-muted); }
+.g191-link { padding: 4px 0; border: 0; background: none; color: var(--g-acc); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.g191-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.g191-mini { display: grid; align-content: start; gap: 12px; min-width: 0; padding: 16px; border: 1px solid var(--g-line); background: var(--g-plate); }
+.g191-k { margin: 0; font-size: 14px; font-weight: 600; color: var(--g-acc); }
+.g191-none { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.g191-none p { display: grid; gap: 4px; margin: 0; }
+.g191-none b { font-size: 17px; }
+.g191-none small { font-size: 14px; line-height: 1.35; color: var(--g-muted); }
+.g191-q { display: grid; place-items: center; flex: none; width: 76px; aspect-ratio: 0.6406; border: 1px dashed var(--g-line2); color: var(--g-faint); font: 600 40px/1 var(--font-display); }
+.g191-prizes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.g191-rw { position: relative; display: grid; grid-template-columns: 76px minmax(0, 1fr); grid-template-rows: auto auto; gap: 4px 12px; align-items: center; min-width: 0; padding: 12px 40px 12px 10px; border: 1px solid var(--g-line); background: var(--g-plate); }
+.g191-rw > b { align-self: end; font-size: 15px; line-height: 1.2; overflow-wrap: anywhere; }
+.g191-rw > div { align-self: start; min-width: 0; }
+.g191-rw .g-num-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.g191-rw .g-num-row { height: 40px; }
+.g191-rw small { color: var(--g-muted); font-size: 14px; }
+.g191-rwp { grid-row: 1 / 3; display: grid; place-items: center; width: 76px; height: 76px; padding: 4px; border: 1px solid var(--g-line); background: var(--g-bg); color: inherit; cursor: pointer; --fz: 64px; --gs: 8.6px; --cs: 4.4px; overflow: hidden; }
+.g191-rwp:hover { border-color: var(--g-acc); }
+.g191-x { position: absolute; top: 4px; right: 4px; width: 34px; height: 34px; border: 0; background: none; color: var(--g-muted); font: 400 22px/1 var(--font-sans); cursor: pointer; }
+.g191-x:hover { color: var(--g-text); }
+.g191-add { display: grid; }
+.g191-add .g166-btn { min-height: 100px; border-style: dashed; background: none; }
+.g191-add .g-ic { width: 18px; height: 18px; }
+.g191-pow { padding-top: 16px; border-top: 1px solid var(--g-line); }
+.g191-pow .g-num { max-width: 300px; }
+.g191-pk { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
+.g191-pk .g166-pk-q { width: 100%; }
+.g191-who { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 12px; width: 100%; }
+.g191-wh { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 10px 10px 12px; border: 1px solid var(--g-line); background: var(--g-raise); color: var(--g-text); text-align: left; cursor: pointer; transition: border-color 0.2s, background-color 0.2s; }
+.g191-wh:hover { border-color: var(--g-line2); background: var(--g-hi); }
+.g191-wh.is-sel { border-color: var(--g-acc); background: var(--g-acc-soft); }
+.g191-whp { display: block; aspect-ratio: 0.6406; overflow: hidden; background: var(--g-bg); }
+.g191-whp img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.g191-wh:hover img { transform: scale(1.03); }
+.g191-wh b { font-size: 16px; line-height: 1.15; overflow-wrap: anywhere; }
+.g191-wh small { font-size: 13px; color: var(--g-muted); }
+.g191-wh > span:last-child { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+@container (max-width: 1750px) { .g191-cols { grid-template-columns: minmax(400px, 1fr) minmax(0, 1.4fr); } .g191-cols > :last-child { grid-column: 1 / -1; } .g191-prizes { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+@container (max-width: 1150px) { .g191-cols { grid-template-columns: minmax(0, 1fr); } .g191-minis { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); } }
+@container (max-width: 560px) { .g191-prizes { grid-template-columns: minmax(0, 1fr); } .g191-u { flex-wrap: wrap; } }
 </style>
 </head>
 <body>
@@ -24354,6 +24654,125 @@ const pass160HomeBtn = () => {
   const pct = st.lv >= 30 ? 100 : Math.min(100, (st.xp / pass160LvXp()) * 100), ready = pass160Ready();
   return `<button type="button" class="p159-hb" data-p159-open data-th="${S.look}" aria-label="Season Pass: level ${st.lv}"><span class="sq"><i class="p159-hb-halo" aria-hidden="true"></i><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" class="t"/><circle cx="20" cy="20" r="17" class="p" pathLength="100" style="stroke-dasharray:${pct.toFixed(1)} 100"/></svg><b>${st.lv}</b></span>pass${ready ? `<i class="gm-badge">${ready}</i>` : ""}</button>`;
 };
+/* ══════════ round 191 · the Labyrinth opens (the user, 19 Dec 2026, about lab 191: «la nuova 3d è molto figa mettila online»).
+ * What waits on a tile, how strong it is, and what a floor gives, in one place:
+ *  · «tutti i nemici del gioco a casaccio»: any enemy of the maps may stand on a fight or an Elite tile, the same ones for the whole run
+ *    (they come from the run's own number), so what the map says under the pointer is what the fight has;
+ *  · «boss e mini boss ti dico io dove farli uscire»: the guard of each floor, its level and its numbers, and who waits on the three
+ *    Elite tiles, are the Database's (the pack's «maze»); until it says so, no mini boss: an Elite tile has two strong enemies;
+ *  · an enemy's strength is its tile's, never its map's: a goblin and a Frostbound on the same tile are worth the same (each keeps its
+ *    shape: who hits hard has less HP); numbers the Database writes for a guard or a mini boss are the fight's, as they are;
+ *  · «Ogni settimana, per piano»: a floor's reward comes once a week, when its guard falls (the game's week, from Monday 05:00). The run
+ *    can be played without end; the gear it gave at every Elite and guard is gone. ══════════ */
+const MAZE191 = (() => {
+  // who may wait on any tile: the maps' and the events' enemies (elites and bosses come only where the Database puts them)
+  const POOL = ("raider assassin brawler flyer mage beast guard bee imp golem gulper maiden lurker hag eel squire mask hawk sunmane rimepup slush poacher wolfshead harpy "
+    + "cragmaw cragfaw hoarwing verglas yukina moonstrider smokebelly veilweaver goliath candlemoth hiveknight thurifer gardener widowgrin sackling snowgremlin tinselimp frostbelly krampling").split(" ");
+  // bosses that only mean something in their own fight: without a face, asleep, never striking, or one half of a pair
+  const ALONE = new Set(["shade", "kingRaid", "heart", "cocoon", "phoenix", "stag", "aelin", "naeris"]);
+  const FLOOR = [
+    { boss: { k: "king", lv: 25 }, rw: [{ k: "gold", n: 5000 }, { k: "dust", n: 500 }, { k: "gems", n: 2 }] },
+    { boss: { k: "nerelle", lv: 55 }, rw: [{ k: "gold", n: 10000 }, { k: "star", n: 2 }, { k: "gems", n: 3 }] },
+    { boss: { k: "hrimna", lv: 90 }, rw: [{ k: "coin", c: "coinG", n: 1 }, { k: "rainbow", n: 1 }, { k: "gems", n: 5 }] },
+  ];
+  const START = [1, 30, 60];
+  const level = (fi, row) => START[fi] + 3 * Math.max(0, row - 1);
+  /** Who the Database may place: the bosses and the maps' elites that stand on their own. */
+  const placeable = () => Object.entries(FOE_KINDS).filter(([k, K]) => (K.boss || K.elite) && K.faces?.length && !ALONE.has(k)).map(([k]) => k);
+  const can = (k) => typeof k === "string" && !!FOE_KINDS[k]?.faces?.length && (!!FOE_KINDS[k].boss || !!FOE_KINDS[k].elite) && !ALONE.has(k);
+  const three = (n) => (n && typeof n === "object" && +n.hp > 0 ? { hp: Math.round(pnum(n.hp, 1, 1e9, 1)), atk: Math.round(pnum(n.atk, 0, 1e8, 0)), def: Math.round(pnum(n.def, 0, 1e8, 0)) } : null);
+  /** A floor as the game plays it: the numbers above, with what the Database sent over them. */
+  const cfg = (fi, src = PACK?.body?.maze) => {
+    const d = FLOOR[fi], o = src?.f?.[fi], b = o?.boss;
+    return {
+      boss: can(b?.k) ? { k: b.k, lv: Math.round(pnum(b.lv, 1, 200, d.boss.lv)), n: three(b.n) } : { ...d.boss, n: null },
+      minis: [0, 1, 2].map((i) => { const m = o?.minis?.[i]; return can(m?.k) ? { k: m.k, n: three(m.n) } : null; }),
+      pow: Math.round(pnum(o?.pow, 10, 500, 100)),
+      rw: Array.isArray(o?.rw) && o.rw.every(pass160Known) ? o.rw.slice(0, 6).map(pass160Clean) : d.rw.map((r) => ({ ...r })),
+    };
+  };
+
+  /* ── who waits on a tile ── */
+  const rnd = (s) => () => { s |= 0; s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const one = (k, f) => { const K = FOE_KINDS[k]; return { kind: k, name: K.name.split(",")[0], rarity: f.rarity, art: f.art, focus: f.focus, attr: K.attr === "random" ? "grass" : [].concat(K.attr)[0], boss: !!K.boss }; };
+  /** Which Elite tile this is, counted from the start of the floor: 0, 1, 2. */
+  const eliteAt = (floor, nd) => floor.nodes.filter((x) => x.type === "elite").findIndex((x) => x.id === nd.id);
+  /** The enemies on a tile: always the same in a run. */
+  const who = (floor, nd) => {
+    const C = cfg(floor.fi), first = (k) => [one(k, FOE_KINDS[k].faces[0])];
+    if (nd.type === "boss") return first(C.boss.k);
+    if (nd.type === "elite") { const m = C.minis[eliteAt(floor, nd)]; if (m) return first(m.k); }
+    const R = rnd((floor.seed + nd.id * 977 + 31) | 0), S = rnd((floor.seed * 31 + 7) | 0), pool = POOL.filter((k) => FOE_KINDS[k]);
+    for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(S() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+    const lead = pool.splice(nd.id % pool.length, 1)[0];
+    return Array.from({ length: nd.type === "elite" ? 2 : 3 }, (_, n) => { const k = n ? pool.splice(Math.floor(R() * pool.length), 1)[0] : lead, f = FOE_KINDS[k].faces; return one(k, f[Math.floor(R() * f.length)]); });
+  };
+  /** What the fight needs to know of its tile (with the run's battle, as run.mz191). The enemies follow the `team` that meets them: never over its
+   *  level (two Summons first leave it at Lv 1), the floor's first level at least; and where the team has run ahead of the tile, more than half
+   *  of the way after it, so every fight counts and levels still pay. The guard has its own. Without a team, the tile's own level. */
+  const tile = (floor, nd, team) => {
+    const C = cfg(floor.fi), i = nd.type === "elite" ? eliteAt(floor, nd) : -1, s = START[floor.fi], boss = nd.type === "boss", top = boss ? C.boss.lv : level(floor.fi, nd.row);
+    const avg = team?.length ? team.reduce((t, m) => t + m.lv, 0) / team.length : top, at = boss ? top : Math.min(top, Math.max(s, Math.round(avg)));
+    return { fi: floor.fi, step: boss ? 7 : Math.min(7, (at - s) / 3), type: nd.type, mini: i >= 0 && C.minis[i] ? i : -1, lv: boss ? top : at + Math.round(Math.max(0, avg - top) * 0.6) };
+  };
+
+  /* ── how strong ── */
+  // a plain enemy of the first map at a level, as a fight has it: what every tile is measured with
+  const PLAIN = { lv1: { hp: 900, atk: 140, def: 30 }, lv100: { hp: 40000, atk: 6000, def: 2500 } };
+  const plain = (lv) => { const k = foeK(lv); return { hp: foeLv(PLAIN, "hp", lv) * k[0] * foeK151("hp"), atk: foeLv(PLAIN, "atk", lv) * k[1] * foeK151("atk"), def: foeLv(PLAIN, "def", lv) * foeK151("def") }; };
+  // against the plain one: HP and ATK of a floor's enemies row by row (the team grows faster than the levels say: the first tiles are for one
+  // hero at Lv 1, a floor later there are four), then what a tile adds: [HP, ATK]. Measured with whole fights: strumenti/round191-bilancia.cjs
+  const CURVE = {
+    hp: [[0.4, 0.6, 0.9, 1.1, 1.25, 1.4, 1.5, 1.6], [1.7, 1.8, 1.9, 2, 2.1, 2.2, 2.3, 2.4], [2.4, 2.5, 2.7, 2.8, 2.9, 3.1, 3.2, 3.4]],
+    atk: [[0.4, 0.6, 0.85, 1, 1.1, 1.2, 1.3, 1.35], [1.65, 1.7, 1.75, 1.8, 1.9, 1.95, 2, 2.1], [2.1, 2.2, 2.25, 2.3, 2.4, 2.5, 2.6, 2.7]],
+    fight: [1, 1], elite: [1.5, 1.2], mini: [3.2, 1.45], call: [0.5, 0.7], boss: [[8, 2.3], [13, 3.5], [20, 4.4]],
+  };
+  // a boss whose own rules weigh more than its numbers: Ashfang's hide gives back a share of its HP, the Nymph comes back twice, the Firebird
+  // once, others call for help or cover themselves: [HP, ATK] so that each is a fair guard (a fit team is left with about half its HP)
+  const FIT = { ashfang: [0.4, 1], nymph: [0.4, 0.6], amaranth: [0.5, 0.6], noctua: [0.85, 0.8], jarl: [0.55, 1], abyss: [0.8, 0.9], nerelle: [0.65, 0.95], firebird: [0.55, 0.6], phoenix: [0.5, 0.6], reflection: [0.85, 0.85] };
+  /** An enemy's own numbers at a level as the game made it (never as the Database changed it: the page there counts the same way). */
+  const own = (k, lv) => { const K = FOE_KINDS[k], f = foeK(lv), r = FOE_RARITY[K?.faces?.[0]?.rarity] ?? 1; return K?.lv1 && K.lv100 ? { hp: foeLv(K, "hp", lv) * r * f[0] * foeK151("hp"), atk: foeLv(K, "atk", lv) * r * f[1] * foeK151("atk"), def: foeLv(K, "def", lv) * r * foeK151("def") } : K?.fixed ? { hp: K.fixed.hp, atk: K.fixed.atk, def: 0 } : null; };
+  /** An enemy's numbers on a tile: its own only as a shape (more HP and less ATK, or the other way round). */
+  const nums = (M, role, k, power = 100) => {
+    const s = own(k, M.lv), p = plain(M.lv), row = (t) => { const i = Math.floor(M.step), x = t[M.fi]; return i >= 7 ? x[7] : x[i] + (x[i + 1] - x[i]) * (M.step - i); }, r = role === "boss" ? CURVE.boss[M.fi] : CURVE[role], pow = power / 100;
+    const at = role === "boss" ? FIT[k] ?? [1, 1] : [row(CURVE.hp), row(CURVE.atk)], q = s && s.hp > 0 && s.atk > 0 ? Math.sqrt((s.hp / p.hp) / (s.atk / p.atk)) : 1, sh = Math.min(1.35, Math.max(0.74, q));
+    const hp = Math.max(1, Math.round(p.hp * at[0] * r[0] * sh * pow)), atk = Math.max(1, Math.round((p.atk * at[1] * r[1] * pow) / sh));
+    return { hp, atk, def: Math.max(0, Math.round(p.def * (role === "boss" ? 1.6 : role === "mini" ? 1.35 : 1) * (s?.def > 0 ? Math.min(1.5, Math.max(0.6, Math.sqrt(s.def / p.def))) : 1))) };
+  };
+  /** An enemy just made, with its tile's numbers (the Database's as they are). */
+  const put = (e, run) => {
+    const M = run?.mz191;
+    if (!M || !e) return e;
+    const C = cfg(M.fi), K = FOE_KINDS[e.kind], mini = M.mini >= 0 ? C.minis[M.mini] : null;
+    const fixed = M.type === "boss" && e.kind === C.boss.k ? C.boss.n : mini && e.kind === mini.k ? mini.n : null;
+    const role = M.type === "boss" ? (e.kind === C.boss.k || K?.boss ? "boss" : "call") : mini ? (e.kind === mini.k || K?.boss ? "mini" : "call") : M.type === "elite" ? "elite" : "fight";
+    const n = fixed ?? nums(M, role, e.kind, C.pow);
+    e.hp = e.max = n.hp; e.atk = n.atk; e.def = n.def; e.level = M.lv;
+    return e;
+  };
+  /** A boss's or a mini boss's numbers where the Database places it: what it has in the fight when nothing is written. */
+  const auto = (fi, k, where, lv, src) => {
+    const i = +where, M = where === "boss" ? { fi, step: 7, type: "boss", mini: -1, lv } : { fi, step: [2, 4, 6][i], type: "elite", mini: i, lv: level(fi, [3, 5, 7][i]) };
+    return { lv: M.lv, ...nums(M, where === "boss" ? "boss" : "mini", k, cfg(fi, src).pow) };
+  };
+
+  /* ── the week's reward of each floor ── */
+  const acc = () => { const a = (PLAYER.player.maze191 ??= { w: "", got: [] }); if (a.w !== WEEK64()) { a.w = WEEK64(); a.got = []; } return a; };
+  const taken = (fi) => !isAdmin() && acc().got.includes(fi);
+  /** The guard of a floor has fallen: its reward, once a week. The lines it says; null when there is nothing to give. */
+  const give = (fi) => {
+    const rw = cfg(fi).rw;
+    if (!rw.length || taken(fi)) return null;
+    if (isAdmin()) return { rw, lines: [], admin: true };
+    acc().got.push(fi);
+    const lines = rw.flatMap((r) => pass160Give(r));
+    savePlayer();
+    return { rw, lines };
+  };
+  return { POOL, FLOOR, CURVE, cfg, level, placeable, can, who, tile, eliteAt, nums, put, auto, taken, give, plain };
+})();
+/** An enemy as a fight makes it: on the Labyrinth's tiles it takes the tile's strength, anywhere else its own. */
+const foeMade191 = (token, lv, run) => MAZE191.put(spawnFoe(token, lv), run);
 const runOf = (kind, id) => {
   // round 156: an event's stage or boss (ev156-<event>-<n> or ev156-<event>-boss-<difficulty>), while it is on
   if (kind !== "raid" && /^ev156-/.test(id ?? "")) { const r156 = ev156Run(id); if (r156) return r156; }
@@ -25716,6 +26135,8 @@ const TRACK64 = {
 const ART_BOX83 = {"art/albert.webp":{"l":0,"r":1,"t":0,"b":1},"art/alfael.webp":{"l":0,"r":0.992,"t":0,"b":1},"art/ana.webp":{"l":0,"r":1,"t":0,"b":1},"art/clea.webp":{"l":0,"r":1,"t":0,"b":1},"art/crystal.webp":{"l":0,"r":1,"t":0,"b":1},"art/dalila.webp":{"l":0.102,"r":0.969,"t":0,"b":1},"art/ektor.webp":{"l":0.031,"r":0.992,"t":0,"b":1},"art/elian.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/hela.webp":{"l":0,"r":1,"t":0,"b":1},"art/ignara-forge.webp":{"l":0,"r":1,"t":0,"b":1},"art/iris.webp":{"l":0,"r":1,"t":0,"b":1},"art/johta.webp":{"l":0,"r":1,"t":0,"b":1},"art/julie.webp":{"l":0.008,"r":1,"t":0,"b":1},"art/kaori.webp":{"l":0.031,"r":0.992,"t":0,"b":1},"art/kayla.webp":{"l":0.031,"r":1,"t":0.005,"b":1},"art/lilith.webp":{"l":0,"r":1,"t":0,"b":1},"art/lumina-perihelion.webp":{"l":0,"r":1,"t":0,"b":1},"art/lumina.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/marea.webp":{"l":0.18,"r":0.883,"t":0,"b":1},"art/nana.webp":{"l":0.047,"r":0.914,"t":0.01,"b":1},"art/oreh-null.webp":{"l":0,"r":1,"t":0,"b":1},"art/oreh.webp":{"l":0.031,"r":0.992,"t":0,"b":1},"art/paul.webp":{"l":0,"r":1,"t":0,"b":1},"art/reo-buio.webp":{"l":0,"r":1,"t":0,"b":1},"art/reo-luce.webp":{"l":0,"r":1,"t":0,"b":1},"art/reo.webp":{"l":0.203,"r":0.961,"t":0.02,"b":1},"art/rin.webp":{"l":0,"r":1,"t":0,"b":1},"art/robin.webp":{"l":0,"r":1,"t":0,"b":1},"art/sadara.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/stranger.webp":{"l":0,"r":1,"t":0,"b":1},"art/tachibana-bg.webp":{"l":0,"r":1,"t":0,"b":1},"art/tachibana.webp":{"l":0.039,"r":0.984,"t":0,"b":1},"art/talon.webp":{"l":0,"r":1,"t":0,"b":1},"art/ymir.webp":{"l":0,"r":1,"t":0,"b":1},"art/zenith.webp":{"l":0.008,"r":0.961,"t":0,"b":1},"art/skills/albert-pizza.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/albert-ramen.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/albert-ult.webp":{"l":0.008,"r":1,"t":0,"b":1},"art/skills/alfael-lacera.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/alfael-raggio.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/alfael-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ana-arti.webp":{"l":0.016,"r":1,"t":0.015,"b":1},"art/skills/ana-bombardamento.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ana-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/clea-giudizio.webp":{"l":0,"r":1,"t":0,"b":0.995},"art/skills/clea-mano-nera.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/clea-ordine.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/clea-talent.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/crystal-ether.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/crystal-shard.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/crystal-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/dalila-frusta.webp":{"l":0.008,"r":1,"t":0,"b":1},"art/skills/dalila-furia.webp":{"l":0,"r":1,"t":0,"b":0.995},"art/skills/dalila-hammer.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ektor-lance.webp":{"l":0,"r":0.992,"t":0.02,"b":1},"art/skills/ektor-sweep.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ektor-ult.webp":{"l":0,"r":0.969,"t":0,"b":1},"art/skills/elian-gaze.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/elian-sky.webp":{"l":0.063,"r":1,"t":0,"b":1},"art/skills/elian-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/hela-fiamma.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/skills/hela-taglio.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/hela-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/iris-grinder.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/iris-ripper.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/iris-vengeance.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/johta-ashen-step.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/johta-ember-power.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/johta-five-suns.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/julie-flood.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/julie-halo.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/julie-ult.webp":{"l":0,"r":1,"t":0,"b":0.915},"art/skills/kaori-fang-rush.webp":{"l":0.023,"r":1,"t":0,"b":1},"art/skills/kaori-high-kick.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/kaori-ult-fail.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/kaori-ult.webp":{"l":0.047,"r":1,"t":0.01,"b":1},"art/skills/kayla-blu.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/skills/kayla-fatuo.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/kayla-tetro.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lilith-curtsy.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lilith-serve.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lilith-ult.webp":{"l":0.023,"r":0.977,"t":0,"b":1},"art/skills/lumina-ascent.webp":{"l":0,"r":1,"t":0.085,"b":1},"art/skills/lumina-feast.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lumina-lance.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lumina-last-light.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/lumina-rain.webp":{"l":0,"r":1,"t":0.01,"b":1},"art/skills/lumina-verdict.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/marea-current.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/marea-riptide.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/marea-ult.webp":{"l":0,"r":1,"t":0.03,"b":1},"art/skills/nana-haze.webp":{"l":0.008,"r":0.922,"t":0.03,"b":1},"art/skills/nana-jab.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/skills/nana-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/oreh-gold-blaze.webp":{"l":0,"r":1,"t":0.02,"b":1},"art/skills/oreh-judgment.webp":{"l":0.008,"r":0.992,"t":0.015,"b":1},"art/skills/oreh-lightning-flare.webp":{"l":0.008,"r":0.969,"t":0.005,"b":1},"art/skills/oreh-nihil.webp":{"l":0,"r":1,"t":0.065,"b":1},"art/skills/oreh-shadow.webp":{"l":0.086,"r":0.977,"t":0,"b":1},"art/skills/oreh-singularity.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/paul-fire.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/paul-round.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/paul-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-buio-sfera.webp":{"l":0.023,"r":1,"t":0.025,"b":1},"art/skills/reo-buio-spada.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-luce-sfera.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-luce-spada.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-profezione.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-scissione.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-spacca.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/reo-tempo.webp":{"l":0,"r":1,"t":0.03,"b":1},"art/skills/rin-crimson-sphere-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-crimson-sphere-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-crimson-sphere-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-ember-cut-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-ember-cut-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-ember-cut-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-talent.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/rin-ult.webp":{"l":0.023,"r":1,"t":0,"b":1},"art/skills/robin-break.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/robin-prayer.webp":{"l":0.063,"r":0.938,"t":0,"b":1},"art/skills/robin-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/sadara-guitar.webp":{"l":0.008,"r":1,"t":0.005,"b":1},"art/skills/sadara-sax.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/skills/sadara-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/stranger-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/stranger-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/stranger-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-queens-will-true.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-queens-will.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-royal-guard.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-true-form.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-ult-wait.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/tachibana-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/talon-coil.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/talon-eclipse.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/talon-heartseed.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/skills/ymir-raggio.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ymir-sfera.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/ymir-vipera.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/zenith-blade.webp":{"l":0.008,"r":1,"t":0,"b":1},"art/skills/zenith-ghosts.webp":{"l":0,"r":1,"t":0,"b":1},"art/skills/zenith-vita.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-aelin-skill-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-aelin-skill-2.webp":{"l":0.023,"r":1,"t":0,"b":1},"art/enemies/challenge-aelin-wide.webp":{"l":0,"r":1,"t":0.015,"b":1},"art/enemies/challenge-aelin.webp":{"l":0,"r":1,"t":0.015,"b":1},"art/enemies/challenge-firebird-skill-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-firebird-skill-2.webp":{"l":0.008,"r":1,"t":0,"b":0.955},"art/enemies/challenge-firebird-wide.webp":{"l":0.047,"r":0.969,"t":0.005,"b":0.99},"art/enemies/challenge-firebird.webp":{"l":0,"r":1,"t":0.005,"b":0.99},"art/enemies/challenge-naeris-skill-1.webp":{"l":0.055,"r":1,"t":0,"b":1},"art/enemies/challenge-naeris-skill-2.webp":{"l":0.031,"r":1,"t":0,"b":1},"art/enemies/challenge-naeris-wide.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-naeris.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-phoenix-skill-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-phoenix-skill-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-phoenix-wide.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-phoenix.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-reflection-skill-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-reflection-skill-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-reflection-wide.webp":{"l":0.023,"r":0.992,"t":0,"b":1},"art/enemies/challenge-reflection.webp":{"l":0,"r":1,"t":0.245,"b":1},"art/enemies/challenge-stag-skill-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/challenge-stag-wide.webp":{"l":0.023,"r":0.945,"t":0,"b":1},"art/enemies/challenge-stag.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/crimson-ashfang.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/crimson-bee.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/crimson-golem.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/crimson-imp-1.webp":{"l":0.273,"r":0.992,"t":0.05,"b":0.955},"art/enemies/crimson-imp-2.webp":{"l":0.133,"r":0.977,"t":0.025,"b":0.99},"art/enemies/crimson-imp-3.webp":{"l":0.203,"r":0.914,"t":0.055,"b":1},"art/enemies/crimson-imp-4.webp":{"l":0.141,"r":0.938,"t":0.065,"b":0.995},"art/enemies/crimson-maw.webp":{"l":0,"r":1,"t":0.07,"b":1},"art/enemies/crimson-vixen.webp":{"l":0.023,"r":1,"t":0,"b":1},"art/enemies/crimson-wraith.webp":{"l":0.039,"r":0.875,"t":0.015,"b":1},"art/enemies/ev156-frostbelly.webp":{"l":0.016,"r":1,"t":0,"b":1},"art/enemies/ev156-gift-gold.webp":{"l":0.031,"r":0.969,"t":0.03,"b":0.97},"art/enemies/ev156-gift-green.webp":{"l":0.031,"r":0.969,"t":0.03,"b":0.97},"art/enemies/ev156-gift-red.webp":{"l":0.031,"r":0.969,"t":0.025,"b":0.97},"art/enemies/ev156-grumblesack-skill-1.webp":{"l":0,"r":0.992,"t":0,"b":1},"art/enemies/ev156-grumblesack-skill-2.webp":{"l":0,"r":1,"t":0.035,"b":1},"art/enemies/ev156-grumblesack.webp":{"l":0.039,"r":1,"t":0.03,"b":1},"art/enemies/ev156-krampling.webp":{"l":0.031,"r":1,"t":0.015,"b":1},"art/enemies/ev156-sackling.webp":{"l":0.078,"r":0.914,"t":0.09,"b":0.955},"art/enemies/ev156-snowgremlin.webp":{"l":0.023,"r":1,"t":0.04,"b":1},"art/enemies/ev156-tinselimp.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/frost-aldric.webp":{"l":0,"r":1,"t":0.025,"b":1},"art/enemies/frost-cragfaw.webp":{"l":0,"r":1,"t":0,"b":0.98},"art/enemies/frost-cragmaw.webp":{"l":0.031,"r":0.992,"t":0.01,"b":1},"art/enemies/frost-harpy.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-heart.webp":{"l":0.086,"r":0.969,"t":0.035,"b":0.97},"art/enemies/frost-hoarwing.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-hrimna-skill-1.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-hrimna-skill-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-hrimna-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-hrimna.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-hungerhorn.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-jarl.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-poacher.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-rimepup.webp":{"l":0.016,"r":0.977,"t":0.04,"b":0.96},"art/enemies/frost-sentry.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-skadra.webp":{"l":0.023,"r":0.992,"t":0.015,"b":1},"art/enemies/frost-slushling.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/frost-verglas.webp":{"l":0.039,"r":1,"t":0.005,"b":1},"art/enemies/frost-wolfshead.webp":{"l":0,"r":1,"t":0.035,"b":1},"art/enemies/frost-yukina.webp":{"l":0.016,"r":1,"t":0.015,"b":1},"art/enemies/gilded-altea-skill-1.webp":{"l":0,"r":1,"t":0.025,"b":1},"art/enemies/gilded-altea-skill-2.webp":{"l":0.008,"r":0.992,"t":0.015,"b":1},"art/enemies/gilded-altea.webp":{"l":0.039,"r":1,"t":0,"b":1},"art/enemies/gilded-common-1.webp":{"l":0,"r":0.969,"t":0.005,"b":1},"art/enemies/gilded-common-2.webp":{"l":0,"r":1,"t":0,"b":0.995},"art/enemies/gilded-common-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/gilded-common-4.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/gilded-elite-1.webp":{"l":0.125,"r":1,"t":0,"b":1},"art/enemies/gilded-elite-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/gilded-elite-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/gilded-elite-4.webp":{"l":0,"r":0.961,"t":0,"b":1},"art/enemies/gilded-guard-x.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/gilded-guard-y.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-assassin-1.webp":{"l":0,"r":1,"t":0.02,"b":1},"art/enemies/goblin-assassin-2.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/goblin-assassin-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-beast-1.webp":{"l":0,"r":1,"t":0,"b":0.995},"art/enemies/goblin-beast-2.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/goblin-brawler-1.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/goblin-brawler-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-flyer-1.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/goblin-flyer-2.webp":{"l":0,"r":1,"t":0.025,"b":1},"art/enemies/goblin-flyer-3.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-guard.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-king-full.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-king.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-mage-1.webp":{"l":0.016,"r":1,"t":0,"b":1},"art/enemies/goblin-mage-2.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/goblin-mage-3.webp":{"l":0.047,"r":1,"t":0.07,"b":1},"art/enemies/goblin-raider-1.webp":{"l":0.086,"r":1,"t":0.025,"b":1},"art/enemies/goblin-raider-2.webp":{"l":0.039,"r":1,"t":0.005,"b":1},"art/enemies/goblin-raider-3.webp":{"l":0.211,"r":0.906,"t":0.03,"b":1},"art/enemies/goblin-raider-4.webp":{"l":0.094,"r":0.906,"t":0.03,"b":1},"art/enemies/ignara.webp":{"l":0,"r":1,"t":0.01,"b":1},"art/enemies/tidal-eel.webp":{"l":0,"r":0.992,"t":0,"b":1},"art/enemies/tidal-gulper.webp":{"l":0,"r":0.914,"t":0,"b":1},"art/enemies/tidal-hag.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/tidal-lurker.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/tidal-maiden.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/tidal-nerelle.webp":{"l":0.055,"r":0.969,"t":0,"b":1},"art/enemies/tidal-siren-abyss.webp":{"l":0,"r":1,"t":0.015,"b":1},"art/enemies/tidal-siren-pale.webp":{"l":0.141,"r":1,"t":0.005,"b":1},"art/enemies/tidal-siren-tide.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-amaranth-f-ult.webp":{"l":0,"r":1,"t":0,"b":0.995},"art/enemies/vale-amaranth-f.webp":{"l":0.016,"r":1,"t":0.01,"b":1},"art/enemies/vale-amaranth-m-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-amaranth-m.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-asphodel.webp":{"l":0.023,"r":1,"t":0,"b":1},"art/enemies/vale-candlemoth.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-cocoon.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-gardener.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-goliath.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-gravecrawler.webp":{"l":0,"r":0.984,"t":0,"b":0.95},"art/enemies/vale-ilune.webp":{"l":0.008,"r":1,"t":0.015,"b":1},"art/enemies/vale-knight.webp":{"l":0.008,"r":1,"t":0,"b":1},"art/enemies/vale-moonstrider.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-noctua.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-nymph.webp":{"l":0.016,"r":1,"t":0.02,"b":1},"art/enemies/vale-pearlback.webp":{"l":0.063,"r":1,"t":0,"b":1},"art/enemies/vale-reaper.webp":{"l":0.016,"r":1,"t":0,"b":1},"art/enemies/vale-smokebelly.webp":{"l":0.016,"r":1,"t":0,"b":1},"art/enemies/vale-thurifer.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-veilweaver.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vale-widowgrin.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vein-brine.webp":{"l":0,"r":1,"t":0.015,"b":1},"art/enemies/vein-ember.webp":{"l":0,"r":1,"t":0,"b":1},"art/enemies/vein-gold.webp":{"l":0,"r":1,"t":0.005,"b":1},"art/enemies/vein-rime.webp":{"l":0,"r":1,"t":0.03,"b":1},"art/enemies/vein-root.webp":{"l":0,"r":0.992,"t":0,"b":1},"art/skins/hela-naughty-fiamma.webp":{"l":0,"r":1,"t":0,"b":1},"art/skins/hela-naughty-taglio.webp":{"l":0,"r":1,"t":0,"b":1},"art/skins/hela-naughty-ult.webp":{"l":0,"r":1,"t":0,"b":1},"art/skins/hela-naughty.webp":{"l":0.016,"r":1,"t":0,"b":1}};
 const ART_EDGES64 = {"art/albert.webp":{"l":0.31,"r":0.04,"t":0.44,"b":0.77},"art/alfael.webp":{"l":0.51,"r":0.77,"t":0.31,"b":0.85},"art/ana.webp":{"l":0.12,"r":0.28,"t":0.17,"b":0.25},"art/clea.webp":{"l":0.72,"r":0.51,"t":0.1,"b":0.96},"art/crystal.webp":{"l":0.39,"r":0.44,"t":0.21,"b":0.5},"art/dalila.webp":{"l":0,"r":0,"t":0.17,"b":0.27},"art/ektor.webp":{"l":0,"r":0.09,"t":0.21,"b":0.08},"art/elian.webp":{"l":0.44,"r":0.41,"t":0.1,"b":0.9},"art/hela.webp":{"l":0.31,"r":0.39,"t":0.23,"b":0.21},"art/ignara-forge.webp":{"l":0.51,"r":0.37,"t":0.29,"b":1},"art/iris.webp":{"l":0.72,"r":0.15,"t":0.31,"b":0.29},"art/johta.webp":{"l":0.41,"r":0.36,"t":0.21,"b":0.88},"art/julie.webp":{"l":0.21,"r":0.41,"t":0.06,"b":0.06},"art/kaori.webp":{"l":0,"r":0.08,"t":0.23,"b":0.25},"art/kayla.webp":{"l":0,"r":0.29,"t":0.15,"b":0.65},"art/lilith.webp":{"l":0.17,"r":0.37,"t":0.31,"b":0.38},"art/lumina-perihelion.webp":{"l":0.6,"r":0.56,"t":0.04,"b":0.73},"art/lumina.webp":{"l":0.4,"r":0.31,"t":0.08,"b":0.5},"art/marea.webp":{"l":0,"r":0,"t":0.02,"b":0.67},"art/nana.webp":{"l":0,"r":0,"t":0.06,"b":0.48},"art/oreh-null.webp":{"l":0.88,"r":0.84,"t":0.48,"b":1},"art/oreh.webp":{"l":0,"r":0.05,"t":0.15,"b":0.71},"art/paul.webp":{"l":0.39,"r":0.95,"t":0.29,"b":0.65},"art/reo-buio.webp":{"l":0.17,"r":0.4,"t":0.77,"b":1},"art/reo-luce.webp":{"l":0.44,"r":0.21,"t":0.02,"b":1},"art/reo.webp":{"l":0,"r":0,"t":0,"b":0.65},"art/rin.webp":{"l":0.13,"r":0.88,"t":0.56,"b":0.44},"art/robin.webp":{"l":0.49,"r":0.31,"t":0.44,"b":0.27},"art/sadara.webp":{"l":0.21,"r":0.17,"t":0.1,"b":0.04},"art/stranger.webp":{"l":0.31,"r":0.64,"t":0.77,"b":0.35},"art/tachibana-bg.webp":{"l":1,"r":1,"t":1,"b":1},"art/tachibana.webp":{"l":0,"r":0.07,"t":0.19,"b":0.75},"art/talon.webp":{"l":0.29,"r":0.31,"t":0.15,"b":1},"art/ymir.webp":{"l":0.43,"r":0.87,"t":0.71,"b":0.88},"art/zenith.webp":{"l":0.09,"r":0,"t":0.23,"b":0.54},"art/skills/albert-pizza.webp":{"l":0.21,"r":0.56,"t":0.44,"b":0.73},"art/skills/albert-ramen.webp":{"l":0.37,"r":0.48,"t":0.33,"b":0.88},"art/skills/albert-ult.webp":{"l":0.17,"r":0.59,"t":0.77,"b":0.85},"art/skills/alfael-lacera.webp":{"l":0.35,"r":0.64,"t":0.06,"b":0.85},"art/skills/alfael-raggio.webp":{"l":0.96,"r":0.84,"t":0.44,"b":1},"art/skills/alfael-ult.webp":{"l":0.36,"r":0.47,"t":0.4,"b":0.92},"art/skills/ana-arti.webp":{"l":0.05,"r":0.15,"t":0.02,"b":0.58},"art/skills/ana-bombardamento.webp":{"l":0.29,"r":0.61,"t":0.54,"b":0.73},"art/skills/ana-ult.webp":{"l":0.69,"r":0.45,"t":0.4,"b":0.19},"art/skills/clea-giudizio.webp":{"l":0.72,"r":0.45,"t":0.35,"b":0.54},"art/skills/clea-mano-nera.webp":{"l":0.84,"r":0.6,"t":0.38,"b":0.79},"art/skills/clea-ordine.webp":{"l":0.79,"r":0.39,"t":0.15,"b":0.85},"art/skills/clea-talent.webp":{"l":0.63,"r":0.44,"t":0.5,"b":0.73},"art/skills/crystal-ether.webp":{"l":0.4,"r":0.55,"t":0.77,"b":0.1},"art/skills/crystal-shard.webp":{"l":0.76,"r":0.27,"t":0.83,"b":0.06},"art/skills/crystal-ult.webp":{"l":0.17,"r":0.4,"t":0.19,"b":0.15},"art/skills/dalila-frusta.webp":{"l":0.19,"r":0.21,"t":0.21,"b":0.1},"art/skills/dalila-furia.webp":{"l":0.59,"r":0.17,"t":0.21,"b":0.42},"art/skills/dalila-hammer.webp":{"l":0.29,"r":0.65,"t":0.63,"b":0.1},"art/skills/ektor-lance.webp":{"l":0.11,"r":0.13,"t":0,"b":0.1},"art/skills/ektor-sweep.webp":{"l":0.24,"r":0.49,"t":0.21,"b":0.08},"art/skills/ektor-ult.webp":{"l":0.48,"r":0,"t":0.96,"b":0.71},"art/skills/elian-gaze.webp":{"l":0.24,"r":0.57,"t":0.13,"b":0.83},"art/skills/elian-sky.webp":{"l":0,"r":0.4,"t":0.31,"b":0.92},"art/skills/elian-ult.webp":{"l":0.88,"r":0.85,"t":0.67,"b":1},"art/skills/hela-fiamma.webp":{"l":0.23,"r":0.41,"t":0.23,"b":0.1},"art/skills/hela-taglio.webp":{"l":0.25,"r":0.72,"t":0.6,"b":0.15},"art/skills/hela-ult.webp":{"l":1,"r":0.29,"t":0.75,"b":0.56},"art/skills/iris-grinder.webp":{"l":0.24,"r":0.28,"t":0.17,"b":0.38},"art/skills/iris-ripper.webp":{"l":0.59,"r":0.09,"t":0.42,"b":0.38},"art/skills/iris-vengeance.webp":{"l":0.65,"r":0.39,"t":0.48,"b":0.19},"art/skills/johta-ashen-step.webp":{"l":0.75,"r":0.57,"t":0.35,"b":0.56},"art/skills/johta-ember-power.webp":{"l":0.35,"r":0.21,"t":0.23,"b":0.92},"art/skills/johta-five-suns.webp":{"l":0.35,"r":0.6,"t":0.48,"b":0.98},"art/skills/julie-flood.webp":{"l":0.12,"r":0.68,"t":0.77,"b":0.29},"art/skills/julie-halo.webp":{"l":0.77,"r":0.29,"t":0.4,"b":0.35},"art/skills/julie-ult.webp":{"l":0.16,"r":0.55,"t":0.29,"b":0},"art/skills/kaori-fang-rush.webp":{"l":0.03,"r":0.44,"t":0.06,"b":0.15},"art/skills/kaori-high-kick.webp":{"l":0.39,"r":0.35,"t":0.23,"b":0.13},"art/skills/kaori-ult-fail.webp":{"l":0.17,"r":0.25,"t":0.19,"b":0.56},"art/skills/kaori-ult.webp":{"l":0,"r":0.19,"t":0.02,"b":0.1},"art/skills/kayla-blu.webp":{"l":0.63,"r":0.43,"t":0.52,"b":0.81},"art/skills/kayla-fatuo.webp":{"l":0.64,"r":0.25,"t":0.27,"b":0.5},"art/skills/kayla-tetro.webp":{"l":0.12,"r":0.32,"t":0.31,"b":0.42},"art/skills/lilith-curtsy.webp":{"l":0.13,"r":0.56,"t":0.17,"b":0.31},"art/skills/lilith-serve.webp":{"l":0.35,"r":0.43,"t":0.54,"b":0.35},"art/skills/lilith-ult.webp":{"l":0.04,"r":0.05,"t":0.17,"b":0.81},"art/skills/lumina-ascent.webp":{"l":0.33,"r":0.35,"t":0,"b":0.27},"art/skills/lumina-feast.webp":{"l":0.47,"r":0.43,"t":0.42,"b":0.31},"art/skills/lumina-lance.webp":{"l":0.67,"r":0.35,"t":0.65,"b":0.6},"art/skills/lumina-last-light.webp":{"l":0.25,"r":0.65,"t":0.88,"b":0.25},"art/skills/lumina-rain.webp":{"l":0.6,"r":0.09,"t":0.02,"b":0.31},"art/skills/lumina-verdict.webp":{"l":0.21,"r":0.16,"t":0.65,"b":0.27},"art/skills/marea-current.webp":{"l":0.21,"r":0.29,"t":0.17,"b":0.9},"art/skills/marea-riptide.webp":{"l":0.39,"r":0.27,"t":0.29,"b":0.79},"art/skills/marea-ult.webp":{"l":0.59,"r":0.65,"t":0,"b":1},"art/skills/nana-haze.webp":{"l":0.07,"r":0,"t":0,"b":0.81},"art/skills/nana-jab.webp":{"l":0.2,"r":0.55,"t":0.4,"b":0.48},"art/skills/nana-ult.webp":{"l":0.24,"r":0.39,"t":0.4,"b":0.4},"art/skills/oreh-gold-blaze.webp":{"l":0.15,"r":0.36,"t":0,"b":0.98},"art/skills/oreh-judgment.webp":{"l":0.35,"r":0.24,"t":0.13,"b":0.9},"art/skills/oreh-lightning-flare.webp":{"l":0.04,"r":0,"t":0.23,"b":0.77},"art/skills/oreh-nihil.webp":{"l":0.39,"r":0.24,"t":0,"b":0.98},"art/skills/oreh-shadow.webp":{"l":0,"r":0.04,"t":0.04,"b":0.69},"art/skills/oreh-singularity.webp":{"l":0.51,"r":0.51,"t":0.27,"b":1},"art/skills/paul-fire.webp":{"l":0.37,"r":0.01,"t":0.38,"b":0.15},"art/skills/paul-round.webp":{"l":0.19,"r":0.72,"t":0.29,"b":0.81},"art/skills/paul-ult.webp":{"l":0.24,"r":0.61,"t":0.19,"b":0.4},"art/skills/reo-buio-sfera.webp":{"l":0,"r":0.43,"t":0,"b":0.85},"art/skills/reo-buio-spada.webp":{"l":0.95,"r":0.72,"t":0.71,"b":1},"art/skills/reo-luce-sfera.webp":{"l":0.63,"r":0.28,"t":0.23,"b":0.98},"art/skills/reo-luce-spada.webp":{"l":0.67,"r":0.48,"t":0.5,"b":1},"art/skills/reo-profezione.webp":{"l":0.59,"r":0.59,"t":0.02,"b":1},"art/skills/reo-scissione.webp":{"l":0.73,"r":0.96,"t":0.35,"b":0.96},"art/skills/reo-spacca.webp":{"l":0.04,"r":0.6,"t":0.44,"b":0.9},"art/skills/reo-tempo.webp":{"l":0.47,"r":0.45,"t":0.02,"b":1},"art/skills/rin-crimson-sphere-1.webp":{"l":0.52,"r":0.24,"t":0.33,"b":0.48},"art/skills/rin-crimson-sphere-2.webp":{"l":0.17,"r":0.25,"t":0.23,"b":0.21},"art/skills/rin-crimson-sphere-3.webp":{"l":0.33,"r":0.51,"t":0.38,"b":0.65},"art/skills/rin-ember-cut-1.webp":{"l":0.27,"r":0.08,"t":0.33,"b":0.35},"art/skills/rin-ember-cut-2.webp":{"l":0.52,"r":0.28,"t":0.21,"b":0.33},"art/skills/rin-ember-cut-3.webp":{"l":0.6,"r":0.32,"t":0.4,"b":0.71},"art/skills/rin-talent.webp":{"l":0.52,"r":0.35,"t":0.6,"b":0.54},"art/skills/rin-ult.webp":{"l":0,"r":0.43,"t":0.29,"b":0.17},"art/skills/robin-break.webp":{"l":0.33,"r":0.41,"t":0.42,"b":0.35},"art/skills/robin-prayer.webp":{"l":0,"r":0,"t":0.04,"b":0.79},"art/skills/robin-ult.webp":{"l":0.55,"r":0.28,"t":0.17,"b":0.63},"art/skills/sadara-guitar.webp":{"l":0.21,"r":0.44,"t":0.17,"b":0.21},"art/skills/sadara-sax.webp":{"l":0.15,"r":0.55,"t":0.19,"b":0.04},"art/skills/sadara-ult.webp":{"l":0.57,"r":0.47,"t":0.33,"b":0.08},"art/skills/stranger-1.webp":{"l":0.31,"r":0.64,"t":0.77,"b":0.35},"art/skills/stranger-2.webp":{"l":0.31,"r":0.64,"t":0.77,"b":0.35},"art/skills/stranger-ult.webp":{"l":0.31,"r":0.64,"t":0.77,"b":0.35},"art/skills/tachibana-queens-will-true.webp":{"l":0.56,"r":0.52,"t":0.13,"b":1},"art/skills/tachibana-queens-will.webp":{"l":0.8,"r":0.25,"t":0.27,"b":1},"art/skills/tachibana-royal-guard.webp":{"l":0.48,"r":0.25,"t":0.5,"b":0.92},"art/skills/tachibana-true-form.webp":{"l":0.33,"r":0.39,"t":0.1,"b":1},"art/skills/tachibana-ult-wait.webp":{"l":0.16,"r":0.56,"t":0.67,"b":0.98},"art/skills/tachibana-ult.webp":{"l":0.35,"r":0.31,"t":0.06,"b":1},"art/skills/talon-coil.webp":{"l":0.6,"r":0.52,"t":0.02,"b":1},"art/skills/talon-eclipse.webp":{"l":0.33,"r":0.41,"t":0.48,"b":0.98},"art/skills/talon-heartseed.webp":{"l":0.36,"r":0.32,"t":0.15,"b":0.94},"art/skills/ymir-raggio.webp":{"l":0.28,"r":0.72,"t":0.46,"b":0.17},"art/skills/ymir-sfera.webp":{"l":0.4,"r":0.64,"t":0.52,"b":0.77},"art/skills/ymir-vipera.webp":{"l":0.59,"r":0.59,"t":0.56,"b":0.9},"art/skills/zenith-blade.webp":{"l":0.03,"r":0.33,"t":0.29,"b":0.48},"art/skills/zenith-ghosts.webp":{"l":0.11,"r":0.11,"t":0.25,"b":0.42},"art/skills/zenith-vita.webp":{"l":0.19,"r":0.27,"t":0.25,"b":1},"art/enemies/challenge-aelin-skill-1.webp":{"l":0.33,"r":0.16,"t":0.08,"b":0.83},"art/enemies/challenge-aelin-skill-2.webp":{"l":0.05,"r":0.11,"t":0.06,"b":0.79},"art/enemies/challenge-aelin-wide.webp":{"l":0.24,"r":0.35,"t":0.06,"b":1},"art/enemies/challenge-aelin.webp":{"l":0.24,"r":0.35,"t":0.06,"b":1},"art/enemies/challenge-firebird-skill-1.webp":{"l":0.48,"r":0.47,"t":0.48,"b":0.35},"art/enemies/challenge-firebird-skill-2.webp":{"l":0.33,"r":0.49,"t":0.6,"b":0},"art/enemies/challenge-firebird-wide.webp":{"l":0,"r":0.05,"t":0.04,"b":0.1},"art/enemies/challenge-firebird.webp":{"l":0.56,"r":0.49,"t":0.08,"b":0.15},"art/enemies/challenge-naeris-skill-1.webp":{"l":0,"r":0.25,"t":0.13,"b":0.65},"art/enemies/challenge-naeris-skill-2.webp":{"l":0.01,"r":0.43,"t":0.06,"b":0.92},"art/enemies/challenge-naeris-wide.webp":{"l":0.52,"r":0.39,"t":0.25,"b":1},"art/enemies/challenge-naeris.webp":{"l":0.52,"r":0.39,"t":0.25,"b":1},"art/enemies/challenge-phoenix-skill-1.webp":{"l":0.63,"r":0.64,"t":0.81,"b":0.06},"art/enemies/challenge-phoenix-skill-2.webp":{"l":0.25,"r":0.83,"t":0.31,"b":0.79},"art/enemies/challenge-phoenix-wide.webp":{"l":0.21,"r":0.81,"t":0.5,"b":0.79},"art/enemies/challenge-phoenix.webp":{"l":0.65,"r":0.73,"t":0.54,"b":0.88},"art/enemies/challenge-reflection-skill-1.webp":{"l":0.57,"r":0.33,"t":0.35,"b":1},"art/enemies/challenge-reflection-skill-2.webp":{"l":0.19,"r":0.89,"t":0.17,"b":1},"art/enemies/challenge-reflection-wide.webp":{"l":0.21,"r":0.05,"t":0.4,"b":0.83},"art/enemies/challenge-reflection.webp":{"l":0.63,"r":0.67,"t":0,"b":0.96},"art/enemies/challenge-stag-skill-2.webp":{"l":0.04,"r":0.29,"t":0.63,"b":0.6},"art/enemies/challenge-stag-wide.webp":{"l":0.05,"r":0,"t":0.46,"b":0.63},"art/enemies/challenge-stag.webp":{"l":0.11,"r":1,"t":0.56,"b":0.54},"art/enemies/crimson-ashfang.webp":{"l":0.79,"r":0.57,"t":0.33,"b":0.92},"art/enemies/crimson-bee.webp":{"l":0.4,"r":0.44,"t":0.15,"b":0.13},"art/enemies/crimson-golem.webp":{"l":0.33,"r":0.47,"t":0.23,"b":0.38},"art/enemies/crimson-imp-1.webp":{"l":0,"r":0.01,"t":0,"b":0},"art/enemies/crimson-imp-2.webp":{"l":0,"r":0,"t":0,"b":0.02},"art/enemies/crimson-imp-3.webp":{"l":0,"r":0,"t":0,"b":0.17},"art/enemies/crimson-imp-4.webp":{"l":0,"r":0,"t":0,"b":0.02},"art/enemies/crimson-maw.webp":{"l":0.19,"r":0.2,"t":0,"b":0.25},"art/enemies/crimson-vixen.webp":{"l":0,"r":0.11,"t":0.06,"b":0.58},"art/enemies/crimson-wraith.webp":{"l":0,"r":0,"t":0.02,"b":0.6},"art/enemies/ev156-frostbelly.webp":{"l":0.04,"r":0.45,"t":0.13,"b":0.73},"art/enemies/ev156-gift-gold.webp":{"l":0.08,"r":0.07,"t":0,"b":0},"art/enemies/ev156-gift-green.webp":{"l":0.08,"r":0.07,"t":0,"b":0},"art/enemies/ev156-gift-red.webp":{"l":0,"r":0,"t":0,"b":0},"art/enemies/ev156-grumblesack-skill-1.webp":{"l":0.21,"r":0.15,"t":0.33,"b":0.21},"art/enemies/ev156-grumblesack-skill-2.webp":{"l":0.11,"r":0.27,"t":0,"b":0.15},"art/enemies/ev156-grumblesack.webp":{"l":0,"r":0.12,"t":0,"b":0.35},"art/enemies/ev156-krampling.webp":{"l":0,"r":0.21,"t":0,"b":0.19},"art/enemies/ev156-sackling.webp":{"l":0,"r":0,"t":0,"b":0},"art/enemies/ev156-snowgremlin.webp":{"l":0.01,"r":0.33,"t":0,"b":0.65},"art/enemies/ev156-tinselimp.webp":{"l":0.23,"r":0.56,"t":0,"b":0.42},"art/enemies/frost-aldric.webp":{"l":0.37,"r":0.57,"t":0,"b":1},"art/enemies/frost-cragfaw.webp":{"l":0.36,"r":0.43,"t":0.63,"b":0},"art/enemies/frost-cragmaw.webp":{"l":0.03,"r":0.23,"t":0.02,"b":0.33},"art/enemies/frost-harpy.webp":{"l":0.63,"r":0.41,"t":0.35,"b":0.17},"art/enemies/frost-heart.webp":{"l":0,"r":0,"t":0,"b":0},"art/enemies/frost-hoarwing.webp":{"l":0.43,"r":0.57,"t":0.4,"b":0.83},"art/enemies/frost-hrimna-skill-1.webp":{"l":0.49,"r":0.64,"t":0.02,"b":0.85},"art/enemies/frost-hrimna-skill-2.webp":{"l":0.33,"r":0.57,"t":0.23,"b":0.33},"art/enemies/frost-hrimna-ult.webp":{"l":0.47,"r":0.35,"t":0.08,"b":0.79},"art/enemies/frost-hrimna.webp":{"l":0.23,"r":0.81,"t":0.25,"b":0.88},"art/enemies/frost-hungerhorn.webp":{"l":0.09,"r":0.29,"t":0.29,"b":0.33},"art/enemies/frost-jarl.webp":{"l":0.29,"r":0.92,"t":0.65,"b":0.23},"art/enemies/frost-poacher.webp":{"l":0.41,"r":0.88,"t":0.1,"b":0.27},"art/enemies/frost-rimepup.webp":{"l":0.01,"r":0.04,"t":0,"b":0},"art/enemies/frost-sentry.webp":{"l":0.57,"r":0.8,"t":0.9,"b":0.67},"art/enemies/frost-skadra.webp":{"l":0.07,"r":0.15,"t":0,"b":0.58},"art/enemies/frost-slushling.webp":{"l":0.33,"r":0.29,"t":0.04,"b":0.94},"art/enemies/frost-verglas.webp":{"l":0,"r":0.11,"t":0.08,"b":0.94},"art/enemies/frost-wolfshead.webp":{"l":0.31,"r":0.36,"t":0,"b":0.44},"art/enemies/frost-yukina.webp":{"l":0.04,"r":0.2,"t":0.04,"b":0.52},"art/enemies/gilded-altea-skill-1.webp":{"l":0.11,"r":0.21,"t":0,"b":0.81},"art/enemies/gilded-altea-skill-2.webp":{"l":0.09,"r":0.11,"t":0,"b":0.96},"art/enemies/gilded-altea.webp":{"l":0,"r":0.35,"t":0.06,"b":0.81},"art/enemies/gilded-common-1.webp":{"l":0.15,"r":0,"t":0.19,"b":0.77},"art/enemies/gilded-common-2.webp":{"l":0.47,"r":0.76,"t":0.21,"b":0.21},"art/enemies/gilded-common-3.webp":{"l":0.33,"r":0.21,"t":0.1,"b":0.69},"art/enemies/gilded-common-4.webp":{"l":0.13,"r":0.25,"t":0.38,"b":0.4},"art/enemies/gilded-elite-1.webp":{"l":0,"r":0.28,"t":0.06,"b":0.73},"art/enemies/gilded-elite-2.webp":{"l":0.25,"r":0.12,"t":0.04,"b":0.67},"art/enemies/gilded-elite-3.webp":{"l":0.13,"r":0.28,"t":0.19,"b":0.31},"art/enemies/gilded-elite-4.webp":{"l":0.33,"r":0,"t":0.19,"b":0.9},"art/enemies/gilded-guard-x.webp":{"l":0.67,"r":0.6,"t":0.02,"b":0.69},"art/enemies/gilded-guard-y.webp":{"l":0.51,"r":0.48,"t":0.1,"b":0.73},"art/enemies/goblin-assassin-1.webp":{"l":0.41,"r":0.31,"t":0.02,"b":0.79},"art/enemies/goblin-assassin-2.webp":{"l":0.24,"r":0.16,"t":0.21,"b":0.67},"art/enemies/goblin-assassin-3.webp":{"l":0.47,"r":0.76,"t":0.23,"b":0.79},"art/enemies/goblin-beast-1.webp":{"l":0.19,"r":0.31,"t":0,"b":0.02},"art/enemies/goblin-beast-2.webp":{"l":0.49,"r":0.49,"t":0.15,"b":1},"art/enemies/goblin-brawler-1.webp":{"l":0.31,"r":0.79,"t":0.17,"b":0.42},"art/enemies/goblin-brawler-2.webp":{"l":0.69,"r":0.89,"t":0.42,"b":0.88},"art/enemies/goblin-flyer-1.webp":{"l":0.11,"r":0.19,"t":0.21,"b":0.42},"art/enemies/goblin-flyer-2.webp":{"l":0.31,"r":0.27,"t":0,"b":0.69},"art/enemies/goblin-flyer-3.webp":{"l":0.45,"r":0.95,"t":0.33,"b":0.71},"art/enemies/goblin-guard.webp":{"l":0.19,"r":0.92,"t":0.58,"b":0.75},"art/enemies/goblin-king-full.webp":{"l":0.27,"r":0.61,"t":0.08,"b":1},"art/enemies/goblin-king.webp":{"l":0.27,"r":0.61,"t":0.08,"b":1},"art/enemies/goblin-mage-1.webp":{"l":0.05,"r":0.09,"t":0.23,"b":0.46},"art/enemies/goblin-mage-2.webp":{"l":0.23,"r":0.53,"t":0.5,"b":0.92},"art/enemies/goblin-mage-3.webp":{"l":0,"r":0.03,"t":0,"b":0.17},"art/enemies/goblin-raider-1.webp":{"l":0,"r":0.43,"t":0,"b":0.19},"art/enemies/goblin-raider-2.webp":{"l":0,"r":0.05,"t":0.21,"b":0.77},"art/enemies/goblin-raider-3.webp":{"l":0,"r":0,"t":0,"b":0.21},"art/enemies/goblin-raider-4.webp":{"l":0,"r":0,"t":0,"b":0.52},"art/enemies/ignara.webp":{"l":0.45,"r":0.57,"t":0.1,"b":1},"art/enemies/tidal-eel.webp":{"l":0.01,"r":0.15,"t":0.08,"b":0.56},"art/enemies/tidal-gulper.webp":{"l":0.2,"r":0,"t":0.25,"b":0.54},"art/enemies/tidal-hag.webp":{"l":0.16,"r":0.37,"t":0.31,"b":0.98},"art/enemies/tidal-lurker.webp":{"l":0.59,"r":0.61,"t":0.21,"b":1},"art/enemies/tidal-maiden.webp":{"l":0.11,"r":0.23,"t":0.19,"b":0.94},"art/enemies/tidal-nerelle.webp":{"l":0,"r":0.03,"t":0.71,"b":0.52},"art/enemies/tidal-siren-abyss.webp":{"l":0.57,"r":0.4,"t":0.13,"b":0.73},"art/enemies/tidal-siren-pale.webp":{"l":0,"r":0.2,"t":0.25,"b":0.81},"art/enemies/tidal-siren-tide.webp":{"l":0.75,"r":0.48,"t":0.23,"b":0.48},"art/enemies/vale-amaranth-f-ult.webp":{"l":0.41,"r":0.16,"t":0.63,"b":0.02},"art/enemies/vale-amaranth-f.webp":{"l":0.01,"r":0.21,"t":0.02,"b":0.83},"art/enemies/vale-amaranth-m-ult.webp":{"l":0.28,"r":0.69,"t":0.31,"b":0.23},"art/enemies/vale-amaranth-m.webp":{"l":0.11,"r":0.73,"t":0.27,"b":0.15},"art/enemies/vale-asphodel.webp":{"l":0.04,"r":0.24,"t":0.25,"b":0.77},"art/enemies/vale-candlemoth.webp":{"l":0.67,"r":0.25,"t":0.08,"b":0.56},"art/enemies/vale-cocoon.webp":{"l":0.28,"r":0.24,"t":0.46,"b":0.04},"art/enemies/vale-gardener.webp":{"l":0.33,"r":0.08,"t":0.06,"b":0.85},"art/enemies/vale-goliath.webp":{"l":0.35,"r":0.24,"t":0.6,"b":0.33},"art/enemies/vale-gravecrawler.webp":{"l":0.41,"r":0.01,"t":0.75,"b":0},"art/enemies/vale-ilune.webp":{"l":0.04,"r":0.12,"t":0.04,"b":0.77},"art/enemies/vale-knight.webp":{"l":0.11,"r":0.65,"t":0.04,"b":0.54},"art/enemies/vale-moonstrider.webp":{"l":0.28,"r":0.17,"t":0.6,"b":0.04},"art/enemies/vale-noctua.webp":{"l":0.16,"r":0.67,"t":0.04,"b":0.9},"art/enemies/vale-nymph.webp":{"l":0.03,"r":0.12,"t":0,"b":0.02},"art/enemies/vale-pearlback.webp":{"l":0,"r":0.05,"t":0.35,"b":0.04},"art/enemies/vale-reaper.webp":{"l":0.08,"r":0.27,"t":0.58,"b":0.52},"art/enemies/vale-smokebelly.webp":{"l":0.11,"r":0.44,"t":0.04,"b":0.54},"art/enemies/vale-thurifer.webp":{"l":0.07,"r":0.31,"t":0.48,"b":0.73},"art/enemies/vale-veilweaver.webp":{"l":0.49,"r":0.53,"t":0.69,"b":0.17},"art/enemies/vale-widowgrin.webp":{"l":0.44,"r":0.56,"t":0.85,"b":0.15},"art/enemies/vein-brine.webp":{"l":0.28,"r":0.15,"t":0.06,"b":0.94},"art/enemies/vein-ember.webp":{"l":0.2,"r":0.21,"t":0.13,"b":1},"art/enemies/vein-gold.webp":{"l":0.73,"r":0.43,"t":0.27,"b":0.94},"art/enemies/vein-rime.webp":{"l":0.37,"r":0.48,"t":0,"b":1},"art/enemies/vein-root.webp":{"l":1,"r":0.01,"t":0.98,"b":0.88},"art/npc/ambrose-chibi.webp":{"l":0,"r":0.04,"t":0,"b":0},"art/npc/ambrose-moved.webp":{"l":0.36,"r":0.52,"t":0,"b":0.85},"art/npc/ambrose.webp":{"l":0.53,"r":0.61,"t":0.33,"b":1},"art/npc/badulan-chibi.webp":{"l":0,"r":0,"t":0.17,"b":0.25},"art/npc/badulan-laugh.webp":{"l":0.28,"r":0.68,"t":0.88,"b":0.54},"art/npc/badulan-shock.webp":{"l":0.57,"r":0.71,"t":0.71,"b":1},"art/npc/badulan-sulk.webp":{"l":0.12,"r":0.41,"t":0.65,"b":0.83},"art/npc/badulan.webp":{"l":0.75,"r":0.69,"t":0.92,"b":1},"art/npc/barkeep-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/barkeep-shock.webp":{"l":0.43,"r":0.73,"t":0,"b":1},"art/npc/barkeep-shout.webp":{"l":0.43,"r":0.43,"t":0,"b":0.9},"art/npc/barkeep-smug.webp":{"l":0.21,"r":0.44,"t":0,"b":0.88},"art/npc/barkeep.webp":{"l":0.44,"r":0.63,"t":0.17,"b":0.98},"art/npc/bram.webp":{"l":0.63,"r":0.24,"t":0.5,"b":0.13},"art/npc/brynja-chibi.webp":{"l":0,"r":0,"t":0,"b":0.08},"art/npc/brynja-scared.webp":{"l":0.48,"r":0.52,"t":0.23,"b":0.94},"art/npc/brynja.webp":{"l":0.39,"r":0.88,"t":0.02,"b":0.75},"art/npc/cinder.webp":{"l":0.21,"r":0.45,"t":0.23,"b":0.29},"art/npc/clerk-chibi.webp":{"l":0,"r":0,"t":0,"b":0.08},"art/npc/clerk-facepalm.webp":{"l":0,"r":0,"t":0,"b":0.5},"art/npc/clerk-shock.webp":{"l":0.29,"r":0.09,"t":0.08,"b":0.48},"art/npc/clerk-smug.webp":{"l":0.04,"r":0.19,"t":0.02,"b":0.63},"art/npc/clerk.webp":{"l":0,"r":0,"t":0,"b":0.5},"art/npc/corwin-chibi.webp":{"l":0,"r":0,"t":0.1,"b":0},"art/npc/corwin-despair-talk.webp":{"l":0.44,"r":0,"t":0.5,"b":0.92},"art/npc/corwin-despair.webp":{"l":0,"r":0.44,"t":0.92,"b":0.5},"art/npc/corwin-talk.webp":{"l":0.27,"r":0.07,"t":0,"b":0.77},"art/npc/corwin.webp":{"l":0.07,"r":0.27,"t":0.77,"b":0},"art/npc/crier-chibi.webp":{"l":0,"r":0,"t":0.15,"b":0.08},"art/npc/crier.webp":{"l":0.69,"r":0.61,"t":0.48,"b":1},"art/npc/dobbin-awake.webp":{"l":0.33,"r":0.33,"t":0.48,"b":1},"art/npc/dobbin-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/dobbin.webp":{"l":0.43,"r":0.71,"t":0.06,"b":1},"art/npc/edda-chibi.webp":{"l":0,"r":0.01,"t":0,"b":0},"art/npc/edda-shy.webp":{"l":0.16,"r":0.53,"t":0.27,"b":0.98},"art/npc/edda.webp":{"l":0.12,"r":0.55,"t":0.23,"b":0.94},"art/npc/fennick-chibi.webp":{"l":0,"r":0,"t":0,"b":0.27},"art/npc/fennick-serious.webp":{"l":0.39,"r":0.45,"t":0.02,"b":1},"art/npc/fennick-shock.webp":{"l":0.36,"r":0.64,"t":0.21,"b":0.85},"art/npc/fennick-shy.webp":{"l":0.35,"r":0.57,"t":0.02,"b":0.96},"art/npc/fennick.webp":{"l":0,"r":0.57,"t":0,"b":0.81},"art/npc/goblin-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/heart-f.webp":{"l":0.07,"r":0.29,"t":0.1,"b":0.17},"art/npc/heart-m.webp":{"l":0.05,"r":0.44,"t":0.02,"b":0.58},"art/npc/herald.webp":{"l":0.85,"r":0.59,"t":0.31,"b":0.73},"art/npc/hilde-angry.webp":{"l":0.19,"r":0.53,"t":0.65,"b":0.69},"art/npc/hilde-chibi.webp":{"l":0,"r":0,"t":0,"b":0.27},"art/npc/hilde-proud.webp":{"l":0.12,"r":0.21,"t":0.23,"b":0.75},"art/npc/hilde-tired.webp":{"l":0,"r":0.33,"t":0.31,"b":0.71},"art/npc/hilde.webp":{"l":0.05,"r":0.16,"t":0.17,"b":0.69},"art/npc/hollis-calm.webp":{"l":0.15,"r":0.72,"t":0.31,"b":1},"art/npc/hollis-chibi.webp":{"l":0,"r":0,"t":0,"b":0.17},"art/npc/ishara-angry.webp":{"l":0,"r":0.05,"t":0.02,"b":0.85},"art/npc/ishara-chibi.webp":{"l":0,"r":0,"t":0,"b":0.04},"art/npc/ishara-sad.webp":{"l":0.35,"r":0.11,"t":0.15,"b":0.94},"art/npc/ishara.webp":{"l":0.44,"r":0.15,"t":0.02,"b":0.9},"art/npc/jin.webp":{"l":0.35,"r":0.79,"t":0.44,"b":0.33},"art/npc/johta-calm.webp":{"l":0.63,"r":0.75,"t":0.54,"b":0.85},"art/npc/kaja-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/kaja-laugh.webp":{"l":0.35,"r":0.43,"t":0.21,"b":0.83},"art/npc/kaja.webp":{"l":0.41,"r":0.48,"t":0.38,"b":0.96},"art/npc/kasim-chibi.webp":{"l":0,"r":0,"t":0.06,"b":0.31},"art/npc/kasim-glad.webp":{"l":0.25,"r":0,"t":0.06,"b":0.79},"art/npc/kasim.webp":{"l":0.04,"r":0.31,"t":0.1,"b":0.71},"art/npc/kira.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/love-f-angry.webp":{"l":0.16,"r":0.12,"t":0.23,"b":0.67},"art/npc/love-f-chibi.webp":{"l":0.04,"r":0,"t":0.25,"b":0.1},"art/npc/love-f-shock.webp":{"l":0.27,"r":0.47,"t":0.25,"b":0.98},"art/npc/love-f-shy.webp":{"l":0.52,"r":0.48,"t":0.25,"b":1},"art/npc/love-f-smile.webp":{"l":0.36,"r":0.47,"t":0.19,"b":0.96},"art/npc/love-f.webp":{"l":0.53,"r":0.13,"t":0.13,"b":0.83},"art/npc/love-m-chibi.webp":{"l":0,"r":0,"t":0.02,"b":0.1},"art/npc/love-m-laugh.webp":{"l":0.03,"r":0,"t":0.04,"b":0.77},"art/npc/love-m-serious.webp":{"l":0.16,"r":0.52,"t":0.06,"b":0.79},"art/npc/love-m-shock.webp":{"l":0.32,"r":0,"t":0,"b":0.88},"art/npc/love-m-shy.webp":{"l":0,"r":0,"t":0.02,"b":0.69},"art/npc/love-m.webp":{"l":0.19,"r":0,"t":0.04,"b":0.79},"art/npc/lun-chibi.webp":{"l":0,"r":0,"t":0,"b":0.1},"art/npc/lun-solemn.webp":{"l":0.6,"r":0.49,"t":0,"b":0.94},"art/npc/lun.webp":{"l":0.11,"r":0.4,"t":0.1,"b":0.98},"art/npc/maelis.webp":{"l":0.24,"r":0.28,"t":0.04,"b":0.98},"art/npc/mellie-chibi.webp":{"l":0,"r":0,"t":0,"b":0.04},"art/npc/mellie-sly.webp":{"l":0.13,"r":0.01,"t":0.19,"b":0.67},"art/npc/mellie.webp":{"l":0,"r":0.2,"t":0.1,"b":0.67},"art/npc/nell-chibi.webp":{"l":0,"r":0,"t":0,"b":0.15},"art/npc/nell-laugh.webp":{"l":0.33,"r":0.41,"t":0.15,"b":1},"art/npc/nell-shock.webp":{"l":0.47,"r":0.33,"t":0.27,"b":1},"art/npc/nell-stern.webp":{"l":0.19,"r":0.37,"t":0.19,"b":0.9},"art/npc/nell.webp":{"l":0.08,"r":0.2,"t":0.21,"b":0.92},"art/npc/night107.webp":{"l":0.37,"r":0.24,"t":0.02,"b":0.75},"art/npc/nyssa-chibi.webp":{"l":0,"r":0,"t":0,"b":0.08},"art/npc/nyssa-vision.webp":{"l":0.08,"r":0.29,"t":0.19,"b":0.98},"art/npc/nyssa.webp":{"l":0,"r":0,"t":0,"b":0.73},"art/npc/odile-shy.webp":{"l":0.15,"r":0.45,"t":0.1,"b":0.98},"art/npc/odile-solemn.webp":{"l":0.12,"r":0.2,"t":0.08,"b":1},"art/npc/odile.webp":{"l":0.07,"r":0.12,"t":0.29,"b":0.98},"art/npc/pip-calm.webp":{"l":0.73,"r":0.57,"t":0.77,"b":1},"art/npc/pip-chibi.webp":{"l":0,"r":0,"t":0.13,"b":0.15},"art/npc/poppy.webp":{"l":0.2,"r":0.51,"t":0.15,"b":0.35},"art/npc/pottle-calm.webp":{"l":0.37,"r":0.52,"t":0.23,"b":0.88},"art/npc/pottle-chibi.webp":{"l":0,"r":0,"t":0.15,"b":0.08},"art/npc/quill-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/quill-shock.webp":{"l":0,"r":0.37,"t":0,"b":0.9},"art/npc/quill.webp":{"l":0.16,"r":0.19,"t":0,"b":0.92},"art/npc/rin-calm.webp":{"l":0.07,"r":0.09,"t":0.04,"b":0.92},"art/npc/sable.webp":{"l":0.68,"r":0.25,"t":0.48,"b":0.46},"art/npc/saffi-calm.webp":{"l":0.44,"r":0.57,"t":0.38,"b":0.9},"art/npc/saffi-chibi.webp":{"l":0,"r":0,"t":0.02,"b":0},"art/npc/saffi-idle.webp":{"l":0,"r":0.01,"t":0.02,"b":0.06},"art/npc/saffi.webp":{"l":0.28,"r":0.57,"t":0.27,"b":0.35},"art/npc/samira-chibi.webp":{"l":0,"r":0,"t":0,"b":0.08},"art/npc/samira-shock.webp":{"l":0.43,"r":0.92,"t":0.54,"b":0.92},"art/npc/samira-whisper.webp":{"l":0.2,"r":0.32,"t":0.23,"b":0.85},"art/npc/samira.webp":{"l":0,"r":0.57,"t":0.25,"b":0.85},"art/npc/sekhra-chibi.webp":{"l":0,"r":0,"t":0,"b":0.21},"art/npc/sekhra-moved.webp":{"l":0.04,"r":0.21,"t":0.21,"b":0.77},"art/npc/sekhra-stern.webp":{"l":0.09,"r":0.53,"t":0.4,"b":0.96},"art/npc/sekhra.webp":{"l":0.13,"r":0.05,"t":0.23,"b":0.98},"art/npc/seraphine-calm.webp":{"l":0.19,"r":0.4,"t":0.23,"b":0.98},"art/npc/seraphine-idle.webp":{"l":0.04,"r":0.01,"t":0.06,"b":0.23},"art/npc/seraphine.webp":{"l":0.17,"r":0.24,"t":0.27,"b":0.17},"art/npc/seren.webp":{"l":0.01,"r":0.61,"t":0.23,"b":0.73},"art/npc/sigurd-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/sigurd-warn.webp":{"l":0.39,"r":0.69,"t":0.29,"b":1},"art/npc/sigurd.webp":{"l":0.28,"r":0.53,"t":0.17,"b":1},"art/npc/silas.webp":{"l":0.29,"r":0.72,"t":0.29,"b":0.73},"art/npc/sphinx-asleep.webp":{"l":0.89,"r":0.48,"t":0.25,"b":1},"art/npc/sphinx-riddle.webp":{"l":0.37,"r":0.52,"t":0.19,"b":0.96},"art/npc/sphinx.webp":{"l":0.32,"r":0.37,"t":0.1,"b":0.83},"art/npc/tariq-chibi.webp":{"l":0,"r":0,"t":0,"b":0.02},"art/npc/tariq-despair.webp":{"l":0.35,"r":0.68,"t":0.31,"b":0.6},"art/npc/tariq.webp":{"l":0.04,"r":0,"t":0.21,"b":0.4},"art/npc/tessaly-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/tessaly-drama.webp":{"l":0.48,"r":0.47,"t":0.23,"b":0.94},"art/npc/tessaly.webp":{"l":0.11,"r":0.59,"t":0.1,"b":0.92},"art/npc/thessa.webp":{"l":0.2,"r":0.4,"t":0.08,"b":0.21},"art/npc/torvald-chibi.webp":{"l":0,"r":0.16,"t":0.19,"b":0.13},"art/npc/torvald-wink.webp":{"l":0.31,"r":0.65,"t":0,"b":0.96},"art/npc/torvald.webp":{"l":0,"r":0.53,"t":0,"b":0.88},"art/npc/twelve-chibi.webp":{"l":0,"r":0,"t":0,"b":0.02},"art/npc/twelve.webp":{"l":0.32,"r":0.44,"t":0.46,"b":0.63},"art/npc/vela-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/vela-unmasked.webp":{"l":0.39,"r":0.61,"t":0.25,"b":1},"art/npc/vela.webp":{"l":0,"r":0.12,"t":0,"b":0.96},"art/npc/vesper.webp":{"l":0.47,"r":0.37,"t":0.17,"b":0.88},"art/npc/wren-chibi.webp":{"l":0,"r":0,"t":0,"b":0.1},"art/npc/ysolde-chibi.webp":{"l":0,"r":0,"t":0,"b":0},"art/npc/ysolde-worried.webp":{"l":0.11,"r":0.24,"t":0,"b":0.9},"art/npc/ysolde.webp":{"l":0.11,"r":0.29,"t":0.21,"b":0.98},"art/npc/yuzuha.webp":{"l":0.4,"r":0.12,"t":0,"b":0.08},"art/you/chibi-f-fire.webp":{"l":0,"r":0,"t":0,"b":0.08},"art/you/chibi-f-grass.webp":{"l":0,"r":0,"t":0,"b":0.06},"art/you/chibi-f-water.webp":{"l":0,"r":0,"t":0,"b":0.13},"art/you/chibi-m-fire.webp":{"l":0,"r":0,"t":0.02,"b":0.29},"art/you/chibi-m-grass.webp":{"l":0.01,"r":0.21,"t":0.02,"b":0.15},"art/you/chibi-m-water.webp":{"l":0,"r":0.11,"t":0,"b":0.17},"art/you/f-fire.webp":{"l":0,"r":0,"t":0,"b":0.73},"art/you/f-grass.webp":{"l":0.04,"r":0.19,"t":0.13,"b":0.88},"art/you/f-water.webp":{"l":0,"r":0.15,"t":0.1,"b":0.67},"art/you/fight-f-fire.webp":{"l":0.47,"r":0.47,"t":0.25,"b":0.46},"art/you/fight-f-grass.webp":{"l":0.35,"r":0.8,"t":0,"b":0.38},"art/you/fight-f-water.webp":{"l":0.59,"r":0.73,"t":0.4,"b":0.54},"art/you/fight-m-fire.webp":{"l":0,"r":0.36,"t":0,"b":0.6},"art/you/fight-m-grass.webp":{"l":0.24,"r":0.12,"t":0.15,"b":0.88},"art/you/fight-m-water.webp":{"l":0,"r":0,"t":0,"b":0.79},"art/you/m-fire.webp":{"l":0,"r":0,"t":0.17,"b":0.65},"art/you/m-grass.webp":{"l":0,"r":0,"t":0,"b":0.75},"art/you/m-water.webp":{"l":0,"r":0,"t":0.02,"b":0.67},"art/you/ssr-f-fire.webp":{"l":0.71,"r":0.45,"t":0.79,"b":0.38},"art/you/ssr-f-grass.webp":{"l":0.64,"r":0.28,"t":0.21,"b":0.4},"art/you/ssr-f-water.webp":{"l":0.51,"r":0.25,"t":0.25,"b":0.83},"art/you/ssr-m-fire.webp":{"l":0.2,"r":0.61,"t":0.38,"b":0.96},"art/you/ssr-m-grass.webp":{"l":0.63,"r":0.81,"t":0.4,"b":0.58},"art/you/ssr-m-water.webp":{"l":0.49,"r":0.56,"t":0.4,"b":0.79},"art/you/ur-f-fire.webp":{"l":0.76,"r":0.47,"t":0.75,"b":0.31},"art/you/ur-f-grass.webp":{"l":0.11,"r":0.36,"t":0.25,"b":0.42},"art/you/ur-f-water.webp":{"l":0.52,"r":0.19,"t":0.06,"b":0.31},"art/you/ur-m-fire.webp":{"l":0.96,"r":0.65,"t":0.85,"b":0.94},"art/you/ur-m-grass.webp":{"l":0.43,"r":0.6,"t":0.73,"b":0.63},"art/you/ur-m-water.webp":{"l":0.23,"r":0.43,"t":0.42,"b":0.42},"art/skins/hela-naughty-fiamma.webp":{"l":0.29,"r":0.25,"t":0.27,"b":0.6},"art/skins/hela-naughty-taglio.webp":{"l":0.57,"r":0.43,"t":0.23,"b":0.75},"art/skins/hela-naughty-ult.webp":{"l":0.76,"r":0.39,"t":0.42,"b":0.71},"art/skins/hela-naughty.webp":{"l":0.11,"r":0.04,"t":0.17,"b":0.42}};
 const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
+  // round 191: on the Labyrinth's tiles an enemy has its tile's strength; anywhere else its own
+  const spawnFoe = (token, lv) => foeMade191(token, lv, run);
   // round 151: a DEF read at its old size, so it stops the same share of a blow as before the rework (a duel keeps the Arena's numbers)
   const guard151 = (def, side) => (DUEL127?.on ? def : fairDef151(def, side));
   let uid = 0, busy = false, run = runOf("raid", "shade"), live = false, countdown = 0, paused = false;
@@ -27963,6 +28384,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     btn.animate([{ transform: "scale(1)" }, { transform: "scale(1.12)", offset: 0.5 }, { transform: "scale(1)" }], { duration: 620, easing: "cubic-bezier(0.34, 1.56, 0.64, 1)" });
   };
   const dropDust = (e, p) => {
+    if (run.mz191) return;
     const n = dust138(DUST_OF[e.rarity] ?? DUST_OF.N);
     F.dust = (F.dust ?? 0) + n;
     if (!isAdmin()) { PLAYER.player.items.dust = (PLAYER.player.items.dust ?? 0) + n; savePlayer(); }
@@ -29725,8 +30147,8 @@ void main(){
       e.fled156 = true;
       F.grab156 = (F.grab156 ?? 0) + 1;
       say118(e, "grab and run!", "is-crit");
-      logIt("foe", `${e.name}: Grab and Run`, "it runs off with a present: this fight gives fewer gifts");
-      toast(`${e.name} runs off with a present!`);
+      logIt("foe", `${e.name}: Grab and Run`, run.ev156 ? "it runs off with a present: this fight gives fewer gifts" : "it gets away: one enemy less");
+      toast(run.ev156 ? `${e.name} runs off with a present!` : `${e.name} gets away!`);
       const n = foeEl(e);
       if (n && !REDUCED) await n.animate([{ transform: "none", opacity: 1 }, { transform: "translate(-6%, -4%) rotate(-4deg)", opacity: 1, offset: 0.25 }, { transform: "translate(60%, -10%) rotate(10deg)", opacity: 0 }], { duration: 720, easing: "cubic-bezier(0.5, 0, 0.75, 0)", fill: "forwards" }).finished.catch(() => {});
       paintFoes();
@@ -36108,7 +36530,7 @@ const mk = (ctx, cls, css = "", html = "", layer = ctx.fx) => { const e = docume
 const flashT = (ctx, color = "#fff", ms = 300, peak = 0.9, delay = 0) => { const e = mk(ctx, "mz-flash", `background:${color}`, "", ctx.top); ctx.a(e, [{ opacity: 0 }, { opacity: peak, offset: 0.04 }, { opacity: 0 }], ms, { delay, easing: "ease-out" }); return e; };
 /** The whole picture shakes together: map, smoke, light. */
 const quake = (ctx, px = 10, ms = 500, delay = 0) => ctx.a(ctx.rig, [0, 1, 2, 3, 4, 5, 6, 7, 8].map((k) => ({ transform: k === 0 || k === 8 ? "none" : `translate(${rr(-1, 1) * px * (1 - k / 8)}px, ${rr(-1, 1) * px * (1 - k / 8)}px)` })), ms, { delay, easing: "linear", fill: "none" });
-const dimMap = (ctx, filter, ms = 400) => ctx.a(ctx.map, [{ filter: "none" }, { filter }], ms);
+const dimMap = (ctx, filter, ms = 400) => (ctx.map.querySelector(".mz3-cards") ? null : ctx.a(ctx.map, [{ filter: "none" }, { filter }], ms));
 const cardOf = (h) => `<div class="mz-c">${makeCard(h, { face: "front", label: false }).outerHTML}</div>`;
 const foeCardOf = (f) => `<div class="mz-c">${makeCard({ id: `foe-${f.kind}`, name: f.name, epithet: "Green Horde", rarity: f.rarity, attr: f.attr, role: f.boss ? "Boss" : "Enemy", hair: "#7ac74f", shade: "#1d2a10", art: f.art, focus: f.focus }, { label: false, index: 0 }).outerHTML}</div>`;
 
@@ -36441,7 +36863,7 @@ const artWin = (ctx, src, R, views, o = {}) => {
 const bossTitle = async (ctx, B) => {
   const { W, H } = ctx, ph = ctx.phone, size = Math.round(Math.min(H * (ph ? 0.1 : 0.165), W * (ph ? 0.135 : 0.1)));
   const scrim = mk(ctx, "mz-scrim", "", "", ctx.top);
-  const t = mk(ctx, "mz-title", `--bc:${BOSS_ART.col.c};font-size:${size}px`,
+  const t = mk(ctx, "mz-title", `--bc:${(B.col ?? BOSS_ART.col).c};font-size:${size}px`,
     `<div class="mz-title-line"><span class="mz-tag">Boss</span><small>${B.title}</small></div>` +
     `<b>${B.name.split(" ").map((w) => `<span>${[...w].map((c) => `<i>${c}</i>`).join("")}</span>`).join(" ")}</b>` +
     `<div class="mz-title-hp"><span>Lv ${B.lv}</span><span class="mz-title-bar"><i></i></span><em>0</em></div>`, ctx.top);
@@ -36459,7 +36881,54 @@ const bossTitle = async (ctx, B) => {
   await toBlack(ctx, 420);
 };
 
+/* K5 on a wide screen: a picture is never drawn past its own pixels, so on the PC one picture cannot fill the window (the October entrance left
+   the right half empty). Here the two stand side by side, each cut along the slant, with the dark and the lightning between them; then your
+   hero is pushed out, the guard keeps the right side whole, and its name takes the left. Any boss: its own picture, face and colours. */
+const K5wide = async (ctx, B, A) => {
+  const pal = { c: PAL[A.attr].c, l: PAL[A.attr].l, m: PAL[A.attr].m }, L = tint(ctx, { ...pal, k: A.attr }), me = ctx.h, { W, H } = ctx, white = { ...L, rgb: { ...L.rgb, l: [1, 1, 1] } };
+  B = { ...B, col: pal }; ctx.top.classList.add("is-k5w");
+  dimMap(ctx, "brightness(0.18) blur(3px)");
+  const sl = H * 0.11, wide = (src) => Math.min(W * 0.487 + sl, capOf(src) / ART_H), hw = wide(me.art), bw = wide(A.src);
+  // her window runs from the left edge to the slant, the guard's from the slant to the right edge; `d` moves the cut
+  const herBox = { x: 0, y: 0, w: hw, h: H }, hisBox = { x: W - bw, y: 0, w: bw, h: H };
+  const herClip = (d = 0) => `polygon(0px 0px, ${hw - d}px 0px, ${hw - sl * 2 - d}px ${H}px, 0px ${H}px)`, hisClip = `polygon(${sl * 2}px 0px, ${bw}px 0px, ${bw}px ${H}px, 0px ${H}px)`;
+  const mid = { a: { x: (hw + W - bw + sl * 2) / 2, y: 0 }, b: { x: (hw - sl * 2 + W - bw) / 2, y: H } }, edge = { a: { x: W - bw + sl * 2, y: 0 }, b: { x: W - bw, y: H } };
+  const her = artWin(ctx, me.art, herBox, [{ at: me.focus, ax: 0.5, ay: 0.4 }]), his = artWin(ctx, A.src, hisBox, [{ at: A.face, ax: 0.5, ay: 0.4 }]);
+  her.win.style.clipPath = herClip(); his.win.style.clipPath = hisClip; his.win.style.transformOrigin = "100% 45%";
+  ctx.a(her.win, [{ transform: "translateX(-100%)" }, { transform: "none" }], 560, { easing: EXPO });
+  ctx.a(his.win, [{ transform: "translateX(100%)" }, { transform: "none" }], 560, { easing: EXPO, delay: 60 });
+  await ctx.wait(480);
+  const bolt = (s, d = 0) => { gBolt(white, s.a, s.b, H * 0.02, 700, { delay: d }); P.line(L, s.a, s.b, 26, { ms: 200, delay: d, speed: [40, 220], life: [0.3, 0.6], col: "l" }); };
+  bolt(mid); bolt(mid, 380); flashT(ctx, "#fff", 260, 0.6); quake(ctx, 10, 420);
+  const vs = mk(ctx, "mz-vs mz-vs--boss", `left:${(mid.a.x + mid.b.x) / 2}px;top:${H / 2}px`, "VS", ctx.top);
+  ctx.a(vs, [{ opacity: 0, transform: "translate(-50%, -50%) scale(2.4)" }, { opacity: 1, transform: "translate(-50%, -50%) scale(0.95)", offset: 0.6 }, { opacity: 1, transform: "translate(-50%, -50%)" }], 360, { easing: EXPI });
+  await ctx.wait(800);
+  // the guard pushes: a step forward, and your hero's side shrinks and darkens
+  const hard = "cubic-bezier(0.8, 0, 0.2, 1)";
+  ctx.a(his.win, [{ transform: "none" }, { transform: "scale(1.035)" }], 520, { easing: hard });
+  ctx.a(her.win, [{ clipPath: herClip(), transform: "none" }, { clipPath: herClip(W * 0.1), transform: `translateX(${-W * 0.05}px)` }], 520, { easing: hard });
+  ctx.a(her.img, [{ filter: "none" }, { filter: "brightness(0.5) saturate(0.7)" }], 520);
+  ctx.a(vs, [{ opacity: 1, transform: "translate(-50%, -50%)" }, { opacity: 0, transform: "translate(-50%, -50%) scale(1.8) rotate(-8deg)" }], 380, { easing: EXPO, delay: 140 });
+  bolt(edge, 200); quake(ctx, 16, 600, 120);
+  await ctx.wait(1000);
+  // and throws your hero out: the left side is the guard's smoke, and its name
+  ctx.a(her.win, [{ clipPath: herClip(W * 0.1), transform: `translateX(${-W * 0.05}px)` }, { clipPath: herClip(W * 0.1), transform: `translateX(${-hw - 20}px)` }], 520, { easing: EXPI });
+  ctx.a(his.win, [{ transform: "scale(1.035)" }, { transform: "none" }], 900, { easing: "cubic-bezier(0.7, 0, 0.2, 1)" });
+  bolt(edge, 480); flashT(ctx, pal.l, 300, 0.45, 450); quake(ctx, 18, 600, 450);
+  const rgb = hexRGB(pal.c); FOG.back?.play(3600, (t) => ({ uAmt: ramp(t, 0, 0.8, 0, 0.85), uDark: rgb.map((v) => v * 0.06), uLit: rgb.map((v) => v * 0.62) }));
+  P.rise(L, { x: 0, y: H * 0.45, w: W, h: H * 0.5 }, 34, { size: [2.5, 6], speed: [40, 150], life: [1, 2.2], jit: 1400, col: "c", delay: 400 });
+  await ctx.wait(900);
+  await bossTitle(ctx, B);
+};
+/** The guard's entrance: side by side where one picture cannot fill the window, the October one on tall screens; always the guard that is
+ *  there, with its own picture and colours. */
 const K5 = async (ctx, B) => {
+  const f = B.foe, attr = PAL[f.attr] ? f.attr : "dark", col = { c: PAL[attr].c, l: PAL[attr].l, m: PAL[attr].m }, rgb = hexRGB(col.c);
+  const A = { src: f.art, attr, face: f.focus ?? [0.5, 0.3], col, smoke: rgb.map((v) => v * 0.07), ember: rgb.map((v) => v * 0.75) };
+  await Promise.all([natLoad(A.src), natLoad(ctx.h.art)]);
+  return ctx.W > capOf(A.src) / ART_H ? K5wide(ctx, B, A) : K5tall(ctx, { ...B, col }, A);
+};
+const K5tall = async (ctx, B, BOSS_ART) => {
   const L = tint(ctx, { ...BOSS_ART.col, k: BOSS_ART.attr }), me = ctx.h, { W, H } = ctx, ph = ctx.phone;
   const white = { ...L, rgb: { ...L.rgb, l: [1, 1, 1] } };
   await Promise.all([natLoad(BOSS_ART.src), natLoad(me.art)]);
@@ -36524,17 +36993,13 @@ const heroOf = (m) => heroineById(m.id);
 const floorOf = (run) => makeFloor(run.floor, (run.seed + run.floor * 7919) | 0);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 
-/* the enemies grow with the floor and with every row climbed */
-const FOE_KINDS_MZ = ["raider", "raider", "assassin", "assassin", "brawler"];
+/* who waits on a tile and how strong it is: mz191-data.js */
 const FOE_RAR = ["N", "R", "SR", "SSR", "UR"];
-const foeLevel = (fi, row) => [1, 30, 60][fi] + 3 * Math.max(0, row - 1);
-const BOSS_LV = [25, 55, 90], BOSS_RAR = ["SR", "SSR", "UR"];
-const rarAt = (fi, row, up) => FOE_RAR[Math.min(4, fi + up + (Math.random() < row / 14 ? 1 : 0))];
 /** The fight a tile holds, ready for the battle: the waves, the team as the run has it, and what a win pays. */
 const fightSpec = (run, nd) => {
   const fi = run.floor, elite = nd.type === "elite", boss = nd.type === "boss";
-  const level = boss ? BOSS_LV[fi] : foeLevel(fi, nd.row);
-  const waves = boss ? [[`king:${BOSS_RAR[fi]}`]] : [Array.from({ length: elite ? 2 : 3 }, () => `${pick(FOE_KINDS_MZ)}:${rarAt(fi, nd.row, elite ? 1 : 0)}`)];
+  const floor = floorOf(run), T191 = MAZE191.tile(floor, nd, run.team), level = T191.lv, mini = T191.mini >= 0;
+  const waves = [MAZE191.who(floor, nd).map((f) => `${f.kind}:${f.rarity}`)];
   const alive = run.team.map((m, i) => ({ ...m, i })).filter((m) => m.hp > 0);
   // the three in the field fight; when one of them is already down, the reserve takes her place from the start
   const field = alive.filter((m) => m.i < FIELD);
@@ -36543,9 +37008,7 @@ const fightSpec = (run, nd) => {
   const pay = boss ? { lv: 0, star: 0, coins: 100 } : elite ? { lv: 3, star: 1, coins: 20 } : { lv: 5 + Math.floor(Math.random() * 3), star: 0, coins: 10 };
   const loot = [pay.lv && `+${pay.lv} levels to everyone, the reserve too`, pay.star && "+1 awakening star to everyone", `+${pay.coins} coins`, boss && "+1 summon reroll"].filter(Boolean).map((t) => `<span>${t}</span>`).join("");
   return {
-    kind: "maze", title: `Floor ${fi + 1} · ${boss ? "the guard" : elite ? "elite" : "fight"}`, waves, level, won: boss ? "the guard falls" : "the way is clear", hpMul: elite ? 1.5 : 0, pay,
-    // from halfway up the first floor the enemies are 30% stronger in every stat
-    statMul: fi > 0 || nd.row >= 5 || boss ? 1.3 : 0,
+    kind: "maze", title: `Floor ${fi + 1} · ${boss ? "the guard" : mini ? "mini boss" : elite ? "elite" : "fight"}`, waves, level, won: boss ? "the guard falls" : "the way is clear", pay, mz191: T191,
     maze: { field: field.map((m) => m.id), reserve: res?.id ?? null, prog: Object.fromEntries(run.team.map((m) => [m.id, { lv: m.lv, stars: m.stars }])), hp: Object.fromEntries(run.team.map((m) => [m.id, m.hp])), buffs: run.buffs, titan: run.passives.includes("titan"), wind: run.passives.includes("wind"), loot },
   };
 };
@@ -36553,7 +37016,7 @@ const fightSpec = (run, nd) => {
 const previewFoe = (spec) => {
   const tokens = spec.waves[0], best = tokens.reduce((a, t) => (FOE_RAR.indexOf(t.split(":")[1]) > FOE_RAR.indexOf(a.split(":")[1]) ? t : a), tokens[0]);
   const [kindId, rarity] = best.split(":"), kind = FOE_KINDS[kindId], face = kind.faces.find((f) => f.rarity === rarity) ?? kind.faces[0];
-  return { kind: kindId, name: kind.name, rarity, attr: kind.attr === "random" ? pick(["fire", "water", "grass"]) : kind.attr, art: face.art, focus: face.focus, boss: !!kind.boss };
+  return { kind: kindId, name: kind.name, rarity, attr: kind.attr === "random" ? pick(["fire", "water", "grass"]) : pick([].concat(kind.attr)), art: face.art, focus: face.focus, boss: !!kind.boss };
 };
 /** Five heroines for a Summon tile, by the floor's rates, never one already in the team, never above the floor's top rarity. */
 const RANK_OF = { SR: 0, SSR: 1, UR: 2, LR: 3 };
@@ -36572,14 +37035,50 @@ const summon = (run) => {
   return out;
 };
 
+/* ── round 191 · the map in relief, on a PC: a file of its own (art/maze191-3d.js: Three.js, the engine, the world, the map), asked for when
+ *  the Labyrinth opens. Where it cannot be drawn, if it does not come, and on a phone, the October map (mountMap) is the one. ── */
+let need191 = null;
+/** Is the game in its phone version? (The page says it, around the stage.) */
+const phone191 = (stage) => stage.closest("[data-device]")?.dataset.device === "phone";
+const relief191 = (stage) => {
+  if (phone191(stage) || window.__MZ_FLAT191) return Promise.resolve(null);
+  return (need191 ??= new Promise((done) => {
+    if (window.MZ3) { done(window.MZ3); return; }
+    const s = document.createElement("script");
+    s.src = "art/maze191-3d.js";
+    s.onload = () => done(window.MZ3 ?? null);
+    s.onerror = () => { s.remove(); need191 = null; done(null); };
+    document.head.append(s);
+  }).then((M) => (M?.ready({ GLYPH, FOE_KINDS, makeFloor, makeCard, who: MAZE191.who, tile: MAZE191.tile }) ? M : null)));
+};
+/** A floor's guard, as the page says it. */
+const king191 = (fi) => { const C = MAZE191.cfg(fi), K = FOE_KINDS[C.boss.k]; return { name: K.name.split(",")[0], art: K.faces[0].art, lv: C.boss.lv }; };
+/** The week's reward, each thing with its picture, how many and its name. (The pass's page, whose pictures these are, comes after the game has
+ *  opened: a page opened straight on the Labyrinth draws them a moment later, see renderHome.) */
+const prize191 = (r) => { if (!window.PASS160) return ""; const n = r.n >= 10000 ? `${Math.round(r.n / 100) / 10}k` : Math.round(r.n).toLocaleString("en-US"); return `<li title="${PASS160.say(r)}">${PASS160.ric(r)}${r.k === "skin" ? "" : `<b>${n}</b>`}</li>`; };
+/** The home of the mode on a PC: what it is, a new run, how the last one ended, the three floors with their guards and the week's rewards. */
+const home191 = (run, say, at) => {
+  const over = run?.over, end = over ? `<div class="mz3-end is-${over}"><b>${over === "won" ? "You beat the Labyrinth" : run.quit ? `You gave up on floor ${run.floor + 1}` : `The run ends on floor ${run.floor + 1}`}</b><p>${run.team.map((m) => `${heroOf(m).name} Lv ${m.lv}${m.stars ? ` ${m.stars}★` : ""}`).join(", ")}. ${run.fights} fight${run.fights === 1 ? "" : "s"} won.</p></div>` : "";
+  return `<div class="mz3-home"><div class="mz3-top"><button class="gm-sub-back" type="button" data-gm-go="home" aria-label="Back"><svg viewBox="0 0 13.71 10.71" aria-hidden="true"><path d="M13.71 5.35H0.71M5.71 10.35L0.71 5.35L5.71 0.35"/></svg></button></div>
+    <div class="mz3-say"><h2 class="gm-sub-title" tabindex="-1">Labyrinth<span class="head-stop" aria-hidden="true">.</span></h2><p>Three floors and one hero to start with. Every tile changes the run, the team grows on the way, and a guard waits at the end of each floor. Play as much as you like: each floor's reward comes back every Monday.</p>${end}<div class="mz3-cta"><button class="gm-btn" type="button" data-mz-new>${over ? "start a new run" : "start a run"}</button><button class="mz3-how" type="button" data-mz3-how aria-expanded="false">how it works</button></div></div>
+    <ul class="mz3-rules" hidden>${say.map(([g, name, text]) => `<li style="--tc:${TILE[g].col}">${glyph(g, "mz-rules-g")}<b>${name}</b><span>${text}</span></li>`).join("")}</ul>
+    <div class="mz3-floors" role="group" aria-label="The three floors and their weekly rewards">${FLOORS.map((F, i) => { const b = king191(i), rw = MAZE191.cfg(i).rw, got = MAZE191.taken(i); return `<button type="button" data-mz3-floor="${i}" aria-pressed="${at === i}"><span class="mz3-fpic"><img src="${b.art}" alt="" draggable="false"></span><span class="mz3-ft"><small>Floor ${F.n}</small><b>${F.name}</b><i>${b.name}, Lv ${b.lv}</i></span><ul>${rw.map(prize191).join("")}</ul><em class="${got ? "is-got" : ""}">${!rw.length ? "" : got ? "Taken, back on Monday" : "This week’s reward"}</em></button>`; }).join("")}</div></div>`;
+};
+
 const init = (api) => {
   const host = api.host;
-  let run = loadRun(), floor = null, map = null, busy = false, choice = null, mountedFor = "";
+  let run = loadRun(), floor = null, map = null, busy = false, choice = null, mountedFor = "", shown = "", at191 = 0, mounting = false, warm191 = null;
+  // round 191: a PC has the new home and the map in relief; a phone keeps October's
+  const wide191 = () => !phone191(api.stage);
   host.innerHTML = `<div class="mz-screen" data-mz-home hidden></div><div class="mz-screen" data-mz-pick hidden></div>
     <div class="mz-run" data-mz-run hidden><div class="mz-rig" data-mz-rig><div class="mz-view" data-mz-view></div><div class="mz-ev" data-mz-ev hidden></div></div><div class="mz-cover" aria-hidden="true"></div><div class="mz-hud" data-mz-hud></div></div>`;
   const homeEl = $("[data-mz-home]", host), pickEl = $("[data-mz-pick]", host), runEl = $("[data-mz-run]", host);
   const rig = $("[data-mz-rig]", host), viewEl = $("[data-mz-view]", host), evEl = $("[data-mz-ev]", host), hudEl = $("[data-mz-hud]", host);
-  const screen = (name) => { homeEl.hidden = name !== "home"; pickEl.hidden = name !== "pick"; runEl.hidden = name !== "run"; };
+  const screen = (name) => {
+    homeEl.hidden = name !== "home"; pickEl.hidden = name !== "pick"; runEl.hidden = name !== "run";
+    shown = name; host.dataset.mz3 = wide191() ? name : "";
+    if (wide191()) relief191(api.stage).then((M) => { if (M && shown === name) { if (M.homeFloor !== at191) M.homeFloor = at191; M.screen(name, host); } });
+  };
   const save = () => saveRun(run);
   const head = (title) => `<div class="gm-sub-head"><button class="gm-sub-back" type="button" data-gm-go="home" aria-label="Back"><svg viewBox="0 0 13.71 10.71" aria-hidden="true"><path d="M13.71 5.35H0.71M5.71 10.35L0.71 5.35L5.71 0.35"/></svg></button><h2 class="gm-sub-title" tabindex="-1">${title}<span class="head-stop" aria-hidden="true">.</span></h2></div>`;
   const leader = () => heroOf(run.team[0]);
@@ -36589,14 +37088,20 @@ const init = (api) => {
   /* ── the home of the mode: the rules, a new run, or how the last one ended ── */
   const TILE_RULES = [
     ["fight", "Fight", "3 enemies. Everyone gains 5–7 levels, and 10 coins."],
-    ["elite", "Elite", "2 enemies with half again their HP. Everyone gains an awakening star and 3 levels, and 20 coins. Three a floor."],
+    ["elite", "Elite", "Two stronger enemies, or a mini boss. Everyone gains an awakening star and 3 levels, and 20 coins. Three a floor."],
     ["potion", "Potion", "Everyone heals 30–60% of their HP."],
     ["angel", "Angel", "Brings back a fallen ally of your choice. Three a floor."],
     ["pull", "Summon", "Five heroes face down: turn them and take one. Three a floor."],
     ["cart", "Cart", "Potions, revives and stones that raise the team's stats for the whole run. One a floor."],
-    ["boss", "Boss", "The floor's guard. 100 coins, a summon reroll and a passive for the rest of the run."],
+    ["boss", "Boss", "The floor's guard. 100 coins, a summon reroll, a passive for the rest of the run and, once a week, the floor's reward."],
   ];
   const renderHome = () => {
+    homeEl.classList.toggle("is-mz3", wide191());
+    if (wide191()) {
+      homeEl.innerHTML = home191(run, TILE_RULES, at191);
+      if (!window.PASS160) setTimeout(() => { if (!homeEl.hidden) renderHome(); });
+      return;
+    }
     const over = run?.over;
     const end = over ? `<div class="mz-end is-${over}"><b>${over === "won" ? "You beat the Labyrinth" : run.quit ? `You gave up on floor ${run.floor + 1}` : `The run ends on floor ${run.floor + 1}`}</b>
       <p>${run.team.map((m) => `${heroOf(m).name} lv ${m.lv}${m.stars ? ` ${m.stars}★` : ""}`).join(" · ")}</p><p>${run.fights} fights won · ${run.coins} coins left</p></div>` : "";
@@ -36611,7 +37116,7 @@ const init = (api) => {
   const renderPick = () => {
     const srs = HEROINES.filter((h) => h.rarity === "SR");
     pickEl.innerHTML = `${head("Choose your hero")}
-      <p class="gm-sub-lede">She starts the run at Lv 1. The rest of the team joins along the way, from the Summon tiles.</p>
+      <p class="gm-sub-lede">Your hero starts the run at Lv 1. The rest of the team joins along the way, from the Summon tiles.</p>
       <div class="st-grid">${srs.map((h) => `<button class="st-pick" type="button" data-mz-choose="${h.id}" aria-pressed="${choice === h.id}">
         <span class="st-card">${makeCard(h, { label: false }).outerHTML}</span>
         <span class="st-name">${h.name}<small>${h.rarity} · ${attrName(h)} · ${h.role}</small></span>
@@ -36786,9 +37291,9 @@ const init = (api) => {
   const doFight = async (nd) => {
     const spec = fightSpec(run, nd);
     if (nd.type === "boss") {
-      const king = spawnFoe(spec.waves[0][0], spec.level);
-      await play(async (ctx) => { await K5(ctx, { name: king.name, title: `Guardian of ${FLOORS[run.floor].name}`, lv: spec.level, hp: Math.round(king.max * (spec.statMul || 1)) }); runEl.classList.add("is-dark"); });
-    } else await play(async (ctx) => { await A3(ctx, previewFoe(spec), nd.type === "elite" ? "ELITE" : ""); runEl.classList.add("is-dark"); });
+      const king = foeMade191(spec.waves[0][0], spec.level, spec), who = MAZE191.who(floor, nd)[0];
+      await play(async (ctx) => { await K5(ctx, { foe: who, name: king.name.split(",")[0], title: `Guardian of ${FLOORS[run.floor].name}`, lv: spec.level, hp: king.max }); runEl.classList.add("is-dark"); });
+    } else await play(async (ctx) => { await A3(ctx, previewFoe(spec), nd.type === "elite" ? (spec.mz191.mini >= 0 ? "MINI BOSS" : "ELITE") : ""); runEl.classList.add("is-dark"); });
     const res = await api.fight(spec);
     runEl.classList.remove("is-dark");
     if (!res || res.left) return "left";
@@ -36798,9 +37303,6 @@ const init = (api) => {
     run.coins += spec.pay.coins;
     for (const m of run.team) { m.lv = Math.min(LV_CAP, m.lv + spec.pay.lv); m.stars = Math.min(STAR_CAP, m.stars + spec.pay.star); }
     if (nd.type === "boss") run.rerolls += 1;
-    // items, up to UR and LR: they stay with the Player after the run
-    const found = nd.type === "boss" ? gainItems(ITEM_DROPS.maze, 2) : nd.type === "elite" ? gainItems(ITEM_DROPS.maze, 1) : [];
-    if (found.length) await sheet({ type: nd.type, col: TILE[nd.type].col, kicker: "items", title: found.length > 1 ? "Two items" : "An item", body: `<div class="mz-items">${found.map(itemTile).join("")}</div><p class="mz-gain">${found.map((i) => i.name).join(" · ")}. They stay with you after the run.</p>` });
     return "won";
   };
   const doPotion = async () => {
@@ -36846,13 +37348,17 @@ const init = (api) => {
       const h = five[k], lv = Math.max(1, Math.round(run.team.reduce((s, m) => s + m.lv, 0) / run.team.length));
       const joiner = { id: h.id, lv, stars: 0, hp: 1 };
       if (run.team.length < TEAM) { run.team.push(joiner); return; }
-      const out = await sheet({ type: "pull", col: TILE.pull.col, kicker: "the team is full", title: `${h.name} joins at lv ${lv}`, body: `<p class="mz-gain">She takes the place of…</p>${picks(run.team.map((m) => ({ html: chipOf(heroOf(m)), name: heroOf(m).name, note: `lv ${m.lv}${m.hp <= 0 ? ", down" : ""}` })))}`, actions: [{ label: `leave ${h.name}`, ghost: true, value: -1 }] });
+      const out = await sheet({ type: "pull", col: TILE.pull.col, kicker: "the team is full", title: `${h.name} joins at lv ${lv}`, body: `<p class="mz-gain">Whose place in the team?</p>${picks(run.team.map((m) => ({ html: chipOf(heroOf(m)), name: heroOf(m).name, note: `lv ${m.lv}${m.hp <= 0 ? ", down" : ""}` })))}`, actions: [{ label: `leave ${h.name}`, ghost: true, value: -1 }] });
       if (out >= 0) run.team[out] = joiner;
       return;
     }
   };
   const doBoss = async () => {
     const left = PASSIVES.filter((p) => !run.passives.includes(p.id)), last = run.floor === FLOORS.length - 1;
+    // round 191: kept as soon as it is given, so leaving the page here loses nothing and gives nothing twice
+    const gift = run.gift191 === run.floor ? null : MAZE191.give(run.floor);
+    run.gift191 = run.floor; save();
+    if (gift) await sheet({ type: "boss", col: TILE.boss.col, kicker: `floor ${run.floor + 1} cleared`, title: "This week’s reward", body: `<ul class="mz3-gift">${gift.rw.map((r, i) => `<li style="--i:${i}">${PASS160.ric(r, "is-xl")}<b>${PASS160.say(r)}</b></li>`).join("")}</ul>${gift.lines.some((l) => /chest: /i.test(l)) ? `<p class="mz-gain mz3-inside">${gift.lines.filter((l) => /chest: /i.test(l)).join("<br>")}</p>` : ""}<p class="mz-gain">${gift.admin ? "The Admin sees it: the players keep it." : "It is yours, whatever happens next in the run."} This floor gives it again from Monday.</p>` });
     if (left.length && !last) {
       const k = await sheet({ type: "boss", col: TILE.boss.col, kicker: `floor ${run.floor + 1} cleared`, title: "Choose a passive", body: `<p class="mz-gain">It lasts for the rest of the run.</p><div class="mz-passives">${left.map((p, i) => `<button type="button" class="mz-passive" data-k="${i}"><b>${p.name}</b><small>${p.text}</small></button>`).join("")}</div>`, actions: [] });
       run.passives.push(left[k].id);
@@ -36917,13 +37423,28 @@ const init = (api) => {
   const mount = async (intro, afterBuild) => {
     floor = floorOf(run);
     map?.destroy();
+    map = null;
     viewEl.replaceChildren();
     screen("run");
     paintHud();
-    map = mountMap(viewEl, runEl, floor, run, leader());
+    busy = true; mounting = true;
+    // round 191: the floor's title stands until the map in relief is there (its file comes the first time only); never behind a closed page
+    const wait = wide191() ? H("div", "mz3-veil", "", `<p><span>Floor ${floor.F.n}</span><b>${floor.F.name}</b></p>`, viewEl) : null;
+    const M = await relief191(api.stage);
+    while (!runEl.getClientRects().length) await sleep(150);
+    runEl.classList.toggle("is-mz3", !!M);
+    map = M ? M.mount(viewEl, runEl, floor, run, leader()) : mountMap(viewEl, runEl, floor, run, leader());
+    wait?.remove();
+    mounting = false;
     mountedFor = `${run.seed}:${run.floor}`;
     afterBuild?.();
-    busy = true;
+    if (M && !warm191) {
+      // a whole face-to-face plays once behind the title, all but invisible and on a scrap of its own: the first real one starts at once
+      evEl.hidden = false; evEl.style.opacity = "0.01"; evEl.style.pointerEvents = "none";
+      const d = H("div", "", "position:absolute;left:0;top:0;width:90px;height:90px;background:#101418", "", evEl.parentElement), c = evCtx(evEl, d, d, leader(), { x: 60, y: 60 });
+      A3(c, previewFoe(fightSpec(run, floor.nodes.find((n) => n.type === "fight")))).catch(() => {});
+      M.warming = warm191 = new Promise((r) => setTimeout(() => { for (const an of c.own) an.cancel(); FOG.back?.stop(); FOG.front?.stop(); GLX?.reset(); evEl.hidden = true; evEl.style.opacity = ""; evEl.style.pointerEvents = ""; evEl.replaceChildren(); d.remove(); r(); }, 1300));
+    }
     await map.intro(intro);
     busy = false;
     if (run.pending) await waiting(floor.nodes[run.at]);
@@ -36950,6 +37471,10 @@ const init = (api) => {
   });
   runEl.addEventListener("keydown", (e) => { const t = e.target.closest?.("[data-node]"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(floor.nodes[+t.dataset.node]); } });
   host.addEventListener("click", (e) => {
+    const how = e.target.closest("[data-mz3-how]");
+    if (how) { const r = $(".mz3-rules", homeEl); r.hidden = !r.hidden; how.setAttribute("aria-expanded", String(!r.hidden)); return; }
+    const fl = e.target.closest("[data-mz3-floor]");
+    if (fl) { at191 = +fl.dataset.mz3Floor; $$("[data-mz3-floor]", homeEl).forEach((b) => b.setAttribute("aria-pressed", String(b === fl))); relief191(api.stage).then((M) => M?.floor(at191, host)); return; }
     if (e.target.closest("[data-mz-new]")) { choice = null; renderPick(); screen("pick"); $(".gm-sub-title", pickEl)?.focus({ preventScroll: true }); return; }
     const c = e.target.closest("[data-mz-choose]");
     if (c) { choice = c.dataset.mzChoose; renderPick(); $(`[data-mz-choose="${choice}"]`, pickEl)?.focus({ preventScroll: true }); return; }
@@ -36960,6 +37485,9 @@ const init = (api) => {
     /** The menu opens the mode: a run under way comes back where it was. */
     enter() {
       if (!run || run.over) { renderHome(); screen("home"); return; }
+      if (mounting) { screen("run"); paintHud(); return; }
+      // from the PC's version to the phone's: the October map takes the relief's place
+      if (map && !wide191() && runEl.classList.contains("is-mz3")) { mount(false); return; }
       // a fight left waiting asks again what to do
       if (mountedFor === `${run.seed}:${run.floor}` && map) { screen("run"); paintHud(); if (run.pending && !busy && !$(".mz-sheet", runEl)) waiting(floor.nodes[run.at]); return; }
       mount(false);
@@ -41372,7 +41900,7 @@ const gCard = (h, px, { big = false } = {}) => {
 // round 122: deep122, the veins under the island and the forge's rule (the page Sottosuolo)
 // round 157: events, each event's dates, rewards, stamina and stall as the Database changed them (the page Eventi; the game reads
 // them through ev156Cfg)
-const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics", "affinity"];
+const PACK_PARTS = ["edits", "news", "bosses", "banners", "stages", "web", "reset", "modes", "app", "notes", "places", "smith", "people", "guest", "cards", "codes", "shop102", "bal106", "challenge", "login", "glow121", "deep122", "events", "pass", "relics", "affinity", "maze"];
 /** In the Database program the Gestionale is the whole window, with no game behind it. */
 const GEST_ONLY = !!window.OREH_GEST_ONLY;
 const D = { edits: {}, news: [], log: [], bosses: [], banners: null, stages: {}, web: {}, version: 0, history: [], codes: [], login: [] };
@@ -43745,7 +44273,7 @@ const notesGuess = () => {
   if (st.length) out.push({ t: "Story changes", s: `Stage${st.length > 1 ? "s" : ""} ${st.slice(0, 5).join(", ")}${st.length > 5 ? " and more" : ""} retuned.` });
   if (maps.length) out.push({ t: "New paths", s: `The map of ${maps.join(" and ")} changed.` });
   // the launch
-  if (keys.has("modes")) out.push({ t: "Game modes", s: `The Labyrinth is ${D.modes?.maze ? "open" : "closed"}. Challenge Mode is ${D.modes?.boss ? "open" : "closed"}.` });
+  if (keys.has("modes")) out.push({ t: "Game modes", s: `The Labyrinth is ${D.modes?.maze !== false ? "open" : "closed"}. Challenge Mode is ${D.modes?.boss ? "open" : "closed"}.` });
   if (keys.has("app") && D.app?.build) out.push({ t: "A new version of the game", s: "Update the game to keep playing." });
   if (keys.has("reset")) out.push(D.reset?.on === false ? { t: "No reset", s: "Your progress stays as it is." } : { t: "A fresh start", s: `The beta ends on ${dayEN(D.reset?.at ?? LAUNCH_AT)}: every account starts again from the beginning that day.` });
   const title = made.length ? (made.length > 1 ? "New summons" : made[0].name) : bNew.length ? (bNew.length > 1 ? "New bosses" : bNew[0].name) : moved.length ? "Summon update"
@@ -43895,7 +44423,7 @@ const publishChecks = () => {
   }
   for (const b of D.banners ?? []) for (const [s, t] of bannerChecks(b)) out.push([s, `${b.name}: ${t}`]);
   if (D.log.some((l) => l.key === "app")) out.push(!D.app?.build ? ["ok", "Versione: nessun aggiornamento richiesto."] : D.app.url ? ["ok", "Versione: ogni gioco più vecchio chiede di scaricare quella nuova da Patreon."] : ["ok", "Versione: il tasto dei giocatori apre la pagina Patreon di Oreh Ai."]);
-  if (D.log.some((l) => l.key === "modes")) out.push(["ok", `Modalità: Labyrinth ${D.modes?.maze ? "aperto" : "chiuso"}, Challenge Mode ${D.modes?.boss ? "aperta" : "chiusa"} per i giocatori.`]);
+  if (D.log.some((l) => l.key === "modes")) out.push(["ok", `Modalità: Labyrinth ${D.modes?.maze !== false ? "aperto" : "chiuso"}, Challenge Mode ${D.modes?.boss ? "aperta" : "chiusa"} per i giocatori.`]);
   if (D.log.some((l) => l.key === "reset")) {
     const r = resetG();
     if (!r.on) out.push(["warn", "Lancio: il reset degli account è spento, gli account della beta restano come sono."]);
@@ -44203,12 +44731,12 @@ const viewLaunch = (host) => {
   qs("[data-now]", host).addEventListener("click", () => set({ at: new Date().toISOString(), on: true }));
   qs("[data-def]", host).addEventListener("click", () => set({ at: LAUNCH_AT, on: true }));
   const modes = qs("[data-modes]", host);
-  for (const b of modes.querySelectorAll("[data-mode]")) b.checked = D.modes?.[b.dataset.mode] === true;
+  for (const b of modes.querySelectorAll("[data-mode]")) b.checked = b.dataset.mode === "maze" ? D.modes?.maze !== false : D.modes?.[b.dataset.mode] === true;
   modes.addEventListener("change", (ev) => {
     const b = ev.target.closest("[data-mode]");
     if (!b) return;
     D.modes = { ...(D.modes ?? {}), [b.dataset.mode]: b.checked };
-    change("Lancio", "modes", `Per i giocatori: Labyrinth ${D.modes.maze ? "aperto" : "chiuso"}, Challenge Mode ${D.modes.boss ? "aperta" : "chiusa"}`);
+    change("Lancio", "modes", `Per i giocatori: Labyrinth ${D.modes.maze !== false ? "aperto" : "chiuso"}, Challenge Mode ${D.modes.boss ? "aperta" : "chiusa"}`);
   });
   const appUrl = qs("[data-app-url]", host), appAsk = qs("[data-app-ask]", host);
   const itBuild = (b) => { const m = /^(\d{4})-(\d\d)-(\d\d)-(\d\d)(\d\d)$/.exec(b ?? ""); return m ? new Date(+m[1], +m[2] - 1, +m[3], +m[4], +m[5]).toLocaleString("it-IT", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" }) : b; };
@@ -46255,14 +46783,9 @@ const viewPass161 = (host) => {
    larghi il doppio); tocchi uno scomparto e accanto si apre la sua scheda; «Cambia premio» fa scorrere da destra gli scaffali: i tipi
    con la loro foto, i filtri degli equipaggiamenti, la ricerca, le foto grandi. Ogni modifica va subito nella bozza (D.pass.seasons[k],
    D.pass.xp) e ai giocatori con «Manda online». Si scorre con la rotella. ══ */
-const viewPass166 = (host) => {
+/** Il catalogo dei premi, uno per le pagine Pass e Labirinto (round 191). */
+const premi166 = () => {
   const nf = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
-  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)", SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
-  const an = (el, kf, ms, o = {}) => (el ? el.animate(kf, { duration: ms, easing: EASE, fill: "both", ...o }) : null);
-  const stagger = (els, { y = 14, gap = 28, delay = 0, ms = 520 } = {}) => [...els].forEach((el, i) => an(el, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], ms, { delay: delay + i * gap, fill: "backwards" }));
-  const press = (el) => an(el, [{ transform: "scale(0.94)" }, { transform: "none" }], 260, { easing: SPRING, fill: "none" });
-  const SEARCH = '<svg class="g-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-
   /* ── il catalogo: ogni premio con la sua foto vera dal gioco, il nome e cosa fa ── */
   const CHEST = { bronze: ["#7a4524", "#4f2a14", "#a35f33", "#e0a264", "#8a5530", "#ffd8ad", "#ffb43a"], silver: ["#35496d", "#22304b", "#4d6694", "#eef3fa", "#8e99a6", "#ffffff", "#4fe3ff"], gold: ["#6e2449", "#43142c", "#93365f", "#ffd86b", "#c98f1e", "#fff4c8", "#ff4fae"] };
   let chN = 0;
@@ -46303,6 +46826,17 @@ const viewPass166 = (host) => {
   const search = (q) => ALL.filter((x) => `${x.name} ${x.sub ?? ""} ${CATS.find((c) => c[0] === x.cat)[1]}`.toLowerCase().includes(q.toLowerCase()));
   const qtyShown = (r) => (itemOf(r).one ? "" : r.n > 1 || ["gold", "gems", "dust"].includes(r.k) ? nf(r.n) : "");
   const sayR = (r) => `${qtyShown(r) ? `${qtyShown(r)} × ` : ""}${itemOf(r).name}`;
+  return { nf, CATS, ALL, keyOf, itemOf, inCat, search, qtyShown, sayR };
+};
+const viewPass166 = (host) => {
+  const nf = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)", SPRING = "cubic-bezier(0.34, 1.4, 0.64, 1)";
+  const an = (el, kf, ms, o = {}) => (el ? el.animate(kf, { duration: ms, easing: EASE, fill: "both", ...o }) : null);
+  const stagger = (els, { y = 14, gap = 28, delay = 0, ms = 520 } = {}) => [...els].forEach((el, i) => an(el, [{ opacity: 0, transform: `translateY(${y}px)` }, { opacity: 1, transform: "none" }], ms, { delay: delay + i * gap, fill: "backwards" }));
+  const press = (el) => an(el, [{ transform: "scale(0.94)" }, { transform: "none" }], 260, { easing: SPRING, fill: "none" });
+  const SEARCH = '<svg class="g-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  const { CATS, ALL, keyOf, itemOf, inCat, search, qtyShown, sayR } = premi166();
 
   /* ── la stagione aperta: quella della bozza, salvata a ogni modifica ── */
   const all = () => pass160All(D.pass);
@@ -46791,10 +47325,182 @@ const viewAff188 = (host) => {
   sum();
   resetBtn();
 };
+/* ══ round 191 · la pagina Labirinto del Database (l'utente, 19 dicembre: i premi «ogni settimana, per piano», scelti dal Database; i nemici
+   a caso tra tutti, «boss e mini boss ti dico io dove farli uscire»). Un blocco per ogni piano:
+    · il boss in fondo: chi è, il livello, HP, ATK e DEF. Finché non li scrivi i numeri li fa il gioco, dal livello e dalla forza del piano;
+      scritti, sono quelli della battaglia così come sono;
+    · le tre caselle Elite: due nemici forti a caso, oppure un mini-boss scelto da te, con i suoi numeri;
+    · la forza dei nemici del piano, e i premi della settimana (fino a 6).
+   In alto, l'interruttore per i giocatori (lo stesso della pagina Lancio). Tutto nella bozza, in D.maze.f[piano], letto da mz191-data.js; ai
+   giocatori arriva con «Manda online». ══ */
+ICON.maze ??= '<path d="M3.5 3.5H20.5V20.5H14 M10 20.5H3.5V3.5 M7.5 7.5H16.5V16.5H11 M7.5 7.5V16.5 M11 12H13.5"/>';
+const viewMaze191 = (host) => {
+  const P = premi166(), { nf, CATS, ALL, itemOf, inCat, search, sayR } = P;
+  const NAMES = ["The Ember Wilds", "The Low Marsh", "The High Reaches"], EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+  const an = (el, kf, ms, o = {}) => (el ? el.animate(kf, { duration: ms, easing: EASE, fill: "both", ...o }) : null);
+  const root = mk("div", "g166 g191");
+  root.setAttribute("data-lenis-prevent", "");
+  host.append(root);
+
+  /* ── la bozza: ogni piano si salva intero a ogni modifica ── */
+  const load = () => [0, 1, 2].map((fi) => MAZE191.cfg(fi, D.maze));
+  let W = load();
+  const put = (fi, what, from = null) => {
+    const w = W[fi], unit = (u) => ({ k: u.k, ...(u.lv != null ? { lv: u.lv } : {}), ...(u.n ? { n: { ...u.n } } : {}) });
+    D.maze = { ...(D.maze ?? {}), f: { ...(D.maze?.f ?? {}), [fi]: { boss: unit(w.boss), minis: w.minis.map((m) => (m ? unit(m) : null)), pow: w.pow, rw: w.rw.map((r) => pass160Clean(r)) } } };
+    change("Labirinto", `maze-${fi}`, `Piano ${fi + 1}: ${what}`, from);
+    const r = qs(`[data-floor="${fi}"] [data-back]`, root); if (r) r.hidden = false;
+  };
+  const kind = (k) => { const K = FOE_KINDS[k], f = K.faces[0], x = ORIG.kinds?.[k]; return { k, K, name: (K.name ?? x?.name ?? k).split(",")[0], art: f.art, rarity: f.rarity, attr: attrOfKind(K), from: K.tribe }; };
+  const autoOf = (fi, at) => { const w = W[fi], u = at === "boss" ? w.boss : w.minis[at]; return MAZE191.auto(fi, u.k, at, u.lv, D.maze); };
+  const numsOf = (fi, at) => { const u = at === "boss" ? W[fi].boss : W[fi].minis[at]; return u.n ?? autoOf(fi, at); };
+  const open = () => D.modes?.maze !== false;
+
+  /* ── i pezzi ── */
+  const picture = (x, w) => `<span class="g191-pic" style="width:${w}px"><img src="${thumbOf(x.art, w)}" alt="" draggable="false"></span>`;
+  const unitHTML = (fi, at) => {
+    const u = at === "boss" ? W[fi].boss : W[fi].minis[at];
+    if (!u) return `<div class="g191-none"><span class="g191-q" aria-hidden="true">?</span><p><b>A caso</b><small>Due nemici forti, diversi a ogni partita</small></p></div><button type="button" class="g166-btn" data-who="${at}">Scegli un mini-boss</button>`;
+    const x = kind(u.k);
+    return `<div class="g191-u">${picture(x, at === "boss" ? 196 : 104)}<div class="g191-ut"><h4>${esc(x.name)}</h4><p>${tierG(x.rarity)}${elemChip(x.attr)}</p><div class="g191-ub"><button type="button" class="g166-btn" data-who="${at}">Cambia</button>${at === "boss" ? "" : `<button type="button" class="g166-btn" data-drop="${at}">Togli</button>`}</div></div></div>
+      <div class="g191-nums" data-nums="${at}"></div><p class="g191-say" data-say="${at}"></p>`;
+  };
+  /** I numeri di chi sta su una casella: il livello (solo il boss), HP, ATK e DEF. */
+  const fillNums = (fi, at) => {
+    const sec = qs(`[data-floor="${fi}"]`, root), box = qs(`[data-nums="${at}"]`, sec), u = at === "boss" ? W[fi].boss : W[fi].minis[at];
+    if (!box || !u) return;
+    const n = numsOf(fi, at), who = kind(u.k).name, F = {};
+    const say = () => { qs(`[data-say="${at}"]`, sec).innerHTML = u.n ? `Numeri scritti da te: in battaglia sono questi. <button type="button" class="g191-link" data-auto="${at}">Rimetti quelli automatici</button>` : `Numeri automatici: seguono ${at === "boss" ? "il livello" : "la casella"} e la forza del piano. Scrivine uno e restano i tuoi.`; };
+    const redo = () => { const m = numsOf(fi, at); for (const k of ["hp", "atk", "def"]) qs("input", F[k]).value = nf(m[k]); say(); };
+    if (at === "boss") box.append(numField({ label: "Livello", value: u.lv, min: 1, max: 200, step: 1, onInput: (v) => { if (v === u.lv) return; u.lv = v; redo(); head(fi); put(fi, `${who} al livello ${v}`, box); } }));
+    for (const [k, t, lo, hi] of [["hp", "HP", 1, 999999999], ["atk", "ATK", 0, 9999999], ["def", "DEF", 0, 9999999]]) {
+      F[k] = numField({ label: t, value: n[k], min: lo, max: hi, dots: true, onInput: (v) => { const now = numsOf(fi, at); if (v === now[k]) return; u.n = { hp: now.hp, atk: now.atk, def: now.def, [k]: v }; say(); put(fi, `${who}, ${t} ${nf(v)}`, box); } });
+      box.append(F[k]);
+    }
+    say();
+    box.redo = redo;
+  };
+  const prizeHTML = (fi, r, i) => { const x = itemOf(r); return `<li class="g191-rw${x.gear ? " is-gear" : ""}${x.cat === "skin" ? " is-skin" : ""}" data-rw="${i}"><button type="button" class="g191-rwp" data-rwpick="${i}" title="Cambia: ${esc(x.name)}"><span class="g166-face-pic">${x.pic()}</span></button><b>${esc(x.name)}</b><div data-rwn></div><button type="button" class="g191-x" data-rwdrop="${i}" aria-label="Togli ${esc(x.name)}">×</button></li>`; };
+  const fillPrizes = (fi) => {
+    const sec = qs(`[data-floor="${fi}"]`, root), ul = qs("[data-prizes]", sec), w = W[fi];
+    ul.innerHTML = w.rw.map((r, i) => prizeHTML(fi, r, i)).join("") + (w.rw.length < 6 ? `<li class="g191-add"><button type="button" class="g166-btn" data-rwpick="${w.rw.length}">${ic("plus")}<span>Aggiungi un premio</span></button></li>` : "");
+    w.rw.forEach((r, i) => { const x = itemOf(r), b = qs(`[data-rw="${i}"] [data-rwn]`, ul); if (x.one) { b.innerHTML = "<small>Una sola</small>"; return; } b.append(numField({ label: "Quanti", value: r.n, min: 1, max: x.max, step: x.step, onInput: (v) => { if (v === r.n) return; r.n = v; sums(); put(fi, `premio ${sayR(r)}`, b); } })); });
+  };
+  const head = (fi) => { const s = qs(`[data-floor="${fi}"] [data-sub]`, root); if (s) s.textContent = `${NAMES[fi]} · nemici dal livello ${MAZE191.level(fi, 1)} al ${MAZE191.level(fi, 8)}, qualcosa in più se la squadra è più avanti · boss al ${W[fi].boss.lv}`; };
+  const sums = () => { const all = W.flatMap((w) => w.rw), g = (k) => all.reduce((a, r) => a + (r.k === k ? r.n : 0), 0); for (const [k, v] of [["gems", g("gems")], ["gold", g("gold")]]) { const el = qs(`[data-tot="${k}"]`, root); if (el) el.textContent = nf(v); } };
+  const floorHTML = (fi) => `<section class="g166-band g191-floor" data-floor="${fi}">
+      <header class="g191-h"><h2>Piano ${fi + 1} <small data-sub></small></h2><button type="button" class="g166-btn" data-back${D.maze?.f?.[fi] ? "" : " hidden"}><span>Torna com'era</span></button></header>
+      <div class="g191-cols">
+        <div class="g191-box"><h3>Il boss in fondo</h3><div data-unit="boss"></div></div>
+        <div class="g191-box"><h3>Le tre caselle Elite <small>la prima è la più vicina alla partenza</small></h3><div class="g191-minis">${[0, 1, 2].map((i) => `<div class="g191-mini"><p class="g191-k">Elite ${i + 1}</p><div data-unit="${i}"></div></div>`).join("")}</div></div>
+        <div class="g191-box"><h3>Premi della settimana <small>uno per giocatore, tornano il lunedì alle 5</small></h3><ul class="g191-prizes" data-prizes></ul><div class="g191-pow" data-pow></div></div>
+      </div></section>`;
+  const unit = (fi, at) => { qs(`[data-floor="${fi}"] [data-unit="${at}"]`, root).innerHTML = unitHTML(fi, at); fillNums(fi, at); };
+  const fill = (fi) => {
+    const sec = qs(`[data-floor="${fi}"]`, root);
+    for (const at of ["boss", 0, 1, 2]) unit(fi, at);
+    const pw = qs("[data-pow]", sec);
+    pw.replaceChildren(numField({ label: "Forza dei nemici del piano", value: W[fi].pow, min: 10, max: 500, step: 5, unit: "%", onInput: (v) => { if (v === W[fi].pow) return; W[fi].pow = v; put(fi, `forza dei nemici ${v}%`, pw); for (const b of qsa("[data-nums]", sec)) b.redo?.(); } }), mk("p", "g191-say", "100% è la forza di partenza. Vale per i nemici, gli Elite e i boss con i numeri automatici."));
+    fillPrizes(fi); head(fi);
+  };
+  const paint = () => {
+    root.innerHTML = `<div class="g166-in">
+      <section class="g166-head"><div class="g166-title"><h1>Labirinto</h1><label class="g166-sw"><input type="checkbox" data-open${open() ? " checked" : ""}><i aria-hidden="true"></i><span>Aperto ai giocatori <small>Chiuso, vedono «Coming soon». Tu, da Admin, lo giochi sempre.</small></span></label></div>
+        <div class="g166-tots"><div class="g166-tot is-gems"><b data-tot="gems"></b><span>Gemme a settimana, tutti e tre i piani</span></div><div class="g166-tot is-gold"><b data-tot="gold"></b><span>Oro a settimana</span></div></div></section>
+      <p class="g191-lede">Su ogni casella esce un nemico a caso tra tutti quelli del gioco, forte quanto la casella. Qui decidi i boss, i mini-boss e i premi. Si gioca quanto si vuole: ogni premio si prende una volta a settimana, battendo il boss del piano.</p>
+      ${[0, 1, 2].map(floorHTML).join("")}</div>
+      <div class="g166-scrim" data-scrim hidden></div>
+      <aside class="g166-drawer" data-drawer hidden><header class="g166-dr-h"><div><p data-dr-k></p><h2 data-dr-t></h2></div><button type="button" class="g166-x" data-dr-close aria-label="Chiudi">×</button></header><div class="g166-dr-body" data-dr-body></div></aside>`;
+    for (const fi of [0, 1, 2]) fill(fi);
+    sums();
+    qsa(".g166-title > *, .g166-tot, .g191-floor", root).forEach((el, i) => an(el, [{ opacity: 0, transform: "translateY(14px)" }, { opacity: 1, transform: "none" }], 480, { delay: i * 50, fill: "backwards" }));
+  };
+
+  /* ── la finestra a destra: chi mettere, o quale premio ── */
+  let dr = null;
+  const st = { cat: "valute", stat: "", rar: "", q: "", only: "" };
+  const closeDr = () => {
+    if (!dr) return;
+    dr = null;
+    const d = qs("[data-drawer]", root), s = qs("[data-scrim]", root), done = () => { if (!dr) { d.hidden = true; s.hidden = true; } };
+    an(s, [{ opacity: 1 }, { opacity: 0 }], 240); const a = an(d, [{ transform: "none" }, { transform: "translateX(104%)" }], 280, { easing: "cubic-bezier(0.5, 0, 0.75, 0)" }); a ? a.finished.then(done, done) : done();
+  };
+  const SEARCH = (t, v) => `<label class="g166-pk-q">${ic("search")}<span class="g166-vh">${t}</span><input type="search" data-q placeholder="${t}" value="${esc(v)}"></label>`;
+  const whoHTML = () => {
+    const now = dr.at === "boss" ? W[dr.fi].boss.k : W[dr.fi].minis[dr.at]?.k, q = st.q.trim().toLowerCase();
+    const list = MAZE191.placeable().map(kind).filter((x) => (!st.only || (st.only === "boss") === !!x.K.boss) && (!q || `${x.name} ${x.from} ${ELX[x.attr]?.n}`.toLowerCase().includes(q)));
+    return `<div class="g191-pk">${SEARCH("Cerca: Nerelle, Fuoco, Frostbound…", st.q)}<div class="g166-seg is-sm">${[["", "Tutti"], ["boss", "Boss"], ["elite", "Elite delle mappe"]].map(([v, t]) => `<button type="button" data-only="${v}" aria-checked="${st.only === v}">${t}</button>`).join("")}</div>
+      <div class="g191-who">${list.length ? list.map((x) => `<button type="button" class="g191-wh${x.k === now ? " is-sel" : ""}" data-pickwho="${x.k}"><span class="g191-whp"><img src="${thumbOf(x.art, 190)}" alt="" loading="lazy" draggable="false"></span><b>${esc(x.name)}</b><small>${esc(x.from)}</small><span>${tierG(x.rarity)}${elemChip(x.attr)}</span></button>`).join("") : '<p class="g166-none">Nessuno con questo nome.</p>'}</div></div>`;
+  };
+  const GSTAT = [["", "Tutti"], ["hp", "HP"], ["atk", "ATK"], ["def", "DEF"]], GRAR = ["", "N", "R", "SR", "SSR", "UR", "LR"];
+  const prizePick = () => {
+    const cur = W[dr.fi].rw[dr.at], key = cur ? itemOf(cur).key : "", list = st.q ? search(st.q) : inCat(st.cat, st), gear = !st.q && st.cat === "equip";
+    return `<div class="g166-pk${gear ? " has-f" : ""}">${SEARCH("Cerca: pozione, anello SSR, cassa…", st.q)}
+      <div class="g166-pk-cats">${CATS.map(([id, n, h]) => `<button type="button" class="g166-pk-cat" data-cat="${id}" aria-selected="${!st.q && st.cat === id}"><span class="g166-pk-cat-pic">${(inCat(id)[id === "equip" ? 22 : 0] ?? inCat(id)[0])?.pic() ?? ""}</span><span><b>${n}</b><small>${h}</small></span><em>${inCat(id).length}</em></button>`).join("")}</div>
+      ${gear ? `<div class="g166-pk-f"><div class="g166-seg is-sm">${GSTAT.map(([v, t]) => `<button type="button" data-fstat="${v}" aria-checked="${st.stat === v}">${t}</button>`).join("")}</div><div class="g166-seg is-sm">${GRAR.map((r) => `<button type="button" data-frar="${r}" aria-checked="${st.rar === r}">${r || "Tutte"}</button>`).join("")}</div></div>` : ""}
+      <div class="g166-pk-grid${gear ? " is-gear" : ""}${!st.q && st.cat === "skin" ? " is-skin" : ""}">${list.length ? list.map((x) => `<button type="button" class="g166-pt${x.key === key ? " is-sel" : ""}${x.gear ? " is-gear" : ""}" data-pickrw="${x.key}" title="${esc(x.say)}"><span class="g166-pt-pic">${x.pic()}</span><span class="g166-pt-n">${esc(x.name)}</span>${x.sub ? `<small>${esc(x.sub)}</small>` : ""}</button>`).join("") : '<p class="g166-none">Niente con questo nome.</p>'}</div></div>`;
+  };
+  const paintDr = (q = false) => {
+    const b = qs("[data-dr-body]", root);
+    b.innerHTML = dr.kind === "who" ? whoHTML() : prizePick();
+    if (q) { const i = qs("[data-q]", b); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  };
+  const openDr = (kindOf, fi, at) => {
+    dr = { kind: kindOf, fi, at }; st.q = ""; st.stat = ""; st.rar = ""; st.only = "";
+    if (kindOf === "prize" && W[fi].rw[at]) st.cat = itemOf(W[fi].rw[at]).cat;
+    qs("[data-dr-k]", root).textContent = `Piano ${fi + 1}${kindOf === "who" ? (at === "boss" ? " · il boss in fondo" : ` · Elite ${at + 1}`) : ""}`;
+    qs("[data-dr-t]", root).textContent = kindOf === "who" ? (at === "boss" ? "Scegli il boss" : "Scegli il mini-boss") : "Scegli il premio";
+    const d = qs("[data-drawer]", root), s = qs("[data-scrim]", root);
+    d.hidden = false; s.hidden = false; paintDr();
+    an(d, [{ transform: "translateX(104%)" }, { transform: "none" }], 420); an(s, [{ opacity: 0 }, { opacity: 1 }], 260);
+  };
+
+  root.addEventListener("change", (ev) => {
+    if (!ev.target.matches("[data-open]")) return;
+    D.modes = { ...(D.modes ?? {}), maze: ev.target.checked };
+    change("Labirinto", "modes", `Il Labirinto è ${ev.target.checked ? "aperto" : "chiuso"} per i giocatori`, ev.target);
+  });
+  root.addEventListener("input", (ev) => { if (ev.target.matches("[data-q]") && dr) { st.q = ev.target.value; paintDr(true); } });
+  const atOf = (v) => (v === "boss" ? "boss" : +v);
+  root.addEventListener("click", (ev) => {
+    const t = ev.target, on = (k) => t.closest(`[data-${k}]`), fi = +(t.closest("[data-floor]")?.dataset.floor ?? -1); let b;
+    if (on("dr-close") || on("scrim")) { closeDr(); return; }
+    if ((b = on("who"))) { openDr("who", fi, atOf(b.dataset.who)); return; }
+    if ((b = on("rwpick"))) { openDr("prize", fi, +b.dataset.rwpick); return; }
+    if ((b = on("drop"))) { const i = +b.dataset.drop; W[fi].minis[i] = null; put(fi, `Elite ${i + 1}, nemici a caso`, b); unit(fi, i); return; }
+    if ((b = on("auto"))) { const at = atOf(b.dataset.auto), u = at === "boss" ? W[fi].boss : W[fi].minis[at]; u.n = null; put(fi, `${kind(u.k).name}, numeri automatici`, b); unit(fi, at); return; }
+    if ((b = on("rwdrop"))) { const i = +b.dataset.rwdrop, [r] = W[fi].rw.splice(i, 1); put(fi, `tolto ${sayR(r)}`, b); fillPrizes(fi); sums(); return; }
+    if ((b = on("back"))) {
+      if (b.dataset.sure !== "1") { b.dataset.sure = "1"; qs("span", b).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; } }, 4000); return; }
+      delete D.maze.f[fi]; if (!Object.keys(D.maze.f).length) delete D.maze.f;
+      change("Labirinto", `maze-${fi}`, `Piano ${fi + 1}: com'era`, b); toast(`Il piano ${fi + 1} torna com'era.`); W[fi] = MAZE191.cfg(fi, D.maze); fill(fi); sums(); b.hidden = true; b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; return;
+    }
+    if (!dr) return;
+    if ((b = on("only"))) { st.only = b.dataset.only; paintDr(); return; }
+    if ((b = on("cat"))) { st.cat = b.dataset.cat; st.q = ""; st.stat = ""; st.rar = ""; paintDr(); return; }
+    if ((b = on("fstat"))) { st.stat = b.dataset.fstat; paintDr(); return; }
+    if ((b = on("frar"))) { st.rar = b.dataset.frar; paintDr(); return; }
+    if ((b = on("pickwho"))) {
+      const k = b.dataset.pickwho, f = dr.fi, at = dr.at, name = kind(k).name;
+      if (at === "boss") W[f].boss = { k, lv: W[f].boss.lv, n: null }; else W[f].minis[at] = { k, n: null };
+      put(f, at === "boss" ? `il boss è ${name}` : `Elite ${at + 1}, ${name}`, b); closeDr(); unit(f, at);
+      an(qs(`[data-floor="${f}"] [data-unit="${at}"] .g191-pic`, root), [{ transform: "scale(0.9)", opacity: 0.3 }, { transform: "none", opacity: 1 }], 460, { fill: "none" }); return;
+    }
+    if ((b = on("pickrw"))) {
+      const x = ALL.find((y) => y.key === b.dataset.pickrw), f = dr.fi, i = dr.at; if (!x) return;
+      W[f].rw[i] = { ...x.r, n: x.def }; put(f, `premio ${sayR(W[f].rw[i])}`, b); closeDr(); fillPrizes(f); sums();
+    }
+  });
+  const esc191 = (ev) => { if (ev.key === "Escape" && dr && root.isConnected) closeDr(); };
+  document.addEventListener("keydown", esc191);
+  paint();
+  root.api191 = { get W() { return W; } }; // for the tests
+  return () => document.removeEventListener("keydown", esc191);
+};
 /** Round 166: the sections grouped as the lab's «Guardaroba» (a group opens its pages); a section the groups don't name goes in «Altro». */
-const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow", "affinity"]], ["Il mondo", ["story", "deep", "guest"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
+const G166_GROUPS = [["Eroi e nemici", ["heroes", "foes", "bosses", "cards", "glow", "affinity"]], ["Il mondo", ["story", "deep", "guest", "maze"]], ["Negozio e premi", ["summon", "relics", "shop", "codes", "login"]], ["Stagioni", ["events", "pass"]], ["Lancio", ["launch"]]];
 const g166Groups = (tabs) => { const named = G166_GROUPS.flatMap(([, l]) => l), out = G166_GROUPS.map(([g, l]) => [g, l.map((id) => tabs.find((t) => t[0] === id)).filter(Boolean)]).filter(([, l]) => l.length), rest = tabs.filter((t) => !named.includes(t[0])); if (rest.length) out.push(["Altro", rest]); return out; };
-const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["affinity", "Affinità", "heart"], ["launch", "Lancio", "reset"]];
+const TABS = [["heroes", "Personaggi", "heroes"], ["foes", "Nemici", "foes"], ["bosses", "Boss", "crown"], ["story", "Storia", "story"], ["deep", "Sottosuolo", "pick"], ["summon", "Summon", "summon"], ["cards", "Carte", "image"], ["glow", "Bagliori", "star"], ["guest", "Apparizioni", "fire"], ["shop", "Shop", "shop"], ["codes", "Codici", "send"], ["login", "Log In", "calendar"], ["events", "Eventi", "gift"], ["pass", "Pass", "ticket"], ["relics", "Reliquie", "star"], ["affinity", "Affinità", "heart"], ["maze", "Labirinto", "maze"], ["launch", "Lancio", "reset"]];
 let unmount = null, page = null, onClose = null;
 const build = () => {
   const root = (G.root = mk("div", "g54"));
@@ -46833,7 +47539,7 @@ const build = () => {
     anim(page, [{ opacity: 0, transform: `translateX(${dir * 26}px)` }, { opacity: 1, transform: "none" }], 420, { delay: old ? 60 : 0 });
     const kind = tab === "heroes" ? "hero" : tab === "foes" ? "foe" : null;
     try {
-      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "affinity" ? viewAff188(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
+      unmount = kind ? viewArchive(page, kind) : tab === "bosses" ? viewBosses(page) : tab === "story" ? viewStory(page) : tab === "deep" ? viewDeep122(page) : tab === "launch" ? viewLaunch(page) : tab === "shop" ? viewShop103(page) : tab === "codes" ? viewCodes86(page) : tab === "login" ? viewLogin113(page) : tab === "events" ? viewEvents157(page) : tab === "pass" ? viewPass166(page) : tab === "relics" ? viewRelics180(page) : tab === "affinity" ? viewAff188(page) : tab === "maze" ? viewMaze191(page) : tab === "guest" ? viewGuest78(page) : tab === "cards" ? viewCards79(page) : tab === "glow" ? viewGlow121(page) : viewSummon(page);
     } catch (err) { console.error(err); page.innerHTML = `<p class="g-empty">Questa pagina non si è aperta: ${esc(err.message)}</p>`; }
     if (typeof unmount !== "function") unmount = null;
   };
@@ -47838,7 +48544,7 @@ const initGame = () => {
     if (pc77()) return T154.tab();
     const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
     const bank = isAdmin() ? "Admin: 999 of every item, to put on as many heroes as you like."
-      : `you hold <b>${held}</b> item${held === 1 ? "" : "s"} · the gold shop's chests and the story give them up to SSR; the Coin Shop, Challenge Mode and the Labyrinth up to UR and LR`;
+      : `you hold <b>${held}</b> item${held === 1 ? "" : "s"} · the gold shop's chests and the story give them up to SSR; the Coin Shop and Challenge Mode up to UR and LR`;
     const row = (h) => {
       const l = loadout(h.id), s = statsOf(h, lineupIds()), worn = ITEM_SLOTS.filter((sl) => l[sl.id]).length;
       const tiles = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="ti-empty is-any184" style="--sc:var(--slot184)">${slotSay184(sl)}</span>`; }).join("");
@@ -48071,7 +48777,7 @@ const initGame = () => {
         <p class="p77-note">${isAdmin() ? "Admin: 999 of every item, to put on as many heroes as you like." : `you hold <b>${held}</b> item${held === 1 ? "" : "s"}`}</p>
         <div class="p77-bag-l">${bag || '<p class="p77-none">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div>
         ${now ? '<button type="button" class="gm-btn gm-btn--ghost p77-off" data-p77-item="">take it off</button>' : ""}
-        <p class="p77-hint">The gold shop's chests and the story give items up to SSR; the Coin Shop, Challenge Mode and the Labyrinth up to UR and LR.</p>
+        <p class="p77-hint">The gold shop's chests and the story give items up to SSR; the Coin Shop and Challenge Mode up to UR and LR.</p>
       </aside></div>`);
   };
 
@@ -49462,7 +50168,8 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     boss: { title: "Challenge Mode", icon: "boss", line: "A boss for a limited time, on Easy, Normal or Hard, and what the Admin puts on it for whoever wins." },
   };
   const SOON_LOCK = '<svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10.5H18V20.5H6Z M8.5 10.5V7.5A3.5 3.5 0 0 1 15.5 7.5V10.5 M12 14.5V16.5"/></svg>';
-  const modeOpen = (m) => isAdmin() || PACK?.body?.modes?.[m] === true;
+  // round 191: the Labyrinth is open from this version on (the user: «mettila online»); the Database can close it
+  const modeOpen = (m) => isAdmin() || (m === "maze" ? PACK?.body?.modes?.maze !== false : PACK?.body?.modes?.[m] === true);
   const soonHost = $("[data-sn]", stage);
   let soonFor = "maze";
   /** The menu: a closed mode's button says "soon". */
@@ -50641,6 +51348,12 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-12-20-maze191", date: "20 December", title: "The Labyrinth opens", heroes: [], items: [
+      { t: "The Labyrinth is open", s: "Three floors to climb tile by tile, starting with one hero at Lv 1. Its team, levels and stars are its own.", ic: "maze" },
+      { t: "Choose your way", s: "Every tile shows what waits on it: fights, potions, angels, a cart, summons, and a guard at the end of each floor.", ic: "story" },
+      { t: "Any enemy can turn up", s: "Enemies from every region wait on the tiles. Point at one to see who is there before you go.", ic: "boss" },
+      { t: "A reward for every floor, every week", s: "Beat a floor's guard to take its reward. All three come back on Monday, and you can play as much as you like.", ic: "coin" },
+    ] },
     { id: "2026-12-07-pass162", date: "7 December", title: "The Season Pass", heroes: [], items: [
       { t: "The Season Pass", s: "A new button on Home: forty days, thirty levels and a reward on every one. Gold, gems, potions, star dust, stars, Mirror Shards, coins and chests.", ic: "events" },
       { t: "Your first pass is free", s: "The first season you play is yours. Later passes are bought with Pass points.", ic: "shop" },
@@ -62045,7 +62758,8 @@ window.PASS160 = (() => {
   setTimeout(tick, 1500);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
   setInterval(tick, 10 * 60e3);
-  return { open, close, changed, paintHome, isOpen: () => !!page, look: () => LOOK, focus: () => focus, state: () => ({ lv: ST.lv, xp: ST.xp, pp: ST.pp, owned: ST.owned, claimed: [...ST.claimed] }),
+  // round 191: a reward's picture and its words, for the Labyrinth's floors too
+  return { ric, say: rSay, open, close, changed, paintHome, isOpen: () => !!page, look: () => LOOK, focus: () => focus, state: () => ({ lv: ST.lv, xp: ST.xp, pp: ST.pp, owned: ST.owned, claimed: [...ST.claimed] }),
     gl: () => (HC ? HC.stats() : H.s3?.stats() ?? null), fx: () => (HC ? HC.sparks() : H.s3?.sparks() ?? 0), rect: (k) => (HC ? HC.rect(k) : H.s3?.rectOf(k) ?? null), pickAt: (x, y) => (HC ? HC.pickAt(x, y) : H.s3?.pick(x, y) ?? 0) };
 })();
 /* ══════════ round 156 · the Events page, #/play/events: look C «Avvento», the user's pick in lab 155 (6 Dec 2026). The stages are the
@@ -62300,7 +63014,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-19-1218";
+const BUILD = "2026-12-20-1027";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
