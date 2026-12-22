@@ -56,6 +56,23 @@
       return a;
     };
     document.documentElement.classList.toggle("light196", light);
+    // the keyboard makes the page shorter (in the app, and in some browsers), and the bottom bar came up with it, over the field one writes in:
+    // the bar leaves while one writes, and the field stands in the middle of what is left
+    let wide = innerWidth, tall = innerHeight;
+    const keys = () => {
+      if (innerWidth !== wide) { wide = innerWidth; tall = 0; }
+      tall = Math.max(tall, innerHeight);
+      const el = document.activeElement, on = tall - innerHeight > 120 && !!el?.matches("textarea, input:not([type=checkbox], [type=radio], [type=range])");
+      document.documentElement.classList.toggle("keys196", on);
+      if (!on) return;
+      let box = el.parentElement;
+      while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement;
+      if (!box) return;
+      const r = el.getBoundingClientRect(), q = box.getBoundingClientRect();
+      box.scrollTop += r.top + r.height / 2 - (q.top + q.height / 2);
+    };
+    addEventListener("resize", keys);
+    for (const k of ["focusin", "focusout"]) addEventListener(k, () => { keys(); setTimeout(keys, 120); });
     // which elements were given something of their own (a listener, an observer) after they were drawn: soft196 draws those anew
     const add = EventTarget.prototype.addEventListener;
     EventTarget.prototype.addEventListener = function (...a) { if (this instanceof Element) this._own196 = true; return add.apply(this, a); };
@@ -12984,6 +13001,10 @@ html.ph196[data-s66] .gm { visibility: hidden; transition: visibility 0s linear 
 /* the game’s ground while it opens, and behind it: the site’s light page flashed at each opening */
 html.dark196, html.dark196 body { background: #090a0b; }
 html.dark196 body > :is(.stack, .pd, .sm, .gl, .ft) { visibility: hidden; }
+
+/* while one writes, the bottom bar leaves its place to the field (the phone’s keyboard has made the page shorter) */
+html.keys196 .gm { --nav-h: 0px; }
+html.keys196 .gm-nav { display: none; }
 
 /* inside the Android app there is no site to go back to: the phone’s own «back» and «home» do it */
 .apk196 .gm-exit { display: none; }
@@ -65946,7 +65967,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-2111";
+const BUILD = "2026-12-22-2140";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
