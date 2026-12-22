@@ -22024,6 +22024,9 @@ const FOE_KINDS = {
     kit194: { p: ["Heir Apparent", "Whenever another enemy falls he inherits its passive. The order you fell them in decides what he becomes."], 1: ["Gilded Rapier", "200% on a hero, Blinded: crit chance −45% for 2 turns."], 2: ["Coronation", "He crowns another enemy: ATK +40%, and it heals 20%. Alone, he crowns himself."], u: ["Long Live the King", "300% on every hero, and the team's buffs end."] } },
   ysmere: { name: "Queen Ysmere, the Mire Heart", tribe: "The Last Levy", attr: "dark", boss: true, hpBoost: 3, lv1: { hp: 2800, atk: 222, def: 66 }, lv100: { hp: 118000, atk: 9300, def: 4800 }, faces: [{ art: FOE_ART("mire-ysmere"), focus: [0.59, 0.25], rarity: "UR" }],
     kit194: { p: ["Rising Mire", "At each of her turns the bog rises a step, from 0 to 5, and each step takes 5% off the team's damage. At 5 it swallows you: every hero loses 35% of their max HP and it falls back to 2. An ultimate lowers it by 2; a Fire or Light card by 1, once a turn."], 1: ["Black Water Kiss", "260% on the hero with the most ATK; she heals half of the damage. Under half her HP she kisses two."], 2: ["Summon the Court", "One of her court climbs out of the mud with half its HP (two at most). With the court already there, 180% on every hero."], u: ["Till the King Wakes", "320% on every hero, and the bog rises a step."] },
+    // one picture for each thing she does (the fight and her page in the Archive read them here)
+    pics194: { b1: { art: FOE_ART("mire-ysmere-blow-1"), focus: [0.49, 0.28], card: [0.6, 0.34] }, b2: { art: FOE_ART("mire-ysmere-blow-2"), focus: [0.45, 0.27], card: [0.56, 0.31] }, 1: { art: FOE_ART("mire-ysmere-skill-1"), focus: [0.59, 0.32], card: [0.62, 0.35] }, 2: { art: FOE_ART("mire-ysmere-skill-2"), focus: [0.58, 0.25], card: [0.58, 0.28] }, u: { art: FOE_ART("mire-ysmere-ult"), focus: [0.68, 0.26], card: [0.68, 0.3] } },
+    blow194: ["Royal Disdain", "100% on a hero. Each turn she strikes like this first, then plays her skill; never before her ultimate."],
     more194: "Each turn she strikes a hero first, then plays her skill. Under half her HP she lifts the veil: ATK +25%." },
   king: { name: "Goblin King", tribe: "Green Horde", attr: "fire", lv1: { hp: 1500, atk: 170, def: 50 }, lv100: { hp: 65000, atk: 7000, def: 4000 }, boss: true, hpBoost: 2.5, rage: 0.25, faces: KING_FACES },
   shade: { name: "The Shade of Blackmire", tribe: "Blackmire", attr: "dark", fixed: { hp: 150000, atk: 5000, def: 2500 }, level: 60, boss: true,
@@ -22085,6 +22088,16 @@ const diffPut189 = (e, run) => {
 const isFin189 = (e) => !!FOE_KINDS[e?.kind]?.fin189;
 // round 183: a Challenge boss the Database saved as final (f182) keeps its numbers as written; round 189: every enemy with fin189 too
 for (const K of Object.values(FOE_KINDS)) if (K.kit194) K.note = `${K.kit194.p[0]}: ${K.kit194.p[1]}`;
+// the moves of the two earlier queens, each with the picture the fight shows (their pages in the Archive)
+FOE_KINDS.hrimna.moves194 = [
+  { name: "Glacier Lance", label: "first move", rank: 1, effect: "250% on the hero with the most ATK, whose cards freeze on your next turn.", pic: { art: FOE_ART("frost-hrimna-skill-1"), focus: [0.58, 0.24] } },
+  { name: "White Breath", label: "second move", rank: 2, effect: "150% on every hero. For 2 turns the cold bites even with a Fire hero on the field.", pic: { art: FOE_ART("frost-hrimna-skill-2"), focus: [0.55, 0.28] } },
+  { name: "Mother's Embrace", label: "third move", rank: 3, effect: "300% on a hero, who turns to ice: if no Fire card is played within 2 turns, they shatter.", pic: { art: FOE_ART("frost-hrimna-ult"), focus: [0.56, 0.28] } },
+];
+FOE_KINDS.amaranth.moves194 = [
+  { name: "Lure", label: "first move", rank: 2, effect: "She draws the hero with the most ATK to her: no cards, and 10% of their HP lost each turn. 15% of her HP in one turn frees them; held for 2 turns, they are devoured and she heals 20%." },
+  { name: "Stolen Kiss", label: "second move", rank: 3, effect: "She steals the strongest card in your hand, never the ultimate, and plays it on you at her next turn.", pic: { art: FOE_ART("vale-amaranth-f-ult"), focus: [0.6, 0.3] } },
+];
 const spawnFoe = (token, level = 1) => {
   const e = spawnFoeRaw151(token, level), K = FOE_KINDS[String(token).split(":")[0]];
   if (K?.fin189) { e.hp = e.max = K.fin189.hp; e.atk = K.fin189.atk; e.def = K.fin189.def; return e; }
@@ -31468,7 +31481,7 @@ void main(){
   const kitOf194 = (e) => (e?.duel127 == null && FOE_KINDS[k194(e)]?.kit194 ? M194[k194(e)] : null);
   const name194 = (m) => m?.h?.name ?? "a hero";
   const share194 = (m) => m.hp / m.max;
-  const QPIC194 = { b1: { art: FOE_ART("mire-ysmere-blow-1"), focus: [0.49, 0.28] }, b2: { art: FOE_ART("mire-ysmere-blow-2"), focus: [0.45, 0.27] }, 1: { art: FOE_ART("mire-ysmere-skill-1"), focus: [0.59, 0.32] }, 2: { art: FOE_ART("mire-ysmere-skill-2"), focus: [0.58, 0.25] }, u: { art: FOE_ART("mire-ysmere-ult"), focus: [0.68, 0.26] } };
+  const QPIC194 = FOE_KINDS.ysmere.pics194;
 
   /* ── who a blow goes to ── */
   /** Whoever draws the blows (a taunt, Rin's vow), else null. */
@@ -41269,9 +41282,16 @@ const ARCHIVE = (() => {
     const cardOf = (f) => ({ id: `foe-${kind}`, name: K.name, epithet: K.tribe, rarity: f.rarity, attr: attrs[0], role: K.boss ? "Boss" : K.elite ? "Elite" : "Enemy", hair: R?.c ?? "#ff8a5a", shade: R?.d ?? "#2a0d0d", art: f.art, focus: f.focus,
       cards: [{ name: "Attack", art: f.art, focus: f.focus }, { name: "Rage", art: f.art, focus: f.focus }, ...(K.skills ?? []).map((s) => ({ name: s.name, art: s.art, focus: s.focus }))] });
     const mult = FOE_RARITY[face.rarity] ?? 1, st = (v, k) => Math.round(v * mult * (k === "hp" ? K.hpBoost ?? 1 : 1) * (K.final182 ? 1 : foeK151(k))), pseudo = cardOf(face);
-    const moves = K.kit194 ? [["1", "skill 1", 1], ["2", "skill 2", 2], ["u", "ultimate · at five orbs", 3]].map(([k, label, r]) => ({ name: K.kit194[k][0], label, effect: K.kit194[k][1], rankable: false, art: () => face.art, html: () => skillCard({ ...pseudo, cards: [{ name: K.kit194[k][0], art: face.art, focus: face.focus }] }, K.kit194[k][0], { rank: r }) })) : [
+    // each move with its own picture where the user drew one (the Queen, Hrimna, Amaranth), else the enemy's portrait
+    // the band never covers the chin: her short name under the move's, and the picture a little higher under a name of three lines
+    const lines194 = (t) => t.split(" ").reduce(([n, w], x) => (w + x.length > 11 ? [n + 1, x.length + 1] : [n, w + x.length + 1]), [1, 0])[0];
+    const own194 = (name, label, effect, r, pic) => { const p = pic ?? face, [fx, fy] = p.card ?? p.focus, focus = [fx, fy + (lines194(name) > 2 ? 0.045 : 0)], wide = name.split(" ").some((x) => x.length > 11);
+      return { name, label, effect, rankable: false, art: () => p.art, html: () => skillCard({ ...pseudo, name: pseudo.name.split(",")[0], cards: [{ name, art: p.art, focus }] }, name, { rank: r }).replace('<span class="sc-band"><b>', `<span class="sc-band"><b${wide ? ' style="font-size:1.22em"' : ""}>`) }; };
+    const moves = K.kit194 ? [...(K.blow194 ? [["b1", "normal blow · first"], ["b2", "normal blow · second"]].map(([k, label]) => own194(K.blow194[0], label, K.blow194[1], 1, K.pics194?.[k])) : []),
+      ...[["1", "skill 1", 1], ["2", "skill 2", 2], ["u", "ultimate · at five orbs", 3]].map(([k, label, r]) => own194(K.kit194[k][0], label, K.kit194[k][1], r, K.pics194?.[k]))] : [
       { name: "Attack", label: `its blow · ${K.hits > 1 ? `${K.hits} hits` : "one hero"}`, effect: `Hits one hero for 100% of its ATK${K.hits > 1 ? `, ${K.hits} times` : ""}.\nThe damage changes a little each time, and the hero's DEF takes part of it away.`, rankable: true, art: () => face.art, html: (r = 1) => skillCard(pseudo, "Attack", { rank: r }) },
       ...(K.rage ? [{ name: "Rage", label: `boss · ${Math.round(K.rage * 100)}% a turn`, effect: `Each turn it has a ${Math.round(K.rage * 100)}% chance of Rage.\nRage: one more attack that turn, with +${Math.round((K.ragePower ?? 0.1) * 100)}% damage.`, rankable: true, art: () => face.art, html: (r = 3) => skillCard(pseudo, "Rage", { rank: r }) }] : []),
+      ...(K.moves194 ?? []).map((s) => own194(s.name, s.label, s.effect, s.rank, s.pic)),
       ...(K.skills ?? []).map((s) => ({ name: s.name, label: `skill · ${s.pct}% ATK`, effect: s.charm ? `Deals ${s.pct}% of her ATK to one hero, with a ${Math.round(s.charm * 100)}% chance to charm them for 2 turns.\nCharmed: the hero cannot attack Altea or her guards.` : `Deals ${s.pct}% of her ATK to one hero, +${s.perGuard}% for each Royal Guard standing.`, rankable: true, art: () => s.art, html: (r = 2) => skillCard(pseudo, s.name, { rank: r }) })),
     ];
     const extras = [
@@ -41422,7 +41442,12 @@ const ARCHIVE = (() => {
     const here = own.filter((s) => s.waves.some((w) => w.some((t) => kindsIn(t).includes(e.kind))));
     const boss = here.filter((s) => s.boss && s.waves.at(-1).some((t) => kindsIn(t).includes(e.kind)));
     const lv = here.map((s) => s.level), lo = Math.min(...lv), hi = Math.max(...lv), rows = [{ k: "Region", v: `${R.name}, map ${ri + 1}` }];
-    if (e.K.elite || !here.length) rows.push({ k: "Stages", v: `Never in the waves: one in ten waves of the ${R.name} may bring it in place of an enemy.` });
+    const mini195 = (MINI_KINDS[ri] ?? []).findIndex((t) => t.split(":")[0] === e.kind), at195 = ri === 6 && mini195 >= 0 ? Object.values(MIRE195_AT)[mini195] : null;
+    if (at195) rows.push({ k: "Waits at", v: `${at195[2]}, beyond ${STORY.stages[at195[1]].id}.` }, { k: "Mini boss", v: "Optional: first the talk, then the fight. The reward is given once." });
+    else if (e.kind === "amaranth" || e.kind === "cocoon") rows.push({ k: "Stages", v: e.kind === "cocoon" ? "Only in 30-5: the Faceless Nymph shuts herself in it." : "Only in 30-5: she comes out of the Silk Cocoon." });
+    else if (e.K.elite && here.length) rows.push({ k: "Met in", v: here.map((s) => `${s.id} ${s.name}`).join(" · ") }, { k: "Stages", v: "Elsewhere one wave in ten of the region may bring it in place of an enemy." });
+    else if (!here.length && mini195 >= 0) rows.push({ k: "Mini boss", v: `Never in the waves: it waits beside the road of the ${R.name}.` });
+    else if (e.K.elite || !here.length) rows.push({ k: "Stages", v: `Never in the waves: one in ten waves of the ${R.name} may bring it in place of an enemy.` });
     else {
       rows.push({ k: "Stages", v: `In ${here.length} of the ${own.length} stages, Lv ${lo === hi ? lo : `${lo} to ${hi}`}.` });
       rows.push({ k: "First met", v: `${here[0].id} · ${here[0].name}, Lv ${here[0].level}` });
@@ -41444,7 +41469,7 @@ const ARCHIVE = (() => {
     const bars = statKeys(e).map((k) => { const max = statMax(k), r = rankOf(e, k); return `<div class="ap-bar"><span class="ap-k">${k}</span><div class="ap-track"><i class="is-b" style="--w:${Math.min(1, e.stats.b[k] / max)}"></i><i class="is-a" style="--w:${Math.min(1, e.stats.a[k] / max)}"></i><u style="--w:${avgOf(k) / max}" title="the archive's average"></u></div><b>${statVal(e, k, "b")}</b></div>`; }).join("");
     const phases = e.phases.length > 1 ? `<div class="ap-ph" role="group" aria-label="${e.type === "hero" ? "Phases" : "Faces"}" data-in="up">${e.phases.map((p, i) => { const f = bustFrame(p.h); return `<button type="button" data-arc-phase="${i}" aria-pressed="${i === 0}"><span class="ap-ph-f" style="--ac:${attrColour(p.h.attr)}"><span><img src="${p.h.art}" alt="" style="left:${f.x}%;top:${f.y}%;width:${f.w}%"></span></span><small>${p.label}</small></button>`; }).join("")}</div>` : "";
     const hand = e.type === "foe"
-      ? `<div class="ap-hand is-ranks">${e.moves.map((m, i) => `<div class="ap-grp"><div class="ap-grp-c">${[1, 2, 3].map((r) => `<button type="button" class="ap-mv" data-arc-move="${i}" data-arc-rank="${r}" style="--i:${r - 2}" aria-label="${m.name}, ${RANK_WORD[r]}">${m.html(r)}</button>`).join("")}</div><p>${m.name}<small>bronze · silver · gold</small></p></div>`).join("")}</div>`
+      ? `<div class="ap-hand is-ranks">${e.moves.map((m, i) => `<div class="ap-grp"><div class="ap-grp-c">${(m.rankable === false ? [2] : [1, 2, 3]).map((r) => `<button type="button" class="ap-mv" data-arc-move="${i}" data-arc-rank="${r}" style="--i:${r - 2}" aria-label="${m.name}, ${m.rankable === false ? m.label : RANK_WORD[r]}">${m.html(r)}</button>`).join("")}</div><p>${m.name}<small>${m.rankable === false ? m.label : "bronze · silver · gold"}</small></p></div>`).join("")}</div>`
       : `<div class="ap-hand">${e.moves.map((m, i) => { const k = i - (n - 1) / 2; return `<button type="button" class="ap-mv" data-arc-move="${i}" style="--i:${k};--a:${Math.abs(k)}" aria-label="${m.name}, full screen">${m.html(1)}</button>`; }).join("")}</div>`;
     return `<div class="ap-left" data-in="side"><p class="ap-ep" style="color:${attrColour(e.attr)}">[${e.sub}]</p><h3 class="ap-name">${e.name}</h3>
         <p class="ap-tags">${tier(e.rarity)}${e.attrs.map((a) => `<span class="ap-el" style="--ec:${attrColour(a)}">${elemSym(a)}<span>${ATTRIBUTES[a].label}</span></span>`).join("")}<span>${e.role}</span>${e.tags.map((t) => `<span>${t}</span>`).join("")}</p>
@@ -41460,7 +41485,7 @@ const ARCHIVE = (() => {
       if (!hand.clientWidth) continue;
       hand.style.fontSize = "";
       const ranks = hand.classList.contains("is-ranks"), n = ranks ? $$(".ap-grp", hand).length : $$(".ap-mv", hand).length;
-      const em = ranks ? n * 17.6 + (n - 1) * 2.2 + 2 : n * 7.8 + 3.4;
+      const em = ranks ? $$(".ap-grp", hand).reduce((t, g) => t + ($$(".ap-mv", g).length > 1 ? 17.6 : 11), 0) + (n - 1) * 2.2 + 2 : n * 7.8 + 3.4;
       let size = Math.min(parseFloat(getComputedStyle(hand).fontSize), (hand.clientWidth - 24) / em);
       hand.style.fontSize = `${size}px`;
       for (let k = 0; k < 2; k += 1) {
@@ -64478,7 +64503,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-1254";
+const BUILD = "2026-12-22-1328";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
