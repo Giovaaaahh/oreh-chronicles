@@ -33,6 +33,12 @@
     window.__ph196 = true;
     window.__light196 = light;
     document.documentElement.classList.add("ph196");
+    // opened on the game’s own address: the site’s light page stood there for a second or two while the game got ready. The ground stays dark
+    // from the first moment until the game is left; should the game not open, the site comes back a few seconds after the page is read
+    if (/^#\/play(?:\/|$)/.test(location.hash)) {
+      document.documentElement.classList.add("dark196");
+      addEventListener("DOMContentLoaded", () => setTimeout(() => { if (!document.querySelector(".gm.is-open")) document.documentElement.classList.remove("dark196"); }, 4000));
+    }
     // Light: a movement that the code starts has no blur and no drop-shadow either, and one that never ends stands still at its beginning
     const run = Element.prototype.animate, calm = (v) => String(v).split(/ (?![^(]*\))/).filter((f) => !/^(?:drop-shadow|blur)\(/.test(f)).join(" ") || "none";
     const bare = (kf) => {
@@ -12974,6 +12980,10 @@ html.ph196[data-s66] .gm { visibility: hidden; transition: visibility 0s linear 
 /* (as wide as the page also when the words leave less height: a narrower box let a picture’s cut side show) */
 .gm[data-device="phone"] .nw66-figs { top: auto; height: min(100%, 96cqw); -webkit-mask-image: linear-gradient(transparent, #000 11%); mask-image: linear-gradient(transparent, #000 11%); }
 .gm[data-device="phone"] .nw66-plate { padding-bottom: calc(28px + var(--ia-b, env(safe-area-inset-bottom, 0px))); }
+
+/* the game’s ground while it opens, and behind it: the site’s light page flashed at each opening */
+html.dark196, html.dark196 body { background: #090a0b; }
+html.dark196 body > :is(.stack, .pd, .sm, .gl, .ft) { visibility: hidden; }
 
 /* inside the Android app there is no site to go back to: the phone’s own «back» and «home» do it */
 .apk196 .gm-exit { display: none; }
@@ -54038,10 +54048,12 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     layout();
     showEvos(true);
     enter();
+    if (window.__ph196) setTimeout(() => { if (isOpen) document.documentElement.classList.add("dark196"); }, 700); // the ground behind the game is dark too
   };
   const close = () => {
     if (!isOpen) return;
     isOpen = false;
+    document.documentElement.classList.remove("dark196");
     if (battle.live) { battle.close(); mazeBack({ left: true }); }
     duo.active(false);
     // round 120: leaving the game leaves the log-in page too, so Kaori's week, kept on screen on her day, is gone after it
@@ -65934,7 +65946,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-2050";
+const BUILD = "2026-12-22-2111";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
