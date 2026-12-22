@@ -9476,6 +9476,15 @@ html[data-s66] .gm *, html[data-s66] .gm *::before, html[data-s66] .gm *::after 
 .p102 .p102-acc .cl124 + .pf-danger { margin-top: 18px; }
 .p102 .cl124 .cl124-who small { font-family: inherit; font-weight: 400; text-transform: none; letter-spacing: 0; }
 .cl124-dlg-box .pf-note { margin-top: 12px; }
+/* round 197 · the password can be read while it is typed; the first page says who is logged in */
+.cl124-pw { display: flex; gap: 8px; }
+.pf-lock .cl124-pw input { flex: 1 1 0; }
+.cl124-pw input::-ms-reveal { display: none; }
+.cl124-pw .gm-btn { flex: none; justify-content: center; min-width: 78px; min-height: 44px; margin-top: 0; padding-inline: 14px; }
+.cl124-form input[hidden] { display: none; }
+.cl124-ok { color: var(--accent); }
+.cl124-w .cl124-w-mail { font: 700 18px/1.3 var(--font-display); letter-spacing: 0.02em; color: #fff; overflow-wrap: anywhere; }
+.cl124-w p + p { margin-top: 8px; }
 
 /* ══ round 125 · iPhones and iPads (html.ios125): what Safari would paint again on the processor, handed to the graphics chip ══ */
 /* the fight's stage is a layer of its own for good, so a quake under an ultimate or a heavy blow only moves it */
@@ -52784,7 +52793,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     ][C64.step];
     crHost.innerHTML = `<div class="cr64-head"><ol class="cr64-steps">${CR_STEPS64.map((x, i) => `<li class="${i === C64.step ? "is-on" : i < C64.step ? "is-done" : ""}">${x}</li>`).join("")}</ol></div>
       <div class="cr64-body is-s${C64.step}">${body}</div>
-      <div class="cr64-nav"><button type="button" class="gm-btn gm-btn--ghost" data-cr64-step="-1" ${C64.step ? "" : "disabled"}>back</button>${C64.step < 3 ? '<button type="button" class="gm-btn" data-cr64-step="1">next</button>' : ""}</div>`;
+      <div class="cr64-nav">${(first && !C64.step && window.CLOUD124?.door()) || `<button type="button" class="gm-btn gm-btn--ghost" data-cr64-step="-1" ${C64.step ? "" : "disabled"}>back</button>`}${C64.step < 3 ? '<button type="button" class="gm-btn" data-cr64-step="1">next</button>' : ""}</div>`;
     const title = $(".gm-sub-title", crHost.closest(".gm-sub"));
     if (title) title.firstChild.textContent = CR_STEPS64[C64.step];
     $("[data-gm-sub=\"create\"] .gm-sub-back", stage)?.toggleAttribute("hidden", first);
@@ -53683,12 +53692,14 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
       { t: "Turn it sideways", s: "Held sideways, a fight now fills the whole screen, clear of the camera.", ic: "boss" },
       { t: "The Labyrinth in 3D", s: "The map in relief and the rewards of the week are on the phone too.", ic: "maze" },
       { t: "Affinity", s: "In Team: ten levels for every hero, each with a gift to claim.", ic: "team" },
+      { t: "One account, phone and PC", s: "Logging in is surer. Forgot your password? Set a new one in the Profile of a device you are still in.", ic: "team" },
     ] }] : []),
     { id: "2026-12-22-blackmire195", date: "22 December", title: "Blackmire, the seventh map", heroes: [], items: [
       { t: "25 new stages", s: "Beat the Violet Crown and take the bog road, from 31-1 to Queen Ysmere at 35-5.", ic: "story" },
       { t: "The Last Levy", s: "Sixteen new enemies, each with a passive, two skills and an ultimate. The badge on their plate says which skill comes next.", ic: "boss" },
       { t: "Wakemoor", s: "A town that has been at a wake for a hundred years. Old Wendel tells you why. Do not sit on the bed.", ic: "team" },
       { t: "Three places, three mini bosses", s: "Marshal Corvane, Lady Sorrel and Prince Aurel wait inside their own places. Hear them out, then fight them for their reward.", ic: "boss" },
+      { t: "One account, phone and PC", s: "Logging in is surer. Forgot your password? Set a new one in the Profile of a device you are still in.", ic: "team" },
     ] },
     { id: "2026-12-20-signs193", date: "20 December", title: "Effects you can read", heroes: [], items: [
       { t: "Big icons by the HP bar", s: "On PC, every effect on a hero or an enemy has its own large icon, with its value on it.", ic: "team" },
@@ -61625,16 +61636,28 @@ const GLOW121 = AURA171;
  *  · Two devices never overwrite each other unseen (save_put checks the revision the device last saw): when both moved on, the player
  *    chooses which run to keep; the account keeps its last 10 runs (save_history), this device a copy of the run it gives up.
  *  · What breaks on a device is reported (client_errors), five times a visit at most, so phones can be fixed without having one.
- *  Offline, nothing changes: the game plays on this device and saves online when it can. ══ */
+ *  Offline, nothing changes: the game plays on this device and saves online when it can.
+ *  Round 197 (22 Dec 2026), the user: «alcuni player dicono che anche con credenziali corrette non riescono ad accedere per loggare PC e
+ *  telefono». Each thing that kept a player out was made to happen on a stand-in server (strumenti/accesso197.cjs), then mended here:
+ *  · a request the phone had lost was waited for without end, and the log-in with it → every call has a limit, a log-in waits for no other;
+ *  · logged in, but the run did not come at the first try: a new run began without a word → it tries again, and says how it goes;
+ *  · «save your account» with a weak signal: the account was made, its answer lost, and the next press said «New password should be
+ *    different», so the player wrote another one → the game asks the server how it went;
+ *  · two tabs open for hours, or the password changed elsewhere: the device became a new guest without a word → tabs share the account’s
+ *    key, and a device the server has logged out says so (its run stays) and asks for the password again;
+ *  · «start a new run» tapped by mistake: the log-in was nowhere any more → it is on the character’s page too, and the question comes back
+ *    until a run has begun;
+ *  · every refusal said «Wrong email or password.» → each says what happened and what to do. The password can be read while it is typed, and
+ *    changed from a device that is logged in: no mail can bring back a forgotten one. ══ */
 (() => {
   if (typeof ONLINE === "undefined" || !ONLINE?.url || !ONLINE?.key) return;
   // only players' games: not the Database program (the game behind its Gestionale), nor the tests' hidden copies (Desktop/.oreh-…)
   // and their pages on this PC (127.0.0.1), which would fill the server with guest accounts (the account test opts in)
   if (window.OREH_GEST_ONLY) return;
   if (!window.__CLOUD124_TEST && (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) || /\/\.oreh-[^/]*$/.test(decodeURIComponent(location.pathname)))) return;
-  const AUTH = "oreh-ai-auth", META = "oreh-ai-cloud", BAK = "oreh-ai-cloud-bak";
+  const AUTH = "oreh-ai-auth", META = "oreh-ai-cloud", BAK = "oreh-ai-cloud-bak", OUT = "oreh-ai-auth-out";
   // round 126: the gems still waiting for the server (econ-q, econ-reset) belong to this device, never to the run online
-  const SKIP = /^oreh-ai-(device|pack|pack-try.*|gest-.*|bosses|auth|cloud|cloud-bak|econ-q|econ-reset)$/;
+  const SKIP = /^oreh-ai-(device|pack|pack-try.*|gest-.*|bosses|auth|auth-out|cloud|cloud-bak|econ-q|econ-reset)$/;
   const ours = (k) => !!k && (k.startsWith("oreh-ai-") || k.startsWith("oreh-here")) && !SKIP.test(k);
   const ls = {
     get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
@@ -61651,32 +61674,77 @@ const GLOW121 = AURA171;
   const meta = () => J(ls.get(META), {});
   const setMeta = (m) => ls.set(META, JSON.stringify(m));
 
-  /* ── the account (Supabase Auth, through its own web addresses) ── */
-  let S = J(ls.get(AUTH), null);
-  const saveS = (s) => { S = s; if (s) ls.set(AUTH, JSON.stringify(s)); else ls.del(AUTH); };
-  const fromAuth = (j) => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at ?? Math.floor(Date.now() / 1000) + (j.expires_in ?? 3600),
-    user: { id: j.user?.id ?? null, email: j.user?.email || null, anon: !!j.user?.is_anonymous } });
-  const auth = (path, body, method = "POST", token = null) => fetch(`${ONLINE.url}/auth/v1/${path}`, { method, headers: { apikey: ONLINE.key, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined });
-  const why = (j, r) => j?.msg || j?.error_description || j?.message || `the server answered ${r.status}`;
-  const signUpGuest = async () => {
-    const r = await auth("signup", { data: {} }), j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.access_token) throw new Error(why(j, r));
-    saveS(fromAuth(j));
+  /* ── the calls: each has a limit, and what goes wrong is said in words that help ── */
+  const NO_NET = "No connection. Check the internet on this device, then try again.", NO_ANSWER = "The server did not answer. Check your connection, then try again.";
+  const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+  /** Gives { ok, status, j }; throws (`net`) when no answer came in time: a phone back from sleep can leave a request open for ever. */
+  const call = async (url, opt, ms) => {
+    const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+    try {
+      const r = await fetch(url, { ...opt, signal: c.signal }), text = await r.text();
+      let j = null;
+      try { j = text ? JSON.parse(text) : null; } catch { /* a page put in between, not the server’s own answer */ }
+      return { ok: r.ok, status: r.status, j };
+    } catch { throw Object.assign(new Error(navigator.onLine === false ? NO_NET : NO_ANSWER), { net: true }); }
+    finally { clearTimeout(t); }
   };
-  const refresh = async () => {
-    const r = await auth("token?grant_type=refresh_token", { refresh_token: S?.refresh_token }), j = await r.json().catch(() => ({}));
-    if (!r.ok || !j.access_token) { if (r.status === 400 || r.status === 401) saveS(null); throw new Error(why(j, r)); }
-    saveS(fromAuth(j));
+  const code = (r) => `${r.j?.error_code ?? ""} ${r.j?.error ?? ""}`.trim(), words = (r) => String(r.j?.msg ?? r.j?.error_description ?? r.j?.message ?? "");
+  /** Why the server said no, and what to do about it. */
+  const why = (r, kind) => {
+    if (kind === "login" && (/invalid_(credentials|grant)/.test(code(r)) || /invalid login/i.test(words(r)))) return "Wrong email or password. Press «show» to check what you wrote. Forgot it? On a phone or PC where you still play, open your Profile: «change password», or «save your account» if you never did that.";
+    if (r.status === 429) return "Too many tries from this connection. Wait a few minutes, then try again.";
+    if (r.status >= 500 || !r.j) return "The server has a problem right now. Your run is safe: try again in a few minutes.";
+    if (/email/.test(code(r)) && /invalid/i.test(`${code(r)} ${words(r)}`)) return "The server does not take this email. Check it, or use another one.";
+    return words(r) || `The server answered ${r.status}.`;
+  };
+
+  /* ── the account (Supabase Auth, through its own web addresses) ── */
+  // `turn` moves on when another account comes in: what was still on its way for the one before no longer counts
+  let S = J(ls.get(AUTH), null), turn = 0;
+  const saveS = (s) => { S = s; if (s) { ls.set(AUTH, JSON.stringify(s)); ls.del(OUT); } else ls.del(AUTH); };
+  // (its end is told by this device’s own clock, which may be hours wrong)
+  const fromAuth = (j) => ({ access_token: j.access_token, refresh_token: j.refresh_token, expires_at: Math.floor(Date.now() / 1000) + (j.expires_in ?? 3600),
+    user: { id: j.user?.id ?? null, email: j.user?.email || null, anon: !!j.user?.is_anonymous } });
+  const good = (s) => !!s && s.expires_at - 90 >= Date.now() / 1000;
+  /** The game open in two tabs: the newest key is the one the browser keeps. (A tab asleep for hours used its old one, and the server threw both out.) */
+  const newest = () => { const o = J(ls.get(AUTH), null); if (o?.refresh_token && o.user?.id === S?.user?.id && (o.expires_at ?? 0) > (S.expires_at ?? 0)) S = o; return S; };
+  const auth = (path, body, method = "POST", token = null) => call(`${ONLINE.url}/auth/v1/${path}`, { method, headers: { apikey: ONLINE.key, "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) }, body: body ? JSON.stringify(body) : undefined }, 15000);
+  const signUpGuest = async () => {
+    const t = turn, r = await auth("signup", { data: {} });
+    if (t !== turn) return;
+    if (!r.ok || !r.j?.access_token) throw new Error(why(r));
+    // two tabs opened together on a new device: the first account made is the one for both
+    const o = J(ls.get(AUTH), null);
+    if (o?.refresh_token) S = o; else saveS(fromAuth(r.j));
+  };
+  /** The server has logged this device out of an account with an email: no new guest in its place, the player is asked for the password. */
+  const outErr = () => Object.assign(new Error("This device was logged out of your account. Log in again: it is on your Profile."), { status: 400, out: true });
+  /** The server no longer knows this device’s key: only its own words count, never a page in between or a busy moment. */
+  const dead = (r) => r.status >= 400 && r.status < 500 && r.status !== 429 && /refresh_token|session_|user_not_found|user_banned|validation_failed|invalid_grant/.test(code(r));
+  const refresh = async (once = false) => {
+    const t = turn, key = newest()?.refresh_token, r = await auth("token?grant_type=refresh_token", { refresh_token: key });
+    if (t !== turn) return;
+    if (r.ok && r.j?.access_token) { saveS(fromAuth(r.j)); return; }
+    if (dead(r)) {
+      if (!once && newest()?.refresh_token !== key) { await refresh(true); return; } // another tab was quicker
+      const mail = S?.user?.email;
+      turn++;
+      saveS(null);
+      if (mail) { ls.set(OUT, mail); throw outErr(); }
+    }
+    throw new Error(why(r));
   };
   let pending = null;
-  /** The account to talk to the server with: its token while it is good, a fresh one when it runs out, and the very first time a
-   *  guest account. (Round 124's test: a «pending ??=» that finished at once stayed stuck on the guest's token after a log in, and
-   *  every call went out as the guest; now a good token never makes a pending promise, and the calls read the account itself.) */
+  /** The account to talk to the server with: its key while it is good, a fresh one when it runs out, and the very first time a
+   *  guest account. (Round 124’s test: a «pending ??=» that finished at once stayed stuck on the guest’s key after a log in, and
+   *  every call went out as the guest; now a good key never makes a pending promise, and the calls read the account itself.) */
   const session = () => {
     if (pending) return pending;
-    if (S && S.expires_at - 90 >= Date.now() / 1000) return Promise.resolve(S);
+    if (S && !good(S)) newest();
+    if (good(S)) return Promise.resolve(S);
     const p = (async () => {
-      if (S) await refresh().catch(() => {});
+      if (S) try { await refresh(); } catch (e) { if (S || e.out) throw e; /* a guest the server forgot: a new one */ }
+      if (!S && ls.get(OUT)) throw outErr();
       if (!S) await signUpGuest();
       return S;
     })();
@@ -61684,48 +61752,71 @@ const GLOW121 = AURA171;
     p.then(() => {}, () => {}).then(() => { if (pending === p) pending = null; });
     return p;
   };
-  const rest = async (path, opt = {}) => {
-    await session();
-    const r = await fetch(`${ONLINE.url}/rest/v1/${path}`, { ...opt, headers: { apikey: ONLINE.key, Authorization: `Bearer ${S.access_token}`, "Content-Type": "application/json", ...(opt.headers ?? {}) } });
-    const t = await r.text();
-    if (!r.ok) throw new Error(`the server answered ${r.status}${t ? `: ${t.slice(0, 160)}` : ""}`);
-    return t ? JSON.parse(t) : null;
+  /** `me`: the account it is asked for, whatever logs in meanwhile. */
+  const rest = async (path, me, opt = {}, ms = 20000, once = false) => {
+    const r = await call(`${ONLINE.url}/rest/v1/${path}`, { ...opt, headers: { apikey: ONLINE.key, Authorization: `Bearer ${me.access_token}`, "Content-Type": "application/json" } }, ms);
+    // a clock put right meanwhile hides that the key has run out: a fresh one, and once more
+    if (r.status === 401 && !once && S?.user?.id === me.user.id) { await refresh(); if (S?.user?.id === me.user.id) return rest(path, S, opt, ms, true); }
+    if (!r.ok) throw Object.assign(new Error(why(r)), { status: r.status });
+    return r.j;
   };
-  const cloud = async () => { await session(); return (await rest(`saves?select=rev,device,build,updated_at,data&user_id=eq.${S.user.id}`))?.[0] ?? null; };
-  const put = (data, base, force) => rest(`rpc/${force ? "save_force" : "save_put"}`, { method: "POST", body: JSON.stringify(force ? { p_data: data, p_device: device(), p_build: build() } : { p_data: data, p_base: base, p_device: device(), p_build: build() }) });
+  const cloud = async (me, head = false) => (await rest(`saves?select=${head ? "rev" : "rev,device,build,updated_at,data"}&user_id=eq.${me.user.id}`, me, {}, head ? 15000 : 45000))?.[0] ?? null;
+  const put = (me, data, base, force) => rest(`rpc/${force ? "save_force" : "save_put"}`, me, { method: "POST", body: JSON.stringify(force ? { p_data: data, p_device: device(), p_build: build() } : { p_data: data, p_base: base, p_device: device(), p_build: build() }) }, 60000);
 
   /* ── the run going online, and coming back ── */
-  const st = { busy: false, again: false, offline: false, asking: false, leaving: false };
-  let paintT = 0;
+  // `no`: the server’s own reason, when it answered and did not take the run; `miss`: logged in, but the account’s run has not come
+  const st = { busy: false, again: false, offline: false, asking: false, leaving: false, no: "", miss: "" };
+  let paintT = 0, upN = 0, late = 0;
   const paint = () => { cancelAnimationFrame(paintT); paintT = requestAnimationFrame(() => { const s = document.querySelector("[data-cl124] .cl124-who small"); if (s) s.textContent = line(); }); };
+  const fine = () => { const was = st.miss; st.offline = false; st.no = ""; st.miss = ""; late = 0; if (was && !form) redraw(); else paint(); };
+  const trouble = (e) => { st.offline = true; st.no = e.net || e.out ? "" : String(e.message ?? e); paint(); console.warn("cloud124", e); if (!e.net && !e.out) report(`cloud124: the run did not go online: ${e.message ?? e}`); };
   // `depth`: a refused run asks the account what it holds (sync), which may send it again; twice at most, never a loop
   const upload = async (force = false, depth = 0) => {
     if (st.asking || st.leaving) return;
     if (st.busy) { st.again = true; return; }
+    const my = ++upN;
     st.busy = true; paint();
     try {
-      await session();
-      const data = { v: 1, keys: keys() }, h = hashOf(data.keys), M = meta();
-      if (!force && M.uid === S.user.id && M.hash === h && M.rev) return;
-      const r = await put(data, M.uid === S.user.id ? M.rev ?? null : null, force);
-      if (r?.ok) { setMeta({ uid: S.user.id, rev: r.rev, hash: h, at: Date.now() }); st.offline = false; }
-      else if (r && r.ok === false) { st.busy = false; if (depth < 2) await sync(depth + 1); else { st.offline = true; report("cloud124: the run was refused three times in a row"); } return; }
-    } catch (e) { st.offline = true; console.warn("cloud124", e); }
-    finally { st.busy = false; paint(); if (st.again) { st.again = false; soon(); } }
+      const me = await session(), id = me.user.id, data = { v: 1, keys: keys() }, h = hashOf(data.keys), M = meta();
+      if (!force && M.uid === id && M.hash === h && M.rev) { fine(); return; }
+      if (!force && M.uid !== id && !played(data.keys)) return; // nothing has begun here: there is no run to save
+      // what is being sent is noted first: if only the answer is lost, the run the account then holds is known as this device’s own
+      if (M.uid === id) setMeta({ ...M, sent: h });
+      const r = await put(me, data, M.uid === id ? M.rev ?? null : null, force);
+      if (S?.user?.id !== id) return; // another account logged in meanwhile: this was the run of the one before
+      if (r?.ok) { setMeta({ uid: id, rev: r.rev, hash: h, at: Date.now() }); fine(); }
+      else if (r && r.ok === false) { st.busy = false; if (depth < 2) await sync(depth + 1); else trouble(new Error("the run was refused three times in a row")); return; }
+    } catch (e) { trouble(e); if (e.out) again(); }
+    finally { if (my === upN) { st.busy = false; paint(); if (st.again) { st.again = false; soon(); } } }
   };
   let soonT = 0;
   const soon = (ms = 15000) => { clearTimeout(soonT); soonT = setTimeout(() => upload(), ms); };
+  /** This page goes away for another run: from here on it writes nothing of its own over it. (The game keeps the player at every gem, every
+   *  answer of the server: one of those, in the moment before the page opens again, put the old run back, and it went online in its place.) */
+  const leave = () => {
+    st.leaving = true;
+    const P = Storage.prototype, was = { setItem: P.setItem, removeItem: P.removeItem };
+    for (const k of Object.keys(was)) P[k] = function (key, ...v) { if (this !== localStorage || !ours(String(key))) was[k].call(this, key, ...v); };
+    setTimeout(() => Object.assign(P, was), 15000); // were it to stay after all
+    location.reload();
+  };
   /** Puts an account's run on this device (a copy of this device's own is kept first) and starts the game again with it. */
   const apply = (c) => {
-    const mine = keys();
+    const mine = keys(), come = Object.fromEntries(Object.entries(c.data?.keys ?? {}).filter(([k]) => ours(k)));
+    // whole or not at all: half a run, in a browser with no room left, opened the game again and again
+    const pour = (now, was) => { for (const k of Object.keys(was)) if (!(k in now)) ls.del(k); return Object.entries(now).every(([k, v]) => ls.get(k) === v || (ls.set(k, v) && ls.get(k) === v)); };
     st.leaving = true;
     ls.set(BAK, JSON.stringify({ at: Date.now(), keys: mine }));
-    for (const k of Object.keys(mine)) if (!(k in (c.data?.keys ?? {}))) ls.del(k);
-    for (const [k, v] of Object.entries(c.data?.keys ?? {})) if (ours(k)) ls.set(k, v);
-    setMeta({ uid: S.user.id, rev: c.rev, hash: hashOf(keys()), at: Date.now() });
+    // little room: first go the news of the game (they come again by themselves), then the copy
+    if (!pour(come, mine) && (ls.del("oreh-ai-pack"), !pour(come, mine)) && (ls.del(BAK), !pour(come, mine))) {
+      pour(mine, come);
+      st.leaving = false;
+      throw new Error("This browser has no room left for your run. Free some space (or leave private browsing), then try again.");
+    }
+    setMeta({ uid: S.user.id, rev: c.rev, hash: hashOf(keys()), at: Date.now(), came: Date.now() });
     // a run that comes in from a new player's first pages (the character, the starter) opens on the Home
     if (["#/play/starter", "#/play/create"].some((p) => location.hash.startsWith(p))) try { history.replaceState(null, "", "#/play"); } catch { /* it opens where it was */ }
-    location.reload();
+    leave();
   };
   /** Whether a run has begun (the player chose a starter, or holds a hero): only then is it worth asking before replacing it. */
   const played = (o) => { const p = J(o?.["oreh-ai-player"], null)?.player; return !!(p?.started || Object.keys(p?.roster ?? {}).length); };
@@ -61737,21 +61828,42 @@ const GLOW121 = AURA171;
     return `${heroes} hero${heroes === 1 ? "" : "es"} · ${stages} stage${stages === 1 ? "" : "s"} · ${P.gems ?? 0} gems`;
   };
   const ago = (t) => { const s = Math.max(0, Math.round((Date.now() - t) / 1000)); return s < 45 ? "just now" : s < 3600 ? `${Math.max(1, Math.round(s / 60))} min ago` : s < 86400 ? `${Math.round(s / 3600)} h ago` : `${Math.round(s / 86400)} days ago`; };
-  /** This device and the account: who moved on since they last met. */
+  /** This device and the account meet: who moved on since the last time? "same"; "sent": this device's run goes online; "came": the
+   *  account's run comes, and the game opens again; "ask": the player chooses; "none": neither holds a run; "gone": another account came. */
+  const meet0 = async (depth) => {
+    const me = await session(), id = me.user.id, M = meta(), met = M.uid === id;
+    // nothing new on either side, as nearly always: the account is asked for its number alone, not for the whole run
+    if (met && M.rev && M.hash === hashOf(keys()) && played(keys()) && (await cloud(me, true))?.rev === M.rev) { fine(); return "same"; }
+    const c = await cloud(me);
+    if (st.leaving) return "came";
+    if (S?.user?.id !== id) return "gone";
+    const mine = keys(), h = hashOf(mine), its = c ? hashOf(c.data?.keys ?? {}) : null;
+    if (!c) { if (!met && !played(mine)) return "none"; await upload(false, depth); return "sent"; }
+    if (its === h) { setMeta({ uid: id, rev: c.rev, hash: h, at: Date.now() }); fine(); return "same"; }
+    // the account holds what this device sent last, and only the answer was lost: no other device is in it
+    if (met && M.sent && its === M.sent) { setMeta({ uid: id, rev: c.rev, hash: its, at: Date.now() }); await upload(false, depth); return "sent"; }
+    const here = !met || M.hash !== h, there = !met || c.rev !== M.rev;
+    if (met && !there && here) { await upload(false, depth); return "sent"; }
+    if (met && !there && played(mine)) { fine(); return "same"; }
+    // a run that is only a fresh start gives way without asking
+    if ((met && !here) || !played(mine)) { apply(c); return "came"; }
+    ask(c, mine);
+    return "ask";
+  };
+  let meeting = null, syncT = 0;
+  const meet = (depth = 0) => {
+    if (depth) return meet0(depth);
+    if (meeting) return meeting;
+    const p = meet0(0);
+    meeting = p;
+    p.then(() => {}, () => {}).then(() => { if (meeting === p) meeting = null; });
+    return p;
+  };
   const sync = async (depth = 0) => {
-    if (st.leaving) return;
-    try {
-      await session();
-      const c = await cloud(), M = meta(), mine = keys(), h = hashOf(mine);
-      if (!c) { await upload(false, depth); return; }
-      if (hashOf(c.data?.keys ?? {}) === h) { setMeta({ uid: S.user.id, rev: c.rev, hash: h, at: Date.now() }); st.offline = false; paint(); return; }
-      const met = M.uid === S.user.id, here = !met || M.hash !== h, there = !met || c.rev !== M.rev;
-      if (met && !there && here) { await upload(false, depth); return; }
-      if (met && there && !here) { apply(c); return; }
-      // a run that is only a fresh start gives way without asking
-      if (!played(mine)) { apply(c); return; }
-      ask(c, mine);
-    } catch (e) { st.offline = true; paint(); console.warn("cloud124", e); }
+    if (st.leaving || st.asking) return;
+    clearTimeout(syncT);
+    try { await meet(depth); }
+    catch (e) { trouble(e); if (e.out) again(); else syncT = setTimeout(() => sync(), 30000 * 2 ** Math.min(late++, 3)); } // (a run waiting on the account comes as soon as it can)
   };
   const ask = (c, mine) => {
     if (st.asking) return;
@@ -61774,64 +61886,183 @@ const GLOW121 = AURA171;
       const b = ev.target.closest("[data-cl124-pick]");
       if (!b) return;
       d.querySelectorAll("button").forEach((x) => (x.disabled = true));
-      if (b.dataset.cl124Pick === "cloud") { apply(c); return; }
+      if (b.dataset.cl124Pick === "cloud") {
+        try { apply(c); } catch (e) { d.querySelectorAll("button").forEach((x) => (x.disabled = false)); const n = d.querySelector(".pf-note"); n.textContent = e.message; n.setAttribute("role", "alert"); }
+        return;
+      }
       st.asking = false;
       d.remove();
       await upload(true);
     });
   };
 
+  /* ── logging in, saving the account, a new password ── */
+  /** A password as it was meant: pasted from a chat it brings a space at its end, and a phone bends its quotes. */
+  const plain = (p) => p.normalize("NFC").trim().replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"');
+  /** A log-in with an email and a password, from any of the forms. */
+  const enter = async (email, password) => {
+    let r = null;
+    for (const p of new Set([password, plain(password)])) { r = await auth("token?grant_type=password", { email, password: p }); if (r.ok || !/invalid_(credentials|grant)/.test(code(r))) break; }
+    if (!r.ok || !r.j?.access_token) { report(`cloud124: log-in refused: ${r.status} ${code(r)}`); throw new Error(why(r, "login")); }
+    const was = S?.user?.id ?? null;
+    // whatever was on its way for the account before (a guest being made, its run going up) no longer counts
+    turn++; upN++;
+    pending = null; meeting = null; st.busy = false; st.again = false;
+    saveS(fromAuth(r.j));
+    if (was !== S.user.id) window.__econ126leave?.();
+  };
+  /** After a log-in the account's run comes to this device. A weak signal gets more than one try before it is called a failure. */
+  const bring = async () => {
+    const t0 = Date.now();
+    for (let i = 0; ; i++) {
+      try { return await meet(); }
+      catch (e) { if (i > 1 || e.out || Date.now() - t0 > 40000 || !(e.net || e.status >= 500)) throw e; await wait(1000 + i * 1500); }
+    }
+  };
+  /** The guest account takes an email and a password. True when the email had an account already and this was its password: the player is in it. */
+  const saveAs = async (email, password) => {
+    const me = await session(), pass = plain(password);
+    let r = null;
+    try { r = await auth("user", { email, password: pass }, "PUT", me.access_token); } catch { /* perhaps only the answer was lost: the server is asked below */ }
+    if (r && !r.ok && (/email_exists|user_already_exists/.test(code(r)) || /already (been )?registered/i.test(words(r)))) {
+      try { await enter(email, password); return true; }
+      catch (e) { throw e.net ? e : new Error("That email already has an account, and this is not its password. Write the password you saved it with, or use another email."); }
+    }
+    if (r && !r.ok && !/same_password/.test(code(r))) throw new Error(why(r));
+    if (!r?.ok) {
+      // no answer, or «the same password as before»: an earlier press may have gone through
+      const u = await auth("user", null, "GET", me.access_token);
+      if (String(u.j?.email ?? "").toLowerCase() !== email.toLowerCase()) throw new Error(r ? why(r) : NO_ANSWER);
+    }
+    saveS({ ...S, user: { ...S.user, email: email.toLowerCase(), anon: false } });
+    await refresh().catch(() => {}); // the key still says «guest» until it is renewed
+    return false;
+  };
+  /** A new password for the account this device is in: the way out for who no longer knows it, or wrote it wrong when saving. */
+  const newPass = async (password) => {
+    const me = await session(), r = await auth("user", { password: plain(password) }, "PUT", me.access_token);
+    if (!r.ok && !/same_password/.test(code(r))) throw new Error(why(r));
+    return r.ok ? "Password changed. Use the new one on your other phones and PCs." : "That is already the password of this account.";
+  };
+
   /* ── the account box on the Profile (under «Account») ── */
-  let form = null, formMsg = "", formBad = false;
-  const line = () => (st.busy ? "Saving online…" : st.offline ? "Offline: saved on this device for now." : meta().at && meta().uid === S?.user?.id ? `Saved online ${ago(meta().at)}.` : "Not saved online yet.");
-  /** The email-and-password form: «save» gives the guest account an email, «login» opens an account (on the Profile or the first page). */
-  const formHtml = (kind, id, back, text = "", bad = false) => `<form class="pf-lock cl124-form" data-cl124-form="${kind}" novalidate>
-        <label for="${id}-mail">Email</label><input id="${id}-mail" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" data-cl124-mail aria-describedby="${id}-msg">
-        <label for="${id}-pass">Password</label><input id="${id}-pass" type="password" autocomplete="${kind === "save" ? "new-password" : "current-password"}" data-cl124-pass aria-describedby="${id}-msg">
-        <div class="pf-lock-row"><button class="gm-btn" type="submit">${kind === "save" ? "save account" : "log in"}</button>${back}</div>
-        <p class="pf-lock-msg${bad ? " is-bad" : ""}" id="${id}-msg" role="status">${esc(text || (kind === "save" ? "At least 6 characters. You will use them to log in on another phone or PC." : "The email and password you saved your account with, on your Profile."))}</p></form>`;
+  let form = null, formMsg = "", formBad = false, formMail = "", said = "";
+  /** The email of the account the server has logged this device out of, or null. */
+  const lost = () => (S ? null : ls.get(OUT));
+  const line = () => (lost() ? "Logged out: your run is saved only on this device." : st.busy ? "Saving online…" : st.offline ? (st.no ? `Not saved online yet. ${st.no}` : "Offline: saved on this device for now.") : meta().at && meta().uid === S?.user?.id ? `Saved online ${ago(meta().at)}.` : "Not saved online yet.");
+  const FORMS = {
+    save: ["save account", "At least 6 characters. You will use them to log in on another phone or PC: «show» lets you check the password."],
+    login: ["log in", "The email and password you gave on your Profile, with «save your account»."],
+    pass: ["change password", "At least 6 characters. Your other phones and PCs will ask for it."],
+  };
+  /** The forms: «save» gives the guest account an email, «login» opens an account (on the Profile, on the first page, or after the server
+   *  has logged this device out), «pass» changes the account's password. (Never «new-password»: an iPhone then offers a password of its
+   *  own making, and on the PC the player writes the one they had in mind.) */
+  const formHtml = (kind, id, back, text = "", bad = false, mail = "") => `<form class="pf-lock cl124-form" data-cl124-form="${kind}" novalidate>
+        ${kind === "pass" ? `<input type="email" autocomplete="username" value="${esc(mail)}" hidden readonly>` : `<label for="${id}-mail">Email</label><input id="${id}-mail" type="email" inputmode="email" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" value="${esc(mail)}" data-cl124-mail aria-describedby="${id}-msg">`}
+        <label for="${id}-pass">${kind === "pass" ? "New password" : "Password"}</label><div class="cl124-pw"><input id="${id}-pass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" data-cl124-pass aria-describedby="${id}-msg"><button class="gm-btn gm-btn--ghost" type="button" data-cl124-eye aria-label="Show the password">show</button></div>
+        <div class="pf-lock-row"><button class="gm-btn" type="submit">${FORMS[kind][0]}</button>${back}</div>
+        <p class="pf-lock-msg${bad ? " is-bad" : ""}" id="${id}-msg" role="status">${esc(text || FORMS[kind][1])}</p></form>`;
   const html = () => {
-    const email = S?.user?.email ?? null, guest = !email;
-    const f = form && formHtml(form, "cl124", `<button class="gm-btn gm-btn--ghost" type="button" data-cl124-close>cancel</button>`, formMsg, formBad);
+    const out = lost(), email = S?.user?.email ?? null, guest = !email && !out;
+    const f = form && formHtml(form, "cl124", `<button class="gm-btn gm-btn--ghost" type="button" data-cl124-close>cancel</button>`, formMsg, formBad, form === "pass" ? email ?? "" : formMail || out || "");
+    const note = out ? "It happens when the password is changed on another phone or PC. Your run is still here: log in again, and it goes on being saved online."
+      : guest ? "Your run is saved online for this device. Give your account an email and a password, and you find it again on any phone or PC, even after " + (window.__apk196 ? "removing this app" : "clearing this browser") + "."
+        : "Your run is saved online. To play it on another phone or PC, use this email there: «I already play: log in» when the game opens, or «log in» on its Profile.";
+    const acts = out ? `<button class="gm-btn" type="button" data-cl124-open="login">log in again</button><button class="gm-btn gm-btn--ghost" type="button" data-cl124-guest>play on as a guest</button>`
+      : guest ? `<button class="gm-btn" type="button" data-cl124-open="save">save your account</button><button class="gm-btn gm-btn--ghost" type="button" data-cl124-open="login">log in</button>`
+        : `<button class="gm-btn gm-btn--ghost" type="button" data-cl124-open="pass">change password</button><button class="gm-btn gm-btn--ghost" type="button" data-cl124-open="login">log in to another account</button>`;
     return `<div class="cl124" data-cl124>
-      <p class="cl124-who"><b>${guest ? "Guest account" : esc(email)}</b><small>${esc(line())}</small></p>
-      <p class="pf-note">${guest ? "Your run is saved online for this device. Give your account an email and a password, and you find it again on any phone or PC, even after " + (window.__apk196 ? "removing this app" : "clearing this browser") + "." : "Your run is saved online. Log in with this email on any phone or PC to play it there."}</p>
-      ${f || `<div class="cl124-acts">${guest ? `<button class="gm-btn" type="button" data-cl124-open="save">save your account</button>` : ""}<button class="gm-btn gm-btn--ghost" type="button" data-cl124-open="login">${guest ? "log in" : "log in to another account"}</button></div>`}
+      <p class="cl124-who"><b>${out ? esc(out) : guest ? "Guest account" : esc(email)}</b><small>${esc(line())}</small></p>
+      <p class="pf-note">${note}</p>
+      ${st.miss ? `<p class="pf-lock-msg is-bad" role="alert">${esc(st.miss)}</p>` : said ? `<p class="pf-lock-msg cl124-ok" role="status">${esc(said)}</p>` : ""}
+      ${f || `<div class="cl124-acts">${st.miss ? `<button class="gm-btn" type="button" data-cl124-get>get my run</button>` : ""}${acts}</div>`}
     </div>`;
   };
-  const redraw = () => { const box = document.querySelector("[data-cl124]"); if (box) box.outerHTML = html(); const i = document.querySelector("[data-cl124] [data-cl124-mail]"); if (i && form) i.focus(); };
+  const redraw = () => { const box = document.querySelector("[data-cl124]"); if (box) box.outerHTML = html(); const i = form && document.querySelector(`[data-cl124] [data-cl124-${formMail || form === "pass" || lost() ? "pass" : "mail"}]`); if (i) i.focus(); };
+  /** On the Profile, after a log-in: the run comes, or the box says why it has not. */
+  const getMine = async () => {
+    st.miss = ""; said = ""; redraw();
+    try { await bring(); } catch (e) { st.miss = `You are logged in, but your run has not come yet. ${e.message}`; }
+    if (!st.leaving && !form) redraw();
+  };
+
+  /** A window over the game, for the account (its own ground is the page's body, which the game makes inert). */
+  const windowOf = (mark, inner) => {
+    const d = document.createElement("div");
+    d.className = "cl124-dlg";
+    d.dataset[mark] = "";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-modal", "true");
+    d.setAttribute("aria-labelledby", "cl124-w-h");
+    d.innerHTML = `<div class="cl124-dlg-box cl124-w">${inner}</div>`;
+    Object.defineProperty(d, "inert", { get: () => false, set: () => {} });
+    document.body.append(d);
+    return d;
+  };
+  /** The server has logged this device out: said once at each opening, on the Home, never over a fight. */
+  let told = false, homeT = false;
+  const again = () => {
+    if (!form) redraw();
+    if (told || !lost() || homeT) return;
+    if (!/^#\/play\/?$/.test(location.hash) || document.querySelector(".cl124-dlg")) { homeT = true; addEventListener("hashchange", () => { homeT = false; again(); }, { once: true }); return; }
+    told = true;
+    const d = windowOf("cl124Again", `<h2 id="cl124-w-h">Log in again</h2>
+      <p>This device was logged out of your account. It happens when the password is changed on another phone or PC. Your run is still here.</p>
+      ${formHtml("login", "cl124-a", `<button class="gm-btn gm-btn--ghost" type="button" data-cl124-close>later</button>`, "", false, lost())}`);
+    d.querySelector("[data-cl124-pass]")?.focus();
+  };
 
   /* ── a new phone or PC: before the prologue, the run can come from an account instead (the Profile is out of reach until
    *    the prologue and the starter are done, so a player who already plays would have to start over first) ── */
   const WELCOME = "oreh-ai-welcome";
-  let welcomeGo = null;
-  /** The first page's question, to a device with no run yet (once); `go` starts the new run's prologue. */
-  const welcome = (go) => {
+  let welcomeGo = null, welcomeRun = null;
+  /** «Start a new run» holds for this opening of the game (and a reload): it held for ever, and who had tapped it by mistake had no way to log in. */
+  const chosen = { is: () => { try { return !!sessionStorage.getItem(WELCOME); } catch { return !!ls.get(WELCOME); } }, set: () => { try { sessionStorage.setItem(WELCOME, "1"); } catch { /* asked again */ } } };
+  /** The first page's question, to a device with no run yet; `go` starts the new run's prologue. `door`: it was asked for (the log-in at once). */
+  const welcome = (go, door = false) => {
     if (welcomeGo || document.querySelector("[data-cl124-welcome]")) return;
-    if (ls.get(WELCOME) || S?.user?.email || played(keys())) { go(); return; }
+    knob();
+    const mail = () => esc(S?.user?.email ?? ""), acts = (a) => `<div class="cl124-dlg-acts cl124-w-acts">${a}</div>`, key = (w, t, ghost) => `<button class="gm-btn${ghost ? " gm-btn--ghost" : ""}" type="button" data-cl124-w="${w}">${t}</button>`;
+    // (an account whose run was on this device, and holds none now, has just been reset: its new run begins)
+    if (played(keys()) || (!door && (chosen.is() || (S && meta().uid === S.user.id)))) { go(); return; }
     welcomeGo = go;
-    const first = `<h2 id="cl124-w-h">Welcome to Oreh Chronicles</h2>
+    const VIEWS = {
+      first: () => `<h2 id="cl124-w-h">Welcome to Oreh Chronicles</h2>
       <p>New here, or do you already play on another phone or PC?</p>
-      <div class="cl124-dlg-acts cl124-w-acts"><button class="gm-btn" type="button" data-cl124-w="new">start a new run</button><button class="gm-btn gm-btn--ghost" type="button" data-cl124-w="login">I already play: log in</button></div>`;
-    const login = `<h2 id="cl124-w-h">Log in</h2>
+      ${acts(key("new", "start a new run") + key("login", "I already play: log in", 1))}`,
+      login: () => `<h2 id="cl124-w-h">Log in</h2>
       <p>Your run comes to this device, where you left it.</p>
-      ${formHtml("login", "cl124-w", `<button class="gm-btn gm-btn--ghost" type="button" data-cl124-w="back">back</button>`)}`;
-    const d = document.createElement("div");
-    d.className = "cl124-dlg";
-    d.dataset.cl124Welcome = "";
-    d.setAttribute("role", "dialog");
-    d.setAttribute("aria-modal", "true");
-    d.setAttribute("aria-labelledby", "cl124-w-h");
-    d.innerHTML = `<div class="cl124-dlg-box cl124-w"></div>`;
-    const box = d.firstElementChild;
-    const show = (inner) => { box.innerHTML = inner; (box.querySelector("[data-cl124-mail]") ?? box.querySelector("button"))?.focus(); };
-    Object.defineProperty(d, "inert", { get: () => false, set: () => {} });
-    document.body.append(d);
-    show(first);
+      ${formHtml("login", "cl124-w", key("back", "back", 1), "", false, lost() ?? "")}`,
+      wait: () => `<h2 id="cl124-w-h">You are logged in</h2>
+      <p class="cl124-w-mail">${mail()}</p><p role="status" data-cl124-say>Your run is coming to this device…</p>`,
+      miss: (t) => `<h2 id="cl124-w-h">You are logged in</h2>
+      <p class="cl124-w-mail">${mail()}</p><p role="alert">Your run has not come yet. ${esc(t)}</p>
+      ${acts(key("get", "get my run") + key("login", "use another account", 1))}`,
+      none: () => `<h2 id="cl124-w-h">No run here yet</h2>
+      <p class="cl124-w-mail">${mail()}</p><p>You are logged in, but this account has no run online yet. If you play on another phone or PC, open the game there and wait until its Profile says «Saved online», then look again.</p>
+      ${acts(key("get", "look again") + key("new", "start a new run", 1))}`,
+    };
+    const d = windowOf("cl124Welcome", ""), box = d.firstElementChild;
+    const show = (view, t) => { box.innerHTML = VIEWS[view](t); (box.querySelector("[data-cl124-mail]") ?? box.querySelector("button"))?.focus(); };
+    /** Logged in: the account's run comes. It never becomes a new run by itself. */
+    welcomeRun = async () => {
+      show("wait");
+      const slow = setTimeout(() => { const p = box.querySelector("[data-cl124-say]"); if (p) p.textContent = "Still trying: the signal is weak…"; }, 9000);
+      try {
+        const r = await bring();
+        if (d.isConnected && r === "none") show("none");
+        else if (d.isConnected && r !== "came") welcomeDone();
+      } catch (e) { if (d.isConnected) show("miss", e.message); }
+      finally { clearTimeout(slow); }
+    };
+    if (S?.user?.email) welcomeRun(); else show(door ? "login" : "first");
     d.addEventListener("click", (ev) => {
       const w = ev.target.closest("[data-cl124-w]")?.dataset.cl124W;
-      if (w === "login") show(login);
-      else if (w === "back") show(first);
+      if (w === "new") chosen.set();
+      if (w === "login") show("login");
+      else if (w === "back") show("first");
+      else if (w === "get") welcomeRun?.();
       else if (w === "new") { ls.set(WELCOME, "1"); if (!window.__renew196?.()) welcomeDone(); }
     });
   };
@@ -61839,44 +62070,54 @@ const GLOW121 = AURA171;
   const welcomeDone = () => {
     document.querySelector("[data-cl124-welcome]")?.remove();
     const go = welcomeGo;
-    welcomeGo = null;
+    welcomeGo = welcomeRun = null;
+    knob();
     go?.();
   };
+  /** The way to the log-in on the character's first step, for who tapped «start a new run» by mistake. */
+  const door = () => (S?.user?.email || played(keys()) ? "" : `<button type="button" class="gm-btn gm-btn--ghost" data-cl124-door>I already play: log in</button>`);
+  /** That page drawn before this code was there: the way in takes the place of its «back», which has nothing behind it. */
+  const knob = () => { const b = document.querySelector('[data-cr64] [data-cr64-step="-1"]:disabled'), k = b && door(); if (k) b.outerHTML = k; };
+
   document.addEventListener("click", (ev) => {
-    const o = ev.target.closest?.("[data-cl124-open]"), x = ev.target.closest?.("[data-cl124-close]");
-    if (o) { form = o.dataset.cl124Open; formMsg = ""; formBad = false; redraw(); }
-    else if (x) { form = null; formMsg = ""; formBad = false; redraw(); }
+    const at = (k) => ev.target.closest?.(`[data-cl124-${k}]`), o = at("open"), x = at("close"), eye = at("eye");
+    if (o) { form = o.dataset.cl124Open; formMsg = ""; formBad = false; formMail = ""; said = ""; redraw(); }
+    else if (x) { const d = x.closest(".cl124-dlg"); if (d) d.remove(); else { form = null; formMsg = ""; formBad = false; redraw(); } }
+    else if (eye) {
+      const i = eye.parentElement.querySelector("[data-cl124-pass]"), on = i.type === "password";
+      i.type = on ? "text" : "password";
+      eye.textContent = on ? "hide" : "show";
+      eye.setAttribute("aria-label", on ? "Hide the password" : "Show the password");
+      i.focus();
+      i.setSelectionRange(i.value.length, i.value.length);
+    } else if (at("get")) getMine();
+    else if (at("door")) welcome(() => {}, true);
+    else if (at("guest")) { ls.del(OUT); form = null; redraw(); upload().then(() => { if (!form) redraw(); }); }
   });
   document.addEventListener("submit", async (ev) => {
     const f = ev.target.closest?.("[data-cl124-form]");
     if (!f) return;
     ev.preventDefault();
-    const email = f.querySelector("[data-cl124-mail]").value.trim(), password = f.querySelector("[data-cl124-pass]").value;
-    const msg = (t, bad) => { formMsg = t; formBad = bad; const p = f.querySelector(".pf-lock-msg"); if (p) { p.textContent = t; p.classList.toggle("is-bad", bad); } };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg("Write a valid email, like name@example.com.", true); return; }
-    if (password.length < 6) { msg("The password needs at least 6 characters.", true); return; }
+    if (f.querySelector("[type=submit]").disabled) return;
+    const kind = f.dataset.cl124Form, mine = !!f.closest("[data-cl124]"), password = f.querySelector("[data-cl124-pass]").value, email = f.querySelector("[data-cl124-mail]")?.value.trim() ?? "";
+    const msg = (t, bad) => { if (mine) { formMsg = bad ? t : ""; formBad = bad; formMail = email; } const p = f.querySelector(".pf-lock-msg"); if (p) { p.textContent = t; p.classList.toggle("is-bad", bad); } };
+    if (kind !== "pass" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg("Write a valid email, like name@example.com.", true); return; }
+    if (password.trim().length < 6) { msg("The password needs at least 6 characters.", true); return; }
     f.querySelectorAll("button, input").forEach((x) => (x.disabled = true));
+    msg({ login: "Logging in…", save: "Saving your account…", pass: "Changing the password…" }[kind], false);
     try {
-      if (f.dataset.cl124Form === "save") {
-        await session();
-        const r = await auth("user", { email, password }, "PUT", S.access_token), j = await r.json().catch(() => ({}));
-        if (!r.ok) throw new Error(/registered|exists|already/i.test(why(j, r)) ? "That email already has an account: log in with it instead." : why(j, r));
-        await refresh();
-        if (!S?.user?.email) throw new Error("The account did not take the email. Try again in a moment.");
-        form = null; formMsg = ""; redraw(); upload();
-      } else {
-        await pending?.catch(() => {}); // a guest account still being made would come back over this one
-        const r = await auth("token?grant_type=password", { email, password }), j = await r.json().catch(() => ({}));
-        if (!r.ok || !j.access_token) throw new Error(r.status === 400 ? "Wrong email or password." : why(j, r));
-        saveS(fromAuth(j));
-        form = null; formMsg = ""; redraw();
-        await sync();
-        // from the first page: the account's run reloads the game; an account with no run yet keeps this new one
-        if (f.closest("[data-cl124-welcome]") && !st.leaving) { ls.set(WELCOME, "1"); welcomeDone(); }
-      }
+      let into = kind === "login", done = "";
+      if (kind === "pass") done = await newPass(password);
+      else if (kind === "save") into = await saveAs(email, password);
+      else await enter(email, password);
+      if (f.closest("[data-cl124-welcome]")) { welcomeRun?.(); return; }
+      f.closest("[data-cl124-again]")?.remove();
+      form = null; formMsg = ""; formBad = false; formMail = ""; said = done;
+      if (into) getMine(); else { redraw(); if (kind === "save") upload(); }
     } catch (e) {
       f.querySelectorAll("button, input").forEach((x) => (x.disabled = false));
       msg(String(e.message ?? e), true);
+      if (mine && form && !f.isConnected) redraw(); // the Profile was drawn again meanwhile
     }
   });
 
@@ -61897,9 +62138,22 @@ const GLOW121 = AURA171;
   /* ── when it all happens ── */
   window.__cloudDirty = () => soon();
   setInterval(() => { const M = meta(); if (!st.busy && !st.asking && S && M.uid === S.user.id && M.hash !== hashOf(keys())) upload(); }, 60000);
-  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") upload(); });
+  let hid = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") { hid = Date.now(); upload(); }
+    // back on the screen after a while: the run may have gone on elsewhere meanwhile (the PC, while the phone slept)
+    else if (hid && Date.now() - hid > 60000 && S?.user?.email) sync();
+  });
+  addEventListener("online", () => { if (st.offline) sync(); });
+  // the game open in two tabs: a key renewed in one is good for the other; another account, or an account’s run, that comes into one
+  // opens the other again, which would write its old run over it
+  addEventListener("storage", (e) => {
+    const now = J(e.newValue, null);
+    if (e.key === AUTH && now?.user?.id) { if (S && now.user.id !== S.user.id) leave(); else { S = now; document.querySelector("[data-cl124-again]")?.remove(); } }
+    else if (e.key === META && now?.came && now.came !== J(e.oldValue, null)?.came) leave();
+  });
   // round 126: the account's session for the server's other functions (econ)
-  window.CLOUD124 = { html, sync, upload, welcome, user: () => S?.user ?? null, line, session: async () => { await session(); return S; } };
+  window.CLOUD124 = { html, sync, upload, welcome, door, user: () => S?.user ?? null, line, session: async () => { await session(); return S; } };
   setTimeout(sync, 1200);
 })();
 /* ══ round 125 · iPhones. The user, 20 Nov: «da telefono gira ancora malissimo, specialmente quando ci sono animazioni complesse come le
@@ -62168,6 +62422,8 @@ const ECON126 = (() => {
   }
   // a run replaced (a reset, an account's run coming in) is watched as soon as it is saved
   window.__econ126 = () => watch(PLAYER.player);
+  // round 197: another account logs in on this device: what the one before still had waiting (its gems, a reset) is not for it
+  window.__econ126leave = () => { q = []; keepQ(); ls.del(RK); synced = false; };
   return { on, pull, relic, reset, as, flush, watch, state: () => ({ queued: q.length, synced, offline }), resync: () => run(async () => { if (!on || isAdmin()) return; try { await sync(); } catch { /* the next sync */ } }) };
 })();
 window.ECON126 = ECON126; // for the code that runs early (the launch's reset) and the tests
@@ -65967,7 +66223,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-2140";
+const BUILD = "2026-12-22-2314";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
