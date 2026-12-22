@@ -20,6 +20,30 @@
   window.scrollTo(0, 0);
   if (window.innerWidth > 1920) document.documentElement.style.fontSize = (16 * window.innerWidth / 1920) + "px";
 </script>
+<script>
+  /* round 196 · phones (the user, 22 Dec 2026: «riprendi la versione telefono … Fai 2 versioni del telefono una light e una normale …
+   * non vorrei che ogni tocco comportasse un ricaricamento di tutto … tutto cio che attualmente non è a schermo spegnilo»). Everything of
+   * that round hangs on what is said here, before the page is read: on a phone (never on a PC, not even with the game in its phone
+   * layout) the page carries the class ph196, and light196 too while the player keeps the Light version. */
+  (() => {
+    const u = navigator.userAgent;
+    if (!(/iPhone|iPod/.test(u) || (/Android/.test(u) && /Mobile/.test(u)) || navigator.userAgentData?.mobile === true)) return;
+    let light = false;
+    try { light = localStorage.getItem("oreh-phone196") === "light"; } catch { /* the Normal one */ }
+    window.__ph196 = true;
+    window.__light196 = light;
+    document.documentElement.classList.add("ph196");
+    document.documentElement.classList.toggle("light196", light);
+    // which elements were given something of their own (a listener, an observer) after they were drawn: soft196 draws those anew
+    const add = EventTarget.prototype.addEventListener;
+    EventTarget.prototype.addEventListener = function (...a) { if (this instanceof Element) this._own196 = true; return add.apply(this, a); };
+    for (const K of [window.ResizeObserver, window.IntersectionObserver, window.MutationObserver]) {
+      if (!K) continue;
+      const see = K.prototype.observe;
+      K.prototype.observe = function (el, ...a) { if (window.__draw196 && !this._all196 && el instanceof Element) el._own196 = true; return see.call(this, el, ...a); };
+    }
+  })();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
@@ -12188,6 +12212,78 @@ img.gm-goldimg { display: inline-block; object-fit: contain; vertical-align: mid
 .bt-card.is-letter194::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3em), calc(100% - 1.3em) 100%, 0 100%); box-shadow: inset 0 0 0 0.22em #ff5d5d; }
 .bt-card.is-toad194::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3em), calc(100% - 1.3em) 100%, 0 100%); box-shadow: inset 0 0 0 0.22em #7fbf3a; }
 /* ══════════ Round 195 · Blackmire's places: nothing of their own to dress (the scenes of rounds 107 and 130 are used as they are) ══════════ */
+/* ══════════ Round 196 · the phone version (class ph196: phones only, never a PC; light196: the Light version) ══════════ */
+/* What it is for: a phone's Safari draws a page on the processor, at three times the pixels, so every wide gradient, mask, blur and
+ * drop-shadow over a big area costs a pause at each new screen (strumenti/telefono196.cjs classi). The same look, drawn the cheap way. */
+
+/* the light behind the game: a small picture painted once for each leader (phone196.js, glow), stretched */
+.ph196 .gm-glow { background: var(--glow196, none) 0 0 / 100% 100% no-repeat; }
+
+/* a page's top: it faded under the top bar through a mask over the whole page (twice its height in pixels, worked out again at every
+ * change in it). Now the bar itself carries the fade: a strip of the same light, still, painted once */
+.ph196 .gm[data-device="phone"] .gm-sub { -webkit-mask-image: none; mask-image: none; }
+.ph196 .gm[data-device="phone"]:not([data-where="home"], [data-where="battle"], [data-where="raid"], [data-where="duel"], [data-where="maze"], [data-where="deep"]) .gm-hud::before {
+  content: ""; position: absolute; z-index: -1; left: -12px; right: -12px; top: calc(-8px - var(--top)); height: calc(var(--top) + 58px); pointer-events: none;
+  background: var(--glow196, none) 50% 0 / var(--w196, 100%) var(--h196, 100%) no-repeat, var(--surface-black);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--top) + 30px), transparent); mask-image: linear-gradient(to bottom, #000 calc(var(--top) + 30px), transparent); }
+
+/* a scene of the story covers the whole window: the game under it is not drawn, once the scene has come in */
+html.ph196[data-s66] .gm { visibility: hidden; transition: visibility 0s linear 900ms; }
+
+/* patterns of dots that faded through a mask: on a plain black page the same fade is a gradient of that black laid over the dots */
+.ph196 .arc-band::before { opacity: 1; -webkit-mask-image: none; mask-image: none;
+  background: linear-gradient(100deg, transparent, var(--surface-black) 65%), radial-gradient(circle, color-mix(in srgb, var(--bc) 18%, transparent) 1.1px, transparent 1.6px) 0 0 / 9px 9px; }
+
+/* a card in a list is one ready picture of itself (phone196.js, listCard196): the picture holds its glow too, --m em round the card, which
+ * never counts as something to scroll to */
+.card.is-pic196 { perspective: none; contain: layout style; }
+.cp196 { position: absolute; left: calc(var(--m) * -1em); top: calc(var(--m) * -1em); width: calc((10 + 2 * var(--m)) * 1em); height: calc((14 + 2 * var(--m)) * 1em); max-width: none; pointer-events: none; }
+
+/* the summon's eleven: the front of a card that turns is the same picture; a card's thickness (four layers each) is drawn only while it
+ * turns, and an Android's band has its ground already blurred, as an iPhone's since round 125 */
+.ph196 .card-face.cf196 { padding: 0; background: none !important; animation: none !important; }
+.ph196 .sm8-c:not(.is-turn196) .card-edge { display: none; }
+.ph196 .sm8-band { will-change: transform, opacity; }
+.ph196 .sm8-band .sm8-band-bg.is-soft125 { filter: none; }
+.ph196 .sm8-pillar { filter: none; }
+
+/* a fight: the moves' cards are ready pictures (phone196.js, moveCard196). Their glow is in the picture or in the hand's own light; the frame
+ * that turns goes round under the picture, in a layer of its own (before, the whole card was painted again at every frame) */
+.sc.is-pic196:where(.has-gl79) { filter: none; }
+.ph196 .bt-qslot .sc.is-pic196 { filter: none; }
+.sc.is-pic196 > .sc-face { padding: 0; clip-path: none; }
+.sc.is-pic196:not(.turns196) > .sc-face { background: none !important; animation: none !important; }
+.sc.is-pic196:not(.turns196) > .sc-face::before { content: none; }
+.sc.is-pic196.turns196 > .sc-face { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3em), calc(100% - 1.3em) 100%, 0 100%); }
+.sc.is-pic196.turns196.is-ult:not(.is-jring87, [data-bd]) > .sc-face { background: none; animation: none; }
+.sc.is-pic196.turns196.is-ult:not(.is-jring87, [data-bd]) > .sc-face::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18em; height: 18em; margin: -9em 0 0 -9em; pointer-events: none;
+  background: conic-gradient(var(--attr-strength), var(--rarity-ssr), var(--attr-hp), var(--accent), var(--attr-speed), var(--attr-dark), var(--attr-strength)); animation: turn196 5s linear infinite; }
+@keyframes turn196 { to { transform: rotate(1turn); } }
+.sc.is-pic196 .cp196 { z-index: 1; }
+/* a move with effects of its own, or on fire: its ground and its figure are ready pictures, the effects live between them; an ultimate's
+ * frame turns in its own layer here too */
+.sc .gf196, .sc.has-look79 .gf196, .is-assault78 .sc.is-oro78 .gf196 { position: absolute; left: -0.24em; top: -0.24em; width: 10em; height: 14em; max-width: none; filter: none; -webkit-mask-image: none; mask-image: none; transform: none; pointer-events: none; }
+.ph196 .sc.is-ult:not(.is-pic196, .is-jring87, [data-bd]) > .sc-face { background: none; animation: none; }
+.ph196 .sc.is-ult:not(.is-pic196, .is-jring87, [data-bd]) > .sc-face::before { content: ""; position: absolute; left: 50%; top: 50%; width: 18em; height: 18em; margin: -9em 0 0 -9em; pointer-events: none;
+  background: conic-gradient(var(--attr-strength), var(--rarity-ssr), var(--attr-hp), var(--accent), var(--attr-speed), var(--attr-dark), var(--attr-strength)); animation: turn196 5s linear infinite; }
+.sc.is-pic196 .sc-q { top: 40.35%; z-index: 2; will-change: transform; }
+.ph196 .bt-card > .sc.is-pic196 > .sc-face::after { background: linear-gradient(315deg, transparent 0.92em, var(--gb) 0.92em); }
+
+/* the light that breathes round each card of the hand: two pictures that cross, in place of two live blurs a card */
+.ph196 .bt-card.au196 > .sc::before, .ph196 .bt-card.au196 > .sc::after { inset: -4.4em; background: 0 0 / 100% 100% no-repeat; filter: none; }
+.ph196 .bt-card.au196:not(.is-ice117, .is-held123, .is-toad194, .is-letter194):is(.is-ablaze, .is-flame82) > .sc, .ph196 .bt-card.au196:not(.is-ice117, .is-held123, .is-toad194, .is-letter194) > .sc.is-oro78 { filter: none; }
+
+/* a figure that comes out to strike: her edge and her shadow are a picture behind her (phone196.js, edge) */
+.sg83-pic > .edge196 { position: absolute; inset: 0; display: block; pointer-events: none; }
+.sg83-pic > .edge196 ~ img { filter: none; }
+/* the Wild's question mark goes round four colours: eight steps from one to the next, not a new painting at every frame */
+.ph196 .sc-q { animation-timing-function: steps(8); }
+
+/* fields of dots drawn once (phone196.js, dots) */
+.dots196 { background: none !important; -webkit-mask-image: none !important; mask-image: none !important; }
+.dots196 > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+/* the ground of a fight stands still in a layer of its own: nothing that moves over it makes it be painted again */
+.ph196 .bf83-top, .ph196 .bt-bg { will-change: transform; }
 </style>
 </head>
 <body>
@@ -13604,11 +13700,12 @@ if (!REDUCED) {
   const sleeper = new IntersectionObserver((entries) => {
     for (const entry of entries) entry.target.classList.toggle("is-asleep", !entry.isIntersecting);
   }, { rootMargin: "160px" });
+  sleeper._all196 = true;
   new MutationObserver((records) => {
     for (const record of records) for (const node of record.addedNodes) {
       if (node.nodeType !== 1) continue;
-      if (node.matches(".card, .mc")) sleeper.observe(node);
-      for (const el of node.querySelectorAll(".card, .mc")) sleeper.observe(el);
+      if (node.matches(".card:not(.is-pic196), .mc")) sleeper.observe(node);
+      for (const el of node.querySelectorAll(".card:not(.is-pic196), .mc")) sleeper.observe(el);
     }
   }).observe(document.body, { childList: true, subtree: true });
 }
@@ -13633,6 +13730,7 @@ if (!REDUCED) {
       live += 1;
       face.classList.add("c61-lit");
       const a = face.animate([{ backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0" }], { duration: RUN, easing: "cubic-bezier(0.45, 0, 0.2, 1)", pseudoElement: "::before" });
+      a._glint196 = true;
       a.onfinish = a.oncancel = () => { face.classList.remove("c61-lit"); c._glint = false; live -= 1; };
     }
   }, TICK);
@@ -14283,6 +14381,7 @@ const initContours = (canvas, token, owner) => {
     // round 125: on an iPhone the backdrop's lines hold still while an ultimate, a move or a summon plays (each frame of them asked the
     // page's styles and redrew the whole canvas under the show)
     if (window.__ios125 && window.__show125 > 0) return;
+    if (canvas._off196) return; // round 196: a page covers them (phones)
     const v = !view ? Infinity : !window.__ios125 ? view() : v129 != null && now - v129at < 1000 ? v129 : ((v129at = now), (v129 = view()));
     if (!v) return; // nothing of them shows: the canvas keeps what it had, and nothing is worked out
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -14361,7 +14460,7 @@ const initContours = (canvas, token, owner) => {
     draw();
     new ResizeObserver(() => draw()).observe(canvas);
   } else {
-    loop = loopInView(owner, draw, () => (window.__ios125 ? 100 : 24)); // round 129: 10 a second on an iPhone
+    loop = (PH196?.lines ? PH196.lines.bind(null, canvas) : loopInView)(owner, draw, () => (window.__ios125 ? 100 : 24)); // round 129: 10 a second on an iPhone
   }
 };
 
@@ -15263,6 +15362,18 @@ const ELEM_TONE = { fire: ["#ff5a3c", "#ffd0a8", "#3a0a04"], water: ["#3aa8ff", 
 let ELEM_ID = 0;
 /** Null, Oreh's alone: a black disc in a white ring, crossed. */
 const NULL_SYM = '<svg class="elem-sym" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.2" style="fill:#000;stroke:#fff;stroke-width:1.1"/><circle cx="10" cy="10" r="4.1" style="fill:none;stroke:#fff;stroke-width:0.9"/><path d="M4.4 15.6L15.6 4.4" style="fill:none;stroke:#fff;stroke-width:1.1;stroke-linecap:round"/></svg>';
+/** Round 196 · the crescent of an element's mark (a disc of 7.6 less one of 6.6 moved by `sh`) as one path: on a phone the marks need no
+ *  mask, and the same card is always the same text (a mask wants an id of its own each time). */
+const MOON196 = new Map();
+const moon196 = (sh) => {
+  const k = sh.join();
+  if (MOON196.has(k)) return MOON196.get(k);
+  const R = 7.6, r = 6.6, D = Math.hypot(...sh), ux = sh[0] / D, uy = sh[1] / D, a = (D * D + R * R - r * r) / (2 * D), h = Math.sqrt(R * R - a * a), n = (v) => +v.toFixed(3);
+  const p1 = `${n(10 + a * ux - h * uy)} ${n(10 + a * uy + h * ux)}`, p2 = `${n(10 + a * ux + h * uy)} ${n(10 + a * uy - h * ux)}`;
+  const d = `M${p1}A${R} ${R} 0 1 1 ${p2}A${r} ${r} 0 ${a > D ? 1 : 0} 0 ${p1}Z`;
+  MOON196.set(k, d);
+  return d;
+};
 const elemSym = (attr) => {
   if (attr === "null") return NULL_SYM;
   const [c, l, d] = ELEM_TONE[attr] ?? ELEM_TONE.light, id = `es${++ELEM_ID}`, sh = { fire: [-2.8, 2.4], water: [3, -2.6], grass: [2.8, 2.6], light: null, dark: [2.6, -1.4] }[attr];
@@ -15272,6 +15383,7 @@ const elemSym = (attr) => {
   const line = `fill:none;stroke:${l};stroke-width:0.8;stroke-linecap:round`, fine = `fill:none;stroke:${l};stroke-width:0.7;stroke-linecap:round;opacity:0.9`;
   const mark = { fire: `<path d="${flares}" style="fill:${c};stroke:none"/>`, water: `<path d="M3.6 14.2C5.4 12.9 7.2 12.9 9 14.2S12.6 15.5 14.4 14.2S17.6 12.9 18 13.4" style="${fine}"/>`,
     grass: `<path d="M5.2 15.2C6.4 9.4 10.6 5.6 15.6 4.8C15 10.4 11 14.4 5.2 15.2Z" style="${fine}"/>`, light: `<path d="${ray(8, 8.4, 9.9)}" style="${line}"/>`, dark: "" }[attr];
+  if (window.__ph196 && sh) return `<svg class="elem-sym" viewBox="0 0 20 20" aria-hidden="true">${attr === "fire" ? mark : ""}<circle cx="10" cy="10" r="7.6" style="fill:${d};stroke:none"/><path d="${moon196(sh)}" style="fill:${c};stroke:none"/><circle cx="10" cy="10" r="8.4" fill="none" stroke="${l}" stroke-width="0.45" opacity="0.8"/>${attr !== "fire" ? mark : ""}</svg>`;
   return `<svg class="elem-sym" viewBox="0 0 20 20" aria-hidden="true"><defs>${sh ? `<mask id="${id}"><circle cx="10" cy="10" r="7.6" fill="#fff"/><circle cx="${10 + sh[0]}" cy="${10 + sh[1]}" r="6.6" fill="#000"/></mask>` : ""}</defs>${attr === "fire" ? mark : ""}${sh ? `<circle cx="10" cy="10" r="7.6" fill="${d}"/>` : ""}<circle cx="10" cy="10" r="7.6" fill="${c}"${sh ? ` mask="url(#${id})"` : ""}/><circle cx="10" cy="10" r="8.4" fill="none" stroke="${l}" stroke-width="0.45" opacity="0.8"/>${attr !== "fire" ? mark : ""}</svg>`;
 };
 /** Reo's symbol (R3 Eclisse): a disc of light, half covered by a dark one. */
@@ -19306,7 +19418,7 @@ const skinFig165 = (h, wrap = "") => {
   const on = skinOn165(h.id), opts = [null, ...list], other = opts.find((o) => o !== on) ?? null;
   const ix = Math.max(0, HEROINES.findIndex((x) => x.id === h.id));
   const cardOf = (s) => makeCard(skinLook165(h, s), { label: false, index: ix }).outerHTML;
-  const mini = (s) => makeCard(skinLook165(h, s), { label: false, index: ix }).outerHTML;
+  const mini = (s) => listCard196(skinLook165(h, s), { label: false, index: ix }, 2.6).outerHTML;
   return `<div class="sk165" data-sk165="${h.id}">
     <div class="sk165-fan"><span class="${wrap} sk165-card is-back" data-sk165-look="${other?.id ?? ""}">${cardOf(other)}</span><span class="${wrap} sk165-card is-front" data-sk165-look="${on?.id ?? ""}">${cardOf(on)}</span></div>
     <div class="sk165-sw" role="radiogroup" aria-label="${h.name}'s look">${opts.map((s) => `<button type="button" role="radio" class="sk165-o${s === on ? " is-on" : ""}" data-sk165-wear="${s?.id ?? ""}" aria-checked="${s === on}"><span class="sk165-mini" aria-hidden="true">${mini(s)}</span><b>${s ? s.name : "Original"}</b></button>`).join("")}<i class="sk165-pill" aria-hidden="true"></i></div>
@@ -21159,7 +21271,7 @@ window.REVEAL184 = (() => {
   const e = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)", EXPI = "cubic-bezier(0.7, 0, 0.84, 0)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
   const ASP = 1312 / 2048;
-  const nat = (src) => new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth || 1312, im.naturalHeight || 2048]); im.onerror = () => res([1312, 2048]); im.src = src; });
+  const nat = (src) => PH196?.nat(src) ?? new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth || 1312, im.naturalHeight || 2048]); im.onerror = () => res([1312, 2048]); im.src = src; });
   /** The words of a relic drawn: what it is, what it gives, new or held already. */
   const words = (x, r) => {
     const tag = x.admin ? '<span class="rv184-tag">admin · for show</span>' : x.isNew ? '<span class="rv184-tag is-new">new relic</span>'
@@ -27087,7 +27199,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       }
     });
     const rin = F.team.find((m) => m.id === "rin");
-    for (const node of $$(".bt-card", el.hand)) { const c = F.hand.find((x) => String(x.uid) === node.dataset.card); node.classList.toggle("is-ablaze", !!c && c.owner === "rin" && talentOn(rin)); node.classList.toggle("is-assault78", !!c && (c.owner === "oreh" || c.owner === "stranger") && assaultOn(F.team.find(isOreh))); node.classList.toggle("is-flame82", !!c && c.owner === "johta" && flameOn82(F.team.find(isJohta))); }
+    for (const node of $$(".bt-card", el.hand)) { const c = F.hand.find((x) => String(x.uid) === node.dataset.card); node.classList.toggle("is-ablaze", !!c && c.owner === "rin" && talentOn(rin)); node.classList.toggle("is-assault78", !!c && (c.owner === "oreh" || c.owner === "stranger") && assaultOn(F.team.find(isOreh))); node.classList.toggle("is-flame82", !!c && c.owner === "johta" && flameOn82(F.team.find(isJohta))); if (PH196) { if (c && node._hot196 !== burns196(c)) paintCard(node, c); PH196.aura(node); } }
     paintThread();
     paintKnight();
   };
@@ -27171,6 +27283,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     el.turn.textContent = F.turn;
     paintQueue();
   };
+  const burns196 = (c) => { const by = (f) => F.team.find(f); return c.owner === "rin" ? !!by((m) => m.id === "rin") && talentOn(by((m) => m.id === "rin")) : c.owner === "oreh" || c.owner === "stranger" ? !!assaultOn(by(isOreh)) : c.owner === "johta" && !!flameOn82(by(isJohta)); };
   const paintQueue = () => {
     const slots = Math.max(3, F.plan.length);
     el.q.style.setProperty("--qk", String(3 / slots));
@@ -27179,7 +27292,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       if (!p) return '<span class="bt-qslot"></span>';
       if (pr112Dark(p.c)) return `<span class="bt-qslot is-full is-dark112" data-qi="${i}" aria-label="A dark card: you see it when it plays">${pr112Back()}</span>`;
       const h = cardH(p.c);
-      return `<span class="bt-qslot is-full${p.c.owner === "rin" && talentOn(F.team.find((m) => m.id === "rin")) ? " is-ablaze" : (p.c.owner === "oreh" || p.c.owner === "stranger") && assaultOn(F.team.find(isOreh)) ? " is-assault78" : p.c.owner === "johta" && flameOn82(F.team.find(isJohta)) ? " is-flame82" : ""}" data-qi="${i}">${skillCard(h, p.c.move, { rank: p.c.rank, ult: p.c.ult, trueForm: isTrue({ id: p.c.owner }), flame: p.c.owner === "johta" && flameOn82(F.team.find(isJohta)) })}</span>`;
+      return `<span class="bt-qslot is-full${p.c.owner === "rin" && talentOn(F.team.find((m) => m.id === "rin")) ? " is-ablaze" : (p.c.owner === "oreh" || p.c.owner === "stranger") && assaultOn(F.team.find(isOreh)) ? " is-assault78" : p.c.owner === "johta" && flameOn82(F.team.find(isJohta)) ? " is-flame82" : ""}" data-qi="${i}">${moveCard196(skillCard(h, p.c.move, { rank: p.c.rank, ult: p.c.ult, trueForm: isTrue({ id: p.c.owner }), flame: p.c.owner === "johta" && flameOn82(F.team.find(isJohta)) }), 4.6, { hot: !!PH196 && burns196(p.c), still: true })}</span>`;
     }).join("");
     for (const s of $$("[data-qi]", el.q)) s.classList.toggle("is-dark112", pr112Dark(F.plan[+s.dataset.qi]?.c));
     pr112PaintNow();
@@ -27187,7 +27300,9 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   const paintCard = (node, c) => {
     const tf = c.owner === "tachibana" && !!F.trueForm, fl82 = c.owner === "johta" && flameOn82(F.team.find(isJohta));
     const key = `${c.owner}|${c.move}|${c.rank}|${!!c.ult}|${!!c.wild}|${tf}|${!!c.free}|${c.ver ?? ""}|${memberOf(c.owner)?.form ?? ""}|${fl82}|${pr112Dark(c)}|${ice117(c)}|${tangle156(c)}|${toad194(c)}|${c.letter194 === F.turn}|${!!c.sand194}`;
-    if (node.dataset.key === key) return;
+    const hot196 = !!PH196 && burns196(c);
+    if (node.dataset.key === key && (!PH196 || node._hot196 === hot196)) return;
+    node._hot196 = hot196;
     node.dataset.key = key;
     node.dataset.rank = pr112Dark(c) ? "d" : c.wild ? "w" : c.ult ? "u" : String(c.rank);
     node.classList.toggle("is-ice117", ice117(c) && c.held123 !== F.turn);
@@ -27200,7 +27315,8 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     node.classList.toggle("is-sand194", !!c.sand194);
     node.dataset.m194 = toad194(c) ? "toad" : c.letter194 === F.turn ? "she read it" : c.sand194 ? "quicksand" : "";
     const h = c.wild ? null : cardH(c);
-    node.innerHTML = pr112Dark(c) ? pr112Back() : c.wild ? skillCard(null, "", { wild: true }) : skillCard(h, c.move, { rank: c.rank, ult: c.ult, trueForm: tf, flame: fl82 }) + (c.free ? '<span class="bt-free">free</span>' : "");
+    node.innerHTML = pr112Dark(c) ? pr112Back() : c.wild ? moveCard196(skillCard(null, "", { wild: true }), g.fs) : moveCard196(skillCard(h, c.move, { rank: c.rank, ult: c.ult, trueForm: tf, flame: fl82 }), g.fs, { hot: hot196 }) + (c.free ? '<span class="bt-free">free</span>' : "");
+    PH196?.aura(node);
     node.setAttribute("aria-label", pr112Dark(c) ? "A dark card: you see it when it plays. Tap to choose it." : c.wild ? "Wild card: move it beside a card to copy it" : `${c.move}${c.ult ? ", ultimate" : `, rank ${BT_NUM[c.rank]}`}, ${h.name}: ${effectOf(h, c.move, c.ult)} Tap to choose, drag to move, hold for its file.`);
     if (node.dataset.m194) node.setAttribute("aria-label", `${toad194(c) ? "A toad this turn, it only croaks" : c.letter194 === F.turn ? "Read by Lady Sorrel: on her it misses" : "Quicksand, one rank less this turn"}: ${node.getAttribute("aria-label")}`);
     if (c.held123 === F.turn) node.setAttribute("aria-label", `Held this turn (${c.why123 ?? "held"}): ${node.getAttribute("aria-label")}`);
@@ -27232,6 +27348,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       node.classList.toggle("is-ablaze", !!blaze && c.owner === "rin");
       node.classList.toggle("is-assault78", (c.owner === "oreh" || c.owner === "stranger") && assaultOn(F.team.find(isOreh)));
       node.classList.toggle("is-flame82", c.owner === "johta" && flameOn82(F.team.find(isJohta)));
+      PH196?.aura(node);
       if (c === skip) return;
       node.style.transform = T(slot(i));
       node.style.zIndex = String(i + 1);
@@ -27698,7 +27815,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   const gemOf = (h) => GEM[h.gemId ?? h.id] ?? (({ c, l, d }) => ({ d, w: c, c, l }))(lightOf(h));
   /** A picture's own size once loaded: her card is never drawn bigger than its pixels. */
   const NAT = {};
-  const natOf = (src) => NAT[src] ?? (NAT[src] = new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([1312, 2048]); im.src = src; }));
+  const natOf = (src) => NAT[src] ?? (NAT[src] = PH196?.nat(src) ?? new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([1312, 2048]); im.src = src; }));
   /** The tallest a picture may be drawn on this screen. */
   const crispOf = async (src) => ((await natOf(src))[1] * 1.04) / Math.min(window.devicePixelRatio || 1, 3);
   /** Her picture covering a w×h box, so its own edges never show; her face at (ax, ay) of the box; never past `cap`. */
@@ -27990,6 +28107,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     const warm = (src) => {
       if (!src || seen.has(src)) return;
       seen.add(src);
+      if (PH196) return;
       natOf(src);
       DT.painted(src);
       const im = new Image();
@@ -28001,6 +28119,10 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       // her ultimate, the picture it falls back on, a failed one (Kaori), the one her talent swaps in (Rin), and each form's (Reo)
       warm(h.ultArt ?? h.art); warm(h.failArt); warm(h.talentArt); warm(h.waitArt);
       for (const f of Object.values(h.forms ?? {})) for (const u of Object.values(f.ults ?? {})) warm(u.ultArt);
+    }
+    if (PH196) {
+      const team = [...F.team, F.reserve].filter(Boolean);
+      PH196.fetch([...F.foes.map((e) => e.art), ...team.flatMap((m) => (m.h?.cards ?? []).map((c) => cardArt(c, 1, isTrue(m))?.src)), ...seen]);
     }
   };
   /** P10 · Battito, kept for Kaori's overdrive when it fails (the tear lives in it). */
@@ -28139,7 +28261,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     /** What a show needs to know: her picture, its place, the move and who it lands on. */
     const ctx = async (S, m, pic, focus, extra) => {
       const [cap, e] = await Promise.all([crispOf(pic), edges(pic)]);
-      await load(pic);
+      await (PH196 ? PH196.warm(pic) : load(pic));
       return { S, m, h: S.h, src: pic, focus: focus ?? [0.5, 0.3], cap, e, G: gemOf(S.h), ...extra };
     };
     /** Her whole figure, `want` tall (never past its pixels), its middle at cx; a cut bottom sits below the screen. */
@@ -28253,7 +28375,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       const fs = Math.round(H * (phone ? 0.11 : 0.2)), run = Array(6).fill(X.name).join(" · ");
       const r1 = S.mk("sh64-run", `top:${H * (phone ? 0.3 : 0.32)}px;font-size:${fs}px;--c:${S.E.c};--l:${S.E.l}`, `<span>${run}</span>`, true);
       const r2 = S.mk("sh64-run is-out", `top:${H * (phone ? 0.52 : 0.66)}px;font-size:${fs}px;--c:${S.E.c};--l:${S.E.l}`, `<span>${run}</span>`, true);
-      if (IOS125) trimRun125([r1, r2], W);
+      if (IOS125 || PH196) trimRun125([r1, r2], W);
       const f = figure(X, { cx, want: phone ? H * 0.7 : H * 1.04, grow: 1.02 });
       const st = S.mk("sh64-stamps", `left:${phone ? W * 0.06 : W * 0.66}px;top:${phone ? H * 0.12 : H * 0.18}px;--c:${S.E.c}`, `<i>ultimate</i><i>${X.h.name}</i>`);
       S.a($("span", r1), [{ transform: "translateX(0)" }, { transform: `translateX(${-W * 0.5}px)` }], 2600, { easing: "linear" });
@@ -28318,7 +28440,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       const h = Math.min(hh, X.cap), w = h / ART_ASPECT, left = Math.max(-w * 0.04, Math.min(S.W - w * 0.96, cx - w / 2)), top = foot - h, fd = edges(X.e);
       const el = S.mk("sg83-pic", `left:${left.toFixed(1)}px;top:${top.toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;${fd.box}`, `<img src="${X.src}" alt="" draggable="false" style="${fd.img}">`);
       el.style.transformOrigin = "50% 100%";
-      return { el, x: left, y: top, w, h, cx: left + w / 2 };
+      return { el, x: left, y: top, w, h, cx: left + w / 2, ready196: PH196?.edge(el, X.src, w, h) };
     };
     const nameTag = (S, X, x, y) => {
       const n = S.mk("sg83-name", `left:${x}px;top:${y}px;--c:${S.E.c};--l:${S.E.l}`, `<b>${X.name}</b><small>${X.h.name} · rank ${BT_NUM[X.rank]}</small>`);
@@ -28328,6 +28450,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     const sagoma = async (S, X) => {
       const { W, H, phone, E } = S, d = dim(S, 0.5, 120), cx = phone ? W * 0.5 : W * 0.34, foot = X.e.b > 0.04 ? H : H * 0.96;
       const f = fig(S, X, { hh: H * (phone ? 0.64 : 0.82), cx, foot });
+      if (PH196) await f.ready196;
       const shadow = S.mk("sg83-shadow", `left:${f.cx}px;top:${Math.min(H * 0.965, foot)}px;width:${f.w * 0.9}px`, "", true);
       S.a(shadow, [{ opacity: 0, transform: "translate(-50%, -50%) scaleX(0.6)" }, { opacity: 1, transform: "translate(-50%, -50%) scaleX(1)" }], 170, { easing: EO });
       // her own place in the row: the foot of the figure on the foot of her place, as big as she stands there; the place itself goes dim while she is out of it
@@ -28414,6 +28537,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
           const h = Math.min(H * (phone ? 0.64 : 0.82), X.cap), w = (h * nw) / nh, left = Math.max(-w * 0.04, Math.min(W - w * 0.96, cx - w / 2)), fcx = left + w / 2, fd = edges(X.e);
           const f = S.mk("sg83-pic is-foe179", `left:${left.toFixed(1)}px;top:${(foot - h).toFixed(1)}px;width:${w.toFixed(1)}px;height:${h.toFixed(1)}px;${fd.box}`, `<img src="${e.art}" alt="" draggable="false" style="${fd.img}">`);
           f.style.transformOrigin = "50% 100%";
+          if (PH196) await PH196.edge(f, e.art, w, h);
           seen({ src: e.art, nw, nh, cap: X.cap, x: left, y: foot - h, w, h, W, H, name: e.name });
           const shadow = S.mk("sg83-shadow", `left:${fcx}px;top:${Math.min(H * 0.965, foot)}px;width:${w * 0.9}px`, "", true);
           S.a(shadow, [{ opacity: 0, transform: "translate(-50%, -50%) scaleX(0.6)" }, { opacity: 1, transform: "translate(-50%, -50%) scaleX(1)" }], 170, { easing: EO });
@@ -38596,14 +38720,21 @@ void main() {
     return {
       cv,
       u(name, v) { vals[name] = v; },
+      /** Round 196 (phones): one pixel until the next draw. */
+      rest() { cv.width = cv.height = 1; W = Hh = 0; },
       draw() {
         const w = cv.clientWidth, h = cv.clientHeight;
         if (!w || !h) return;
-        const kk = Math.min(devicePixelRatio || 1, 1.5);
+        const kk = PH196 && !vals.uFront ? 0.75 : Math.min(devicePixelRatio || 1, 1.5);
         if (w !== W || h !== Hh || kk !== k) { W = w; Hh = h; k = kk; cv.width = Math.round(W * k); cv.height = Math.round(Hh * k); }
         gl.viewport(0, 0, cv.width, cv.height);
         set("uRes", [W, Hh]); set("uScale", cv.width / W); set("uTime", (performance.now() - t0) / 1000);
         for (const [n, v] of Object.entries(vals)) set(n, v);
+        if (PH196 && vals.uFront) {
+          if (vals.uSolo > 0.995) { gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); return; }
+          const kx = cv.width / W, l = Math.max(0, Math.floor((Math.min(...vals.uX) - 56) * kx)), r = Math.min(cv.width, Math.ceil((Math.max(...vals.uX) + 56) * kx));
+          gl.enable(gl.SCISSOR_TEST); gl.scissor(l, 0, Math.max(1, r - l), cv.height);
+        }
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       },
     };
@@ -38646,12 +38777,16 @@ void main() {
     };
     const tint = () => { const p = host.closest("[data-game]") ?? host; p.style.setProperty("--ca", colOf(A)); p.style.setProperty("--cb", colOf(B ?? A)); };
     const paintBench = () => {
-      benchEl.innerHTML = bench.length ? `<small>bench</small>${bench.map((h, i) => `<button type="button" data-duo-call="${i}" aria-label="${h.name}: bring her in as the partner">${face(h)}</button>`).join("")}` : "";
+      const bench196 = bench.length ? `<small>bench</small>${bench.map((h, i) => `<button type="button" data-duo-call="${i}" aria-label="${h.name}: bring her in as the partner">${face(h)}</button>`).join("")}` : "";
+      if (PH196) PH196.same(benchEl, bench196); else benchEl.innerHTML = bench196;
     };
     const paint = (fresh) => {
       const g = geo();
+      if (PH196) { PH196.same(sideA, figHTML(A, g.xA)); PH196.same(sideB, B ? figHTML(B, g.xB) : ""); }
+      else {
       sideA.innerHTML = figHTML(A, g.xA);
       sideB.innerHTML = B ? figHTML(B, g.xB) : "";
+      }
       host.classList.toggle("is-solo", !B);
       solo.to = B ? 0 : 1;
       if (fresh) { pa.innerHTML = `<span class="duo-roll">${plateHTML(A, "leader")}</span>`; pb.innerHTML = B ? `<span class="duo-roll">${plateHTML(B, "partner")}</span>` : ""; }
@@ -38664,7 +38799,7 @@ void main() {
     const frame = (t) => {
       raf = on ? requestAnimationFrame(frame) : 0;
       // round 129: on an iPhone, while nothing moves, 15 frames a second
-      if (window.__ios125 && !busy && flare <= 0 && t - drawn129 < 66) return;
+      if ((PH196 || window.__ios125) && !busy && flare <= 0 && t - drawn129 < (PH196 ? 30 : 66)) return;
       drawn129 = t;
       const dt = Math.min(0.05, (t - (last || t)) / 1000), tt = t / 1000;
       last = t;
@@ -38741,6 +38876,7 @@ void main() {
       /** The cast may have changed (a new leader, the team, the mode): paint it again. */
       async update() { await refresh(); layout(); },
       layout,
+      rest() { if (!on) for (const gl of [back, front]) gl.rest?.(); },
       /** The light runs only while the home shows. */
       active(yes) {
         if (yes === on) return;
@@ -40006,7 +40142,7 @@ const STORYMAP = (() => {
       // the enemies of the next stage come up out of the map, across from the team
       foes.forEach((f, k) => {
         const el = put(`sm30-foe sm30-foe-${k}`, `<span class="sm30-foe-c"></span><small>Lv ${B.level}</small>`);
-        if (!$(".card", el)) $(".sm30-foe-c", el).append(makeCard(f, { label: false, index: 0 }));
+        if (!$(".card", el)) $(".sm30-foe-c", el).append(listCard196(f, { label: false, index: 0 }, 5.6));
         const s = at(B), rise = seg(t, 2500 + k * 140, 2950 + k * 140, ease.back);
         el.style.transform = `translate(${s.x + (k - (foes.length - 1) / 2) * 62}px, ${s.y - 64 - 26 * rise}px) scale(${0.3 + 0.7 * rise})`;
         el.style.opacity = String(seg(t, 2500 + k * 140, 2620 + k * 140));
@@ -40067,7 +40203,7 @@ const SUMMON = (() => {
   const COIN = () => gameIcon("coin", "gm-coin"), GEMI = () => gameIcon("gem", "gm-ic--fill");
   /* a picture is never drawn past its own pixels, and its edges never show */
   const NAT = {};
-  const natOf = (src) => NAT[src] ?? (NAT[src] = new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([1312, 2048]); im.src = src; }));
+  const natOf = (src) => NAT[src] ?? (NAT[src] = PH196?.nat(src) ?? new Promise((res) => { const im = new Image(); im.onload = () => res([im.naturalWidth, im.naturalHeight]); im.onerror = () => res([1312, 2048]); im.src = src; }));
   const capOf = async (src) => ((await natOf(src))[1] * 1.04) / Math.min(window.devicePixelRatio || 1, 3);
   const fillIn = (focus, w, h, cap, o = {}) => {
     const need = Math.max(h, w * ART_ASPECT), ih = Math.max(need, Math.min(o.ih ?? need, cap)), iw = ih / ART_ASPECT;
@@ -40124,7 +40260,7 @@ const SUMMON = (() => {
   const hint = (ctx, t) => { $("[data-sm-hint]", ctx.root).textContent = t; };
 
   /* the cards: each a button holding the site's own flippable card, sized for the middle and shrunk elsewhere, so it is always sharp */
-  const bigOf = (ctx) => { const w = Math.round(Math.min(ctx.W * 0.48, 230, (ctx.H - TOP - BOT) * 0.36)); return { w, h: Math.round(w * 1.4) }; };
+  const bigOf = (ctx, n = 1) => { const w = PH196 && n > 1 ? Math.round(gridOf(ctx, n, { w: 1 })[0].s * 1.3) : Math.round(Math.min(ctx.W * 0.48, 230, (ctx.H - TOP - BOT) * 0.36)); return { w, h: Math.round(w * 1.4) }; };
   const gridOf = (ctx, n, big, top = TOP, bottom = ctx.H - BOT - 50) => {
     if (n === 1) return [{ x: ctx.W / 2, y: (top + bottom) / 2, s: 1, r: 0 }];
     const gap = 10, availH = bottom - top, w = Math.min((ctx.W - 24 - gap * 3) / 4, (availH - gap * 2) / 3 / 1.4), h = w * 1.4, s = w / big.w;
@@ -40156,7 +40292,7 @@ const SUMMON = (() => {
     b.className = "sm8-c";
     b.style.cssText = `width:${big.w}px;height:${big.h}px;font-size:${big.w / 10}px;--rc:${RCOL[rarOf(x)] ?? RCOL.SR}`;
     b.setAttribute("aria-label", `Card ${i + 1}, face down`);
-    b.innerHTML = x.dust ? dustCard(x) : x.relic180 ? RELIC180.card(x.relic180, { both: true, label: false }) : makeCard(x.h, { face: "both", label: false }).outerHTML;
+    b.innerHTML = x.dust ? dustCard(x) : x.relic180 ? RELIC180.card(x.relic180, { both: true, label: false }) : (PH196 && list.length > 1 ? listCard196(x.h, { face: "both", label: false }, big.w / 13) : makeCard(x.h, { face: "both", label: false })).outerHTML;
     Object.assign(b, { _w: big.w, _h: big.h, _x: x, _i: i });
     ctx.scene.append(b);
     return b;
@@ -40180,6 +40316,7 @@ const SUMMON = (() => {
     el.dataset.up = "1";
     el.classList.add("is-up");
     el.setAttribute("aria-label", x.dust ? `Star dust, +${x.dust}` : `${x.h.name}, ${x.h.rarity}${x.admin ? "" : x.isNew ? ", new" : x.copy ? ", a copy kept" : x.coin ? `, a copy: +1 ${coinName102(x.coin)}` : ", a copy"}`);
+    if (PH196) { el.classList.add("is-turn196"); setTimeout(() => el.classList.remove("is-turn196"), 700 + r * 120); if (x.h?.art) PH196.warm(x.h.art); }
     ctx.a($(".card-tilt", el), [{ transform: "rotateY(0deg)" }, { transform: "rotateY(200deg) scale(1.08)", offset: 0.7 }, { transform: "rotateY(180deg)" }], 600 + r * 120, { easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" });
     if (r >= 1) gRays(L, p, 900 + r * 300, { mode: 1, delay: 260 });
     if (r >= 2) {
@@ -40199,7 +40336,7 @@ const SUMMON = (() => {
     const cy = H * 0.44, bh = Math.round(Math.min(H * 0.34, 260)), k = (T6 * W) / 2, hold = x.isNew || x.admin ? 1250 : 700;
     const boxP = (q) => `polygon(${q.x - q.w / 2}px ${q.y - q.h / 2}px, ${q.x + q.w / 2}px ${q.y - q.h / 2}px, ${q.x + q.w / 2}px ${q.y + q.h / 2}px, ${q.x - q.w / 2}px ${q.y + q.h / 2}px)`;
     const band = `polygon(-10px ${cy - bh / 2 + k}px, ${W + 10}px ${cy - bh / 2 - k}px, ${W + 10}px ${cy + bh / 2 - k}px, -10px ${cy + bh / 2 + k}px)`;
-    const [[nw, nh], soft125] = await Promise.all([natOf(h.art), IOS125 ? blurBg125(h.art) : null]), cap = (nh * 1.04) / Math.min(window.devicePixelRatio || 1, 3);
+    const [[nw, nh], soft125] = await Promise.all([natOf(h.art), IOS125 || PH196 ? blurBg125(h.art) : null, PH196?.warm(h.art)]), cap = (nh * 1.04) / Math.min(window.devicePixelRatio || 1, 3);
     const ih = Math.min(bh / 0.45, cap), iw = (ih * nw) / nh, fxp = W * 0.68, f = h.focus ?? [0.5, 0.3], yT = cy - bh / 2 + k * (1 - (2 * fxp) / W);
     const s = ctx.mk("sm8-band", `--c:${E.c};--d:${E.d};clip-path:${IOS125 ? band : boxP(a)}`,
       `<img class="sm8-band-bg${soft125 ? " is-soft125" : ""}" src="${soft125 ?? h.art}" alt=""><i class="sm8-band-dots"></i>${r >= 1 ? `<span class="sm8-rar" style="--rc:${RCOL[h.rarity]};font-size:${Math.round(bh * 0.95)}px;left:${W * 0.03}px;top:${cy - bh * 0.48}px">${h.rarity === "LR" ? '<img class="sm8-rar-lr" src="art/ui/lr.webp" alt="" draggable="false">' : h.rarity === "UR" ? '<img class="sm8-rar-lr" src="art/ui/ur.webp" alt="" draggable="false">' : h.rarity}</span>` : ""}<img class="sm8-band-fig" src="${h.art}" alt="" style="left:${fxp - f[0] * iw}px;top:${yT + 0.3 * bh - f[1] * ih}px;width:${iw}px;transform-origin:${f[0] * 100}% ${f[1] * 100}%">`);
@@ -40267,6 +40404,7 @@ const SUMMON = (() => {
     el.dataset.up = "1";
     el.classList.add("is-up");
     el.setAttribute("aria-label", `Star dust, +${el._x.dust}`);
+    if (PH196) { el.classList.add("is-turn196"); setTimeout(() => el.classList.remove("is-turn196"), 520); }
     ctx.a($(".card-tilt", el), [{ transform: "rotateY(0deg)" }, { transform: "rotateY(180deg)" }], 420, { easing: "cubic-bezier(0.3, 0.7, 0.3, 1)" });
     P.burst(DUST, p.x, p.y, 12, { delay: 260, speed: [60, 200], life: [0.3, 0.7], size: [3, 7] });
     await ctx.wait(300);
@@ -40329,7 +40467,7 @@ const SUMMON = (() => {
   /** P1 · Il mazzo: the deck falls in, shuffles twice, and deals each card with a trail of light. */
   const deal = (ctx, list) => PERF125.time("pull-deal", () => deal0(ctx, list));
   const deal0 = async (ctx, list) => {
-    const big = bigOf(ctx), n = list.length, slots = makeSlots(ctx, list, big), G = gridOf(ctx, n, big), D = { x: ctx.W / 2, y: ctx.H * 0.5 }, sD = n === 1 ? 0.62 : G[0].s * 1.3;
+    const n = list.length, big = bigOf(ctx, n), slots = makeSlots(ctx, list, big), G = gridOf(ctx, n, big), D = { x: ctx.W / 2, y: ctx.H * 0.5 }, sD = n === 1 ? 0.62 : G[0].s * 1.3;
     const deco = n === 1 ? backs(ctx, big, 5) : [], stack = [...deco, ...slots];
     stack.forEach((el, i) => { setPose(el, { x: D.x, y: D.y - i * 0.9, s: sD, r: rr(-3, 3) }); el.style.zIndex = i + 1; ctx.a(el, [{ transform: poseOf(el, { ...el._p, y: el._p.y - ctx.H * 0.7, r: rr(-30, 30) }), opacity: 0 }, { transform: poseOf(el, el._p), opacity: 1 }], 520, { delay: i * 30, easing: EXPO }); });
     await ctx.wait(520 + stack.length * 30);
@@ -40391,6 +40529,7 @@ const SUMMON = (() => {
       <p class="sm8-hint" data-sm-hint></p>
       <div class="sm8-acts" data-sm-acts></div></div>`;
     const root = $("[data-sm]", host), menu = $("[data-sm-menu]", root);
+    PH196?.dots($(".sm8-back", root), { tile: 9, r: [1, 1.4], colour: "#fff", a: 0.09, at: [0.5, 0.4], size: [0.8, 0.6], to: 0.85 });
     let ctx = null, last = 11, playing = false, painted = false;
     const fresh = () => { ctx = mkCtx(root); ctx.api = api; ctx.take = 0; ctx.dust = 0; return ctx; };
     const menuActs = () => [[`pull ×1 · ${GEMI()}${api.cost?.(1) ?? PULL_ONE}`, "one"], [`pull ×11 · ${GEMI()}${api.cost?.(11) ?? PULL_MULTI}`, "multi", "gm-btn--gold"]];
@@ -40403,7 +40542,7 @@ const SUMMON = (() => {
       wins.forEach(async (w) => {
         const [, src, focus, zoom, ay] = MOSAIC[+w.dataset.mos], [nw, nh] = await natOf(src), W = w.clientWidth, H = w.clientHeight, a = nh / nw;
         const iw = Math.min(Math.max(W * zoom, H / a), (nw * 1.04) / Math.min(window.devicePixelRatio || 1, 3)), ih = iw * a;
-        w.innerHTML = `<img src="${src}" alt="" draggable="false" style="left:${Math.min(0, Math.max(W - iw, W / 2 - focus[0] * iw))}px;top:${Math.min(0, Math.max(H - ih, ay * H - focus[1] * ih))}px;width:${iw}px">`;
+        w.innerHTML = `<img src="${PH196 ? COVER.sized(src, iw) : src}" alt="" draggable="false" style="left:${Math.min(0, Math.max(W - iw, W / 2 - focus[0] * iw))}px;top:${Math.min(0, Math.max(H - ih, ay * H - focus[1] * ih))}px;width:${iw}px">`;
       });
     };
     /* round 55 · more than one summon: a tab for each; the starter keeps its mosaic, the others draw the Manifesto */
@@ -40534,7 +40673,7 @@ const SUMMON = (() => {
         <div class="sm31-who" aria-live="polite"></div><div class="sm31-acts"><button type="button" class="gm-btn gm-btn--ghost" data-pick-back>not now</button><button type="button" class="gm-btn gm-btn--gold" data-pick-go disabled>choose one</button></div>`;
       root.append(el);
       const row = $(".sm31-row", el), fs = Math.max(5.4, Math.min(11, row.clientWidth / 56));
-      $$(".sm31-c", el).forEach((b) => { const c = makeCard(heroineById(b.dataset.pick), { label: false }); c.style.fontSize = `${fs}px`; b.append(c); });
+      $$(".sm31-c", el).forEach((b) => { const c = listCard196(heroineById(b.dataset.pick), { label: false }, fs); c.style.fontSize = `${fs}px`; b.append(c); });
       el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
       $$(".sm31-c", el).forEach((b, i) => b.animate([{ opacity: 0, transform: "translateY(30px)" }, { opacity: 1, transform: "none" }], { duration: 480, delay: 120 + 60 * i, easing: EXPO, fill: "backwards" }));
       let chosen = null;
@@ -40568,7 +40707,7 @@ const SUMMON = (() => {
       // on a phone the pictures of the heroes drawn are decoded, and on an iPhone their band's blurred background made, while the deck
       // falls and deals (Safari decoded each one as its card turned: the iPhone's own frame counts showed a turn stalling 0.7 s)
       // one at a time, a quarter of a second apart, so the deal itself never waits for them
-      if (PHONE) { const arts = [...new Set(list.filter((x) => x?.h?.art).map((x) => x.h.art))]; window.__pre126 = []; arts.forEach((a, i) => setTimeout(() => { const im = new Image(); im.src = a; im.decode?.().catch(() => {}); window.__pre126.push(im); if (IOS125) setTimeout(() => blurBg125(a), 120); }, 500 + i * 260)); }
+      if (PHONE) { const arts = [...new Set(list.filter((x) => x?.h?.art).map((x) => x.h.art))]; window.__pre126 = []; arts.forEach((a, i) => setTimeout(() => { const im = new Image(); im.src = a; if (!PH196) im.decode?.().catch(() => {}); window.__pre126.push(im); if (IOS125 || PH196) setTimeout(() => blurBg125(a), 120); }, 500 + i * 260)); }
       playing = true;
       document.documentElement.dataset.smPlaying = "1";
       last = n;
@@ -40817,7 +40956,7 @@ const GOLD_SHOP = (() => {
     /** A ware's look: what it gives, up to three things side by side (a hero as her whole card, a potion, a piece, a coin). */
     const vis102 = (g = {}) => {
       const out = [];
-      for (const id of g.heroes ?? []) { const h = heroineById(id); if (h) out.push(`<span class="sh102-card">${makeCard(h, { label: false }).outerHTML}</span>`); }
+      for (const id of g.heroes ?? []) { const h = heroineById(id); if (h) out.push(`<span class="sh102-card">${listCard196(h, { label: false }, 7.6).outerHTML}</span>`); }
       for (const k of Object.keys(g.items ?? {})) {
         if (["s", "m", "l"].includes(k)) out.push(POT64(k));
         else if (k === "stam94") out.push(POT64("m", "pot94"));
@@ -41247,7 +41386,7 @@ const ARCHIVE = (() => {
   const dprC = () => Math.min(devicePixelRatio || 1, 3);
   const isPC = () => document.querySelector(".gm")?.dataset.device === "pc";
   const NAT = new Map();
-  const natOf = (src) => { if (!NAT.has(src)) NAT.set(src, new Promise((ok) => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok([1312, 2048]); i.src = src; })); return NAT.get(src); };
+  const natOf = (src) => { if (!NAT.has(src)) NAT.set(src, PH196?.nat(src) ?? new Promise((ok) => { const i = new Image(); i.onload = () => ok([i.naturalWidth, i.naturalHeight]); i.onerror = () => ok([1312, 2048]); i.src = src; })); return NAT.get(src); };
 
   /* ── the entries ── */
   /** Her phases: the art her card takes in a fight, beside her own. */
@@ -41318,7 +41457,7 @@ const ARCHIVE = (() => {
   const effectHTML = (text, rank = 0) => fxHTML85(text, { rank });
   /** A real card at `want` px wide, never wider than its art's own pixels allow (the art is 1.12 × the card's width). */
   const sizeCard = async (h, el, want) => { const [nw] = await natOf(h.art), w = Math.min(want, (nw * 1.04) / dprC() / 1.12); el.style.fontSize = `${w / 10}px`; return w; };
-  const cardEl = (h) => makeCard(h, { label: false, index: Math.max(0, HEROINES.indexOf(HEROINES.find((x) => x.id === h.id) ?? h)) });
+  const cardEl = (h, em = 0) => (em ? listCard196 : makeCard)(h, { label: false, index: Math.max(0, HEROINES.indexOf(HEROINES.find((x) => x.id === h.id) ?? h)) }, em);
   const flipFrom = (el, from, ms, ease) => { if (!from) return; const to = el.getBoundingClientRect(); el.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width})`, transformOrigin: "0 0" }, { transform: "none", transformOrigin: "0 0" }], { duration: ms, easing: ease }); };
 
   /* ── a move, full screen ── */
@@ -41615,7 +41754,7 @@ const ARCHIVE = (() => {
       host.innerHTML = bar85(all, lede85) + bands.map((b, bi) => `<section class="arc-band${b.list.length ? "" : " is-soon"}" style="--bc:${b.c}">
         <div class="arc-band-head"><h3><b>${b.title}</b><small>${b.sub}</small>${STORY62.lore(b.title)}</h3>${b.list.length ? `<div class="arc-arrows"><button type="button" data-arc-scroll="-1" aria-label="Back along ${b.title}" disabled>‹</button><button type="button" data-arc-scroll="1" aria-label="On along ${b.title}">›</button></div>` : ""}</div>
         ${b.list.length ? `<div class="arc-row"><div class="arc-track">${b.list.map((e) => (known(e) ? `<button type="button" class="arc-c" data-k85="${e.key}" data-arc-open="${e.key}" aria-label="${e.name}, ${e.role}"><span class="arc-slot"></span><b>${e.name}</b></button>` : `<button type="button" class="arc-c is-locked" data-k85="${e.key}" data-arc-locked aria-label="${e.type === "hero" ? "A hero you do not hold yet" : "An enemy you have not met yet"}"><span class="arc-slot"><i class="arc-q" aria-hidden="true">?</i></span><b>???</b></button>`)).join("")}</div><i class="arc-fade" aria-hidden="true"></i></div>` : ""}</section>`).join("");
-      $$(".arc-band", host).forEach((sec, bi) => $$(".arc-slot", sec).forEach((s, i) => s.append(cardEl(bands[bi].list[i].card))));
+      $$(".arc-band", host).forEach((sec, bi) => $$(".arc-slot", sec).forEach((s, i) => s.append(cardEl(bands[bi].list[i].card, 10.5))));
       // a card out of sight rests its glitter, and so do all the cards of a row while it moves
       // a card still out of its row is not drawn at all; it comes back a little before it shows
       host._io?.forEach((io) => io.disconnect());
@@ -41814,6 +41953,364 @@ const PHONE = /iPhone|iPod/.test(navigator.userAgent) || (/Android/.test(navigat
 const IOS125 = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
 window.__ios125 = IOS125; // for code that runs before this line (the backdrop's lines)
 if (IOS125) document.documentElement.classList.add("ios125");
+/* ══════════ Round 196 · the phone version (the user, 22 Dec 2026: «capisci bene cosa causa i freeze del telefono … non vorrei che ogni tocco
+ * comportasse un ricaricamento di tutto … tutto cio che attualmente non è a schermo spegnilo»). Measured with strumenti/telefono196.cjs:
+ * one potion «+1» threw away and built again 1,998 elements and 40 pictures; a card in a list was 115 elements; a page once opened stayed
+ * whole in memory, with its light still running. All of this is null on a PC, where nothing changes.
+ *
+ *   PH196.soft(host)      the host's innerHTML changes only what is different from what it already shows
+ *   PH196.same(el, html)  el.innerHTML = html, unless it already holds exactly that
+ *   PH196.keep(at, sig)   a part that a page fills by itself after drawing (the big card of a hero's file) stays while `sig` is the same
+ *   PH196.glow(page)      the light behind the game, painted once and stretched
+ *   PH196.lines(cv, …)    the clock of the backdrop's lines: no frame is asked for while they cannot be seen
+ *   PH196.dots(el, …)     a field of dots that fades, drawn once in place of its gradients and its mask
+ *   PH196.aura(node)      the light that breathes round a card of the hand: two pictures, not two live blurs
+ *   PH196.edge(el, …)     the white edge and the shadow of a figure that comes out to strike, drawn once behind her
+ *   PH196.fetch(list)     a fight's pictures brought into the browser's keep one at a time, none decoded before it is needed
+ *   moveCard196(html, em) a move's card (the hand, the plan, a hero's kit): its ready picture, or the card as given
+ *   listCard196(h, o, em) a card in a list: one ready picture of that very card (makeCard's on a PC, or where there is no picture)
+ * ══════════ */
+const PH196 = (() => {
+  if (!window.__ph196) return null;
+
+  /* ── what an element is, among its brothers: its own id or first data-… with a value, or that of the first one inside it, else its class ── */
+  const LIVE = new Set(["is-asleep", "c61-lit"]); // classes that the page itself puts on and off while it runs
+  const name1 = (n) => {
+    if (n.id) return `#${n.id}`;
+    for (const a of n.attributes) if (a.value && a.name.startsWith("data-") && a.name !== "data-still") return `${a.name}=${a.value}`;
+    return null;
+  };
+  const nameOf = (n) => {
+    if (n.nodeType !== 1) return `(${n.nodeType})`;
+    let x = n;
+    for (let d = 0; x && d < 5; d++, x = x.firstElementChild) { const k = name1(x); if (k) return `${n.nodeName} ${d} ${k}`; }
+    return `${n.nodeName} .${n.classList[0] ?? ""}`;
+  };
+  // the picture an address stands for: the kit above draws the small copies (art/s, art/m) of the same one
+  const picOf = (src) => (src ?? "").replace(/(^|\/)art\/[sm]\//, "$1art/");
+  const FRESH = /^(CANVAS|VIDEO|IFRAME|AUDIO|SCRIPT)$/;
+  let moving = null; // the elements with an animation of the code's still on its way: they are drawn anew, as they always were
+  const same = (a, b) => {
+    if (a.nodeType !== b.nodeType || a.nodeName !== b.nodeName) return false;
+    if (a.nodeType !== 1) return true;
+    if (a._keep196) return b.nodeName === a.nodeName;
+    if (a._own196 && !a._soft196) return false;
+    if (FRESH.test(a.nodeName) || moving?.has(a)) return false;
+    if (a.nodeName === "IMG" && picOf(a.getAttribute("src")) !== picOf(b.getAttribute("src"))) return false;
+    return true;
+  };
+  const attrs = (a, b) => {
+    for (const { name, value, namespaceURI } of [...b.attributes]) {
+      if (name === "src" && a.nodeName === "IMG") continue; // the same picture (same() said so), maybe its smaller copy
+      let v = value;
+      if (name === "class") for (const k of a.classList) if (LIVE.has(k) && !b.classList.contains(k)) v += ` ${k}`;
+      if (a.getAttribute(name) !== v) { if (namespaceURI) a.setAttributeNS(namespaceURI, name, v); else a.setAttribute(name, v); }
+    }
+    for (const n of a.getAttributeNames()) if (!b.hasAttribute(n) && n !== "data-still") { if (n === "class" && [...a.classList].some((k) => LIVE.has(k))) a.setAttribute("class", [...a.classList].filter((k) => LIVE.has(k)).join(" ")); else a.removeAttribute(n); }
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(a.nodeName) && a !== document.activeElement) {
+      if ("checked" in a && a.checked !== b.checked) a.checked = b.checked;
+      if (a.type !== "file" && a.value !== b.value) a.value = b.value;
+    }
+  };
+  let later = null; // hosts inside the one being drawn, which their own code fills right after: emptied only if it does not
+  const one = (a, b) => {
+    if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+    attrs(a, b);
+    if (a._keep196) return;
+    if (a._soft196) { a._filled196 = false; later.push([a, b]); return; }
+    kids(a, b);
+  };
+  const kids = (from, to) => {
+    let a = from.firstChild, b = to.firstChild;
+    // the common head, as long as each is what it was
+    while (a && b && same(a, b) && nameOf(a) === nameOf(b)) { const na = a.nextSibling, nb = b.nextSibling; one(a, b); a = na; b = nb; }
+    if (!b) { while (a) { const n = a.nextSibling; a.remove(); a = n; } return; }
+    if (!a) { from.append(...restOf(b)); return; }
+    // then by name: what goes goes first, what stays moves as little as it can, what is new comes in
+    const had = new Map();
+    for (let x = a; x; x = x.nextSibling) { const k = nameOf(x); if (had.has(k)) had.get(k).push(x); else had.set(k, [x]); }
+    const plan = restOf(b).map((x) => { const l = had.get(nameOf(x)), i = l ? l.findIndex((y) => same(y, x)) : -1; return [x, i < 0 ? null : l.splice(i, 1)[0]]; });
+    for (const l of had.values()) for (const x of l) x.remove();
+    const stay = new Set(plan.map(([, y]) => y).filter(Boolean));
+    let at = null;
+    for (let x = from.firstChild; x; x = x.nextSibling) if (stay.has(x)) { at = x; break; }
+    for (const [x, y] of plan) {
+      if (!y) { from.insertBefore(x, at); continue; }
+      if (y === at) { do at = at.nextSibling; while (at && !stay.has(at)); } else from.insertBefore(y, at);
+      stay.delete(y);
+      one(y, x);
+    }
+  };
+  const restOf = (b) => { const out = []; for (let x = b; x; x = x.nextSibling) out.push(x); return out; };
+
+  const native = Object.getOwnPropertyDescriptor(Element.prototype, "innerHTML"), tpl = document.createElement("template");
+  const draw = (host, html) => {
+    if (!host.firstChild || host._plain196) { native.set.call(host, html); return; }
+    window.__draw196 = true;
+    queueMicrotask(() => { window.__draw196 = false; });
+    tpl.innerHTML = html;
+    moving = null;
+    for (const an of host.getAnimations({ subtree: true })) {
+      const el = an.effect?.target;
+      if (!el || el === host || an instanceof CSSAnimation || an instanceof CSSTransition || an._glint196) continue;
+      // one that has ended may still hold the last thing it showed (a sheet gone down): the page as drawn shows itself whole
+      if (an.playState === "finished") an.cancel();
+      else (moving ??= new Set()).add(el);
+    }
+    const mine = (later = []);
+    kids(host, tpl.content);
+    later = null; moving = null;
+    if (mine.length) queueMicrotask(() => { for (const [el, b] of mine) if (!el._filled196 && el.isConnected) { later = []; kids(el, b); later = null; } });
+    tpl.content.replaceChildren();
+  };
+  /** From now on this host's innerHTML changes only what is different. (Its listeners stay on the host, as they were.) */
+  const soft = (host) => {
+    if (!host || host._soft196) return host;
+    host._soft196 = true;
+    Object.defineProperty(host, "innerHTML", { configurable: true, get() { return native.get.call(host); }, set(v) { host._filled196 = true; draw(host, String(v ?? "")); } });
+    return host;
+  };
+
+  const same1 = (el, html) => { if (el._html196 === html && (el.firstChild || !html)) return; el._html196 = html; el.innerHTML = html; };
+  /** True: `at` still holds what it held, and `sig` says that it is still right. Else it is emptied, new, ready to be filled. */
+  const keep = (at, sig) => {
+    if (!at) return false;
+    if (at._keep196 && at._sig196 === sig && at.firstElementChild) return true;
+    const nu = at.cloneNode(false);
+    nu._keep196 = true; nu._sig196 = sig;
+    at.replaceWith(nu);
+    return false;
+  };
+  /** What a card shows, as text: the same text, the same card. (How many heroes there are in all, at its foot, does not count.) */
+  const textOf = (h, index = HEROINES.indexOf(h), no = "") => { const L = CARD_LOOK79[`${h.id}|#card${skinKey168(h)}`]; return [h.rarity, h.twin && !h.form ? 1 : 0, h.id === "oreh" || h.id === "johta" ? h.id : "", h.attr, h.hair, h.shade, L ? JSON.stringify(L) : "", no, cardFront(h, index).replace(/\/\d{3}<\/span>/, "</span>")].join("|"); };
+  const sigOf = (h) => `${h.id}|${textOf(h)}`;
+
+  /* ── the lists' cards, ready. A card is 115 elements, with filters, masks and blends that Safari paints again at every new screen; in a
+   *    list it is one picture of that very card, taken by strumenti/carte196.cjs when the game is built (art/cards, two sizes) and known by
+   *    what the card shows. A card with no picture (a look changed since) is made as ever. ── */
+  const READY = /*carte196*/{"1065lhgnho7":"81569ed7fc3","10h4gqnzcbi":"b606e3b72f0","11qmxe66p6u":"622f6a452c0","11vv95xfdrm":"75bc46c6683","12t965832e3":"165fd5fec33","12ty6xq8fa8":"55c50209643","12ujtvy9s62":"89a8f615db3","12vkcdz65fw":"3b72b4a20f3","13kbxsasgbl":"b85df379c13","13rz0mnpw17":"a9bc38de3f0","14awd0uas2g":"70d629e61e3","15jyc2k1bqa":"3dcaa2c24e3","16ivt6x8xjm":"b6d1ad0f313","16rul4gf7sn":"8c295ff85d3","17dd6jwwiup":"61fc3c9ecd3","17lhy7xufiy":"6a9954a3d53","18je7cilx30":"3aa8feb5c30","18kzjbyjv6f":"ac4811f7bf3","1a2orjazzr7":"6d5a12275e0","1af8rnq781x":"22b21920120","1atyp70yp03":"1bd15f3dc50","1b0gsey2xal":"d2fa4aba043","1b52rrnmj4u":"7436b04a193","1bfe7kxkcve":"5a47effca80","1bsl6cp4ifx":"7a08fe2f240","1dn4wez5ppi":"cce3a915363","1f4slkdx04d":"5f461c628c3","1ft4jczc3ja":"0ca1ea95cb3","1g23fa4lsfr":"ab043dc4ad3","1h21sb8zs5t":"9c5855fe433","1ic4j3dfcjx":"258112607d5","1ih3zxj7fpk":"8f659ca6960","1jc6jxj22s2":"33e8b026823","1jhrdiogbyj":"7962cbba7a3","1jjcd6tf84m":"3c824925de3","1jspu3pymjd":"ec1fe766cb5","1kmp0ucbta4":"bc7f6fe23c0","1knys2miq6p":"e1225998683","1ksigfz8jdg":"63c6e0f1b03","1kvr0pu20p5":"530a45848d3","1kyaml7moi3":"8d28a911b00","1my89wkhocx":"5bd290e9073","1ngsvqsvzbu":"5ee4dd3cb23","1nyitrmerno":"7386718fe63","1o65wvh8rn6":"dd153a18b43","1oi2jpkd5nc":"a74d3232fd3","1ow59av6zkf":"5f50becde63","1per6dwixo3":"e5f3fc51280","1pnulp8ofwj":"14e3d4714f0","1qdu506wzek":"8fe1d1ca993","1qiaoncuqw":"5fce96b8b40","1qyalop7i46":"5ad54f18123","1rwjkt75huv":"22b447a6803","1rzjr9a8yhv":"057ea3b1a13","1sfjli4jyxj":"81999feb103","1svfgptrweq":"7df1127a183","1sx98x2b7u4":"43c43d31743","1tkl9wjmrgk":"748c9f3bf23","1to0zxs9w6z":"eb773e05243","1ty8t6e4p96":"774ea170a33","1u8tu3tzosb":"72889ee5e53","1ug3ifeagb":"1a27e44dfa3","1urnw3y2o56":"7e4c981d303","1uvysq8bej6":"c2d210a4b50","1uy7f9aj0kn":"277ea4b2d73","1vhstxjaszs":"c26f0a75960","1vtyw1rvdk1":"423bcb480b3","1vuvdkr9r32":"41540b4d433","1w80q89xg4t":"7e845e42fa3","1wj197t6gyg":"572a59284f0","1wqdfn4ld3o":"872b95b18b0","1xbj0p2eych":"a28f0ffaaf4","1y55ajs4iud":"ea868245753","1yhooqa6xta":"a0e7b136e13","1ymrue8civt":"f0c764cda63","20b0mdmoxdl":"a30881dc663","21dz7gkd1g0":"eaa383ffec0","21hmtzs5kpj":"26e24841c13","238stcydt0s":"dc50bcbc543","24o2sl3gh19":"88e8604a254","24s66p933hg":"45949ba65d3","251a2jcwy1q":"257dcdbe320","25a1hxncybt":"3901b6a70b0","26pdenwvigz":"1172356af73","27c3gutgpp2":"73f9fabd853","28jaj9i869y":"aa3b3371560","291ca6ui7h7":"0eb0479aa23","294ufc0n7tk":"ebb8aa52250","2998xtl6sn0":"36731b14770","29losjppt14":"13e62caa940","29vvaiatejy":"1114aff0eb0","2am1dnnq4mc":"ade80e3df40","2atzmu59uk3":"ac5608fe8a0","2bat1k7g9pv":"983b3e63c30","2bppx4rdnxh":"e971be46ee3","2bybefo6of2":"4da89235733","2c1sl8584f4":"7fa3b6bd803","2c5bobq9hv4":"f7f1311aee3","2diybbcj2b9":"e55dc770683","2dlxlhbvu6p":"d4bdfe79bc3","2dvvhcag8u4":"a4d68580613","2dwv3dlxpcy":"d3637d3f753","2eh63b0th0b":"58e4c6c90d3","2em53tgikww":"c843f2b6133","2f6075bi9vr":"0bc29736b33","2f7xrz0hv2y":"ce42fa2dc33","2gg0xhj2pxx":"3a78c0d4053","2mc9gs8ix0":"ba1a3919e20","35tyf06fkp":"acf48204e43","41qqyuhzjd":"b216c2a11a3","447z2y0qyc":"f183b2ba7c3","462pihyeky":"beb3ad813c4","4weqkex83x":"e8717950ad0","56ox665ymr":"037c8b9f250","5pn3t5v1up":"29e22feb550","5xs2ame09e":"fcbc66e29a3","6mk8akw3ft":"36ca6b87e93","8gqua5c4w":"11a5ec58253","9qe2k3p0u":"21152a83de3","b47e5plw20":"a13c3b84c63","bdlc7m4f5q":"0ae9fe6cea3","bl8wcernv1":"b92cee0e673","c33cq30q0y":"787fb4b3ac0","cdgz4ingf0":"1ad2a5aa470","chvjb2uosk":"5de0062a9d3","cqaseynk3y":"e454f401ad0","dwdf55db5g":"fced4661d43","efirom0e2q":"4787b5ee8a3","f1xoksu2ka":"a00482d8d40","gx8f2ason0":"fa6612874c5","hop513bbhk":"75f10f8aa73","ire2bugpud":"fdc51b85180","jf51jk6kdq":"77888452be4","ju6oc2ubcf":"dec38b3cec3","k8gsn16ch8":"38679007a13","k9jwywesm8":"d0c30b78d60","li4oz07sph":"8adf37e8a93","md2x6tios2":"bc8a7d7b190","mpkfgnjo20":"bc4d283fa33","oorf800d9h":"fa2f2afa703","ph0w1pqouh":"de48335c043","piyhihkl68":"25a2bdb2503","rq7t3kxlpz":"4225c65d813","smftfdh70e":"e69786184e3","tedff84hct":"343b1284913","u4qioforow":"ae35caab803","u7h9o1c7s4":"e59f2578f63","ueeoix938y":"8bc09e46c73","uj4yjxsqcd":"9a256e00203","v5irsx1wq2":"6377bb2e003","vrtessndf7":"2f524f27703","vtf6tyo55z":"6bbb826fb53","vx8satv736":"884ba70cff0","yih2alln7z":"24b2a351aa5","yyc6wt6zhz":"7d10c99bb03","z1ee0qm2rn":"364d4527e93","z59zmf8p19":"b460ae29943","1032apfzxro":"058dcdcdf50","10bzpmbpq38":"736fc8d92d0","10p8mng2png":"33d4a7e19d0","1156ukgspvt":"+901f3e3f690","11u4raan0tn":"+aabd21b25b0","12ejxv6zzr4":"+e23eba72e50","12o7b5xcxj6":"8be4140f6e0","12ubm5oxmce":"5e1b24a7ea0","12wx45nzivq":"+fa8c94bc3d0","13828hgh8i9":"e034e8e3870","13iihkyu0oh":"+f42f55c2940","143wwhsqp9b":"bdd463c3ee0","14o68gkftdu":"81c05bb4770","14yym7bkesn":"+7e8e59954f0","15ofcpdkr13":"45fd6efe490","15srjhgkyqg":"bfb80496ec0","15tyk7mjq3r":"+dd988bc7090","15yl6uzttp7":"590629818f0","162gm24jsz4":"+e5b538ea980","167qmcfs046":"52c7269dbf0","168nika69a8":"2c317f905b0","16upnbe75ku":"95fd2301a10","171qc5b2l95":"+938a77afb00","17h8syarpl3":"f1e2956cd70","17mowyqeusb":"a663f1d4740","17vvn9vo389":"7ae8a5addb0","17wy954e2u0":"+aabda294aa0","17yr8sm6pub":"1953526b3e0","189nnq0oe01":"265cf05ed40","18ms8127w76":"9296153cd50","18pamfyok5q":"+6d607731620","1ajmnlvz2kv":"b74dd3f8720","1at2rclrx2i":"7dd70af5fd0","1b07fz6581m":"+af39e8adf90","1b4dy2pa8zg":"+3570143a170","1b5f09qe5c7":"+3a11cf80d50","1basxgn13mf":"+e19f35df460","1bjf208gyw":"e6915b004b0","1ca81w4nfss":"73f9aa857a0","1chbjg73v7i":"+1a551f7a5b0","1cjx0gntves":"+2ac6d41b570","1cp2xc2f9y3":"407b23d8190","1cvhxrkkzq1":"2a52f11de90","1e62qjr48il":"+f5edc39aab0","1edj36qvffa":"473f05cb8d0","1eedb3ctbva":"+d1b5e49be10","1ejhucsfmja":"+8680fb8a550","1f9bnidg7fn":"fd01803e240","1fhqji04kkx":"92186889e10","1fppr8iko9h":"+a7232bc7ed0","1fw86zu5x2h":"0b113d29c70","1gg3off0r6u":"+59d6e02d6e0","1giwvensp6x":"+b96722f4800","1gj8fe8gkl4":"+a20153746b0","1hbq9l32yh1":"57d710e17a0","1hmur36j7r5":"63c050efad0","1htwkwnnudk":"+88363ca0050","1ikqoah651n":"+b1e94930840","1iyup3xd72j":"edc6840ddd0","1jhz2xfezy5":"4f83f678880","1jtulhzfo8i":"5b82d40cbd0","1jz4tc4jemy":"1bee13cc980","1k2w701z7lr":"a090c6ac370","1k7csu2g9ye":"+068fb591d20","1k8vy8dogd":"731fda00d80","1k93gxum5et":"767cd76be80","1kft7ituhol":"+fa9b2e0add0","1kg22rq60gd":"39a9abdb660","1klrbxqlwrt":"+f9591897cf0","1kqhw0zet0v":"+0d213c4dc10","1l4kf0ups58":"+c2353998c40","1l6i3uztib4":"fba21476650","1lhpaphy5vy":"93a4dc5d730","1lk9pv3j3yx":"+10c7554ac70","1lytw782ay6":"80be5085f20","1mfxsz8a4tm":"b5aef79b480","1nd17wlw0kw":"+4e1ebc5ddf0","1ng186ntd5b":"+55c64c23720","1nrrpcz46ve":"+7457fdb8ed0","1nzb1w1tteu":"+dea7c70a400","1nzl7b6k598":"3d2f434d3b0","1o3fnpzb07i":"+b0baa875ba0","1o44rt5vv1f":"+c597ce581e0","1ojoksezz3d":"0c36027ded0","1oqmz35hlog":"acc70ff8890","1ozislb4ow3":"+cd2f211bfa0","1p5t0k9y2gp":"9ce47bd0950","1phd3r4yysj":"+350e1d1c0f0","1pjbqla74v7":"+74751c07410","1pjj220w472":"454edfb4bd0","1pp9dpq44df":"8f084225010","1prka0vgfdw":"+2c463ecd230","1pze5ygxcat":"ea8fb4482e0","1q2g1ea4iv9":"+847e7dbce70","1q4nlt2jciv":"+28076b39970","1r1n3tctjeh":"+d047b54af20","1rdyds74ygh":"+9ee5089f750","1smm9udhmo":"25a3308ad70","1t5bfzueyd2":"+95d856f4fe0","1tukicucghm":"5db9b7a4be0","1ua4rxc9zci":"+895861438f0","1ukasjro9":"fbd43c944f0","1uy06hxhsxa":"04d73bd8520","1vu0lrpxkgz":"+f2297549400","1wbyp23dxyb":"+591ebe74380","1wyalbjqxdn":"+ee71f0902e0","1xgtlq80gfn":"+69059b01af0","1xii2wi0grm":"a7e1d4716e0","1xufcuptgwz":"a0ddc16a950","1ypljyaf3wd":"b99948ff9b0","1zc6qz44gjh":"+46bd84d1f10","1zx4gxgwrr1":"+490d7f09080","21jprci19n6":"+d51f8cf3d30","21vunsmyqtx":"+7200ef9e2a0","23k2tqha5ga":"72a2f88a9d0","23xbkrh3vr6":"f8434a51fa0","23xvfz40c3f":"5b07f901420","245f0kzq7rt":"+acfc14526f0","245luufhjwe":"+49cf0a89460","24bae5z8y9o":"371b5db4310","24jt0yeps7j":"+d2fad276f60","24n8aizehs3":"+0c84a6c8530","24og844ym5s":"edc448eba80","24ra6jjbfa5":"+f956f6b31a0","252ufa2vrxu":"+fdfc1056320","25ipsn3rswc":"44465fb68b0","25qw8fshkzd":"+65eca8fef10","26g26xqovc0":"eb34b974600","26obstmebeq":"708e8263010","273e31s20ae":"+8c901185f70","274ghnpuxb1":"+d2f8e50d6b0","275anr4nl5z":"fb57bdb0800","2762ho21m4z":"+0dd439676b0","27iaawcl5vx":"537d9cb00c0","27ytkcn6xuz":"5f4edb64510","288lq1emdss":"+2e0317569c0","28f57xuf8kt":"4756da86960","292i8uk2kox":"809cded3d40","296c0848ehu":"95282047620","2b7ggsmoa3w":"b4d51d4e1b0","2b8lzg028e":"+8927bf29a60","2bemhm602jd":"+3c0eae09640","2bg1yuw6zhl":"6489f3a2130","2c1d8p3vmn8":"+5f9d7451f10","2cap4l174sr":"+aaca0b846e0","2cayxr0cio4":"4ce22ea8750","2cr5blq426":"1d607a2f180","2cy06pb1bd0":"ce3e816c080","2d2hl8hnkh":"+53ac38b9660","2desm64i4v":"5429cb679c0","2e8otm5zfol":"+c6d4b9893e0","2epekrgbwhv":"+e462be89360","2etbakgj0nl":"c6880408700","2faukh31ff1":"d1c2d22ec10","2fhnhgwyx7u":"+a26ea645a30","2fi1po1fsyn":"ada833d4260","2rffvlk9y8":"+7ea1f7196f0","2rv7hbzjer":"adff708c5e0","2wtdreluz3":"+77c2f8ac820","2ypq3c37cz":"506f2b4f1a0","31v7tifb5t":"+9e9f836acd0","3d62jv3woz":"004b63f2b20","3dj2xo4die":"+c800b65c970","3io0e5dpon":"+3eb0db3fc20","3qgl4xd09t":"868a2ec3210","45d26u9pts":"+44d594b6270","45pve1wvoy":"+9045a30a640","4x8c565wci":"1834f050770","5k9ovr3zd2":"912813bf420","6dpupi960z":"6303af887e0","6xkei79d2e":"+77c65c88350","6y2zm4j0ld":"+20b00c69ad0","74l9i80d77":"4967115a7e0","75ihukv5p1":"d1228fdcf80","7vcc7dz3x2":"+ae865ec35c0","8e1ib1yig0":"+2ff576d9cb0","8emj4o1ctx":"33f374692d0","8o216calrp":"cea7cc2ec90","8qoqkj7a93":"+f7a76d89840","8vffv46uls":"+4dc8e827c10","9bzxqg8aaw":"+08443848940","9w1k8esnp7":"+c42e805bc70","a5j2nbhxd2":"f64aa57b4e0","a5uqkp67pq":"+d25c18be8b0","a9xnk4n2r4":"+ee00742faa0","afd8sodvh9":"+6d3bb609da0","aln653omq5":"dc75c221790","apv7b7cbho":"+0c74f8c7590","asvhg8l5gg":"8967f95d030","b44k13dv19":"c9e15c23040","b9gwp3obry":"+97a043482c0","bhj0une5m3":"ccb11309dc0","binkkob8s":"+08ac43ffa70","bmnd9gn7u4":"+df1ce1755c0","bonpz2fm43":"552cf1316e0","bw6x1k696g":"cbf76411500","cdux6bwq9l":"+77e93833930","ciqhzo2l0v":"6d0c6858370","cjvsb2b392":"47691883390","d045emm99w":"+b44aa5855b0","d9mgds8xob":"8aa155159d0","deps8dzxe9":"f5320378e40","ect048409b":"820109b2090","furx0vnc9q":"46867e18a30","gm19qdp77c":"bf13ed09010","hdanvlrn2v":"f3102f80490","heiaetjpqc":"8a223a1bc70","hqcbebtrf5":"e12ca53e370","hzb5wq35hq":"7f7f1d98200","i66c9agekn":"944a9bbc0a0","ijf02dcpjl":"75c7f91a920","ijqhu5hnm":"+703c93e7f80","j29yqx9pjc":"+db5fa526cb0","jaddjydme8":"bf3be5afcc0","jsz10ahrek":"ac404623ef0","knwu1u4srw":"7e062fac240","kritih1nnb":"394a72f3750","letwmy2idw":"+7de7149ef20","lfvg6r2076":"+6d52953cc80","mg3lg713x1":"72b0dbf6ff0","muur9z1xi8":"c53a9e8b130","oc3x19ausy":"+b3b0d93fc60","odxz9bj834":"32943fb2120","p2we6ada11":"655a31fd980","phm89u2upy":"c5ba61c1730","pjlzsdnfcg":"de4b09eb720","pkr949to9f":"843ed2da0a0","qnj7bdahon":"89d68f2c0d0","qo2l3737gp":"eea55ac92e0","qyfl3k88db":"84de51de6a0","r6npyy6ztx":"+6e04a631010","rp3epnzobm":"fe334d923a0","sbvm2qznip":"6d821f2fda0","sezeubu6i2":"+217549673b0","smu4hlqiyy":"+003fb664760","stnu592hoa":"+1cd71fa5c20","sy7qo2xjve":"+fed26f9c180","thfj9ln3j8":"+445223db1a0","u5n8srqxke":"7d316b8d6c0","uo0c3b5s94":"+59c5d5ea2c0","v0desejhgi":"b8c6d8e7760","wzgyyc0djl":"+8aeaefb15c0","xdflzvw24h":"+31ea3a80e60","xqhj64zeiq":"+3651ab4f2e0","xvi8k6r3ur":"+7daf4faff10","y8py0zc3gx":"b7e13c8d940","yc5c5nsrvs":"27c58cfa900","yetqylcazz":"+fe104eb4c80","yfqn4p628d":"05952aab280","ym4viw3cq6":"+9b384134550","zhp0btjmyw":"+a6a4a5d6550","zktdopjfae":"+7ee4afae990","zyk5nfalat":"+0c890d18cd0"}/*196*/;
+  const PX = { s: 25, m: 37.5, x: 21.875 }; // device pixels for each em of the card
+  const hash = (s) => {
+    let a = 0xdeadbeef, b = 0x41c6ce57;
+    for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+    a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+    return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+  };
+  const live = new Map(); // a picture's name → what its card shows, to make the card as ever if the picture does not come
+  const alive = (h, o) => { const c = makeCard(h, o); if (o.no) { const n = c.querySelector(".card-no"); if (n) n.textContent = o.no; } return c; };
+  document.addEventListener("error", (e) => {
+    const im = e.target;
+    if (!im?.classList?.contains("cp196") && !im?.classList?.contains("gf196")) return;
+    const w = live.get(im.dataset.n), front = im.closest(".cf196");
+    if (!w) return;
+    delete READY[w.k];
+    if (w.html) { const sc = im.closest(".sc"); if (sc) sc.outerHTML = w.html; return; }
+    if (!front) { im.closest(".card")?.replaceWith(alive(w.h, w.o)); return; }
+    const c = alive(w.h, { ...w.o, face: "both" }); // a card that turns keeps its place and its back
+    front.closest(".card")?.classList.add(...[...c.classList].filter((x) => x.startsWith("rar-")));
+    front.replaceWith(c.querySelector(".card-face--front"));
+  }, true);
+  /** The ready picture's address for a card drawn at `em` px for each em, or null. */
+  const picture = (h, index, em, no) => {
+    const k = hash(textOf(h, index, no)), p = READY[k], px = em * Math.min(window.devicePixelRatio || 1, 3.5), size = px <= PX.s * 1.04 ? "s" : px <= PX.m * 1.04 ? "m" : null;
+    window.__want196?.set(k, [h, index, no]);
+    return p && size ? { k, name: p.slice(0, -1), m: +p.at(-1) * 0.4, src: `art/cards/${size}-${p.slice(0, -1)}.webp` } : null;
+  };
+  const card = (h, o, em) => {
+    try { skinApply165(); } catch { /* the skins come later in the page: the hero as she is */ }
+    const index = o.index ?? HEROINES.indexOf(h), p = picture(h, index, em, o.no ?? ""), both = o.face === "both";
+    if (!p) return alive(h, { ...o, index });
+    const c = document.createElement("div");
+    c.className = both ? "card card--both is-both196" : "card is-pic196"; c.dataset.attr = h.attr;
+    c.style.setProperty("--attr", attrColour(h.attr));
+    if (o.label !== false) { c.setAttribute("role", "img"); c.setAttribute("aria-label", `${h.name}, ${h.epithet}. ${h.rarity} ${ATTRIBUTES[h.attr].label} ${h.role}.`); }
+    const img = `<img class="cp196" src="${p.src}" alt="" draggable="false"${both ? "" : ' decoding="async"'} data-n="${p.name}" style="--m:${p.m}">`;
+    // one that turns: its edges and its back as ever, and the picture on its front, cut to the card's shape
+    c.innerHTML = both ? `<div class="card-tilt">${CARD_EDGES_BOTH}<div class="card-face card-face--back"><div class="card-body">${cardBackSVG()}</div></div><div class="card-face card-face--front cf196">${img}</div></div>` : img;
+    if (!live.has(p.name)) live.set(p.name, { k: p.k, h: { ...h }, o: { ...o, index } });
+    return c;
+  };
+
+  /* ── the moves' cards. Each is five layers of pictures with filters, blends and shadows; a hand is seven of them, painted again at every
+   *    deal, and an ultimate's frame that turns had its whole card painted again at every frame. The same tool takes their pictures
+   *    (art/cards/x-…). What moves stays alive round the picture: the frame that turns, the Wild's question mark. A card that is burning,
+   *    or has effects of its own, keeps them all alive over its ground (g-…) and its figure (f-…), ready too. ── */
+  const TURNS = /^[^>]*\b(?:is-ult|is-jring87)\b|^[^>]*data-bd="spin"/, STILL = /^[^>]*data-bd="(?:one|two)"/, ACTS = /^[^>]*\b(?:has-fx79|is-oro78)\b/;
+  const GROUND = /<span class="dx-base"><\/span><img class="dx-face"[^>]*><span class="dx-shade"><\/span><span class="dx-ring"><\/span>/, FIGURE = /<img class="sc-img"[^>]*>/, WHOLE = /(["'(])(art\/(?!cards\/|[sm]\/)[\w\/.-]+\.webp)/g;
+  /** True for a move that needs its ground and its figure apart: it has effects of its own, or it can burn. */
+  const layered = (html) => ACTS.test(html) || html.includes('class="sc-fire"');
+  /** `html`: the card as the game draws it. `em`: px for each em of it. `o.hot`: it is burning now. `o.still`: small, or in a list: its effects do not show. */
+  const move = (html, em, o = {}) => {
+    const k = hash(html), p = READY[k], px = em * Math.min(window.devicePixelRatio || 1, 3.5);
+    window.__wantx196?.set(k, html);
+    if (!p || px > PX.x * 1.04) return html;
+    const name = p.replace("+", "").slice(0, -1), tag = html.slice(0, html.indexOf(">") + 1), wild = tag.includes("is-wild"), turns = TURNS.test(html) && !STILL.test(html);
+    if (!live.has(name)) live.set(name, { k, html });
+    if (o.hot || (ACTS.test(html) && !o.still)) {
+      if (p[0] !== "+") return html;
+      const part = (z, cls) => `<img class="gf196${cls}" src="art/cards/${z}-${name}.webp" alt="" draggable="false" data-n="${name}">`;
+      // a figure on fire has other colours, one that beats grows: there the game's own, from the small copy of its picture, as every other piece
+      const figure = o.hot || /data-fx="[^"]*beat/.test(tag) ? "$&" : part("f", " sc-img");
+      return html.replace(GROUND, part("g", "")).replace(FIGURE, figure).replace(WHOLE, (_, q, src) => q + COVER.sized(src, px * 14));
+    }
+    return `${tag.replace('class="sc', `class="sc is-pic196${turns ? " turns196" : ""}`)}<span class="sc-face"><img class="cp196" src="art/cards/x-${name}.webp" alt="" draggable="false" data-n="${name}" style="--m:${+p.at(-1) * 0.4}">${wild ? '<span class="sc-q">?</span>' : ""}</span></span>`;
+  };
+  /* The breath of light round a card of the hand (a low glow and a high one that cross) was two blurs for each card, worked out again at
+   * every frame. Here each is drawn once for each rank and state, 8 px for each em, and only its strength moves. */
+  const auras = new Map(), BURNS = ["is-ablaze", "is-assault78", "is-flame82"], SORTS = ["is-oro78", "is-null78", "is-grass82", "has-fx79"];
+  let auraCss = null;
+  const rgb = (t, k = 1) => { const n = (t.match(/-?\d*\.?\d+(?:e-?\d+)?/g) ?? []).map(Number), f = t.startsWith("color(") ? 255 : 1; return `rgba(${n.slice(0, 3).map((x) => Math.max(0, Math.min(255, Math.round(x * f * k)))).join(",")},${n[3] ?? 1})`; };
+  const auraPicture = (lights) => {
+    const K = 8, M = 4.4, cv = document.createElement("canvas"), c = cv.getContext("2d");
+    cv.width = Math.round((10 + 2 * M) * K); cv.height = Math.round((14 + 2 * M) * K);
+    for (const [blur, colour] of lights) {
+      c.shadowColor = colour; c.shadowBlur = 2 * blur * K; c.shadowOffsetX = 4000; c.fillStyle = "#000"; // only the light: the shape itself stays far out
+      c.beginPath(); [[0, 0], [10, 0], [10, 12.7], [8.7, 14], [0, 14]].forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"]((x + M) * K - 4000, (y + M) * K)); c.fill();
+    }
+    return `url(${cv.toDataURL("image/png")})`;
+  };
+  const aura = (node) => {
+    const sc = node?.querySelector(":scope > .sc");
+    if (!sc) return;
+    const on = BURNS.filter((x) => node.classList.contains(x)), sort = SORTS.filter((x) => sc.classList.contains(x)), key = `${node.dataset.rank}|${on}|${sort}|${sort.includes("has-fx79") ? sc.style.getPropertyValue("--fc") : ""}`;
+    let n = auras.get(key);
+    if (n === undefined) {
+      const p = document.createElement("i");
+      p.style.cssText = "position:absolute;visibility:hidden;width:var(--g1);height:var(--g2);color:var(--g1c);background-color:var(--g2c);flex-grow:var(--gk)";
+      sc.append(p);
+      const cs = getComputedStyle(p), em = parseFloat(cs.fontSize) || 1, g1 = parseFloat(cs.width) / em, g2 = parseFloat(cs.height) / em, c1 = rgb(cs.color), c2 = rgb(cs.backgroundColor), c2k = rgb(cs.backgroundColor, +cs.flexGrow || 1);
+      p.remove();
+      if (!(g1 > 0 && g2 > 0)) return;
+      // the steady glow of a card that burns, or of the Emperor's, was one more filter over the whole card
+      const steady = on.includes("is-ablaze") ? [[0.3, "rgba(232,23,58,0.75)"]] : on.includes("is-flame82") ? [[0.3, "#ff8a1f"]] : sort.includes("is-oro78") ? [[0.3, c2]] : [];
+      n = auras.size; auras.set(key, n);
+      auraCss ??= document.head.appendChild(document.createElement("style")).sheet;
+      const at = `.ph196 .bt-card.au196[data-au196="${n}"] > .sc`;
+      auraCss.insertRule(`${at}::before { background-image: ${auraPicture([...steady, [g1, c1]])}; }`, 0);
+      auraCss.insertRule(`${at}::after { background-image: ${auraPicture([...steady, [g2, c2k]])}; }`, 0);
+    }
+    if (node.dataset.au196 !== String(n)) { node.dataset.au196 = n; node.classList.add("au196"); }
+  };
+  /** px for each em of the cards in the Team's grid (the style sheet's --rfs), on this phone. */
+  const emTeam = () => Math.min(9, (Math.min(window.innerWidth, 480) - 72) / 44);
+
+  /* ── the summon ── */
+  /** A picture's own size, from the table made when the game is built: nothing is loaded only to be measured. */
+  const nat = (src) => { const n = NATIVE67[String(src ?? "").replace(/^.*?art\/(?:[sm]\/)?/, "")]; return n ? Promise.resolve([n[0], n[1]]) : null; };
+  /** A whole picture, come and decoded before it shows; who waits for it never waits longer than `cap`. One at a time: decoded it is 10 MB. */
+  let warmed = null;
+  const warm = (src, cap = 450) => {
+    if (warmed?.src !== src) { const im = new Image(); im.src = src; warmed = { src, im, ok: im.decode().catch(() => {}) }; }
+    return Promise.race([warmed.ok, new Promise((ok) => setTimeout(ok, cap))]);
+  };
+
+  /** The lines behind the game, on a phone: a clock of their own, that runs only while they are in view and nothing covers them. (They
+   *  rode the page's shared loop, which so asked for a frame 60 times a second on every page, with nothing to draw.) */
+  const lines = (canvas, _owner, draw, every) => {
+    let raf = 0, last = -1e9, seen = false;
+    const step = (t) => { raf = 0; if (!seen || canvas._off196) return; if (t - last >= every()) { last = t; draw(t); } raf = requestAnimationFrame(step); };
+    const go = () => { if (!raf && seen && !canvas._off196) raf = requestAnimationFrame(step); };
+    const io = new IntersectionObserver((list) => { seen = list.at(-1).isIntersecting; go(); });
+    io._all196 = true; io.observe(canvas); // the canvas, not the page round it: a fight with a battlefield has its own lines switched off
+    addEventListener("uncover120", go);
+    return { isRunning: () => !!raf, stop: () => { io.disconnect(); cancelAnimationFrame(raf); raf = 0; seen = false; removeEventListener("uncover120", go); } };
+  };
+
+  /** A field of dots that fades away through a mask (behind the summon, behind a cover's hero): thousands of little gradients and a mask as
+   *  big as the page, painted at every new screen. Here it is drawn once for its size, 1.5 pixels for each px, and lies there as a picture.
+   *  `tile`: from dot to dot · `r`: where a dot begins and ends to fade · `at`, `size`: the light's middle and radii, in shares of the box ·
+   *  `from`, `to`: where it begins and ends to fade, in shares of the radii. */
+  const dots = (el, { tile, r, colour, a = 1, at, size, from = 0, to }) => {
+    if (!el) return;
+    const K = 1.5, draw = () => {
+      const W = el.clientWidth, H = el.clientHeight, sig = `${W}|${H}`;
+      if (!W || !H || el._dots196 === sig) return;
+      el._dots196 = sig;
+      const t = document.createElement("canvas"), cv = document.createElement("canvas"), q = t.getContext("2d"), c = cv.getContext("2d"), n = tile * K * 2;
+      t.width = t.height = n;
+      const g = q.createRadialGradient(n / 2, n / 2, r[0] * K * 2, n / 2, n / 2, r[1] * K * 2);
+      g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      q.fillStyle = g; q.fillRect(0, 0, n, n); q.globalCompositeOperation = "source-in"; q.fillStyle = colour.startsWith("--") ? getComputedStyle(el).getPropertyValue(colour).trim() : colour; q.globalAlpha = a; q.fillRect(0, 0, n, n);
+      cv.width = Math.round(W * K); cv.height = Math.round(H * K);
+      c.scale(0.5, 0.5); c.fillStyle = c.createPattern(t, "repeat"); c.fillRect(0, 0, 2 * cv.width, 2 * cv.height);
+      c.globalCompositeOperation = "destination-in"; c.setTransform(size[0] * cv.width, 0, 0, size[1] * cv.height, at[0] * cv.width, at[1] * cv.height);
+      const m = c.createRadialGradient(0, 0, 0, 0, 0, 1);
+      m.addColorStop(from, "#000"); m.addColorStop(to, "rgba(0,0,0,0)");
+      c.fillStyle = m; c.fillRect(-60, -60, 120, 120);
+      el.classList.add("dots196"); el.replaceChildren(cv);
+    };
+    new ResizeObserver(draw).observe(el);
+  };
+
+  /* ── a fight's shows ── */
+  /* A figure that comes out on the field wears a white edge and a shadow: three drop-shadows one on the other, worked out over four million
+   * pixels in the very moment she springs up. The same light is drawn here once, 1.25 px for each px of the page, from the small copy of her
+   * picture, on a canvas behind her; her own picture lies over it with no filter. */
+  const EK = 1.25, EX = 58, ET = 46, EB = 70, edges = new Map();
+  const shade = (W, H, list) => { const cv = document.createElement("canvas"), c = cv.getContext("2d"); cv.width = W; cv.height = H; for (const [im, x, y, w, h, dy, sigma, colour, whole] of list) { c.shadowColor = colour; c.shadowBlur = 2 * sigma * EK; c.shadowOffsetX = whole ? 0 : 5000; c.shadowOffsetY = dy * EK; c.drawImage(im, x - (whole ? 0 : 5000), y, w, h); } return cv; };
+  /** `el`: the figure's box, its picture inside, `w`×`h` px. Resolves when she can come in: her picture is decoded, her light is behind her. */
+  const edge = async (el, src, w, h) => {
+    const img = el.querySelector("img"), key = `${src}|${Math.round(w)}|${Math.round(h)}`;
+    el.style.opacity = "0";
+    try {
+      let cv = edges.get(key);
+      if (!cv || cv.isConnected) {
+        const im = new Image(); im.src = COVER.sized(src, w * EK); await im.decode();
+        const W = Math.round((w + 2 * EX) * EK), H = Math.round((h + ET + EB) * EK), at = [EX * EK, ET * EK, w * EK, h * EK];
+        const a = shade(W, H, [[im, ...at, 0, 1.6, "#fff", true]]);
+        cv = shade(W, H, [[a, 0, 0, W, H, 12, 18, "rgba(0,0,0,0.5)"], [a, 0, 0, W, H, 0, 1.6, "#fff"], [im, ...at, 0, 1.6, "#fff"]]);
+        a.width = 0;
+        cv.style.cssText = `position:absolute;left:${-EX}px;top:${-ET}px;width:${w + 2 * EX}px;height:${h + ET + EB}px`;
+        edges.delete(key); edges.set(key, cv);
+        if (edges.size > 6) { const [k, old] = edges.entries().next().value; edges.delete(k); if (!old.isConnected) old.width = 0; }
+      }
+      const i = document.createElement("i"); // the fade of a side that the picture cuts, as on the picture itself
+      i.style.cssText = img.style.cssText; i.className = "edge196"; i.append(cv);
+      img.before(i);
+    } catch { /* the picture keeps its own filter */ }
+    await warm(src);
+    el.style.opacity = "";
+  };
+  /** Brings pictures into the browser's keep, one after the other, without decoding them: a whole one is 10 MB once decoded. */
+  let line = 0;
+  const fetchAll = (list) => {
+    const mine = ++line, todo = [...new Set(list.filter(Boolean))];
+    const next = () => { const s = mine === line ? todo.shift() : null; if (!s) return; const im = new Image(); im.onload = im.onerror = () => setTimeout(next, 90); im.src = s; };
+    setTimeout(next, 1200);
+  };
+
+  /** The light behind the game (.gm-glow: two wide gradients over the whole screen, the dearest thing to draw on every page) painted once
+   *  for each leader and size, a quarter as big, on the page's own black; the style sheet stretches it, there and behind the top bar. */
+  let glowOf = "", glowAt = null;
+  const glow = (page) => {
+    if (!glowAt) { glowAt = page; new ResizeObserver(() => glow(page)).observe(page); }
+    const el = page.querySelector(".gm-glow"), W = page.clientWidth, H = page.clientHeight;
+    if (!el || !W || !H) return;
+    el.style.color = "var(--attr)";
+    const rgb = (/\d[\d.]*(?:[ ,]+\d[\d.]*){2}/.exec(getComputedStyle(el).color)?.[0] ?? "2 210 227").split(/[ ,]+/).join(" "), black = getComputedStyle(page).backgroundColor, sig = `${rgb}|${W}|${H}`;
+    if (sig === glowOf) return;
+    glowOf = sig;
+    const k = 0.25, cv = document.createElement("canvas"), c = cv.getContext("2d");
+    cv.width = Math.max(2, Math.round(W * k)); cv.height = Math.max(2, Math.round(H * k));
+    c.fillStyle = black; c.fillRect(0, 0, cv.width, cv.height);
+    // an ellipse of light: its middle, its two radii, how strong it is there and where it ends
+    for (const [x, y, rx, ry, a, end] of [[W / 2, H * 1.12, W * 1.2, H * 0.5, 0.14, 0.7], [W / 2, H * 0.34, Math.min(W * 0.8, 980), H * 0.62, 0.3, 0.72]]) {
+      c.setTransform((cv.width / W) * rx, 0, 0, (cv.height / H) * ry, (x / W) * cv.width, (y / H) * cv.height);
+      const g = c.createRadialGradient(0, 0, 0, 0, 0, end);
+      g.addColorStop(0, `rgb(${rgb} / ${a})`); g.addColorStop(1, `rgb(${rgb} / 0)`);
+      c.fillStyle = g; c.fillRect(-9, -9, 18, 18);
+    }
+    page.style.setProperty("--glow196", `url(${cv.toDataURL("image/png")})`);
+    page.style.setProperty("--w196", `${W}px`); page.style.setProperty("--h196", `${H}px`);
+  };
+  return { soft, same: same1, keep, sigOf, glow, card, move, layered, aura, emTeam, textOf, hash, PX, nat, warm, lines, dots, edge, fetch: fetchAll };
+})();
+/** A host of the menus: on a phone it is drawn again only where it changes; on a PC it is given back as it is. */
+const soft196 = (host) => (PH196 && host ? PH196.soft(host) : host);
+/** A card in a list, `em` px for each em of it: on a phone its ready picture, on a PC the card as ever. */
+const listCard196 = (h, o = {}, em = 8) => (PH196 && h ? PH196.card(h, o, em) : makeCard(h, o));
+/** A move's card as the game draws it (`html`), `em` px for each em of it: on a phone its ready picture, on a PC the card as it is. */
+const moveCard196 = (html, em, o) => (PH196 ? PH196.move(html, em, o) : html);
 const PHONE_KIT = (() => {
   // each picture's own width: a copy exists only below it
   const NATIVE = {"albert.webp":1312,"alfael.webp":1312,"ana.webp":1312,"clea.webp":1312,"crystal.webp":1312,"dalila.webp":1312,"ektor.webp":1312,"elian.webp":1312,"enemies/challenge-aelin-skill-1.webp":1312,"enemies/challenge-aelin-skill-2.webp":1312,"enemies/challenge-aelin-wide.webp":1312,"enemies/challenge-aelin.webp":1312,"enemies/challenge-firebird-skill-1.webp":1648,"enemies/challenge-firebird-skill-2.webp":1648,"enemies/challenge-firebird-wide.webp":1648,"enemies/challenge-firebird.webp":1312,"enemies/challenge-naeris-skill-1.webp":1312,"enemies/challenge-naeris-skill-2.webp":1312,"enemies/challenge-naeris-wide.webp":1312,"enemies/challenge-naeris.webp":1312,"enemies/challenge-phoenix-skill-1.webp":2048,"enemies/challenge-phoenix-skill-2.webp":2048,"enemies/challenge-phoenix-wide.webp":2000,"enemies/challenge-phoenix.webp":1031,"enemies/challenge-reflection-skill-1.webp":2000,"enemies/challenge-reflection-skill-2.webp":2000,"enemies/challenge-reflection-wide.webp":2048,"enemies/challenge-reflection.webp":1100,"enemies/challenge-stag-skill-2.webp":2048,"enemies/challenge-stag-wide.webp":2048,"enemies/challenge-stag.webp":1056,"enemies/crimson-ashfang.webp":1312,"enemies/crimson-bee.webp":1312,"enemies/crimson-golem.webp":1312,"enemies/crimson-imp-1.webp":1312,"enemies/crimson-imp-2.webp":1312,"enemies/crimson-imp-3.webp":1312,"enemies/crimson-imp-4.webp":1312,"enemies/crimson-maw.webp":1312,"enemies/crimson-vixen.webp":1312,"enemies/crimson-wraith.webp":1312,"enemies/ev156-frostbelly.webp":1312,"enemies/ev156-gift-gold.webp":556,"enemies/ev156-gift-green.webp":556,"enemies/ev156-gift-red.webp":562,"enemies/ev156-grumblesack-skill-1.webp":1312,"enemies/ev156-grumblesack-skill-2.webp":1312,"enemies/ev156-grumblesack.webp":1312,"enemies/ev156-krampling.webp":1312,"enemies/ev156-sackling.webp":1312,"enemies/ev156-snowgremlin.webp":1312,"enemies/ev156-tinselimp.webp":1312,"enemies/frost-aldric.webp":1312,"enemies/frost-cragfaw.webp":1312,"enemies/frost-cragmaw.webp":1312,"enemies/frost-harpy.webp":1312,"enemies/frost-heart.webp":1312,"enemies/frost-hoarwing.webp":1312,"enemies/frost-hrimna-skill-1.webp":1312,"enemies/frost-hrimna-skill-2.webp":1312,"enemies/frost-hrimna-ult.webp":1312,"enemies/frost-hrimna.webp":1312,"enemies/frost-hungerhorn.webp":1312,"enemies/frost-jarl.webp":1312,"enemies/frost-poacher.webp":1312,"enemies/frost-rimepup.webp":1312,"enemies/frost-sentry.webp":1312,"enemies/frost-skadra.webp":1312,"enemies/frost-slushling.webp":1312,"enemies/frost-verglas.webp":1312,"enemies/frost-wolfshead.webp":1312,"enemies/frost-yukina.webp":1312,"enemies/gilded-altea-skill-1.webp":1312,"enemies/gilded-altea-skill-2.webp":1312,"enemies/gilded-altea.webp":1312,"enemies/gilded-common-1.webp":1312,"enemies/gilded-common-2.webp":1312,"enemies/gilded-common-3.webp":1312,"enemies/gilded-common-4.webp":1312,"enemies/gilded-elite-1.webp":1312,"enemies/gilded-elite-2.webp":1312,"enemies/gilded-elite-3.webp":1312,"enemies/gilded-elite-4.webp":1312,"enemies/gilded-guard-x.webp":1312,"enemies/gilded-guard-y.webp":1312,"enemies/goblin-assassin-1.webp":1312,"enemies/goblin-assassin-2.webp":1312,"enemies/goblin-assassin-3.webp":1312,"enemies/goblin-beast-1.webp":1312,"enemies/goblin-beast-2.webp":1312,"enemies/goblin-brawler-1.webp":1312,"enemies/goblin-brawler-2.webp":1312,"enemies/goblin-flyer-1.webp":1312,"enemies/goblin-flyer-2.webp":1312,"enemies/goblin-flyer-3.webp":1312,"enemies/goblin-guard.webp":1312,"enemies/goblin-king-full.webp":1312,"enemies/goblin-king.webp":1312,"enemies/goblin-mage-1.webp":1312,"enemies/goblin-mage-2.webp":1312,"enemies/goblin-mage-3.webp":1312,"enemies/goblin-raider-1.webp":1312,"enemies/goblin-raider-2.webp":1312,"enemies/goblin-raider-3.webp":1312,"enemies/goblin-raider-4.webp":1312,"enemies/ignara.webp":1312,"enemies/mire-aurel.webp":1312,"enemies/mire-castellan.webp":1312,"enemies/mire-corvane.webp":1312,"enemies/mire-eelcharmer.webp":1312,"enemies/mire-gallowglee.webp":1312,"enemies/mire-lamplighter.webp":1312,"enemies/mire-maid.webp":1312,"enemies/mire-nurse.webp":1312,"enemies/mire-oathbreaker.webp":1312,"enemies/mire-pikeman.webp":1312,"enemies/mire-sexton.webp":1312,"enemies/mire-sorrel.webp":1312,"enemies/mire-taster.webp":1312,"enemies/mire-taxman.webp":1312,"enemies/mire-toadwitch.webp":1312,"enemies/mire-ysmere-blow-1.webp":1312,"enemies/mire-ysmere-blow-2.webp":1312,"enemies/mire-ysmere-skill-1.webp":1312,"enemies/mire-ysmere-skill-2.webp":1312,"enemies/mire-ysmere-ult.webp":1312,"enemies/mire-ysmere.webp":1312,"enemies/tidal-eel.webp":1312,"enemies/tidal-gulper.webp":1312,"enemies/tidal-hag.webp":1312,"enemies/tidal-lurker.webp":1312,"enemies/tidal-maiden.webp":1312,"enemies/tidal-nerelle.webp":1312,"enemies/tidal-siren-abyss.webp":1312,"enemies/tidal-siren-pale.webp":1312,"enemies/tidal-siren-tide.webp":1312,"enemies/vale-amaranth-f-ult.webp":1312,"enemies/vale-amaranth-f.webp":1312,"enemies/vale-amaranth-m-ult.webp":1312,"enemies/vale-amaranth-m.webp":1312,"enemies/vale-asphodel.webp":1312,"enemies/vale-candlemoth.webp":1312,"enemies/vale-cocoon.webp":1312,"enemies/vale-gardener.webp":1312,"enemies/vale-goliath.webp":1312,"enemies/vale-gravecrawler.webp":1312,"enemies/vale-ilune.webp":1312,"enemies/vale-knight.webp":1312,"enemies/vale-moonstrider.webp":1312,"enemies/vale-noctua.webp":1312,"enemies/vale-nymph.webp":1312,"enemies/vale-pearlback.webp":1312,"enemies/vale-reaper.webp":1312,"enemies/vale-smokebelly.webp":1312,"enemies/vale-thurifer.webp":1312,"enemies/vale-veilweaver.webp":1312,"enemies/vale-widowgrin.webp":1312,"enemies/vein-brine.webp":1312,"enemies/vein-ember.webp":1312,"enemies/vein-gold.webp":1312,"enemies/vein-rime.webp":1312,"enemies/vein-root.webp":1312,"hela.webp":1312,"ignara-forge.webp":1282,"iris.webp":1312,"items/coin-r.webp":640,"items/coin-sr.webp":640,"items/coin-ssr.webp":640,"items/core-brine.webp":384,"items/core-ember.webp":384,"items/core-gold.webp":384,"items/core-rime.webp":384,"items/core-root.webp":384,"items/ember-ore.webp":384,"items/ev156-gift.webp":512,"items/gem.webp":227,"items/gold-chest-r.webp":640,"items/gold-chest-sr.webp":640,"items/gold-chest-ssr.webp":640,"items/gold.webp":640,"items/gruk-head.webp":512,"items/maze-angel.webp":466,"items/maze-cart.webp":466,"items/mirror-shard.webp":512,"items/potion-l.webp":384,"items/potion-m.webp":384,"items/potion-s.webp":384,"items/rank-bronze.webp":256,"items/rank-champion.webp":256,"items/rank-diamond.webp":256,"items/rank-gold.webp":256,"items/rank-platinum.webp":256,"items/rank-silver.webp":256,"items/star-dust.webp":640,"items/star-rainbow.webp":640,"items/star.webp":640,"johta.webp":1312,"julie.webp":1312,"kaori.webp":1312,"kayla.webp":1312,"lilith.webp":1312,"lumina-perihelion.webp":1281,"lumina.webp":1281,"marea.webp":1312,"nana.webp":1312,"npc/ambrose-chibi.webp":1312,"npc/ambrose-moved.webp":1312,"npc/ambrose.webp":1312,"npc/badulan-chibi.webp":1312,"npc/badulan-laugh.webp":1312,"npc/badulan-shock.webp":1312,"npc/badulan-sulk.webp":1312,"npc/badulan.webp":1312,"npc/barkeep-chibi.webp":1312,"npc/barkeep-shock.webp":1312,"npc/barkeep-shout.webp":1312,"npc/barkeep-smug.webp":1312,"npc/barkeep.webp":1312,"npc/bram.webp":1312,"npc/brynja-chibi.webp":1312,"npc/brynja-scared.webp":1312,"npc/brynja.webp":1312,"npc/cinder.webp":1312,"npc/clerk-chibi.webp":1312,"npc/clerk-facepalm.webp":1312,"npc/clerk-shock.webp":1312,"npc/clerk-smug.webp":1312,"npc/clerk.webp":1312,"npc/corwin-chibi.webp":1312,"npc/corwin-despair-talk.webp":1312,"npc/corwin-despair.webp":1312,"npc/corwin-talk.webp":1312,"npc/corwin.webp":1312,"npc/crier-chibi.webp":1312,"npc/crier.webp":1312,"npc/dobbin-awake.webp":1312,"npc/dobbin-chibi.webp":1312,"npc/dobbin.webp":1312,"npc/edda-chibi.webp":1312,"npc/edda-shy.webp":1312,"npc/edda.webp":1312,"npc/fennick-chibi.webp":1312,"npc/fennick-serious.webp":1312,"npc/fennick-shock.webp":1312,"npc/fennick-shy.webp":1312,"npc/fennick.webp":1312,"npc/goblin-chibi.webp":1312,"npc/heart-f.webp":1312,"npc/heart-m.webp":1312,"npc/herald.webp":1312,"npc/hilde-angry.webp":1312,"npc/hilde-chibi.webp":1312,"npc/hilde-proud.webp":1312,"npc/hilde-tired.webp":1312,"npc/hilde.webp":1312,"npc/hollis-calm.webp":1312,"npc/hollis-chibi.webp":1312,"npc/ishara-angry.webp":1312,"npc/ishara-chibi.webp":1312,"npc/ishara-sad.webp":1312,"npc/ishara.webp":1312,"npc/jin.webp":1312,"npc/johta-calm.webp":1312,"npc/kaja-chibi.webp":1312,"npc/kaja-laugh.webp":1312,"npc/kaja.webp":1312,"npc/kasim-chibi.webp":1312,"npc/kasim-glad.webp":1312,"npc/kasim.webp":1312,"npc/kira.webp":1312,"npc/love-f-angry.webp":1312,"npc/love-f-chibi.webp":1312,"npc/love-f-shock.webp":1312,"npc/love-f-shy.webp":1312,"npc/love-f-smile.webp":1312,"npc/love-f.webp":1312,"npc/love-m-chibi.webp":1312,"npc/love-m-laugh.webp":1312,"npc/love-m-serious.webp":1312,"npc/love-m-shock.webp":1312,"npc/love-m-shy.webp":1312,"npc/love-m.webp":1312,"npc/lun-chibi.webp":1312,"npc/lun-solemn.webp":1312,"npc/lun.webp":1312,"npc/maelis.webp":1312,"npc/mellie-chibi.webp":1312,"npc/mellie-sly.webp":1312,"npc/mellie.webp":1312,"npc/nell-chibi.webp":1312,"npc/nell-laugh.webp":1312,"npc/nell-shock.webp":1312,"npc/nell-stern.webp":1312,"npc/nell.webp":1312,"npc/night107.webp":1312,"npc/nyssa-chibi.webp":1312,"npc/nyssa-vision.webp":1312,"npc/nyssa.webp":1312,"npc/odile-shy.webp":1312,"npc/odile-solemn.webp":1312,"npc/odile.webp":1312,"npc/pip-calm.webp":1312,"npc/pip-chibi.webp":1312,"npc/poppy.webp":1312,"npc/pottle-calm.webp":1312,"npc/pottle-chibi.webp":1312,"npc/quill-chibi.webp":1312,"npc/quill-shock.webp":1312,"npc/quill.webp":1312,"npc/rin-calm.webp":1312,"npc/sable.webp":1312,"npc/saffi-calm.webp":1312,"npc/saffi-chibi.webp":1312,"npc/saffi-idle.webp":1312,"npc/saffi.webp":1312,"npc/samira-chibi.webp":1312,"npc/samira-shock.webp":1312,"npc/samira-whisper.webp":1312,"npc/samira.webp":1312,"npc/sekhra-chibi.webp":1312,"npc/sekhra-moved.webp":1312,"npc/sekhra-stern.webp":1312,"npc/sekhra.webp":1312,"npc/seraphine-calm.webp":1312,"npc/seraphine-idle.webp":1312,"npc/seraphine.webp":1312,"npc/seren.webp":1312,"npc/sigurd-chibi.webp":1312,"npc/sigurd-warn.webp":1312,"npc/sigurd.webp":1312,"npc/silas.webp":1312,"npc/sphinx-asleep.webp":1312,"npc/sphinx-riddle.webp":1312,"npc/sphinx.webp":1312,"npc/tariq-chibi.webp":1312,"npc/tariq-despair.webp":1312,"npc/tariq.webp":1312,"npc/tessaly-chibi.webp":1312,"npc/tessaly-drama.webp":1312,"npc/tessaly.webp":1312,"npc/thessa.webp":1312,"npc/torvald-chibi.webp":1312,"npc/torvald-wink.webp":1312,"npc/torvald.webp":1312,"npc/twelve-chibi.webp":1312,"npc/twelve.webp":1312,"npc/vela-chibi.webp":1312,"npc/vela-unmasked.webp":1312,"npc/vela.webp":1312,"npc/vesper.webp":1312,"npc/wendel-angry.webp":1312,"npc/wendel-chibi.webp":1312,"npc/wendel-dark.webp":1312,"npc/wendel-tale.webp":1312,"npc/wendel.webp":1312,"npc/wren-chibi.webp":1312,"npc/ysolde-chibi.webp":1312,"npc/ysolde-worried.webp":1312,"npc/ysolde.webp":1312,"npc/yuzuha.webp":1312,"oreh-null.webp":1312,"oreh.webp":1312,"paul.webp":1312,"relics/azure-tome.webp":1312,"relics/dusk-katana.webp":1312,"relics/ember-tome.webp":1312,"relics/everflowing-grail.webp":1312,"relics/parrying-dagger.webp":1312,"relics/regents-blade.webp":1312,"relics/sanctum-key.webp":1312,"relics/shrine-bell.webp":1312,"relics/verdant-tome.webp":1312,"reo-buio.webp":1312,"reo-luce.webp":1312,"reo.webp":1312,"rin.webp":1281,"robin.webp":1312,"sadara.webp":1312,"skills/albert-pizza.webp":1312,"skills/albert-ramen.webp":1312,"skills/albert-ult.webp":1312,"skills/alfael-lacera.webp":1312,"skills/alfael-raggio.webp":1312,"skills/alfael-ult.webp":1312,"skills/ana-arti.webp":1312,"skills/ana-bombardamento.webp":1312,"skills/ana-ult.webp":1312,"skills/clea-giudizio.webp":1312,"skills/clea-mano-nera.webp":1312,"skills/clea-ordine.webp":1312,"skills/clea-talent.webp":1312,"skills/crystal-ether.webp":1312,"skills/crystal-shard.webp":1312,"skills/crystal-ult.webp":1312,"skills/dalila-frusta.webp":1312,"skills/dalila-furia.webp":1312,"skills/dalila-hammer.webp":1312,"skills/ektor-lance.webp":1312,"skills/ektor-sweep.webp":1312,"skills/ektor-ult.webp":1312,"skills/elian-gaze.webp":1312,"skills/elian-sky.webp":1312,"skills/elian-ult.webp":1312,"skills/hela-fiamma.webp":1312,"skills/hela-taglio.webp":1312,"skills/hela-ult.webp":1312,"skills/iris-grinder.webp":1312,"skills/iris-ripper.webp":1312,"skills/iris-vengeance.webp":1312,"skills/johta-ashen-step.webp":1312,"skills/johta-ember-power.webp":1312,"skills/johta-five-suns.webp":1312,"skills/julie-flood.webp":1312,"skills/julie-halo.webp":1312,"skills/julie-ult.webp":1312,"skills/kaori-fang-rush.webp":1312,"skills/kaori-high-kick.webp":1312,"skills/kaori-ult-fail.webp":1312,"skills/kaori-ult.webp":1312,"skills/kayla-blu.webp":1312,"skills/kayla-fatuo.webp":1312,"skills/kayla-tetro.webp":1312,"skills/lilith-curtsy.webp":1312,"skills/lilith-serve.webp":1312,"skills/lilith-ult.webp":1312,"skills/lumina-ascent.webp":1281,"skills/lumina-feast.webp":1281,"skills/lumina-lance.webp":1281,"skills/lumina-last-light.webp":1281,"skills/lumina-rain.webp":1281,"skills/lumina-verdict.webp":1281,"skills/marea-current.webp":1312,"skills/marea-riptide.webp":1312,"skills/marea-ult.webp":1312,"skills/nana-haze.webp":1312,"skills/nana-jab.webp":1312,"skills/nana-ult.webp":1312,"skills/oreh-gold-blaze.webp":1312,"skills/oreh-judgment.webp":1312,"skills/oreh-lightning-flare.webp":1312,"skills/oreh-nihil.webp":1312,"skills/oreh-shadow.webp":1312,"skills/oreh-singularity.webp":1312,"skills/paul-fire.webp":1312,"skills/paul-round.webp":1312,"skills/paul-ult.webp":1312,"skills/reo-buio-sfera.webp":1312,"skills/reo-buio-spada.webp":1312,"skills/reo-luce-sfera.webp":1312,"skills/reo-luce-spada.webp":1312,"skills/reo-profezione.webp":1312,"skills/reo-scissione.webp":1312,"skills/reo-spacca.webp":1312,"skills/reo-tempo.webp":1312,"skills/rin-crimson-sphere-1.webp":656,"skills/rin-crimson-sphere-2.webp":656,"skills/rin-crimson-sphere-3.webp":656,"skills/rin-ember-cut-1.webp":656,"skills/rin-ember-cut-2.webp":656,"skills/rin-ember-cut-3.webp":656,"skills/rin-talent.webp":656,"skills/rin-ult.webp":1004,"skills/robin-break.webp":1312,"skills/robin-prayer.webp":1312,"skills/robin-ult.webp":1312,"skills/sadara-guitar.webp":1312,"skills/sadara-sax.webp":1312,"skills/sadara-ult.webp":1312,"skills/stranger-1.webp":1312,"skills/stranger-2.webp":1312,"skills/stranger-ult.webp":1312,"skills/tachibana-queens-will-true.webp":656,"skills/tachibana-queens-will.webp":656,"skills/tachibana-royal-guard.webp":656,"skills/tachibana-true-form.webp":656,"skills/tachibana-ult-wait.webp":656,"skills/tachibana-ult.webp":1312,"skills/talon-coil.webp":1312,"skills/talon-eclipse.webp":1312,"skills/talon-heartseed.webp":1312,"skills/ymir-raggio.webp":1312,"skills/ymir-sfera.webp":1312,"skills/ymir-vipera.webp":1312,"skills/zenith-blade.webp":1312,"skills/zenith-ghosts.webp":1312,"skills/zenith-vita.webp":1312,"skins/hela-naughty-fiamma.webp":1312,"skins/hela-naughty-taglio.webp":1312,"skins/hela-naughty-ult.webp":1312,"skins/hela-naughty.webp":1312,"story/abbey195.webp":1672,"story/aerial.webp":1672,"story/barque107.webp":1672,"story/borrowed-night.webp":1672,"story/brackenford.webp":1672,"story/brimwick.webp":1672,"story/chapel.webp":2048,"story/cinderglass.webp":2048,"story/clouds.webp":2560,"story/crossing.webp":1920,"story/double-anchor.webp":3344,"story/ev156-midwinter.webp":1672,"story/fernwatch.webp":2048,"story/garden130.webp":1672,"story/goblin-cave-in.webp":2048,"story/goblin-cave.webp":2048,"story/hall119.webp":1672,"story/heart119.webp":1672,"story/hearth.webp":2048,"story/kettle-in.webp":2048,"story/kettle.webp":2048,"story/kolheim.webp":1672,"story/lake.webp":1672,"story/letters195.webp":1672,"story/lighthouse95.webp":2048,"story/loom130.webp":1672,"story/lowtide.webp":3344,"story/moon107.webp":1672,"story/moonwell130.webp":1672,"story/mouth119.webp":1672,"story/muster195.webp":1672,"story/noonfall.webp":1672,"story/pier95.webp":2048,"story/registry95.webp":2048,"story/room-seven.webp":3344,"story/sphinx107.webp":1672,"story/street.webp":1672,"story/talk-blackmire.webp":1672,"story/talk-crimson-reach.webp":2048,"story/talk-frostspine.webp":2048,"story/talk-gilded-steppe.webp":2048,"story/talk-goblin-hollow.webp":2048,"story/talk-tidal-shelf.webp":2048,"story/talk-violet-vale.webp":2456,"story/tavern.webp":2048,"story/tower-view.webp":2048,"story/truck.webp":1600,"story/vents.webp":2048,"story/wakemoor.webp":1671,"story/waxwick.webp":1672,"stranger.webp":1312,"tachibana-bg.webp":1312,"tachibana.webp":1312,"talon.webp":1312,"ui/lr-m.webp":640,"ui/lr-s.webp":256,"ui/lr.webp":1420,"ui/ur-m.webp":640,"ui/ur-s.webp":256,"ui/ur.webp":1581,"ymir.webp":1312,"you/chibi-f-fire.webp":1312,"you/chibi-f-grass.webp":1312,"you/chibi-f-water.webp":1312,"you/chibi-m-fire.webp":1312,"you/chibi-m-grass.webp":1312,"you/chibi-m-water.webp":1312,"you/f-fire.webp":1312,"you/f-grass.webp":1312,"you/f-water.webp":1312,"you/fight-f-fire.webp":1312,"you/fight-f-grass.webp":1312,"you/fight-f-water.webp":1312,"you/fight-m-fire.webp":1312,"you/fight-m-grass.webp":1312,"you/fight-m-water.webp":1312,"you/m-fire.webp":1312,"you/m-grass.webp":1312,"you/m-water.webp":1312,"you/ssr-f-fire.webp":1312,"you/ssr-f-grass.webp":1312,"you/ssr-f-water.webp":1312,"you/ssr-m-fire.webp":1312,"you/ssr-m-grass.webp":1312,"you/ssr-m-water.webp":1312,"you/ur-f-fire.webp":1312,"you/ur-f-grass.webp":1312,"you/ur-f-water.webp":1312,"you/ur-m-fire.webp":1312,"you/ur-m-grass.webp":1312,"you/ur-m-water.webp":1312,"zenith.webp":1312};
@@ -41838,6 +42335,7 @@ const PHONE_KIT = (() => {
     if (img.getAttribute("src") !== img._set) img.setAttribute("src", img._set);
   };
   const ro = new ResizeObserver((list) => { for (const it of list) fit(it.target); });
+  ro._all196 = true;
   const claim = (img) => {
     const src = img.getAttribute("src") ?? "";
     if (img._set === src) return;
@@ -41941,7 +42439,7 @@ const COPIES = (() => {
   const EXPO = "cubic-bezier(0.16, 1, 0.3, 1)", SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
   const pct = (v) => `${+v.toFixed(2)}%`;
   const RC = { N: "#9aa4ab", R: "#e3954f", SR: "#c8d2d8", SSR: "#f2b632", UR: "#b26bff", LR: "#8df3fa", Z: "#f2c94c" };
-  const card = (h, cls = "") => `<span class="cp-card ${cls}">${makeCard(h, { label: false }).outerHTML}</span>`;
+  const card = (h, cls = "") => `<span class="cp-card ${cls}">${listCard196(h, { label: false }, cls ? 20 : 6.2).outerHTML}</span>`;
   /** What each copy gives: her share of the stats, and on the 3rd and 6th something more, still to come. */
   const STEPS = (h) => Array.from({ length: COPY_MAX }, (_, i) => ({ k: i + 1, add: `+${pct(COPY_RATE[h.rarity] ?? 0)} HP, ATK and DEF`, extra: i === 2 ? h.copies?.c3 ?? "Second passive" : i === 5 ? h.copies?.c6 ?? "A new effect" : null }));
   const stepsHTML = (x) => `<ol class="cp-steps">${STEPS(x.h).map((s) => `<li class="${s.k <= x.cons ? "is-on" : ""}${s.extra ? " is-mile" : ""}"><b>${s.k}</b><span>${s.add}${s.extra ? (s.extra.name ? `<em><b>${s.extra.name}</b> ${s.extra.effect}</em>` : `<em>${s.extra} · coming soon</em>`) : ""}</span></li>`).join("")}</ol>`;
@@ -41991,11 +42489,11 @@ const COPIES = (() => {
   const stack = (list, st) => {
     const x = list.find((y) => y.h.id === st.sel) ?? list[0];
     if (!x) return "";
-    const pile = Array.from({ length: Math.min(x.held, 5) }, (_, i) => `<span class="cp-pile-c" style="--i:${i}">${makeCard(x.h, { label: false }).outerHTML}</span>`).join("");
+    const pile = Array.from({ length: Math.min(x.held, 5) }, (_, i) => `<span class="cp-pile-c" style="--i:${i}">${listCard196(x.h, { label: false }, 11).outerHTML}</span>`).join("");
     return `<div class="cp-stackv">
       <div class="cp-pick is-row" role="tablist" aria-label="Heroes">${list.map((y) => `<button type="button" role="tab" data-cp-sel="${y.h.id}" aria-selected="${y.h.id === x.h.id}"><span class="gm-fc">${faceChip(y.h)}</span><small>${y.cons}/${COPY_MAX}${y.held && y.cons < COPY_MAX ? ` +${y.held}` : ""}</small></button>`).join("")}</div>
       <div class="cp-table" style="--rc:${RC[x.h.rarity] ?? RC.SR}">
-        <div class="cp-main">${card(x.h, "is-big")}<div class="cp-slots">${Array.from({ length: COPY_MAX }, (_, i) => `<span class="cp-slot${i < x.cons ? " is-on" : ""}${i === 2 || i === 5 ? " is-mile" : ""}" data-cp-slot="${i}">${makeCard(x.h, { label: false }).outerHTML}<b>${i + 1}</b></span>`).join("")}</div></div>
+        <div class="cp-main">${card(x.h, "is-big")}<div class="cp-slots">${Array.from({ length: COPY_MAX }, (_, i) => `<span class="cp-slot${i < x.cons ? " is-on" : ""}${i === 2 || i === 5 ? " is-mile" : ""}" data-cp-slot="${i}">${listCard196(x.h, { label: false }, 3.6).outerHTML}<b>${i + 1}</b></span>`).join("")}</div></div>
         <div class="cp-pile" aria-label="${x.held} copies waiting">${pile || '<p class="cp-none">no copies waiting</p>'}${x.held ? `<b class="cp-pile-n">${x.held}</b>` : ""}</div>
         <div class="cp-side"><h4>${x.h.name}</h4><p class="cp-sum">${sumLine(x)}</p><p class="cp-wait">${waitLine(x)}</p>${btn(x, "combine a copy")}${stepsHTML(x)}</div></div></div>`;
   };
@@ -42181,6 +42679,7 @@ const COVER55 = (() => {
     // a host not laid out yet (hidden) is drawn for the Pull page's usual height
     host.innerHTML = html(b, h, nar, host.clientHeight || 400);
     const stop = (host._cv = []);
+    PH196?.dots(host.querySelector(".cv-sun"), { tile: 10, r: [1.2, 1.8], colour: "--l", a: 0.8, at: [0.5, 0.5], size: [Math.SQRT1_2, Math.SQRT1_2], from: 0.2, to: 0.7 });
     if (m === 2) brace(host, stop);
     if (m === 3) depth(host, stop);
     if (enter) {
@@ -48774,6 +49273,8 @@ const initGame = () => {
     <nav class="gm-nav" aria-label="Game menu">${GAME_MENU.map((m) => `<button type="button" data-gm-nav="${m.id}">${gameIcon(m.icon)}<span>${m.label}</span>${m.id === "pull" ? '<i class="gm-new">new</i>' : ""}</button>`).join("")}</nav>
     <p class="gm-toast" data-gm-toast role="status" aria-live="polite"></p>
     <section class="bt" data-bt hidden aria-label="The fight"></section>`;
+  // round 196: on a phone these pages, drawn again at each tap, change only what is different (on a PC nothing happens here)
+  if (PH196) for (const x of $$("[data-gm-mail], [data-gm-chapter], [data-sn], [data-mi64], [data-lg64], [data-ev156], [data-cr64], [data-fg66], [data-bm], [data-bf], [data-tb2], [data-tb3], [data-pf], [data-ar127], [data-st-grid], [data-gm-filebox], [data-hs]", stage)) PH196.soft(x);
 
   /* the story's world map (W1 · Rilievo) and the sheet a tapped stage opens */
   const stageState = () => { const done = starsOf(), now = currentStage(); return STORY.stages.map((s, i) => (done[s.id] != null ? "done" : s === now ? "now" : s.soon ? "soon" : stageOpen(i) ? "open" : "locked")); };
@@ -49195,7 +49696,7 @@ const initGame = () => {
     const place = (k) => {
       const id = sl[k], bench = k === 3, h = id && heroineById(id);
       return `<div class="tb2-slot${bench ? " is-bench" : ""}" data-tb-slot="${k}" role="button" tabindex="0" aria-label="${bench ? "Bench" : `Field place ${k + 1}`}${h ? `: ${h.name}` : ", empty"}">
-        ${h ? `<div class="tb2-c${tb.sel === id ? " is-sel" : ""}" data-tb-id="${id}">${makeCard(h, { label: false }).outerHTML}</div>` : `<span>${bench ? "bench" : "empty"}</span>`}</div>`;
+        ${h ? `<div class="tb2-c${tb.sel === id ? " is-sel" : ""}" data-tb-id="${id}">${listCard196(h, { label: false }, PH196?.emTeam()).outerHTML}</div>` : `<span>${bench ? "bench" : "empty"}</span>`}</div>`;
     };
     tbHost.innerHTML = `${teamRail120()}<div class="tb2-field">${place(0)}${place(1)}${place(2)}<i class="tb2-div" aria-hidden="true"></i>${place(3)}</div>
       <div class="tb2-labels"><span>on the field</span><span>bench</span></div>
@@ -49203,7 +49704,7 @@ const initGame = () => {
       <div class="tb2-chips" role="group" aria-label="Filter by type">${[["all", "all", "var(--accent)"], ...Object.entries(ATTRIBUTES).map(([k, a]) => [k, a.label, `var(${a.token})`])].map(([k, l, c]) => `<button type="button" data-tb-filter="${k}" aria-pressed="${tb.filter === k}" style="--chip:${c}">${l}</button>`).join("")}</div>
       ${sortBar85()}
       <div class="tb2-roster">${list.map((h) => { const p = progOf(h.id); return `<div class="tb2-item${sl.includes(h.id) ? " is-in" : ""}">
-        <div class="tb2-c tb2-pick${tb.sel === h.id ? " is-sel" : ""}" data-tb-id="${h.id}" role="button" tabindex="0" aria-label="${h.name}, lv ${p.lv}, ${h.rarity} ${ATTRIBUTES[h.attr].label}${sl.includes(h.id) ? ", in the team" : ""}">${makeCard(h, { label: false }).outerHTML}</div>
+        <div class="tb2-c tb2-pick${tb.sel === h.id ? " is-sel" : ""}" data-tb-id="${h.id}" role="button" tabindex="0" aria-label="${h.name}, lv ${p.lv}, ${h.rarity} ${ATTRIBUTES[h.attr].label}${sl.includes(h.id) ? ", in the team" : ""}">${listCard196(h, { label: false }, PH196?.emTeam()).outerHTML}</div>
         <button class="tb2-file" type="button" data-tb-info="${h.id}">lv ${p.lv}${p.stars ? ` · ${p.stars}★` : ""} · info</button></div>`; }).join("") || '<p class="gm-sub-lede">No hero of this type yet.</p>'}</div>`;
     if (FINE_POINTER) for (const c of $$(".tb2-c .card", tbHost)) holoTilt(c, { max: 10 });
   };
@@ -49249,7 +49750,7 @@ const initGame = () => {
       const r = tbDrag.el.getBoundingClientRect(), gh = document.createElement("div");
       gh.className = "tb2-ghost";
       gh.style.fontSize = `${r.width / 10}px`;
-      gh.append(makeCard(heroineById(tbDrag.id), { label: false }));
+      gh.append(listCard196(heroineById(tbDrag.id), { label: false }, PH196?.emTeam()));
       page.append(gh);
       tbDrag.ghost = gh;
       tbDrag.el.classList.add("is-dragging");
@@ -49336,18 +49837,20 @@ const initGame = () => {
           ${relicSlot}
           <p class="gm-sub-h">kit</p>
           <div class="td-kit">
-            ${h.cards.map((c) => kitRow(skillCard(h, c.name, { rank: 1 }), "card · ranks I / II / III", c.name, c.effect)).join("")}
+            ${h.cards.map((c) => kitRow(moveCard196(skillCard(h, c.name, { rank: 1 }), 6.4, { still: true }), "card · ranks I / II / III", c.name, c.effect)).join("")}
             ${kitRow(null, "passive · always on", h.passive.name, h.passive.effect)}
-            ${kitRow(skillCard(h, h.ultimate.name, { ult: true }), "ultimate · five orbs", h.ultimate.name, h.ultimate.effect)}
+            ${kitRow(moveCard196(skillCard(h, h.ultimate.name, { ult: true }), 6.4, { still: true }), "ultimate · five orbs", h.ultimate.name, h.ultimate.effect)}
             ${h.talent ? kitRow(null, talentKind85(h.talent), h.talent.name, talentText85(h.talent)) : ""}
             ${h.relic ? kitRow(null, `relic passive · ${l.relic ? "on" : "equip the relic"}`, h.relic.passive.name, `${h.relic.passive.effect}\nRelic stats: +${fmt(h.relic.stats.atk)} ATK, +${fmt(h.relic.stats.def)} DEF, +${fmt(h.relic.stats.hp)} HP.`) : ""}
           </div>
         </div>
       </div>
       <div class="td-picker" data-td-picker hidden></div><div class="tr" data-tr hidden></div>`;
-    const card = makeCard(h);
-    $("[data-td-card]", fileHost).append(card);
-    holoTilt(card, { max: 12, area: $("[data-td-card]", fileHost) });
+    if (!PH196?.keep($("[data-td-card]", fileHost), PH196.sigOf(h))) {
+      const card = makeCard(h);
+      $("[data-td-card]", fileHost).append(card);
+      holoTilt(card, { max: 12, area: $("[data-td-card]", fileHost) });
+    }
     if (picking) renderPicker();
     if (training) renderTraining();
   };
@@ -49472,7 +49975,7 @@ const initGame = () => {
     return use;
   };
   const renderTraining = () => {
-    const box = $("[data-tr]", fileHost), h = heroineById(fileId);
+    const box = soft196($("[data-tr]", fileHost)), h = heroineById(fileId);
     if (!box || !h) return;
     box.hidden = false;
     const now = progOf(h.id), after = trainResult(h.id, training);
@@ -49485,7 +49988,7 @@ const initGame = () => {
       <button class="gm-btn" type="button" data-tr-ok${Object.values(training).some(Boolean) ? "" : " disabled"}>confirm</button></div>`;
   };
   const renderPicker = () => {
-    const box = $("[data-td-picker]", fileHost), h = heroineById(fileId), l = loadout(h.id), sl = ITEM_SLOTS.find((x) => x.id === picking);
+    const box = soft196($("[data-td-picker]", fileHost)), h = heroineById(fileId), l = loadout(h.id), sl = ITEM_SLOTS.find((x) => x.id === picking);
     if (!sl) return;
     const bases = baseStats(h), now = ITEM_BY_ID[l[picking]], list = slotItems(picking), any = list.length > 0;
     box.hidden = false;
@@ -49573,7 +50076,7 @@ const initGame = () => {
       const l = loadout(h.id), s = statsOf(h, lineupIds()), worn = ITEM_SLOTS.filter((sl) => l[sl.id]).length;
       const tiles = ITEM_SLOTS.map((sl) => { const it = ITEM_BY_ID[l[sl.id]]; return it ? itemTile(it, wornLv104(h.id, sl.id, it)) : `<span class="ti-empty is-any184" style="--sc:var(--slot184)">${slotSay184(sl)}</span>`; }).join("");
       const adds = ["atk", "def", "hp"].filter((k) => s.gear[k]).map((k) => `+${fmt(s.gear[k])} ${k.toUpperCase()}`).join(" · ");
-      return `<div class="tb3-row ti-row"><button class="tb3-c" type="button" data-tb-info="${h.id}" aria-label="Everything about ${h.name}">${makeCard(h, { label: false }).outerHTML}</button>
+      return `<div class="tb3-row ti-row"><button class="tb3-c" type="button" data-tb-info="${h.id}" aria-label="Everything about ${h.name}">${listCard196(h, { label: false }, 6.2).outerHTML}</button>
         <div class="tb3-who"><b>${h.name}</b><span class="ti-slots">${tiles}</span><small>${worn ? `${worn} of 6 · ${adds}` : "no items yet"}</small></div>
         <span class="eq85-acts"><button class="gm-btn gm-btn--ghost eq85-one" type="button" data-eq85="${h.id}" aria-label="Auto equip ${h.name}">auto</button><button class="gm-btn" type="button" data-gm-file="${h.id}" data-gm-file-at="items">${worn ? "change" : "dress"}</button></span></div>`;
     };
@@ -49597,7 +50100,7 @@ const initGame = () => {
     const info = tr
       ? `<small>Lv ${p.lv} / ${lvTop(h.id)}${p.lv < lvTop(h.id) ? ` · ${p.xp} / ${need} XP` : ""}</small><div class="lv1-xp"><i style="width:${p.lv >= lvTop(h.id) ? 100 : Math.round((p.xp / need) * 100)}%"></i></div>`
       : `<div class="lv1-stars" data-s1-of="${h.id}">${forged(p.stars)}${zRow111(p)}</div><small>Lv ${p.lv} · +${Math.round(AWAKEN[p.stars] * 100)}% every stat · +${AWAKEN_CRIT[p.stars]}% crit${p.evo ? ` · ${baseRarity(h)} → ${h.rarity}` : ""}</small>`;
-    return `<div class="tb3-row${open ? " is-open" : ""}"><button class="tb3-c" type="button" data-tb-info="${h.id}" aria-label="Everything about ${h.name}">${makeCard(h, { label: false }).outerHTML}</button>
+    return `<div class="tb3-row${open ? " is-open" : ""}"><button class="tb3-c" type="button" data-tb-info="${h.id}" aria-label="Everything about ${h.name}">${listCard196(h, { label: false }, 6.2).outerHTML}</button>
       <div class="tb3-who"><b>${h.name}</b>${info}</div>${act}${open ? trainPanel(h) : ""}</div>`;
   };
   const renderGrow = () => {
@@ -50373,8 +50876,8 @@ const initGame = () => {
         <dl class="hs-stats">${["atk", "def", "hp"].map((k) => `<div><dt>${k}</dt><dd>${fmt(s[k])}</dd></div>`).join("")}<div><dt>crit</dt><dd>${s.crit}%</dd></div></dl>
         <div class="hs-pass fx85"><b>${h.passive.name}</b>${fxHTML85(h.passive.effect)}</div>`
       : hs.tab === "kit"
-        ? pc77() && ARCHIVE.kit(h.id) ? kit186(h) : `<div class="td-kit">${h.cards.map((c) => kitRow(skillCard(h, c.name, { rank: 1 }), "card · ranks I / II / III", c.name, c.effect)).join("")}
-          ${kitRow(skillCard(h, h.ultimate.name, { ult: true }), "ultimate · five orbs", h.ultimate.name, h.ultimate.effect)}
+        ? pc77() && ARCHIVE.kit(h.id) ? kit186(h) : `<div class="td-kit">${h.cards.map((c) => kitRow(moveCard196(skillCard(h, c.name, { rank: 1 }), 6.4, { still: true }), "card · ranks I / II / III", c.name, c.effect)).join("")}
+          ${kitRow(moveCard196(skillCard(h, h.ultimate.name, { ult: true }), 6.4, { still: true }), "ultimate · five orbs", h.ultimate.name, h.ultimate.effect)}
           ${h.talent ? kitRow(null, talentKind85(h.talent), h.talent.name, talentText85(h.talent)) : ""}</div>`
         : `<ul class="hs-gear">${ITEM_SLOTS.map(gearRow).join("")}${relicRow}</ul><button class="gm-btn gm-btn--ghost" type="button" ${pc77() ? 'data-hs-go="items"' : `data-gm-file="${h.id}" data-gm-file-at="items"`}>change ${h.gender === "m" ? "his" : "her"} items ${gameIcon("arrow")}</button>`;
     hsHost.hidden = false;
@@ -50421,7 +50924,8 @@ const initGame = () => {
   /* Boss mode: the two bosses here for a limited time, then the ones the Admin makes */
   const bmHost = $("[data-bm]", stage), bfHost = $("[data-bf]", stage);
   const bm = { io: null, confirm: null, err: "" };
-  const bossCardEl = (b) => {
+  const bossCardEl = (b, em = 0) => {
+    if (PH196 && em) return listCard196({ id: "boss", name: b.name || "New boss", epithet: "Custom boss", rarity: b.rarity, attr: b.attr, role: "Boss", hair: "#ff8a5a", shade: "#2a0d0d", art: FOE_ART(b.face), focus: faceFocus(b.face) }, { label: false, index: 0, no: `lv ${b.level}` }, em);
     const el = makeCard({ id: "boss", name: b.name || "New boss", epithet: "Custom boss", rarity: b.rarity, attr: b.attr, role: "Boss", hair: "#ff8a5a", shade: "#2a0d0d", art: FOE_ART(b.face), focus: faceFocus(b.face) }, { label: false, index: 0 });
     const no = $(".card-no", el);
     if (no) no.textContent = `lv ${b.level}`;
@@ -50433,7 +50937,7 @@ const initGame = () => {
     <button class="gm-btn" type="button" data-gm-route="raid/${b.id}">fight ${gameIcon("arrow")}</button></div>`;
   const madeBoss = (b) => {
     const r = bossReward(bossTotalHp(b));
-    return `<div class="bm-made" style="--bc:${attrColour(b.attr)}"><div class="bm-c">${bossCardEl(b).outerHTML}</div>
+    return `<div class="bm-made" style="--bc:${attrColour(b.attr)}"><div class="bm-c">${bossCardEl(b, 11).outerHTML}</div>
       <div class="bm-info"><small>${isAdmin() ? "your boss" : "made by the Admin"} · lv ${b.level} · ${ATTRIBUTES[b.attr].label}</small><b>${b.name}</b>
         <p class="bm-stats"><span>${fmt(b.hp)} hp</span><span>${fmt(b.atk)} atk</span><span>${fmt(b.def)} def</span></p>
         <p>${bossNote(b)}</p><p>gives ${r.shards[0] * DUST_PER_SHARD}–${r.shards[1] * DUST_PER_SHARD} star dust · +${r.gems} gems</p>
@@ -50476,7 +50980,7 @@ const initGame = () => {
     const gift = !mine ? null : !won && !ch112Empty(g.first) ? g.first : g.every, old = made ? bossReward(bossTotalHp(made)) : b;
     const says = mine ? (ch112Empty(gift) ? "nothing more: you have won it already" : ch112Say(gift)) : `${old.shards[0] * DUST_PER_SHARD}–${old.shards[1] * DUST_PER_SHARD} star dust · ${old.gems} gems`;
     const face = K?.faces?.[0], attr = made ? made.attr : K?.attr ?? "dark";
-    const card = made ? bossCardEl(made).outerHTML : face ? makeCard({ id: `foe-${b.id}`, name: b.name, epithet: K.tribe, rarity: face.rarity, attr, role: "Boss", hair: "#9fd8ff", shade: "#06202c", art: face.art, focus: face.focus }, { label: false }).outerHTML : GAME_TOWER;
+    const card = made ? bossCardEl(made, 11).outerHTML : face ? listCard196({ id: `foe-${b.id}`, name: b.name, epithet: K.tribe, rarity: face.rarity, attr, role: "Boss", hair: "#9fd8ff", shade: "#06202c", art: face.art, focus: face.focus }, { label: false }, 11).outerHTML : GAME_TOWER;
     const state = admin ? (live ? `on for players${left ? ` · ends in ${left}` : ""}` : "hidden from players") : left ? `ends in ${left}` : "here for a limited time";
     return `<div class="bm-made ch112-boss${live ? "" : " is-off"}" style="--bc:${attrColour(attr)}"><div class="bm-c">${card}</div>
       <div class="bm-info"><small>challenge · lv ${K?.diff189?.[dz]?.level ?? K?.level ?? b.level ?? 60} · ${ATTRIBUTES[attr]?.label ?? attr} · <span class="ch112-state">${state}</span></small><b>${b.name}</b>
@@ -50778,6 +51282,7 @@ const initGame = () => {
     const h = leader;
     page.style.setProperty("--attr", attrColour(h.attr));
     lines = lineColour();
+    PH196?.glow(page);
     name.textContent = h.name;
     figImg.src = h.art;
     fig.setAttribute("aria-label", `${h.name}, your leader. Tap to talk.`);
@@ -51370,7 +51875,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
   /** A day's picture: a hero as her card, an item as the shop draws it, else the gems or the gold. */
   const lgPic113 = (r) => {
     const h = (r?.heroes ?? []).map(heroineById).find(Boolean);
-    if (h) return `<span class="lg113-card">${makeCard(h, { label: false }).outerHTML}</span>`;
+    if (h) return `<span class="lg113-card">${listCard196(h, { label: false }, 6.4).outerHTML}</span>`;
     const k = Object.entries(r?.items ?? {}).find(([, n]) => pnum(n, 0, 9999, 0) > 0)?.[0];
     if (k && matPic122(k)) return matPic122(k); // round 122: Ember Ore and the cores, with their own pictures
     if (k) return ["s", "m", "l"].includes(k) ? POT64(k) : k === "mirror" ? '<img class="sh102-img" src="art/items/mirror-shard.webp" alt="" draggable="false">'
@@ -52564,6 +53069,38 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     return { where: GAME_MENU.some((x) => x.id === m[1]) || ["profile", "starter", "mail", "missions", "login", "create", "forge", "deep", "arena", "duel", "events"].includes(m[1]) ? m[1] : "home" };
   };
   let current = "home";
+  /* ── round 196 · on a phone, what is not on screen is off («tutto cio che attualmente non è a schermo spegnilo») ──────────────────────
+   *  Under another page the Home is taken out (its figures, and its two light canvases let go of their memory); where something covers
+   *  them, the light and the lines behind the game are not drawn; under the Season Pass the whole stage rests. Each comes back before it can be seen:
+   *  going Home wakes it first, and what goes off goes only once the new screen has come in (its pictures may take 450 ms, its fade 360).
+   *  On a PC nothing of this happens. */
+  const rest196 = !PH196 ? () => {} : (() => {
+    const back = $(".gm-backdrop", page), cv = $("[data-gm-lines]", page), SETTLED = 900;
+    let timer = 0;
+    /** The light and the lines show only at both sides of a stage narrower than the phone (held sideways): a page covers them, and the
+     *  Home's own light (the two canvases of the pair) covers them too, whole. */
+    const behind = () => {
+      const off = stage.offsetWidth >= page.offsetWidth;
+      if (!!cv._off196 === off) return;
+      cv._off196 = off;
+      back.style.display = off ? "none" : "";
+      if (!off) dispatchEvent(new Event("uncover120")); // the lines are drawn again at once
+    };
+    new ResizeObserver(behind).observe(page);
+    document.addEventListener("pass169", (e) => {
+      if (!e.detail?.open) { stage.style.visibility = ""; return; }
+      setTimeout(() => { if (window.PASS160?.isOpen?.()) stage.style.visibility = "hidden"; }, SETTLED);
+    });
+    return (where) => {
+      clearTimeout(timer);
+      if (where === "home") { home.style.display = ""; return; }
+      timer = setTimeout(() => {
+        if (current !== where) return;
+        home.style.display = "none";
+        duo.rest();
+      }, SETTLED);
+    };
+  })();
   const show = (where, { focus = true, id = null } = {}) => {
     // a Player run with no heroine yet begins with the choice of the first SR
     if (!isAdmin() && !avatarOf64() && !["profile", "create"].includes(where)) { setAddress("#/play/create"); where = "create"; }
@@ -52587,6 +53124,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     const was64 = current;
     current = where;
     page.dataset.where = where;
+    rest196(where);
     duo.active(where === "home" && !window.PASS160?.isOpen?.());
     if (where === "home") duo.update();
     // round 120: the Team page opens on the team in use; back from a hero's file, or from one of its own tabs, it keeps the team shown
@@ -53015,6 +53553,7 @@ initRoster();
   if (!("IntersectionObserver" in window) || !("MutationObserver" in window)) return;
   const io = new IntersectionObserver((list) => { for (const e of list) e.target.toggleAttribute("data-still", !e.isIntersecting); }, { rootMargin: "160px" });
   const cards = (n) => (n.nodeType !== 1 ? [] : n.classList.contains("card") ? [n] : n.querySelector(".card") ? [...n.querySelectorAll(".card")] : []);
+  io._all196 = true;
   for (const c of document.querySelectorAll(".card")) io.observe(c);
   new MutationObserver((records) => {
     for (const r of records) {
@@ -54834,7 +55373,7 @@ const STORY66 = (() => {
   const tavernPeople = () => [standing("barkeep", save().gruk === 2 ? "!" : !save().gruk ? "…" : null)];
   const team72 = () => { const p = isAdmin() ? PLAYER.admin : PLAYER.player; return [...(p.team ?? []), p.bench].filter((id) => id && typeof heroineById === "function" && heroineById(id)); };
   const hpNow = (id) => (typeof hpOf === "function" ? hpOf(id) : 1);
-  const teamPlate = (list) => `<div class="l72-team" role="group" aria-label="Your team's HP">${list.map((id) => { const h = heroineById(id), f = hpNow(id); return `<figure class="l72-mate" data-id="${id}">${makeCard(h, { label: false }).outerHTML}<span class="l72-hp" aria-hidden="true"><i style="transform:scaleX(${f.toFixed(3)})"></i></span><figcaption><b>${esc66(h.name)}</b><small data-hp>${f <= 0 ? "down" : `${Math.round(f * 100)}% HP`}</small></figcaption></figure>`; }).join("")}</div>`;
+  const teamPlate = (list) => `<div class="l72-team" role="group" aria-label="Your team's HP">${list.map((id) => { const h = heroineById(id), f = hpNow(id); return `<figure class="l72-mate" data-id="${id}">${listCard196(h, { label: false }, window.innerWidth > 760 ? 13 : 8.4).outerHTML}<span class="l72-hp" aria-hidden="true"><i style="transform:scaleX(${f.toFixed(3)})"></i></span><figcaption><b>${esc66(h.name)}</b><small data-hp>${f <= 0 ? "down" : `${Math.round(f * 100)}% HP`}</small></figcaption></figure>`; }).join("")}</div>`;
   // the bars fill to the top and the words follow; a fallen hero stands again
   const fillUp = (S, box, ms) => Promise.all([...box.querySelectorAll(".l72-mate")].map((m, i) => {
     const bar = m.querySelector(".l72-hp i"), from = bar.style.transform;
@@ -60475,7 +61014,7 @@ const blurBg125 = (() => {
     if (!cache.has(src)) cache.set(src, (async () => {
       try {
         const im = new Image();
-        im.src = src;
+        im.src = PH196 ? COVER.sized(src, 48) : src;
         await im.decode();
         const w = 48, h = Math.max(8, Math.round((w * im.naturalHeight) / Math.max(1, im.naturalWidth)));
         const cv = document.createElement("canvas");
@@ -63858,7 +64397,7 @@ window.PASS160 = (() => {
     if (r.k === "coin") return w(coinIcon102(r.c));
     if (r.k === "chest") return w(chestSVG(r.c), ` is-chest is-ch-${r.c}`);
     if (r.k === "item" && ITEM_BY_ID[r.id]) return w(`<span class="p165-gear">${itemTile(ITEM_BY_ID[r.id])}</span>`, " is-gear");
-    if (r.k === "skin") { const s = skinById165(r.id), h = s && heroineById(s.hero); if (h) return w(`<span class="p165-skin">${makeCard(skinLook165(h, s), { label: false, index: Math.max(0, HEROINES.indexOf(h)) }).outerHTML}</span>`, " is-skin"); }
+    if (r.k === "skin") { const s = skinById165(r.id), h = s && heroineById(s.hero); if (h) return w(`<span class="p165-skin">${listCard196(skinLook165(h, s), { label: false, index: Math.max(0, HEROINES.indexOf(h)) }, 8.6).outerHTML}</span>`, " is-skin"); }
     if (r.k === "dust") return w("<i></i>", " is-dust");
     return w("<i></i>", ` is-star${r.k === "rainbow" ? " is-rb" : ""}`);
   };
@@ -64503,7 +65042,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-1328";
+const BUILD = "2026-12-22-1720";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
