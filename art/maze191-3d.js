@@ -48,6 +48,9 @@ vec3 foggy(vec3 c,vec3 w){
 
   /* ── the renderer, full-screen passes, baked textures ── */
   let R = null, canvas = null, live = null, none = false;
+  // round 196 · a real phone: the shadows are drawn again only now and then while nothing moves, the lens (its depth and its forty reads a
+  // point) only while a moment blurs the whole world, fewer points, and about thirty pictures a second while the world stands still
+  const THIN = !!window.__ph196;
   const qs = new T3.Scene(), qc = new T3.OrthographicCamera(-1, 1, 1, -1, 0, 1), quad = new T3.Mesh(new T3.PlaneGeometry(2, 2));
   quad.frustumCulled = false; qs.add(quad);
   const FSV = "varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}";
@@ -60,6 +63,12 @@ vec3 foggy(vec3 c,vec3 w){
     try { R = new T3.WebGLRenderer({ canvas, antialias: false, powerPreference: "high-performance", alpha: false, stencil: false }); } catch { none = true; return false; }
     // no WebGL 2, or a processor drawing in the card's place: the October map is the one for that PC
     { const g = R.getContext(), x = g.getExtension("WEBGL_debug_renderer_info"), who = String(x ? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : ""); if (!R.capabilities.isWebGL2 || /swiftshader|basic render|llvmpipe|software/i.test(who)) { R.dispose(); R = null; none = true; return false; } }
+    if (THIN) {
+      // a phone whose card cannot draw into the light's own numbers keeps the October map
+      const g = R.getContext(), H = { type: T3.HalfFloatType, format: T3.RGBAFormat }, ts = [new T3.WebGLRenderTarget(4, 4, { ...H, depthBuffer: false }), new T3.WebGLMultisampleRenderTarget(4, 4, { ...H, depthBuffer: true })];
+      const ok = ts.every((t) => { R.setRenderTarget(t); const y = g.checkFramebufferStatus(g.FRAMEBUFFER) === g.FRAMEBUFFER_COMPLETE; R.setRenderTarget(null); t.dispose(); return y; });
+      if (!ok) { R.dispose(); R = null; none = true; return false; }
+    }
     R.physicallyCorrectLights = true; R.outputEncoding = T3.LinearEncoding; R.toneMapping = T3.NoToneMapping; R.setPixelRatio(1);
     R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap; R.shadowMap.autoUpdate = false;
     // the card prepares the lights all together, nobody waits for each one (the tests check them one by one)
@@ -143,7 +152,7 @@ vec3 triN(sampler2D t,sampler2D u,vec3 p,vec3 n,float k){vec3 b=pow(abs(n),vec3(
   const sized = (w, h) => {
     if (rt.w === w && rt.h === h) return;
     for (const x of [rt.main, rt.z, rt.coc, rt.dof, rt.rays, rt.mir, ...(rt.d ?? []), ...(rt.u ?? [])]) x?.dispose?.();
-    rt.w = w; rt.h = h;
+    rt.w = w; rt.h = h; rt.clean = false; rt.far = false; rt.n = 0;
     rt.main = new T3.WebGLMultisampleRenderTarget(w, h, { ...HALF, depthBuffer: true }); rt.main.samples = 4;
     const w2 = Math.max(2, w >> 1), h2 = Math.max(2, h >> 1);
     rt.z = new T3.WebGLRenderTarget(w2, h2, { minFilter: T3.NearestFilter, magFilter: T3.NearestFilter }); rt.z.depthTexture = new T3.DepthTexture(w2, h2, T3.UnsignedIntType);
@@ -174,14 +183,22 @@ vec3 triN(sampler2D t,sampler2D u,vec3 p,vec3 n,float k){vec3 b=pow(abs(n),vec3(
   };
   const render = (W, cam) => {
     const g = W.grade ?? {}, w = rt.w, h = rt.h;
-    R.shadowMap.needsUpdate = true;
-    if (W.mirror) drawMirror(W, cam);
+    // a phone draws the shadows and the mirror once every four pictures while nothing moves, the mirror every other one while something does
+    const n = THIN ? rt.n++ : 0, every = THIN && W.calm ? 4 : 1;
+    R.shadowMap.needsUpdate = n % every === 0;
+    if (W.mirror && n % (THIN ? Math.max(2, every) : 1) === 0) drawMirror(W, cam);
     R.setRenderTarget(rt.main); R.render(W.scene, cam);
+    const lens = !THIN || (W.blur ?? 0) > 0.01;
     // what is near and what is far, for the lens
-    const bg = W.scene.background; W.scene.background = null; W.scene.overrideMaterial = depthMat; cam.layers.set(0);
-    R.setRenderTarget(rt.z); R.clear(); R.render(W.scene, cam); W.scene.overrideMaterial = null; W.scene.background = bg; cam.layers.enable(1);
+    if (!THIN) {
+      const bg = W.scene.background; W.scene.background = null; W.scene.overrideMaterial = depthMat; cam.layers.set(0);
+      R.setRenderTarget(rt.z); R.clear(); R.render(W.scene, cam); W.scene.overrideMaterial = null; W.scene.background = bg; cam.layers.enable(1);
+    } else if (!rt.far) { R.setRenderTarget(rt.z); R.clear(); rt.far = true; }
+    if (lens) {
+    rt.clean = false;
     const c = P.coc.uniforms; c.t.value = rt.main.texture; c.z.value = rt.z.depthTexture; c.nf.value.set(cam.near, cam.far); c.f.value.set(W.focus ?? 12, g.aperture ?? 1.4, (g.sharp ?? 1.5) + (W.sharpAdd ?? 0), g.skyBlur ?? 0.12); full(P.coc, rt.coc);
     const d = P.dof.uniforms; d.t.value = rt.coc.texture; const rad = (g.lens ?? 0.011); d.px.value.set(rad * h / w, rad); full(P.dof, rt.dof);
+    } else if (!rt.clean) { R.setRenderTarget(rt.dof); R.setClearColor(0x000000, 0); R.clear(); rt.clean = true; }
     const dn = P.down.uniforms; let src = rt.dof.texture, sw = w >> 1, sh = h >> 1; dn.th.value = g.threshold ?? 0.9;
     // the glow comes from the sharp picture, halved
     src = rt.main.texture; sw = w; sh = h;
@@ -341,7 +358,7 @@ vec3 triN(sampler2D t,sampler2D u,vec3 p,vec3 n,float k){vec3 b=pow(abs(n),vec3(
     let raf = 0, last = 0, T = W.t0 ?? 0, q = 1, slow = 0, fast = 0, dead = false, was = 0, drawn = 0;
     const size = () => {
       const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return false;
-      const max = 3.4e6, k = Math.min(Math.min(window.devicePixelRatio || 1, 1.5), Math.sqrt(max / (w * h))) * q, a = Math.round(w * k), b = Math.round(h * k);
+      const max = THIN ? 0.9e6 : 3.4e6, k = Math.min(Math.min(window.devicePixelRatio || 1, 1.5), Math.sqrt(max / (w * h))) * q, a = Math.round(w * k), b = Math.round(h * k);
       if (canvas.width !== a || canvas.height !== b) { R.setSize(a, b, false); sized(a, b); }
       W.cam.aspect = w / h; W.cam.updateProjectionMatrix(); self.w = w; self.h = h;
       return true;
@@ -349,15 +366,15 @@ vec3 triN(sampler2D t,sampler2D u,vec3 p,vec3 n,float k){vec3 b=pow(abs(n),vec3(
     const frame = (now) => {
       if (dead) return;
       raf = requestAnimationFrame(frame);
-      if (now - last < 13.2) return;
+      const gap = THIN ? self.gap ?? 13.2 : 13.2; if (now - last < gap) return;
       const real = now - last; last = now;
-      if (document.hidden || self.paused || !host.isConnected || host.offsetParent === null || !size()) { was = 0; return; }
+      if (document.hidden || self.paused || !host.isConnected || host.offsetParent === null || !size()) { was = 0; if (THIN) { cancelAnimationFrame(raf); setTimeout(() => { if (!dead) raf = requestAnimationFrame(frame); }, self.paused ? 40 : 200); } return; }
       const dt = Math.min(0.05, real / 1000); T += dt; U.uT.value = T;
       W.update(T, dt); each?.(T, dt); W.cam.updateMatrixWorld();
       for (const m of W.motes ?? []) { m.hh.value = rt.h / (2 * Math.tan((W.cam.fov * Math.PI) / 360)); m.o.value.copy(W.eye ?? W.cam.position); }
       render(W, W.cam); drawn++;
       // a slower card draws fewer points; when it runs well again they come back
-      if (was && real < 250) { if (real > 24) { slow++; fast = 0; } else if (real < 18.5) { fast++; slow = Math.max(0, slow - 1); } if (slow > 24 && q > 0.5) { q = Math.max(0.5, q - 0.12); slow = 0; } else if (fast > 600 && q < 1) { q = Math.min(1, q + 0.08); fast = 0; } }
+      if (was && real < 250) { if (real > gap + 10.8) { slow++; fast = 0; } else if (real < gap + 5.3) { fast++; slow = Math.max(0, slow - 1); } if (slow > 24 && q > 0.5) { q = Math.max(0.5, q - 0.12); slow = 0; } else if (fast > 600 && q < 1) { q = Math.min(1, q + 0.08); fast = 0; } }
       was = 1;
     };
     const self = { W, w: 1, h: 1, paused: true, ready: null, get q() { return q; }, get drawn() { return drawn; },
@@ -496,7 +513,7 @@ vec4 reticle(vec2 p,vec2 g,float w){
 `;
 
   /* ── light: one cold lamp from the left, a little behind, so that everything that stands throws a shadow to the right ── */
-  const key = new T3.DirectionalLight(C("#eaf3f8"), PI * 1.15); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.025; key.shadow.radius = 2.2; const kc = key.shadow.camera; kc.left = -19; kc.right = 19; kc.top = 17; kc.bottom = -17; kc.near = 1; kc.far = 70; scene.add(key, key.target);
+  const key = new T3.DirectionalLight(C("#eaf3f8"), PI * 1.15); key.castShadow = true; key.shadow.mapSize.setScalar(window.__ph196 ? 1024 : 2048); key.shadow.bias = -0.0005; key.shadow.normalBias = 0.025; key.shadow.radius = 2.2; const kc = key.shadow.camera; kc.left = -19; kc.right = 19; kc.top = 17; kc.bottom = -17; kc.near = 1; kc.far = 70; scene.add(key, key.target);
   scene.add(new T3.HemisphereLight(C("#b9cad6"), C("#1a2026"), PI * 0.5));
   const lamp = new T3.PointLight(C(ACC), 0, 7.5, 2); scene.add(lamp);
   const envRT = E.env("#8d9aa4", "#1d242a", "#050607", "#eef6fa", V(-0.7, 0.75, 0.35)); scene.environment = envRT.texture;
@@ -622,7 +639,13 @@ vec4 reticle(vec2 p,vec2 g,float w){
       const r = roads.get(`${a.id}-${b.id}`), A = (RT * big(a)) / r.L.len, B = 1 - (RT * big(b)) / r.L.len;
       return { len: r.L.len, r, at(u, v) { r.L.at(u, v); let y = ROAD + hump(r, u); for (const h of r.hop) y += (OVER + 0.2) * Math.exp(-(((u - h) / 0.085) ** 2)); y = mix(st[a.id].y, y, smooth(A - 0.04, A + 0.07, u)) + 0.42 * Math.sin(PI * clamp((u - A + 0.09) / 0.2)); y = mix(y, st[b.id].y, smooth(B - 0.07, B + 0.04, u)) + 0.55 * Math.sin(PI * clamp((u - B + 0.16) / 0.27)); v.y = y; return v; } };
     },
-    view(u, v) { const k = smooth(6.4, 8.4, u.r), D = mix(24.4, 22, k), p = mix(0.72, 0.5, k); v.tgt.set(u.p.x * mix(0.5, 0.2, k), mix(0.3, 1.7, k), u.p.z - mix(3.9, 5, k)); v.pos.set(v.tgt.x, v.tgt.y + Math.sin(p) * D, v.tgt.z + Math.cos(p) * D); v.fov = 30; },
+    view(u, v) {
+      const k = smooth(6.4, 8.4, u.r), up = smooth(1.15, 0.62, cam.aspect); let D = mix(24.4, 22, k), p = mix(0.72, 0.5, k), across = mix(0.5, 0.2, k), on = mix(3.9, 5, k); v.fov = 30;
+      // a window taller than wide (a phone, round 196): as wide as the tiles she can take, seen from higher up, she stands in the lower half
+      if (up > 0) { v.fov = mix(30, 44, up); D = mix(D, clamp(mix(6.7, 6.1, k) / (Math.tan((v.fov * PI) / 360) * cam.aspect), 24, 46), up); p = mix(p, mix(0.94, 0.74, k), up); across = mix(across, mix(0.9, 0.2, k), up); on = mix(on, mix(6.4, 4.4, k), up); }
+      U.uFogP.value.w = 27 + Math.max(0, D - 24.4) * 1.2 * up;
+      v.tgt.set(u.p.x * across, mix(0.3, 1.7, k), u.p.z - on); v.pos.set(v.tgt.x, v.tgt.y + Math.sin(p) * D, v.tgt.z + Math.cos(p) * D);
+    },
     home(t, v) { v.tgt.set(-5.4 + Math.sin(t * 0.07) * 0.6, 0.9, -43.5); v.pos.set(2.6 + Math.sin(t * 0.09) * 1.3, 7.2 + Math.sin(t * 0.11) * 0.35, -24.6 + Math.cos(t * 0.08) * 1.1); v.fov = 30; },
     front(z) { S.uFr.value = z; land.castShadow = z > 13; }, wake(r, on) { awake[r] = on; },
     tile(i, light) { st[i].up = light; },
@@ -678,14 +701,22 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
   const el = (tag, cls, html = "", into) => { const e = document.createElement(tag); e.className = cls; if (html) e.innerHTML = html; into?.append(e); return e; };
   const bossCard = (b) => X.makeCard({ id: `foe-${b.kind}`, name: b.name, epithet: X.FOE_KINDS[b.kind].tribe, rarity: b.rarity, attr: b.attr, role: "Boss", hair: "#ff8a5a", shade: "#2a0d0d", art: b.art, focus: b.focus }, { label: false, index: 0 });
   /** `card` (the page's own) on a body in the world W: `lay` puts its face exactly over the body's, as the eye sees it. */
-  const PX = 300, A = new T3.Matrix4(), B = new T3.Matrix4(), sc = V();
+  const PX = window.__ph196 ? 120 : 300, A = new T3.Matrix4(), B = new T3.Matrix4(), sc = V(), FLAT = !!window.__ph196 || !/Chrome\//.test(navigator.userAgent);
   const standing = (W, layer, card, rarity, w, foot, line) => {
     const g = W.stand(w, rarity, foot, line), face = el("div", "mz3-card", "", layer); face.style.fontSize = `${PX / 10}px`; face.append(card);
     return Object.assign(g, {
       dom: face,
       lay(world, dim = 1) {
         g.updateMatrixWorld(true); const c = W.cam; A.copy(g.face.matrixWorld).scale(sc.set(w / PX, -w / PX, 1)).premultiply(B.multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)).premultiply(B.set(world.w / 2, 0, 0, world.w / 2, 0, -world.h / 2, 0, world.h / 2, 0, 0, -1, 0, 0, 0, 0, 1));
-        const shown = g.visible && dim > 0.02 && A.elements[15] > 0; if (face.hidden === shown) face.hidden = !shown; if (!shown) return;
+        let shown = g.visible && dim > 0.02 && A.elements[15] > 0;
+        // phones and Safari: divided by the card’s own distance and laid flat, the same picture with no depth for the browser to sort it by
+        // (and one that is out of the picture is not there at all: a faded card beyond the edge stops Safari’s engine from drawing what comes after it)
+        if (FLAT && shown) {
+          const e = A.elements, k = 1 / e[15]; for (let i = 0; i < 16; i++) e[i] *= k; e[2] = e[6] = e[8] = e[9] = e[11] = e[14] = 0; e[10] = 1;
+          let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (let i = 0; i < 4; i++) { const x = i & 1 ? PX : 0, y = i & 2 ? PX * 1.4 : 0, q = e[3] * x + e[7] * y + 1, u = (e[0] * x + e[4] * y + e[12]) / q, v = (e[1] * x + e[5] * y + e[13]) / q; x0 = Math.min(x0, u); x1 = Math.max(x1, u); y0 = Math.min(y0, v); y1 = Math.max(y1, v); }
+          shown = x1 > 0 && x0 < world.w && y1 > 0 && y0 < world.h;
+        }
+        if (face.hidden === shown) face.hidden = !shown; if (!shown) return;
         face.style.transform = `matrix3d(${A.elements.map((n) => n.toPrecision(8)).join(",")})`; const o = dim.toFixed(2); if (face.dim !== o) face.style.opacity = face.dim = o;
       },
       drop() { W.scene.remove(g); g.traverse((q) => { q.geometry?.dispose?.(); q.material?.dispose?.(); }); face.remove(); },
@@ -698,6 +729,8 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
   MZ3.mount = (host, stage, floor, run, leader) => {
     MZ3.leaveHome();
     stage.classList.add("is-mz3");
+    // round 196 · the phone's layout: the finger takes the mouse's place, the words of a tile stand at the foot of the page
+    const hand = stage.closest("[data-device]")?.dataset.device === "phone";
     const W = RELIEF(E, floor, { GLYPH: X.GLYPH, col: COL, pics: PICS }), nodes = floor.nodes;
     const names = el("div", "mz3-names", "", host), layer = el("div", "mz3-layer", "", host), cards = el("div", "mz3-cards", "", host), over = el("div", "mz3-over", "", host);
     const veil = el("div", "mz3-veil", `<p><span>Floor ${floor.F.n}</span><b>${floor.F.name}</b></p>`, host);
@@ -714,10 +747,13 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
     for (const nd of nodes) {
       const b = el("button", `mz3-t t-${nd.type}`, '<span class="mz-hex-floor"></span>', layer); b.type = "button"; b.dataset.node = nd.id; b.tabIndex = -1; b.style.setProperty("--tc", COL[nd.type]); b.lab = el("span", "mz3-lab", `<b>${nameOf(floor, nd)}</b>`, names);
       b.setAttribute("aria-label", `${nameOf(floor, nd)}. ${saysOf(floor, nd)}`);
-      const go = () => { hover = nd; b.lab.classList.add("is-hot"); tip(); }, off = () => { b.lab.classList.remove("is-hot"); if (hover === nd) { hover = null; tip(); } }; b.addEventListener("pointerenter", go); b.addEventListener("pointerleave", off); b.addEventListener("focus", go); b.addEventListener("blur", off);
+      const go = () => { hover = nd; b.lab.classList.add("is-hot"); tip(); }, off = (e) => { if (hand && e?.pointerType === "touch") return; b.lab.classList.remove("is-hot"); if (hover === nd) { hover = null; tip(); } }; b.addEventListener("pointerenter", go); b.addEventListener("pointerleave", off); b.addEventListener("focus", go); b.addEventListener("blur", off);
       tiles[nd.id] = b;
     }
     const tipEl = el("div", "mz3-tip", "", over); tipEl.setAttribute("role", "status");
+    // a phone: what a finger does, and where the run's own bars end (nothing of the world is read or touched under them)
+    let bars = -60, foot = 1e5; const barsEnd = () => { if (!hand) return; const nv = stage.closest("[data-game]")?.querySelector(".gm-nav")?.getBoundingClientRect(); if (nv?.height) foot = Math.round(nv.top - stage.getBoundingClientRect().top) + 4; const h = stage.querySelector(".mz-hud")?.getBoundingClientRect(); if (h?.height) { bars = Math.round(h.bottom - stage.getBoundingClientRect().top); stage.style.setProperty("--bars", `${bars}px`); } };
+    let hintEl = null, hintOff = false; if (hand) { hintEl = el("p", "mz3-hint", "tap a lit tile to go · hold any tile to see what waits there", over); barsEnd(); }
     const tip = () => {
       if (!hover || hover.type === "start") { tipEl.classList.remove("is-on"); return; }
       const nd = hover, boss = nd.type === "boss", one = boss || mini(floor, nd), all = boss || nd.type === "fight" || nd.type === "elite" ? X.who(floor, nd) : null, fs = one ? null : all, lvl = all && X.tile(floor, nd, nd.row <= at().row + 1 ? run.team : null).lv;
@@ -738,13 +774,13 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
     const ac = new AbortController(), sig = { signal: ac.signal };
     stage.addEventListener("wheel", (e) => { if (e.target.closest(".mz-sheet, .mz-ev")) return; e.preventDefault(); peek.goal = clamp(peek.goal - Math.sign(e.deltaY) * Math.min(1.1, Math.abs(e.deltaY) / 90), -Math.min(1, at().row), 9 - at().row); }, { passive: false, ...sig });
     let drag = null;
-    stage.addEventListener("pointerdown", (e) => { if (e.pointerType !== "mouse" || e.button || e.target.closest(".mz-sheet, .mz-ev, .mz-hud, .mz3-plan")) return; drag = { x: e.clientX, y: e.clientY, g: peek.goal, gx: peek.gx, id: e.pointerId, on: false }; }, sig);
+    stage.addEventListener("pointerdown", (e) => { if (hand && hover && e.target.closest(".mz3-t") !== tiles[hover.id]) { tiles[hover.id].lab.classList.remove("is-hot"); hover = null; tip(); } if ((e.pointerType !== "mouse" && !hand) || e.button || e.target.closest(".mz-sheet, .mz-ev, .mz-hud, .mz3-plan")) return; drag = { t: performance.now(), x: e.clientX, y: e.clientY, g: peek.goal, gx: peek.gx, id: e.pointerId, on: false }; }, sig);
     stage.addEventListener("pointermove", (e) => {
       const r = stage.getBoundingClientRect(); mouse.x = ((e.clientX - r.left) / r.width) * 2 - 1; mouse.y = ((e.clientY - r.top) / r.height) * 2 - 1;
       if (!drag || drag.id !== e.pointerId) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.on && Math.hypot(dx, dy) < 7) return;
-      drag.on = true; peek.goal = clamp(drag.g + dy / 150, -Math.min(1, at().row), 9 - at().row); peek.gx = clamp(drag.gx - dx / 620, -1.2, 1.2);
+      if (hand && !drag.on && hover) { tiles[hover.id].lab.classList.remove("is-hot"); hover = null; tip(); } drag.on = true; peek.goal = clamp(drag.g + dy / 150, -Math.min(1, at().row), 9 - at().row); peek.gx = clamp(drag.gx - dx / (hand ? 330 : 620), -1.2, 1.2);
     }, sig);
-    stage.addEventListener("pointerup", () => { if (drag?.on) { stage.dataset.dragged = "1"; setTimeout(() => delete stage.dataset.dragged, 0); } drag = null; }, sig); stage.addEventListener("pointercancel", () => { drag = null; }, sig);
+    stage.addEventListener("pointerup", () => { if (drag?.on || (hand && drag && performance.now() - drag.t > 380)) { stage.dataset.dragged = "1"; setTimeout(() => delete stage.dataset.dragged, 0); } drag = null; }, sig); stage.addEventListener("pointercancel", () => { drag = null; }, sig);
 
     const boss = guard(W, cards, floor);
     const setHero = (h) => { if (heroId === h.id) return; const first = !heroId; heroId = h.id; hero?.drop(); hero = standing(W, cards, X.makeCard(h, { label: false }), h.rarity, 1.86); if (!first) spin = 1; };
@@ -765,7 +801,7 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
       nodes.forEach((nd, i) => { const r = reachable.includes(nd), mine = nd === here() && !walking; lv[i] = damp(lv[i], r ? 1.05 + (hover === nd ? 0.75 : 0) + Math.sin(t * 2.6 + i) * 0.14 : mine ? 0.75 : run.path.includes(nd.id) ? 0.5 : nd.row < at().row ? 0.1 : nd.type === "boss" ? 0.9 : 0.26 + (hover === nd ? 0.5 : 0), 5, dt); W.tile(i, lv[i]); });
       // the eye
       const a = Math.abs(peek.v), pk = smooth(0, 0.6, a); u.r = row + peek.v; u.p.copy(hp).setY(0); if (a > 0.001) u.p.lerp(W.anchor(u.r, clamp(W.side(hp) * (1 - 0.4 * pk) + peek.x, -1.1, 1.1), tmp), pk); else if (Math.abs(peek.x) > 0.01) u.p.lerp(W.anchor(u.r, clamp(W.side(hp) + peek.x, -1.1, 1.1), tmp), Math.min(1, Math.abs(peek.x) * 3));
-      W.view(u, want); want.pos.x += W.sway * mouse.sx; want.pos.y -= W.sway * 0.5 * mouse.sy;
+      W.view(u, want); if (hand) mouse.sx = mouse.sy = 0; if (W.cam.fov !== want.fov) { W.cam.fov = want.fov; W.cam.updateProjectionMatrix(); } want.pos.x += W.sway * mouse.sx; want.pos.y -= W.sway * 0.5 * mouse.sy;
       if (snap) { pos.copy(want.pos); tgt.copy(want.tgt); snap = false; } else { ease(pos, want.pos, follow, dt); ease(tgt, want.tgt, follow * 1.25, dt); }
       shake = Math.max(0, shake - dt * 2.2); W.cam.position.copy(pos); if (shake > 0) W.cam.position.add(tmp.set(Math.sin(t * 61), Math.sin(t * 53 + 1), Math.sin(t * 47 + 2)).multiplyScalar(shake * shake * 0.1));
       W.cam.lookAt(tgt); W.cam.updateMatrixWorld(); W.focus = damp(W.focus, W.cam.position.distanceTo(hp) + 3, 6, dt);
@@ -775,18 +811,21 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
       hero.lay(world, 1 - back); boss.lay(world, haze(W, boss.position) * (1 - back));
       // the labels
       for (const nd of nodes) {
-        const b = tiles[nd.id], r = reachable.includes(nd), s0 = W.big(nd), p = world.project(tmp2.copy(W.spot(nd)).add(tmp.set(0, W.top(nd), 0.6 * s0)), tmp2), ok = p.z < 1 && p.x > -120 && p.x < world.w + 120 && p.y > -60 && p.y < world.h + 160;
+        const b = tiles[nd.id], r = reachable.includes(nd), s0 = W.big(nd), p = world.project(tmp2.copy(W.spot(nd)).add(tmp.set(0, W.top(nd), 0.6 * s0)), tmp2), ok = p.z < 1 && p.x > -120 && p.x < world.w + 120 && p.y > bars && p.y < Math.min(foot, world.h + 160);
         if (!ok) { if (b.shown !== false) { b.shown = false; b.style.display = "none"; b.lab.style.visibility = "hidden"; } continue; }
-        const s = world.project(tmp.copy(W.spot(nd)).setY(W.top(nd) + 0.4), tmp), d = W.cam.position.distanceTo(W.spot(nd)), k = clamp(23.5 / d, 0.5, 1.15), dim = haze(W, W.spot(nd)) * W.shown(nd);
+        const s = world.project(tmp.copy(W.spot(nd)).setY(W.top(nd) + 0.4), tmp), d = W.cam.position.distanceTo(W.spot(nd)), k = hand ? clamp(world.h / (200 * Math.tan((W.cam.fov * Math.PI) / 360) * d), 0.2, 1.15) : clamp(23.5 / d, 0.5, 1.15), dim = haze(W, W.spot(nd)) * W.shown(nd);
         if (b.shown !== true) { b.shown = true; b.style.display = "block"; b.lab.style.visibility = ""; }
         b.style.transform = `translate(${s.x.toFixed(1)}px,${s.y.toFixed(1)}px) scale(${(k * s0).toFixed(3)})`; b.lab.style.transform = `translate3d(${Math.round(p.x)}px,${Math.round(p.y)}px,0)`;
-        const size = Math.round(17 * k * Math.sqrt(s0)), light = nd === walking || (nd === here() && heroK > 0.5) ? 0 : Math.round(clamp(dim * 1.15 - 0.1) * 8) / 8; if (b.size !== size) { b.size = size; b.lab.style.fontSize = `${size}px`; } if (b.light !== light) { b.light = light; b.lab.style.opacity = light; }
+        const size = hand ? Math.round(clamp(38 * k * Math.sqrt(s0), 10, 15)) : Math.round(17 * k * Math.sqrt(s0)), light = nd === walking || (nd === here() && heroK > 0.5) ? 0 : Math.round(clamp(dim * 1.15 - 0.1) * (hand ? clamp((p.y - bars) / 44) : 1) * 8) / 8; if (b.size !== size) { b.size = size; b.lab.style.fontSize = `${size}px`; } if (b.light !== light) { b.light = light; b.lab.style.opacity = light; }
       }
-      if (hover && tipEl.classList.contains("is-on")) { const p = world.project(tmp.copy(W.spot(hover)).setY(1), tmp), w = tipEl.offsetWidth, hh = tipEl.offsetHeight, gap = 130 * (hover.type === "boss" ? 1.6 : 1), right = p.x - gap - w < 40 ? true : p.x > world.w * 0.46 && p.x + gap + w < world.w - 270; tipEl.style.transform = `translate(${(right ? p.x + gap : p.x - gap - w).toFixed(1)}px,${clamp(p.y - hh / 2, 110, world.h - hh - 130).toFixed(1)}px)`; }
+      if (hintEl && hintOff !== Math.abs(peek.v) > 0.25) hintEl.classList.toggle("is-off", (hintOff = !hintOff));
+      // a phone rests while the world does: about thirty pictures a second, and a few while a moment hides it
+      W.calm = !walking && !drag && spin <= 0 && shake <= 0 && Math.abs(peek.v - peek.goal) < 0.004 && Math.abs(peek.x - peek.gx) < 0.004 && pos.distanceToSquared(want.pos) < 0.0004 && world.grown; world.gap = back > 0.96 ? 180 : W.calm ? 31 : 13.2;
+      if (!hand && hover && tipEl.classList.contains("is-on")) { const p = world.project(tmp.copy(W.spot(hover)).setY(1), tmp), w = tipEl.offsetWidth, hh = tipEl.offsetHeight, gap = 130 * (hover.type === "boss" ? 1.6 : 1), right = p.x - gap - w < 40 ? true : p.x > world.w * 0.46 && p.x + gap + w < world.w - 270; tipEl.style.transform = `translate(${(right ? p.x + gap : p.x - gap - w).toFixed(1)}px,${clamp(p.y - hh / 2, 110, world.h - hh - 130).toFixed(1)}px)`; }
     };
-    world = E.run(host, W, each); paintPlan();
+    world = E.run(host, W, each); world.grown = false; paintPlan();
     const self = {
-      tiles, at, world, W,
+      tiles, at, world, W, hand,
       async intro(fullOn) {
         W.state([], run.path, at());
         if (!fullOn) { for (let r = 0; r < 10; r++) W.wake(r, 1); W.front(40); snap = true; row = at().row; await Promise.all([world.ready, MZ3.warming]); place(at(), hp); paintPlan(); veil.classList.add("is-open"); await sleep(60); return; }
@@ -798,7 +837,7 @@ const MZ3 = (window.MZ3 = { homeFloor: 0 });
         await tw(620, (k, raw) => { heroK = Math.min(1, raw * 4); hp.y = W.top(floor.start) + (1 - k) * 3.4; }, (k) => k * k * (2.2 * k - 1.2) * 1); hp.copy(p); walking = null; heroK = 1; shake = 0.7; W.land(floor.start);
       },
       reach(open) {
-        reachable = open; for (const nd of nodes) { const r = open.includes(nd), b = tiles[nd.id]; b.classList.toggle("is-reach", r); b.classList.toggle("is-seen", run.path.includes(nd.id)); b.tabIndex = r ? 0 : -1; b.lab.classList.toggle("is-reach", r); b.lab.classList.toggle("is-seen", run.path.includes(nd.id)); }
+        reachable = open; barsEnd(); setTimeout(() => { world.grown = true; }, 1600); for (const nd of nodes) { const r = open.includes(nd), b = tiles[nd.id]; b.classList.toggle("is-reach", r); b.classList.toggle("is-seen", run.path.includes(nd.id)); b.tabIndex = r ? 0 : -1; b.lab.classList.toggle("is-reach", r); b.lab.classList.toggle("is-seen", run.path.includes(nd.id)); }
         W.state(open, run.path, at()); paintPlan();
       },
       async move(a, b) {
