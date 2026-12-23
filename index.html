@@ -33,6 +33,9 @@
     window.__ph196 = true;
     window.__light196 = light;
     document.documentElement.classList.add("ph196");
+    // round 198: opened from the Home Screen, an iPhone from iOS 26 on blurs a strip of the page under its clock, some thirty points past the
+    // edge it declares: whatever stands at the top of the game goes below it (round198.css). Its version is told by what it knows how to draw
+    if (navigator.standalone === true && window.CSS?.supports?.("animation-timeline: scroll()")) document.documentElement.classList.add("blur198");
     // opened on the game’s own address: the site’s light page stood there for a second or two while the game got ready. The ground stays dark
     // from the first moment until the game is left; should the game not open, the site comes back a few seconds after the page is read
     if (/^#\/play(?:\/|$)/.test(location.hash)) {
@@ -13032,6 +13035,60 @@ img.no196 { visibility: hidden !important; }
 @keyframes l196-mz-glow { 50% { filter: brightness(1.6); } }
 @keyframes l196-rk136-old-up { to { opacity: 0; transform: translateY(-18px) scale(0.8); filter: none; } }
 @keyframes l196-skA-die { 0% { stroke: #ffb070; filter: none; } 100% { opacity: 0.5; transform: scale(0.78) translateY(3px); } }
+/* ══════════ Round 198 · one notice for anything new, and the phone’s small cures (its look stays as it was until the user picks the new one) ══════════ */
+
+/* ── the notice: it asks for the update before anything else (update198.js), on round 59’s look ── */
+.up198 { background: #05080c; overscroll-behavior: contain; padding: calc(24px + var(--ia-t, 0px)) 24px calc(24px + var(--ia-b, 0px)); }
+.up198 .up59-h { text-wrap: balance; }
+.up198 .up59-ver { margin-top: 14px; color: #93a0a8; }
+.up198-acts { display: grid; justify-items: center; gap: 10px; margin-top: 30px; width: 100%; }
+.up198 .up59-btn { min-width: min(320px, 100%); min-height: 60px; margin-top: 0; font-size: 22px; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms; }
+.up198 .up59-btn:active { transform: scale(0.97); }
+.up198 .up59-btn:disabled { opacity: 0.72; cursor: progress; }
+.up198-later { min-height: 48px; padding: 0 22px; border: 0; background: none; color: #c3ced4; font: 600 17px/1 var(--font-display, "Oswald"), sans-serif; text-transform: uppercase; cursor: pointer; }
+.up198-later:hover { color: #fff; }
+.up198-later:focus-visible { outline: 2px solid var(--accent, #02d2e3); outline-offset: -2px; }
+/* while it is on its way the mark turns, a quarter at a time */
+.up198.is-going .up59-sigil i { animation: up198-turn 1.15s cubic-bezier(0.77, 0, 0.175, 1) infinite; }
+@keyframes up198-turn { to { transform: rotate(135deg); } }
+/* a wide window: as large as the page can carry */
+@media (min-width: 1200px) and (min-height: 760px) {
+  .up198 .up59-box { width: min(1100px, 100%); }
+  .up198 .up59-sigil { width: 250px; height: 250px; margin-bottom: 26px; }
+  .up198 .up59-sigil i { inset: 40px; }
+  .up198 .up59-sigil b { font-size: 62px; }
+  .up198 .up59-h { font-size: clamp(84px, 6.2vw, 150px); }
+  .up198 .up59-line { margin-top: 26px; max-width: 56ch; font-size: 21px; }
+  .up198 .up59-ver { font-size: 16px; }
+  .up198 .up59-btn { min-width: 380px; min-height: 72px; font-size: 28px; }
+}
+/* a phone: the mark in the middle of what is left above, the words and the button where the thumb is */
+.ph196 .up198 { place-items: stretch; }
+.ph196 .up198 .up59-box { grid-template-rows: minmax(170px, 1fr); align-content: end; margin: 0 auto; }
+.ph196 .up198 .up59-sigil { align-self: center; width: 190px; height: 190px; }
+.ph196 .up198 .up59-sigil i { inset: 30px; }
+.ph196 .up198 .up59-sigil b { font-size: 48px; }
+.ph196 .up198 .up59-h { margin-top: 0; font-size: clamp(44px, 14.5vw, 72px); }
+.ph196 .up198 .up59-line { font-size: 17px; }
+.ph196 .up198 .up59-btn { width: 100%; }
+
+/* ── the iPhone’s own blur under its clock (iOS 26 on, the game opened from the Home Screen): the top bar starts below it ── */
+@media (orientation: portrait) { html.ph196.blur198 { --ia-t: calc(env(safe-area-inset-top, 0px) + 22px); } }
+
+/* ── the Home of the phone layout: its row of eight buttons has the whole width, a thumb’s size each, and nothing over it: the bench stands by the
+   leader’s name, on the dark ground under the two figures ── */
+.gm[data-where="home"]:not([data-device="pc"]) .gm-side { left: 12px; right: 12px; justify-content: flex-end; gap: 6px; }
+.gm[data-where="home"]:not([data-device="pc"]) .gm-side button { flex: 1 1 0; min-width: 0; max-width: 52px; }
+.gm[data-where="home"]:not([data-device="pc"]) .gm-side .sq { width: 100%; height: 44px; }
+.gm:not([data-device="pc"]) .duo-bench { top: auto; bottom: calc(var(--nav-h) + 208px); }
+/* the swap takes a tap on its whole square, not only inside its diamond */
+.gm:not([data-device="pc"]) .duo-swap { isolation: isolate; background: none; box-shadow: none; clip-path: none; }
+.gm:not([data-device="pc"]) .duo-swap::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(8 9 11 / 0.82); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.3); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+/* held sideways the page is a short column: the bench stands between the two names, over the swap */
+@media (orientation: landscape) and (max-height: 520px) {
+  .ph196 .gm:not([data-device="pc"]) .duo-bench { left: 50%; translate: -50% 0; bottom: calc(var(--nav-h) + 148px); }
+  .ph196 .gm:not([data-device="pc"]) .duo-bench small { display: none; }
+}
 </style>
 </head>
 <body>
@@ -25174,24 +25231,32 @@ const packTrust = async (body, sig) => {
   if (!sig || !crypto?.subtle) return false;
   try { const { kty, crv, x, y } = ONLINE.pub, k = await crypto.subtle.importKey("jwk", { kty, crv, x, y }, ECDSA, false, ["verify"]); return await crypto.subtle.verify(SIGN, k, unb64(sig), new TextEncoder().encode(body)); } catch { return false; }
 };
-/** On opening: the newest pack online, checked and kept for the next time the game opens; a bar says it is there. */
-const packCheck = async () => {
-  if (!SB.ok() || PACK?.trying) return;
+/** The newest pack online, checked and kept: the game opens with it the next time, and the notice (update198.js) asks for that. It is looked for
+ *  at the opening and then, again, while the game is open: its number alone first (a few bytes), the whole of it only when it is newer. */
+const PACK198 = { on: false, at: 0, kept: 0 };
+const packCheck = async (again) => {
+  if (!SB.ok() || PACK?.trying || PACK198.on || (again && (window.OREH_GEST_ONLY || Date.now() - PACK198.at < 60000))) return;
+  PACK198.on = true; PACK198.at = Date.now();
   try {
+    const mine = Math.max(PACK?.version ?? 0, PACK198.kept);
+    if (again && !((await SB.get("packs?select=version&order=version.desc&limit=1"))[0]?.version > mine)) return;
     const row = await SB.latest();
-    if (!row || (PACK?.version ?? 0) >= row.version) return;
+    if (!row || mine >= row.version) return;
     if (!(await packTrust(row.body, row.sig))) { console.warn("pack: the signature does not match, it stays out"); return; }
     JSON.parse(row.body);
     localStorage.setItem(PACK_KEY, JSON.stringify({ version: row.version, body: row.body, sig: row.sig }));
+    PACK198.kept = row.version;
     launchCheck();
     updateCheck();
+    if (!window.OREH_GEST_ONLY) { UP198.found("pack", row.version); return; }
+    // the Database program keeps its line at the top: a draft may be open
     const bar = document.createElement("div");
     bar.className = "pk54-bar";
     bar.setAttribute("role", "status");
     bar.innerHTML = `<span>New content is ready.</span><button type="button">reload</button>`;
     bar.querySelector("button").addEventListener("click", () => location.reload());
     document.body.append(bar);
-  } catch { /* offline: the game plays with what it has */ }
+  } catch { /* offline: the game plays with what it has */ } finally { PACK198.on = false; }
 };
 
 /* ── round 57 · the launch: on 2 November 2026 at 00:00 in Italy (23:00 UTC the day before) every Player account of the
@@ -54030,7 +54095,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     const plate = (v, h, name, line, best) => `<button type="button" class="v196-b${v === "light" ? " is-still" : ""}" data-v196="${v}">${figure(h)}<span class="v196-tx"><b>${name}</b><span>${line}</span>${best === v ? "<em>best for this phone</em>" : ""}</span></button>`;
     /** A first opening: the newest content came while a question was up. The game opens with it at once, in place of asking a new player to
      *  reload what they have not even seen (the welcome’s «start a new run» asks here too). */
-    const renew = () => { if (betaPlayed() || !document.querySelector(".pk54-bar:not(.ln57-note)")) return false; location.reload(); return true; };
+    const renew = () => { if (betaPlayed() || !UP198.fresh()) return false; location.reload(); return true; };
     window.__renew196 = renew;
     /** Not chosen yet: the question comes up, and the game opens (then) only after the answer. */
     const asks = (then) => {
@@ -66223,7 +66288,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-22-2314";
+const BUILD = "2026-12-23-0912";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
@@ -66242,93 +66307,136 @@ const reload196 = () => {
   setTimeout(go, 1200);
   try { caches.has("oreh-phone-1").then((y) => (y ? caches.open("oreh-phone-1").then((c) => c.delete(new URL("page", location.href.split("#")[0]).href)) : 0)).then(go, go); } catch { go(); }
 };
-let updateShown = false;
-const updateCheck = () => {
-  // round 61: a game that updates by itself never sends anyone to Patreon
-  if (updateShown || PACK?.trying || autoUpdateOn()) return;
-  const need = appNeed(keptBody());
-  if (!need) return;
-  updateShown = true;
-  const web = /^https?:$/.test(location.protocol);
-  const veil = document.createElement("div");
-  veil.className = "up59";
-  veil.setAttribute("role", "alertdialog");
-  veil.setAttribute("aria-modal", "true");
-  veil.setAttribute("aria-labelledby", "up59-h");
-  veil.innerHTML = `<div class="up59-box">
-      <div class="up59-sigil" aria-hidden="true"><i></i><b>OC</b></div>
-      <h2 class="up59-h" id="up59-h">A new version is out</h2>
-      <p class="up59-line">${web ? "Reload the page to get it." : "Download the new Oreh Chronicles from Patreon to keep playing."} Your heroes and progress stay where they are.</p>
-      ${web ? '<button type="button" class="up59-btn" data-up-reload>reload</button>' : `<a class="up59-btn" href="${need.url}" target="_blank" rel="noopener">open Patreon</a>`}
-      <p class="up59-ver">Your game: ${buildDay(BUILD)} · New version: ${buildDay(need.build)}</p>
-    </div>`;
-  veil.querySelector("[data-up-reload]")?.addEventListener("click", reload196);
-  // nothing behind it can be reached while it shows: not by the pointer (it covers all), not by the keys
-  for (const el of document.body.children) if (el !== veil && !["SCRIPT", "TEMPLATE"].includes(el.tagName)) el.inert = true;
-  document.body.append(veil);
-  const btn = veil.querySelector(".up59-btn");
-  addEventListener("keydown", (ev) => { if (ev.key === "Tab" || !veil.contains(ev.target)) { ev.preventDefault(); ev.stopImmediatePropagation(); btn.focus(); } }, true);
-  addEventListener("focusin", (ev) => { if (!veil.contains(ev.target)) btn.focus(); }, true);
-  btn.focus();
-};
-/* ── round 61 · updates that come by themselves. The PC app (its launcher) brings each new version from online as it opens and
- * while the game runs, and writes update.js beside the game once the new files are in place; the web version (and a phone's)
- * finds update.json beside its page. Either way, a newer version shows: a small note while a fight or a summon is on, which
- * grows into a full-screen one when it ends, or the full-screen one at once; "restart" opens the new version. ── */
+/* ══ round 198 · something new in the game: one notice, over the whole screen (the user, 23 Dec 2026: «ogni singola volta che io aggiungo
+ * qualcosa che sia tramite te o tramite database invece del minuscolo pop up in alto … fanne uno centrale a tutto schermo che proprio ti dice
+ * che devi aggiornare per continuare»). Two things can be new: the game itself (a build: the PC’s launcher and the Android app put it in place,
+ * the web page finds it online) and its content (a pack from the Database, packCheck). It is the same notice for both, on every device, and
+ * the game waits behind it (the look is round 59’s, B · Sigillo, the user’s pick).
+ *  · nothing small ever shows. While something is on that can’t be cut (a fight, a summon, a scene, the tutorial, a log-in being typed, a wait
+ *    for an opponent) nothing is said, and the notice comes as that ends; on a fight’s result, «again» and «next» open it in place of a new fight.
+ *  · nobody is ever shut out: when an update did not take (a slow network, a page kept by the browser) the notice says so and lets them play on,
+ *    then asks again ten minutes later. With no connection nothing is asked at all.
+ *  Test: strumenti/update198-test.cjs ══ */
 function autoUpdateOn() {
   return BUILD !== "dev" && !window.OREH_GEST_ONLY && (location.protocol === "file:" || location.protocol === "https:");
 }
-const AUTO = { next: null, pill: null, veil: null, timer: 0 };
-/** A fight (the story's, Boss mode's or the Labyrinth's) or a summon on screen: the note waits, small, until it ends. */
-const autoBusy = () => {
-  const gm = document.querySelector(".gm");
-  return !!gm && !gm.hidden && (["battle", "raid", "duel"].includes(gm.dataset.where) || !!document.documentElement.dataset.smPlaying);
+const UP198 = window.UP198 = (() => {
+  const KEY = "oreh-ai-up198", LATER = 10 * 60000;
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) ?? {}; } catch { return {}; } };
+  const keep = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* it lasts this visit */ } };
+  let want = null, veil = null, timer = 0, touched = false, back = [];
+  for (const k of ["pointerdown", "keydown", "wheel"]) addEventListener(k, () => { touched = true; }, { capture: true, passive: true, once: true });
+  const shows = (sel) => [...document.querySelectorAll(sel)].some((el) => !el.hidden && el.getClientRects().length > 0);
+  const page = () => { const gm = document.querySelector(".gm"); return gm && !gm.hidden ? gm : null; };
+  /** Something is on that must not be cut. */
+  const busy = () => {
+    const gm = page(), html = document.documentElement;
+    // someone who has not begun yet gets new content by themselves (found, below), never a question about it
+    if (want?.kind === "pack" && !betaPlayed()) return true;
+    if (!gm) return false;
+    if (["battle", "raid", "duel", "create", "starter"].includes(gm.dataset.where)) return true;
+    if (html.dataset.smPlaying || html.classList.contains("v196-on") || window.TUT174?.active?.() || window.ARENA127?.state?.()?.queued) return true;
+    if (shows(".s66, .t174, .cl124-dlg, .sh9-open, .sm8-end, .sm31-pick, .g-page")) return true;
+    return !!document.activeElement?.matches?.("input:not([type=checkbox], [type=radio], [type=range]), textarea");
+  };
+  const look = () => {
+    clearTimeout(timer);
+    if (veil || !want) return;
+    const wait = (want.later ?? 0) - Date.now();
+    if (wait > 0) timer = setTimeout(look, Math.min(wait, 60000));
+    else if (busy()) timer = setTimeout(look, 500);
+    else show();
+  };
+  const onKey = (ev) => {
+    const stops = [...veil.querySelectorAll("a[href], button:not([disabled])")], at = stops.indexOf(document.activeElement);
+    if (ev.key === "Tab") { ev.preventDefault(); ev.stopImmediatePropagation(); stops[(at + (ev.shiftKey ? stops.length - 1 : 1)) % stops.length]?.focus(); }
+    else if (!veil.contains(ev.target)) { ev.preventDefault(); ev.stopImmediatePropagation(); stops[0]?.focus(); }
+  };
+  const onFocus = (ev) => { if (!veil.contains(ev.target)) veil.querySelector(".up59-btn")?.focus(); };
+  const close = () => {
+    removeEventListener("keydown", onKey, true); removeEventListener("focusin", onFocus, true);
+    for (const el of back) el.inert = false;
+    back = []; veil?.remove(); veil = null;
+  };
+  const go = () => {
+    const btn = veil.querySelector(".up59-btn");
+    keep({ id: want.id, at: Date.now() });
+    veil.classList.add("is-going"); btn.disabled = true; btn.textContent = "updating";
+    // (from a fight’s result the game opens again where that fight was chosen, never in the middle of one)
+    const at = /^#\/play\/(battle|raid|duel)(?:\/(.*))?$/.exec(location.hash);
+    if (at) history.replaceState(null, "", `#/play/${at[1] === "raid" ? "boss" : at[1] === "duel" ? "arena" : /^ev156-/.test(at[2] ?? "") ? "events" : "story"}`);
+    if (want.kind === "app") reload196(); else location.reload();
+    // a page that never left (no connection just now) gives the button back
+    setTimeout(() => { if (!veil) return; veil.classList.remove("is-going"); btn.disabled = false; btn.textContent = "try again"; }, 15000);
+  };
+  const show = () => {
+    const { kind, key, url, tried } = want, file = location.protocol === "file:";
+    const line = tried ? "The update has not reached you yet. Try once more, or keep playing: it will be asked again in ten minutes."
+      : url ? "A new version of Oreh Chronicles is out: download it from Patreon. Your heroes and progress stay where they are."
+      : kind === "pack" ? "New content has just been added to Oreh Chronicles. Your heroes and progress stay where they are."
+      : file ? "A new version of Oreh Chronicles is already on this device. Your heroes and progress stay where they are."
+      : "A new version of Oreh Chronicles is out. Your heroes and progress stay where they are.";
+    veil = document.createElement("div");
+    veil.className = "up59 up198";
+    veil.dataset.kind = kind;
+    veil.setAttribute("role", "alertdialog");
+    veil.setAttribute("aria-modal", "true");
+    veil.setAttribute("aria-labelledby", "up198-h");
+    veil.setAttribute("aria-describedby", "up198-p");
+    // the pages of the game make everything else inert as they open: never this
+    Object.defineProperty(veil, "inert", { configurable: true, get: () => false, set: () => {} });
+    veil.innerHTML = `<div class="up59-box">
+        <div class="up59-sigil" aria-hidden="true"><i></i><b>OC</b></div>
+        <h2 class="up59-h" id="up198-h">Update to keep playing</h2>
+        <p class="up59-line" id="up198-p">${line}</p>
+        ${kind === "app" ? `<p class="up59-ver">Your game: ${buildDay(BUILD)} · New version: ${buildDay(key)}</p>` : ""}
+        <div class="up198-acts">${url ? `<a class="up59-btn" href="${url}" target="_blank" rel="noopener">open Patreon</a>` : `<button type="button" class="up59-btn" data-up-restart>${tried ? "try again" : "update now"}</button>`}
+        ${tried ? '<button type="button" class="up198-later" data-up-later>keep playing</button>' : ""}</div>
+      </div>`;
+    veil.addEventListener("click", (ev) => {
+      if (ev.target.closest("[data-up-restart]")) go();
+      else if (ev.target.closest("[data-up-later]")) { want.later = Date.now() + LATER; keep({ id: want.id, at: Date.now(), later: want.later }); close(); look(); }
+    });
+    back = [...document.body.children].filter((el) => el !== veil && !["SCRIPT", "TEMPLATE"].includes(el.tagName) && !el.inert);
+    for (const el of back) el.inert = true;
+    document.body.append(veil);
+    addEventListener("keydown", onKey, true); addEventListener("focusin", onFocus, true);
+    veil.querySelector(".up59-btn").focus({ preventScroll: true });
+  };
+  /** Something new is there: «app» with its build, or «pack» with its version. */
+  const found = (kind, key, url = "") => {
+    // the game itself goes before its content: it brings the content along
+    if (want && (veil || want.kind === "app" || kind === "pack")) return;
+    const was = read(), id = `${kind}:${key}`, tried = was.id === id;
+    want = { kind, key, id, url, tried, later: tried ? was.later : 0 };
+    // nobody has begun here and nothing has been touched yet: the content comes in by itself, once
+    if (kind === "pack" && !tried && !touched && !betaPlayed() && !document.documentElement.classList.contains("v196-on")) { keep({ id, at: Date.now() }); location.reload(); return; }
+    look();
+  };
+  // a fight that is over has saved what it paid: its way to one more fight goes through the notice (the others leave the fight, and it comes there)
+  document.addEventListener("click", (ev) => {
+    if (!want || veil || (want.later ?? 0) > Date.now()) return;
+    const b = ev.target.closest?.("[data-bt-over] [data-bt-act], [data-ar127-again]");
+    if (!b || (b.dataset.btAct && !/^(?:again|next|stage:)/.test(b.dataset.btAct))) return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    show();
+  }, true);
+  return { found, busy, state: () => ({ want, on: !!veil }), /** New content is kept for someone who has not begun. */ fresh: () => want?.kind === "pack" };
+})();
+/** Round 59 · the pack asks for a newer game (its «app», from the Database’s page Lancio): only a game that cannot bring its own updates is sent
+ *  to get it, on the web by a reload, else on Patreon. */
+const updateCheck = () => {
+  if (PACK?.trying || autoUpdateOn() || window.OREH_GEST_ONLY) return;
+  const need = appNeed(keptBody());
+  if (need) UP198.found("app", need.build, /^https?:$/.test(location.protocol) ? "" : need.url);
 };
-const autoBlock = () => {
-  if (AUTO.veil) return;
-  AUTO.pill?.remove(); AUTO.pill = null;
-  const web = location.protocol !== "file:";
-  const veil = document.createElement("div");
-  veil.className = "up59";
-  veil.setAttribute("role", "alertdialog");
-  veil.setAttribute("aria-modal", "true");
-  veil.setAttribute("aria-labelledby", "up61-h");
-  veil.innerHTML = `<div class="up59-box">
-      <div class="up59-sigil" aria-hidden="true"><i></i><b>OC</b></div>
-      <h2 class="up59-h" id="up61-h">A new version is ready</h2>
-      <p class="up59-line">${web ? "Reload to play it." : "Restart to play it: it is already on your computer."} Your heroes and progress stay where they are.</p>
-      <button type="button" class="up59-btn" data-up-restart>${web ? "reload" : "restart"}</button>
-      <p class="up59-ver">Your game: ${buildDay(BUILD)} · New version: ${buildDay(AUTO.next)}</p>
-    </div>`;
-  veil.querySelector("[data-up-restart]").addEventListener("click", reload196);
-  for (const el of document.body.children) if (el !== veil && !["SCRIPT", "TEMPLATE"].includes(el.tagName)) el.inert = true;
-  document.body.append(veil);
-  AUTO.veil = veil;
-  const btn = veil.querySelector(".up59-btn");
-  addEventListener("keydown", (ev) => { if (ev.key === "Tab" || !veil.contains(ev.target)) { ev.preventDefault(); ev.stopImmediatePropagation(); btn.focus(); } }, true);
-  addEventListener("focusin", (ev) => { if (!veil.contains(ev.target)) btn.focus(); }, true);
-  btn.focus();
-};
-const autoShow = () => {
-  if (AUTO.veil) return;
-  if (!autoBusy()) { autoBlock(); return; }
-  if (!AUTO.pill) {
-    const pill = document.createElement("div");
-    pill.className = "up61-pill";
-    pill.setAttribute("role", "status");
-    document.body.append(pill);
-    AUTO.pill = pill;
-    pill.animate([{ opacity: 0, transform: "translate(-50%, -12px)" }, { opacity: 1, transform: "translate(-50%, 0)" }], { duration: 320, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
-  }
-  AUTO.pill.innerHTML = `<i aria-hidden="true"></i><span><b>New version ready.</b> It installs when this ${document.documentElement.dataset.smPlaying ? "summon" : "fight"} ends.</span>`;
-  // the fight or the summon ends: the note grows into the full-screen one
-  clearInterval(AUTO.timer);
-  AUTO.timer = setInterval(() => { if (!autoBusy()) { clearInterval(AUTO.timer); autoBlock(); } }, 700);
-};
+/* round 61 · updates that come by themselves. The PC app (its launcher) brings each new version from online as it opens and while the game runs,
+ * and writes update.js beside the game once the new files are in place; the web version (and a phone’s) finds update.json beside its page. */
+const AUTO = { next: null };
 const autoFound = (b) => {
   if (!/^\d{4}-\d\d-\d\d-\d{4}$/.test(String(b ?? "")) || b <= BUILD || AUTO.next) return;
   AUTO.next = b;
-  autoShow();
+  UP198.found("app", b);
 };
 const autoCheck = () => {
   if (!autoUpdateOn() || AUTO.next) return;
@@ -66346,6 +66454,9 @@ if (autoUpdateOn()) {
   setInterval(autoCheck, location.protocol === "file:" ? 60000 : 180000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) autoCheck(); });
 }
+// the content too is looked for while the game is open (every three minutes, and when the game comes back on screen), not at the opening only
+setInterval(() => { if (!document.hidden) packCheck(true); }, 180000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) packCheck(true); });
 setTimeout(packCheck, 1500);
 updateCheck();
 launchNote();
