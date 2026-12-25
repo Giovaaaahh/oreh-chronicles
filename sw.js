@@ -1,8 +1,8 @@
 // Oreh Chronicles: the pictures come from the cache once seen. On a PC the page itself is always asked fresh, and the cache only
 // stands in when there is no connection. On a phone the page opens from the cache too, when it is still today's (build.json says it).
-const PHONE = /iPhone|iPod|iPad|Android/.test(self.navigator.userAgent), BUILD = "2026-12-24-2321";
-const CACHE = PHONE ? "oreh-phone-1" : "oreh-ai-f4ddb6eaed", FONTS = "oreh-letters-1", PAGE = "page", LIST = "list";
-const OLD = {"name":"oreh-ai-ba6451b8c8","gone":[]};
+const PHONE = /iPhone|iPod|iPad|Android/.test(self.navigator.userAgent), BUILD = "2026-12-25-1540";
+const CACHE = PHONE ? "oreh-phone-1" : "oreh-ai-d7dad51b50", FONTS = "oreh-letters-1", PAGE = "page", LIST = "list";
+const OLD = {"name":"oreh-ai-f4ddb6eaed","gone":[]};
 const HOME = new URL("./", location).href, wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
 const rel = (u) => { const x = u.split(/[?#]/)[0]; return x.startsWith(HOME) ? decodeURIComponent(x.slice(HOME.length)) : null; };
 const PICTURE = /^(art|icons)\//;
