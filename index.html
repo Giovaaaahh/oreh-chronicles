@@ -20663,7 +20663,7 @@ const foeScale151 = (e) => {
   if (!e) return e;
   e.hp = Math.max(1, Math.round(e.hp * foeK151("hp")));
   e.max = Math.max(1, Math.round(e.max * foeK151("hp")));
-  e.atk = foeNow204("atk", e.atk, e.level, e.kind);
+  e.atk = foeNow204("atk", e.atk, e.level, e.kind); e.up205 = true;
   e.def = foeNow204("def", e.def, e.level, e.kind);
   return e;
 };
@@ -20705,15 +20705,24 @@ const back204 = (a, lv, x) => { const d = line204(HERO204, lv), G = 120 + 105 * 
 const root204 = (id) => { let k = id; while (typeof FOE_KINDS[k]?.made === "string" && FOE_KINDS[FOE_KINDS[k].made]) k = FOE_KINDS[k].made; return k; };
 const heavy204 = (lv, id, boss) => (!boss ? 1.4 : CHAL204.has(root204(id)) ? 1 : 1 + 0.1 * Math.min(1, (Math.max(1, lv) - 1) / 99));
 const bite204 = (id, lv) => { const b = BITE204[root204(id)] ?? 1; return Array.isArray(b) ? line204(b, lv) : b; };
-/** A mini boss’s ATK (it has half as much again): made from a boss’s kind it never needed the bite, so that goes. */
-const mini204 = (id, lv) => 1.5 / bite204(id, lv);
+/** Round 205 (29 Dec 2026, the user on map 2: «dobbiamo aumentare l’attacco dei nemici … mi fanno 60»; asked how much, they picked +300%, bosses +20%): players’
+ *  teams run well ahead of the level of the maps they are on. Every enemy’s ATK × 4, a boss’s and a mini boss’s × 1.2; up to level 10 nothing changes, for
+ *  who begins, and it is whole from level 25 (map 2). The Challenge’s bosses and the last one stay as they were; the Labyrinth (which follows the
+ *  team’s level) has its own line, mz191-data.js. */
+const RAISE205 = { foe: [[10, 1], [25, 4]], boss: [[10, 1], [25, 1.2]] };
+const STILL205 = new Set([...CHAL204, "stag", "herald", "herald2"]);
+const raise204 = (id, lv, boss) => (STILL205.has(root204(id)) ? 1 : line204(boss ? RAISE205.boss : RAISE205.foe, lv));
+/** A mini boss’s ATK (it has half as much again): made from a boss’s kind it never needed the bite, so that goes; its raise is a boss’s. */
+const mini204 = (id, lv, boss = !!FOE_KINDS[id]?.boss) => ((1.5 / bite204(id, lv)) * raise204(id, lv, true)) / raise204(id, lv, boss);
+/** An enemy’s ATK without the raise (what Ymir steals: with it she would hit a boss thirty times as hard). */
+const plain205 = (e) => Math.round(e.atk / (e.up205 ? raise204(e.kind, e.level, !!e.mini || !!FOE_KINDS[e.kind]?.boss) : 1));
 /** An enemy’s own stat (its pieces in) → the fight’s. */
 const foeNow204 = (k, own, lv, id, boss = !!FOE_KINDS[id]?.boss) => {
   const v = own * foeK151(k);
-  return Math.round(k === "def" ? v * line204(GUARD204, lv) * (WALL204[root204(id)] ?? 1) : k === "atk" ? bite204(id, lv) * turn204(v, lv, heavy204(lv, id, boss)) : v);
+  return Math.round(k === "def" ? v * line204(GUARD204, lv) * (WALL204[root204(id)] ?? 1) : k === "atk" ? raise204(id, lv, boss) * bite204(id, lv) * turn204(v, lv, heavy204(lv, id, boss)) : v);
 };
 /** … and back: the stat of its own that gives `now` in a fight (the one the Database keeps). */
-const foeOwn204 = (k, now, lv, id, boss = !!FOE_KINDS[id]?.boss) => (k === "def" ? now / line204(GUARD204, lv) / (WALL204[root204(id)] ?? 1) : k === "atk" ? back204(now / bite204(id, lv), lv, heavy204(lv, id, boss)) : now) / foeK151(k);
+const foeOwn204 = (k, now, lv, id, boss = !!FOE_KINDS[id]?.boss) => (k === "def" ? now / line204(GUARD204, lv) / (WALL204[root204(id)] ?? 1) : k === "atk" ? back204(now / bite204(id, lv) / raise204(id, lv, boss), lv, heavy204(lv, id, boss)) : now) / foeK151(k);
 // a relic's own stats go down with its hero's (the Arena reads the old ones, statsRaw151)
 for (const h of HEROINES) {
   const r = h.relic;
@@ -23593,7 +23602,7 @@ const foeGear189 = (K, lv, boss = !!K?.boss) => (K?.noItems || K?.tribe === "Cus
 /** An enemy's own numbers ({ hp, atk, def }) turned into the fight's. */
 const foeFight189 = (s, { gear = 0, mini = false, bite = 0, lv = 100, id = null, boss = !!FOE_KINDS[id]?.boss } = {}) => {
   const g = 1 + gear / 100, made = (k) => foeNow204(k, Math.round(Math.round(s[k]) * g), lv, id, boss);
-  const hp = Math.max(1, made("hp")), atk = mini ? Math.round(made("atk") * mini204(id, lv)) : made("atk");
+  const hp = Math.max(1, made("hp")), atk = mini ? Math.round(made("atk") * mini204(id, lv, boss)) : made("atk");
   return { hp: mini ? Math.round(hp * 2) : hp, atk: bite ? Math.round(atk * (1 + bite / 100)) : atk, def: made("def") };
 };
 /** The numbers of one difficulty as the Database wrote them, each held in its range; null when there are none. */
@@ -26523,7 +26532,7 @@ const MAZE191 = (() => {
     const fixed = M.type === "boss" && e.kind === C.boss.k ? C.boss.n : mini && e.kind === mini.k ? mini.n : null;
     const role = M.type === "boss" ? (e.kind === C.boss.k || K?.boss ? "boss" : "call") : mini ? (e.kind === mini.k || K?.boss ? "mini" : "call") : M.type === "elite" ? "elite" : "fight";
     const n = fixed ?? nums(M, role, e.kind, C.pow);
-    e.hp = e.max = n.hp; e.atk = n.atk; e.def = n.def; e.level = M.lv;
+    e.hp = e.max = n.hp; e.atk = n.atk; e.up205 = false; e.def = n.def; e.level = M.lv;
     return e;
   };
   /** A boss's or a mini boss's numbers where the Database places it: what it has in the fight when nothing is written. */
@@ -36078,7 +36087,7 @@ void main() {
         paintHand();
       },
       confuse: () => { m.overload = true; logIt("state", "Kaori: Confusion", "Golden Overdrive fails, she is overloaded until the end of the enemy turn"); toast("Confusion! Golden Overdrive fails: Kaori is overloaded until the end of the enemy turn"); const p = memAt(m); number(p.cx, p.cy, "overload", "is-resist"); },
-      steal: (e) => { m.steal = { atk: e.atk, def: e.def, turns: lasts(3) }; logIt("buff", `Ymir steals ${e.name}'s stats`, `+${fmt(e.atk)} ATK, +${fmt(e.def)} DEF · 3 turns`); toast(`Viper's Touch: Ymir steals ${e.name}'s stats for 3 turns`); },
+      steal: (e) => { const at = plain205(e); m.steal = { atk: at, def: e.def, turns: lasts(3) }; logIt("buff", `Ymir steals ${e.name}'s stats`, `+${fmt(at)} ATK, +${fmt(e.def)} DEF · 3 turns`); toast(`Viper's Touch: Ymir steals ${e.name}'s stats for 3 turns`); },
       queen: (allyId, e, pct) => {
         const ally = F.team.find((a) => a.id === allyId && !a.ko) ?? alive().filter((a) => a !== m).sort((a, b) => atkOf(b) - atkOf(a))[0] ?? m;
         if (!e || e.dead || !ally) return;
@@ -55820,11 +55829,16 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-12-29-attack205", date: "29 December", title: "Enemies hit harder", heroes: [], items: [
+      { t: "Four times the ATK", s: "From map 2 on, every normal enemy has four times the ATK it had this morning. On map 1 it grows little by little from level 10.", ic: "bolt" },
+      { t: "Bosses too", s: "Bosses and mini bosses get 20% more ATK. The Herald, the Challenge and the Labyrinth stay as they were.", ic: "boss" },
+      { t: "Bring your DEF", s: "Heroes far below a map's level can now fall to a single blow. Train them and give them DEF before you go on.", ic: "team" },
+    ] },
     { id: "2026-12-29-damage204", date: "29 December", title: "One rule for every blow", heroes: [], items: [
       { t: "The same formula for everyone", s: "Heroes, enemies and bosses, in the story and in the Arena: ATK × ability × ATK ÷ (ATK + DEF), then the crit. Attacks no longer have a minimum damage.", ic: "bolt" },
       { t: "DEF does its job", s: "A hero with as much DEF as the enemy has ATK takes half the blow; with twice as much, a third. The DEF you read is now the DEF the fight uses, so every hero's number is five times as big.", ic: "team" },
       { t: "No more lucky numbers", s: "The small random swing is gone: the same blow always deals the same damage, unless it crits.", ic: "arena" },
-      { t: "Enemies rebalanced", s: "Their ATK and DEF were set again, level by level, so every map stays about as hard as it was. Their HP are the same, but for the last boss: she has 60% more.", ic: "story" },
+      { t: "Enemies rebalanced", s: "Their ATK and DEF were set again, level by level. Their HP are the same, but for the last boss: she has 60% more.", ic: "story" },
     ] },
     { id: "2026-12-25-lastthrone203", date: "25 December", title: "The Last Throne, the end of the story", heroes: [], items: [
       { t: "25 new stages", s: "Beat Queen Ysmere and take the marble road, from 36-1 to the Last Throne at 40-5.", ic: "story" },
@@ -68995,7 +69009,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-29-0948";
+const BUILD = "2026-12-29-1049";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
