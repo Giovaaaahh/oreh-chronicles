@@ -12651,6 +12651,13 @@ img.gm-goldimg { display: inline-block; object-fit: contain; vertical-align: mid
 /* ══ round 192 · the Database's page Colpi ══ */
 .g192 .g166-band { margin-top: 18px; }
 .g192-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px 16px; }
+/* ══ round 204 · the formula on the Database's page Colpi ══ */
+.g204-f { margin: 0 0 18px; font: 600 clamp(20px, 1.5vw, 28px)/1.35 var(--font-display); color: var(--g-soft, inherit); }
+.g204-f b { color: var(--g-text); }
+.g204-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin: 18px 0 4px; }
+.g204-out p { display: grid; gap: 4px; margin: 0; padding: 16px 18px; border: 1px solid var(--g-line); background: var(--g-bg); }
+.g204-out span { font-size: 15px; }
+.g204-out b { font: 700 32px/1.05 var(--font-display); color: var(--g-text); }
 .g192-mz { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr)); gap: 16px; }
 .g192-fl { display: grid; gap: 14px; padding: 18px; border: 1px solid var(--g-line); background: var(--g-bg); }
 .g192-fl h3 { font-size: 22px; }
@@ -15981,7 +15988,7 @@ const HEROINES = [
       { name: "Extinction Order", effect: "Deals 250 / 370 / 500% ATK to every enemy and adds 1 / 2 / 3 Black Swords to each.", art: "art/skills/clea-ordine.webp", focus: [0.45, 0.18] },
       { name: "Black Hand", effect: "Deals 220 / 340 / 450% ATK to one enemy, 15 / 20 / 30% more for every Black Sword on it.", art: "art/skills/clea-mano-nera.webp", focus: [0.64, 0.33] },
     ],
-    passive: { name: "Black Court", effect: "For each Sacred Fox or Deity on the field, Clea included, those allies get +15% to every stat and take 12% less damage. They start the battle with a Black Shield (700% of their DEF); when an enemy breaks one, that ally gets Dark Fury: ATK +300% for 2 turns." },
+    passive: { name: "Black Court", effect: "For each Sacred Fox or Deity on the field, Clea included, those allies get +15% to every stat and take 12% less damage. They start the battle with a Black Shield (140% of their DEF, 700% in the Arena); when an enemy breaks one, that ally gets Dark Fury: ATK +300% for 2 turns." },
     ultimate: { name: "Judgment", effect: "Deals 1250% ATK to one enemy, a sure critical hit if it carries 2 or more Black Swords. If it survives, you may give up half her HP to cast it again for free." },
     talent: { name: "Sword Harvest", effect: "Counts every Black Sword on the field and leaves them where they are: +12.5% to all her stats for each one, for 3 turns. With 8 or more she always crits for those 3 turns. Recharges 3 turns after it ends.", condition: "a Black Sword is on the field" },
     relic: { name: "Tyrant's Scepter", stats: { atk: 0, def: 0, hp: 0 }, boost: [],
@@ -20644,23 +20651,69 @@ const copyStat = (h, n) => (n >= 3 ? h.copies?.c3?.stat ?? 0 : 0) + (n >= 6 ? h.
 // 30 Nov, a third touch (the user: «così il player non fa più danno … aumenta l'attacco di tutti del 10% tenendo conto del vecchio
 // atk … se prima avevano 10'000 e oggi 1'000, da dopo devono avere 2'000»; the heroes only, the user's pick): a hero's ATK 0.1 → 0.2;
 // then «aumenta di un altro 10%», again 10% of the old ATK (the user's pick): 0.2 → 0.3
-const STAT151 = { hero: { hp: 0.315, atk: 0.3, def: 0.1 }, foe: { hp: 0.315, atk: 0.22, def: 0.2 }, sr: 1.15 };
+// round 204, 29 Dec: one damage formula for everyone, where the DEF written is the DEF that counts (dmg204.js): a hero's DEF 0.1 → 0.5
+const STAT151 = { hero: { hp: 0.315, atk: 0.3, def: 0.5 }, foe: { hp: 0.315, atk: 0.22, def: 0.2 }, sr: 1.15 };
 /** A hero's factor for one stat (crit and the rest stay as they are). */
 const heroK151 = (h, k) => (STAT151.hero[k] ?? 1) * (k in STAT151.hero && h && baseRarity(h) === "SR" ? STAT151.sr : 1);
 const foeK151 = (k) => STAT151.foe[k] ?? 1;
 /** HP, ATK and DEF of a hero's numbers, as the game now uses them. */
 const heroScale151 = (h, s) => (s ? { ...s, atk: Math.round((s.atk ?? 0) * heroK151(h, "atk")), def: Math.round((s.def ?? 0) * heroK151(h, "def")), hp: Math.round((s.hp ?? 0) * heroK151(h, "hp")) } : s);
-/** An enemy as it is made: its HP (and max), ATK and DEF. */
+/** An enemy as it is made: its HP (and max), ATK and DEF (these two by its level: dmg204.js). */
 const foeScale151 = (e) => {
   if (!e) return e;
   e.hp = Math.max(1, Math.round(e.hp * foeK151("hp")));
   e.max = Math.max(1, Math.round(e.max * foeK151("hp")));
-  e.atk = Math.round(e.atk * foeK151("atk"));
-  e.def = Math.round(e.def * foeK151("def"));
+  e.atk = foeNow204("atk", e.atk, e.level, e.kind);
+  e.def = foeNow204("def", e.def, e.level, e.kind);
   return e;
 };
-/** A DEF as the guard reads it: at its old size (a hero's ÷0.1, an enemy's ÷0.2), so it stops the same share of a blow as before. */
-const fairDef151 = (def, side) => def / (side === "foe" ? STAT151.foe.def : STAT151.hero.def);
+/* ══════════ Round 204 · one damage formula for everyone (the user, 29 Dec 2026: «Elimina il danno minimo obbligatorio del 16–22% degli HP massimi e
+ * utilizza la stessa formula per tutti i personaggi, nemici e boss»):
+ *     damage = ATK × ability × ATK ÷ (ATK + DEF) × the crit’s multiplier, when it lands; rounded once, at the end
+ * ATK and DEF are those of that moment, buffs and debuffs in. A defender’s HP never count, there is no least damage and no dice. What the game adds
+ * on top (types, states, passives, resistances, shields) multiplies or soaks the result once, where it always did.
+ * 150 ATK at 100% against 20, 150 and 300 DEF: 132, 75 and 50; with a 150% crit on 300 DEF: 75. ══════════ */
+/** What is left of a blow after a DEF (1 = all of it). */
+const dmgDef204 = (atk, def) => (atk > 0 ? atk / (atk + Math.max(0, def)) : 0);
+/** A blow before the crit and the single factors; `skill` 1 = 100%. */
+const dmg204 = (atk, def, skill = 1) => atk * skill * dmgDef204(atk, def);
+const finalDmg204 = (atk, def, skill = 1, crit = 1) => Math.round(dmg204(atk, def, skill) * crit);
+
+/* ── the progression that goes with it (the user: «Eventuali squilibri devono essere risolti intervenendo sulla progressione di ATK, DEF e HP») ──
+ * The DEF on the sheets was not the one that counted: the old rule read a hero’s ten times over and an enemy’s five, against the attacker’s level,
+ * and raised an enemy’s blow by 40% out of sight. Now the number written is the number used, so the numbers moved: a hero’s DEF ×5 (STAT151), an
+ * enemy’s DEF and ATK by its level, here, so that a hero in step with an enemy takes from it what it took before, and fells it in as many blows.
+ * HP are untouched, but for the last boss’s (60% more, in her kind). Measured on whole fights: strumenti/prova-progressione204.cjs, bilancia204.cjs. ── */
+/** The DEF of a hero in step with a level (their stars and gear). */
+const HERO204 = [[1, 55], [10, 465], [30, 1540], [50, 2750], [70, 4350], [90, 6500], [100, 8600]];
+/** How many times its old DEF an enemy has. */
+const GUARD204 = [[1, 2.9], [20, 3], [45, 3.3], [65, 3.8], [85, 4.5], [100, 5]];
+/** The bosses whose blow stood on the least share of max HP: more ATK takes its place (a factor, or a line by level), so that over all the heroes in step
+ *  it weighs what it weighed. The last two’s are those of the teams that get to them, whose DEF rises in the fight. */
+const BITE204 = { vixen: 1.6, wraith: 1.55, pale: 1.55, tide: 1.5, maw: 1.35, abyss: 1.23, nerelle: 1.15, altea: 1.2, ysmere: 1.1, herald: 1.45, herald2: 1.45, grumblesack: [[40, 1], [70, 1.1], [100, 1.15]],
+  guardX: [[79, 1.42], [90, 1.58], [95, 2], [100, 2.3]], guardY: [[84, 1.12], [90, 1.12], [95, 1.23], [100, 1.34]] };
+/** A boss’s DEF on top of the line: the teams that get to it strike with far more ATK than a hero in step. (The last boss has more HP instead, in her
+ *  kind: a DEF that stops them would stop everyone else twice over.) */
+const WALL204 = { ysmere: 1.5 };
+/** The Challenge’s own bosses: nothing raised their blows. */
+const CHAL204 = new Set(["shade", "kingRaid", "reflection", "firebird", "phoenix", "aelin", "naeris"]);
+const line204 = (T, lv) => { let a = T[0]; for (const b of T) { if (lv <= b[0]) return b[0] === a[0] ? b[1] : a[1] + ((b[1] - a[1]) * (lv - a[0])) / (b[0] - a[0]); a = b; } return a[1]; };
+/** An ATK of before → the one that takes as much now, at a level; `x` what it was raised by out of sight. And back. */
+const turn204 = (v, lv, x) => { const d = line204(HERO204, lv), G = 120 + 105 * (Math.max(1, lv) - 1), t = (v * x * G) / (G + 2 * d); return (t + Math.sqrt(t * t + 4 * t * d)) / 2; };
+const back204 = (a, lv, x) => { const d = line204(HERO204, lv), G = 120 + 105 * (Math.max(1, lv) - 1); return a > 0 ? (((a * a) / (a + d)) * (G + 2 * d)) / G / x : 0; };
+/** The kind an enemy was made from (the Database’s copies go back to the first one). */
+const root204 = (id) => { let k = id; while (typeof FOE_KINDS[k]?.made === "string" && FOE_KINDS[FOE_KINDS[k].made]) k = FOE_KINDS[k].made; return k; };
+const heavy204 = (lv, id, boss) => (!boss ? 1.4 : CHAL204.has(root204(id)) ? 1 : 1 + 0.1 * Math.min(1, (Math.max(1, lv) - 1) / 99));
+const bite204 = (id, lv) => { const b = BITE204[root204(id)] ?? 1; return Array.isArray(b) ? line204(b, lv) : b; };
+/** A mini boss’s ATK (it has half as much again): made from a boss’s kind it never needed the bite, so that goes. */
+const mini204 = (id, lv) => 1.5 / bite204(id, lv);
+/** An enemy’s own stat (its pieces in) → the fight’s. */
+const foeNow204 = (k, own, lv, id, boss = !!FOE_KINDS[id]?.boss) => {
+  const v = own * foeK151(k);
+  return Math.round(k === "def" ? v * line204(GUARD204, lv) * (WALL204[root204(id)] ?? 1) : k === "atk" ? bite204(id, lv) * turn204(v, lv, heavy204(lv, id, boss)) : v);
+};
+/** … and back: the stat of its own that gives `now` in a fight (the one the Database keeps). */
+const foeOwn204 = (k, now, lv, id, boss = !!FOE_KINDS[id]?.boss) => (k === "def" ? now / line204(GUARD204, lv) / (WALL204[root204(id)] ?? 1) : k === "atk" ? back204(now / bite204(id, lv), lv, heavy204(lv, id, boss)) : now) / foeK151(k);
 // a relic's own stats go down with its hero's (the Arena reads the old ones, statsRaw151)
 for (const h of HEROINES) {
   const r = h.relic;
@@ -23510,11 +23563,11 @@ const FOE_KINDS = {
     kit194: { p: ["Well Preserved", "While he stands, the debuffs on your heroes never run out. Only a cleanse takes them off."], 1: ["Long Needle", "190% on a hero and Poison: 6% of max HP a turn, ATK −10%."], 2: ["Neat Stitches", "The enemy with the least HP heals 25% of its max HP and loses every debuff."], u: ["Open Casket", "300% on the hero with the most debuffs, 20% more for each."] } },
   ottoline: { name: "Queen Mother Ottoline", tribe: "The Waking Court", attr: "dark", boss: true, hpBoost: 2, lv1: { hp: 1900, atk: 224, def: 70 }, lv100: { hp: 80000, atk: 9300, def: 4900 }, faces: [{ art: FOE_ART("throne-ottoline"), focus: [0.59, 0.28], rarity: "UR" }],
     kit194: { p: ["House Rules", "Each turn she sets a rule, never the same twice running. No running: your third card deals half. No shouting: area attacks deal half. No pointing: attacks on one enemy deal half."], 1: ["By the Ear", "220% on a hero, ATK −30% for 2 turns."], 2: ["Sit Down", "140% on a hero, who sits out your next turn. A cleanse gets them up."], u: ["He Needs His Sleep", "300% on every hero, and the team's buffs end."] } },
-  herald: { name: "The Herald", tribe: "The Waking Court", attr: "dark", boss: true, hpBoost: 2.2, crit: 0.3, lv1: { hp: 2600, atk: 172, def: 54 }, lv100: { hp: 112000, atk: 7200, def: 3900 }, faces: [{ art: FOE_ART("throne-herald"), focus: [0.56, 0.26], rarity: "LR" }],
+  herald: { name: "The Herald", tribe: "The Waking Court", attr: "dark", boss: true, hpBoost: 3.5, crit: 0.3, lv1: { hp: 2600, atk: 172, def: 54 }, lv100: { hp: 112000, atk: 7200, def: 3900 }, faces: [{ art: FOE_ART("throne-herald"), focus: [0.56, 0.26], rarity: "LR" }],
     kit194: { p: ["Absolute Authority", "The first critical hit she takes in each round gives her Counter and raises her Crit Damage by 20%, for 2 turns. Once a round. Counter: she strikes back at 60% whoever attacks her."], 1: ["Little Light", "260% on a hero, who cannot be healed for 2 turns."], 2: ["Take a Number", "180% on every hero, who each lose an orb."], u: ["Closing Time", "300% on every hero, and the team's buffs end."] },
     pal194: { c: "#ff3a45", l: "#fff0ea", m: "#d9a441", d: "#140306" }, pics194: { 1: { art: FOE_ART("throne-herald-skill-1"), focus: [0.58, 0.27] }, 2: { art: FOE_ART("throne-herald-skill-2"), focus: [0.67, 0.32] }, u: { art: FOE_ART("throne-herald-ult"), focus: [0.58, 0.29] } },
     more194: "She has no normal attacks, and her blows are critical 30% of the time. When she falls she comes back as The Herald, Off the Clock, at full HP." },
-  herald2: { name: "The Herald, Off the Clock", tribe: "The Waking Court", attr: "dark", boss: true, hpBoost: 2.2, crit: 0.3, lv1: { hp: 2600, atk: 172, def: 54 }, lv100: { hp: 112000, atk: 7200, def: 3900 }, faces: [{ art: FOE_ART("throne-herald2"), focus: [0.58, 0.27], rarity: "LR" }],
+  herald2: { name: "The Herald, Off the Clock", tribe: "The Waking Court", attr: "dark", boss: true, hpBoost: 3.5, crit: 0.3, lv1: { hp: 2600, atk: 172, def: 54 }, lv100: { hp: 112000, atk: 7200, def: 3900 }, faces: [{ art: FOE_ART("throne-herald2"), focus: [0.58, 0.27], rarity: "LR" }],
     kit194: { p: ["Void Devourer", "When she attacks, she removes 1 active buff from her target and heals 40% of the damage she deals. For each buff removed she gains a Void Shield: it cancels the next hit she takes, whatever its size, and is spent. No buff, no shield."], 1: ["Denied", "280% on a hero in chains: no ultimate on your next turn."], 2: ["Overtime", "180% on every hero, and she gains two orbs."], u: ["Severance", "Six blows of 50% on every hero, and Burn for 2 turns: 6% of max HP a turn."] },
     pal194: { c: "#ff3a45", l: "#fff0ea", m: "#d9a441", d: "#140306" }, pics194: { 1: { art: FOE_ART("throne-herald2-skill-1"), focus: [0.66, 0.34] }, 2: { art: FOE_ART("throne-herald2-skill-2"), focus: [0.59, 0.33] }, u: { art: FOE_ART("throne-herald2-ult"), focus: [0.56, 0.31] } },
     more194: "She has no normal attacks, and her blows are critical 30% of the time." },
@@ -23538,9 +23591,9 @@ const foeRank189 = (lv) => (lv >= 80 ? "LR" : lv >= 65 ? "UR" : lv >= 50 ? "SSR"
 /** What its pieces add to each of its stats, in %. */
 const foeGear189 = (K, lv, boss = !!K?.boss) => (K?.noItems || K?.tribe === "Custom boss" ? 0 : (boss ? 2 : 1) * ITEM_PCT[foeRank189(lv)]);
 /** An enemy's own numbers ({ hp, atk, def }) turned into the fight's. */
-const foeFight189 = (s, { gear = 0, mini = false, bite = 0 } = {}) => {
-  const g = 1 + gear / 100, made = (k) => Math.round(Math.round(Math.round(s[k]) * g) * foeK151(k));
-  const hp = Math.max(1, made("hp")), atk = mini ? Math.round(made("atk") * 1.5) : made("atk");
+const foeFight189 = (s, { gear = 0, mini = false, bite = 0, lv = 100, id = null, boss = !!FOE_KINDS[id]?.boss } = {}) => {
+  const g = 1 + gear / 100, made = (k) => foeNow204(k, Math.round(Math.round(s[k]) * g), lv, id, boss);
+  const hp = Math.max(1, made("hp")), atk = mini ? Math.round(made("atk") * mini204(id, lv)) : made("atk");
   return { hp: mini ? Math.round(hp * 2) : hp, atk: bite ? Math.round(atk * (1 + bite / 100)) : atk, def: made("def") };
 };
 /** The numbers of one difficulty as the Database wrote them, each held in its range; null when there are none. */
@@ -24175,7 +24228,7 @@ const autoEquip85 = (id) => {
     weakPoint: "Weak Point: ×3 damage on an enemy with a debuff (any bad effect, such as damage every turn or a lowered stat).",
     flame: "Eternal Flame: the enemy deals 35% less and takes 35% more damage for each one (up to 5). It never fades.",
     sword: "Black Sword: the enemy takes 7.5% more damage for each one. It never fades.",
-    blackShield: "Black Shield: it absorbs damage equal to 700% of that ally's DEF. When an enemy breaks it, that ally gets Dark Fury.",
+    blackShield: "Black Shield: it absorbs damage equal to 140% of that ally's DEF (700% in the Arena). When an enemy breaks it, that ally gets Dark Fury.",
     fury: "Dark Fury: ATK +300% for 2 turns.",
     burn: "Burn: the enemy loses 3% of its max HP every turn for each Burn (up to 6). It lasts 3 turns.",
     bruise: "Bruise: the enemy takes 15% more damage for each one (up to 5). It lasts 3 turns.",
@@ -25294,7 +25347,7 @@ BOSSES.push({ id: "reflection", name: "The Pale Reflection", token: "reflection:
 const CH112 = { diff: "normal" };
 const CH112_DIFF = [["easy", "Easy"], ["normal", "Normal"], ["hard", "Hard"]];
 /** What a difficulty does to a boss's numbers (Normal is the boss as the Database has it). */
-const CH112_MUL = { easy: { hp: 0.6, atk: 0.75 }, normal: { hp: 1, atk: 1 }, hard: { hp: 1.4, atk: 1.25 } };
+const CH112_MUL = { easy: { hp: 0.6, atk: 0.82 }, normal: { hp: 1, atk: 1 }, hard: { hp: 1.4, atk: 1.17 } };
 /** The Pale Reflection's gifts until the Database says otherwise: off for the players, and a set for each difficulty. */
 const CH112_DEF = { "bm-reflection": { on: false, until: null, rw: {
   easy: { first: { gems: 30, items: { dust: 3000 } }, every: { items: { dust: 500 } } },
@@ -25334,7 +25387,7 @@ FOE_KINDS.phoenix = { name: "The Phoenix Reborn", tribe: "The Ashen Sky", attr: 
   // 1 Sunfall, 2 Pyre Feast, 3 her Eruption (her own picture, whole: she has no band of her own for it)
   pics142: { 1: { art: FOE_ART("challenge-phoenix-skill-1"), focus: [0.5, 0.7], face: [0.37, 0.53, 0.62, 0.83] }, 2: { art: FOE_ART("challenge-phoenix-skill-2"), focus: [0.6, 0.16], face: [0.52, 0.04, 0.74, 0.26] }, 3: { art: FOE_ART("challenge-phoenix-wide"), focus: [0.525, 0.24], face: [0.42, 0.06, 0.66, 0.34] } } };
 /** Easy has a quarter less of every number, Hard 35% more (the user: «Facile … 25% di stats in meno … Difficile … aumentate del 35%»). */
-const CH142_MUL = { easy: { hp: 0.75, atk: 0.75, def: 0.75 }, normal: { hp: 1, atk: 1, def: 1 }, hard: { hp: 1.35, atk: 1.35, def: 1.35 } };
+const CH142_MUL = { easy: { hp: 0.75, atk: 0.82, def: 0.75 }, normal: { hp: 1, atk: 1, def: 1 }, hard: { hp: 1.35, atk: 1.25, def: 1.35 } };
 BOSSES.push({ id: "firebird", name: "The Undying Firebird", token: "firebird:UR", shards: [4, 6], gems: 10, level: 100, mul142: CH142_MUL,
   note: "Heat rises over its head: at 10 it erupts on your whole team. Fire cards stoke it, Water cards cool it. At 0 HP it is reborn: The Phoenix Reborn." });
 /** Its gifts until the Database says otherwise: those of The Pale Reflection (the user: «Per i drop sono uguali a the pale coso»). */
@@ -26447,8 +26500,8 @@ const MAZE191 = (() => {
   // hero at Lv 1, a floor later there are four), then what a tile adds: [HP, ATK]. Measured with whole fights: strumenti/round191-bilancia.cjs
   const CURVE = {
     hp: [[0.28, 0.42, 0.62, 0.74, 0.85, 0.95, 1.02, 1.08], [1.35, 1.4, 1.5, 1.6, 1.7, 1.75, 1.8, 1.9], [1.9, 2, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6]],
-    atk: [[0.4, 0.6, 0.85, 1, 1.1, 1.2, 1.3, 1.35], [1.25, 1.3, 1.35, 1.4, 1.45, 1.5, 1.55, 1.6], [1.5, 1.55, 1.6, 1.65, 1.7, 1.75, 1.8, 1.85]],
-    fight: [1, 1], elite: [1.5, 1.2], mini: [3.2, 1.45], call: [0.5, 0.7], boss: [[6, 1.9], [9.5, 2.4], [14, 2.9]],
+    atk: [[0.95, 0.98, 1.03, 1.12, 1.21, 1.3, 1.38, 1.43], [1.39, 1.44, 1.5, 1.55, 1.61, 1.67, 1.72, 1.77], [1.7, 1.76, 1.82, 1.88, 1.95, 2.01, 2.07, 2.13]],
+    fight: [1, 1], elite: [1.5, 1.2], mini: [3.2, 1.45], call: [0.5, 0.7], boss: [[6, 2.35], [9.5, 3], [14, 3.55]],
   };
   // a boss whose own rules weigh more than its numbers: Ashfang's hide gives back a share of its HP, the Nymph comes back twice, the Firebird
   // once, others call for help or cover themselves: [HP, ATK] so that each is a fair guard (a fit team is left with about half its HP)
@@ -26459,8 +26512,8 @@ const MAZE191 = (() => {
   const nums = (M, role, k, power = 100) => {
     const s = own(k, M.lv), p = plain(M.lv), row = (t) => { const i = Math.floor(M.step), x = t[M.fi]; return i >= 7 ? x[7] : x[i] + (x[i + 1] - x[i]) * (M.step - i); }, r = role === "boss" ? CURVE.boss[M.fi] : CURVE[role], pow = power / 100;
     const at = role === "boss" ? FIT[k] ?? [1, 1] : [row(CURVE.hp), row(CURVE.atk)], q = s && s.hp > 0 && s.atk > 0 ? Math.sqrt((s.hp / p.hp) / (s.atk / p.atk)) : 1, sh = Math.min(1.35, Math.max(0.74, q));
-    const hp = Math.max(1, Math.round(p.hp * at[0] * r[0] * sh * pow)), atk = Math.max(1, Math.round((p.atk * at[1] * r[1] * pow) / sh));
-    return { hp, atk, def: Math.max(0, Math.round(p.def * (role === "boss" ? 1.6 : role === "mini" ? 1.35 : 1) * (s?.def > 0 ? Math.min(1.5, Math.max(0.6, Math.sqrt(s.def / p.def))) : 1))) };
+    const hp = Math.max(1, Math.round(p.hp * at[0] * r[0] * sh * pow)), atk = Math.max(1, Math.round(turn204((p.atk * at[1] * r[1] * pow) / sh, M.lv, heavy204(M.lv, null, !!FOE_KINDS[k]?.boss))));
+    return { hp, atk, def: Math.max(0, Math.round(3 * p.def * (role === "boss" ? 1.6 : role === "mini" ? 1.35 : 1) * (s?.def > 0 ? Math.min(1.5, Math.max(0.6, Math.sqrt(s.def / p.def))) : 1))) };
   };
   /** An enemy just made, with its tile's numbers (the Database's as they are). */
   const put = (e, run) => {
@@ -26494,41 +26547,20 @@ const MAZE191 = (() => {
   };
   return { POOL, FLOOR, CURVE, cfg, level, placeable, can, who, tile, eliteAt, nums, put, auto, taken, give, plain };
 })();
-/* ══════════ round 192 · an enemy's normal blows bite (the user, 20 Dec 2026: «Gli auto attacchi o attacchi normali dei nemici non fanno un cavolo di
- * danno. Dobbiamo buffarli»; on +50%: «non basta … al lv1 mi tolgono 18 quando ho 1k di vita»). Everywhere an enemy fights: the maps, the mini
- * bosses, the veins, the events, the Labyrinth. Not in the Challenge (its bosses were raised in round 183), nor in the Arena (heroes only).
- *  · each normal blow is stronger by the enemy's level (k1 at Lv 1, k100 at Lv 100; a boss b1 and b100), an ultimate or a boss's skill by `u`;
- *  · and it takes at least a share of the hero's max HP, whatever the DEF: `fl` by the enemy's rarity (`mz` by the Labyrinth's floor: first
- *    row, last row, guard), before the card's own percent, the element, and what the team does to take less. A hero far above the enemy's level
- *    feels it less, by the two levels;
- *  · from the fourth turn of a wave it grows (a boss's from the eighth: its fight is long by nature, and its blows were heavy already):
- *    +`up`% a turn, up to +`cap`%, so nobody heals for ever.
- * The ATK the Database shows stays as it is written. Every number here is the Database's (the pack's «hits», page Colpi). ══════════ */
+/* ══════════ round 192, then 204 · the fight that drags on: from the fourth turn of a wave an enemy's blows grow (a boss's from the eighth: its
+ * fight is long by nature), +`up`% a turn, up to +`cap`%, so nobody heals for ever. It shows among the enemy's states. Not in the Challenge, nor in
+ * the Arena. What round 192 had beside it, the least share of a hero's max HP and the hidden ×1.4 and ×1.1 on the blows, is gone (the user,
+ * 29 Dec 2026: «Elimina il danno minimo obbligatorio … utilizza la stessa formula per tutti»): an enemy hits with its ATK alone, dmg204.
+ * The numbers here are the Database's (the pack's «hits», page Colpi). ══════════ */
 const HIT192 = (() => {
-  const DEF = { k1: 1.4, k100: 1.4, b1: 1, b100: 1.1, u: 1.1, fl: { N: 8, R: 9, SR: 11, SSR: 15, UR: 17, LR: 19, mini: 20, boss: 22 }, mz: [[7, 8, 10], [8, 10, 13], [10, 13, 17]], from: 4, fromB: 8, up: 10, cap: 100 };
+  const DEF = { from: 4, fromB: 8, up: 10, cap: 100 };
   const cfg = (src = PACK?.body?.hits) => {
     const o = src && typeof src === "object" ? src : {}, n = (v, lo, hi, d) => pnum(v, lo, hi, d);
-    return { k1: n(o.k1, 0.1, 20, DEF.k1), k100: n(o.k100, 0.1, 20, DEF.k100), b1: n(o.b1, 0.1, 20, DEF.b1), b100: n(o.b100, 0.1, 20, DEF.b100), u: n(o.u, 0.1, 20, DEF.u),
-      fl: Object.fromEntries(Object.entries(DEF.fl).map(([k, v]) => [k, n(o.fl?.[k], 0, 100, v)])), mz: DEF.mz.map((r, i) => r.map((v, j) => n(o.mz?.[i]?.[j], 0, 100, v))), from: Math.round(n(o.from, 2, 99, DEF.from)), fromB: Math.round(n(o.fromB, 2, 99, DEF.fromB)), up: n(o.up, 0, 100, DEF.up), cap: n(o.cap, 0, 1000, DEF.cap) };
+    return { from: Math.round(n(o.from, 2, 99, DEF.from)), fromB: Math.round(n(o.fromB, 2, 99, DEF.fromB)), up: n(o.up, 0, 100, DEF.up), cap: n(o.cap, 0, 1000, DEF.cap) };
   };
-  const off = (run) => !run || !!run.ch112;
   /** How much the wave has gone on: what its enemies' blows grow by (0.2 = +20%). */
-  const anger = (F, run, e) => { if (off(run)) return 0; const c = cfg(), from = e?.boss ? c.fromB : c.from, age = (F.turn ?? 1) - (F.from192 ?? 1) + 1; return age < from ? 0 : Math.min(c.cap, (age - from + 1) * c.up) / 100; };
-  /** The least a blow of 100% takes, as a share of the hero's max HP. */
-  const least = (e, lv, run, c) => {
-    const M = run.mz191; let s;
-    if (M) { const r = c.mz[M.fi]; s = M.type === "boss" ? (e.boss ? r[2] : r[0]) : r[0] + ((r[1] - r[0]) * Math.min(7, M.step)) / 7; s *= (M.type === "elite" ? (M.mini >= 0 ? 1.5 : 1.2) : 1) * (MAZE191.cfg(M.fi).pow / 100); }
-    else s = e.boss ? c.fl.boss : e.mini ? c.fl.mini : c.fl[e.rarity] ?? c.fl.SR;
-    return (s / 100) * Math.min(1, (e.level ?? 1) / Math.max(1, lv));
-  };
-  /** A blow: `how` "n" a normal one, "u" an ultimate or a boss's skill; `d` what ATK, element and DEF make of it, `k` the element. */
-  const blow = (e, m, run, how, d, k, F) => {
-    if (off(run) || e.duel127 != null || !(e.atk > 5)) return null;
-    const c = cfg(), t = Math.min(1, Math.max(0, ((e.level ?? 1) - 1) / 99)), x = how === "u" ? c.u : e.boss ? c.b1 + (c.b100 - c.b1) * t : c.k1 + (c.k100 - c.k1) * t;
-    const a = d * x, b = m.max * least(e, m.lv, run, c) * k, g = 1 + anger(F, run, e);
-    return { d: Math.max(a, b) * g, say: [a >= b ? `× ${x.toFixed(2)} heavy blow` : `→ at least ${((b / m.max) * 100).toFixed(1)}% of max HP`, g > 1 && `× ${g.toFixed(1)} the fight drags on`].filter(Boolean) };
-  };
-  return { DEF, cfg, blow, anger, least };
+  const anger = (F, run, e) => { if (!run || run.ch112 || e?.duel127 != null) return 0; const c = cfg(), from = e?.boss ? c.fromB : c.from, age = (F.turn ?? 1) - (F.from192 ?? 1) + 1; return age < from ? 0 : Math.min(c.cap, (age - from + 1) * c.up) / 100; };
+  return { DEF, cfg, anger };
 })();
 /** An enemy as a fight makes it: on the Labyrinth's tiles it takes the tile's strength, anywhere else its own. */
 const foeMade191 = (token, lv, run) => MAZE191.put(spawnFoe(token, lv), run);
@@ -26587,8 +26619,7 @@ const btMult = (a, d) => {
   if (d === "light" && a !== "light") k *= 0.9;
   return Math.round(k * 1000) / 1000;
 };
-/** Defence takes its share off every hit, measured against the attacker's level. */
-const btGuard = (def, lv = 1) => { const K = 120 + 105 * (Math.max(1, lv) - 1); return K / (K + Math.max(0, def)); };
+
 const btWait = (ms) => new Promise((resolve) => setTimeout(resolve, REDUCED ? Math.min(ms, 40) : ms));
 const btPick = (list) => list[Math.floor((window.__rng127 ?? Math.random)() * list.length)];
 const FLAME_MAX = 5, BURN_MAX = 6, BRUISE_MAX = 5;
@@ -28068,8 +28099,7 @@ const ART_EDGES64 = {"art/albert.webp":{"l":0.31,"r":0.04,"t":0.44,"b":0.77},"ar
 const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
   // round 191: on the Labyrinth's tiles an enemy has its tile's strength; anywhere else its own
   const spawnFoe = (token, lv) => foeMade191(token, lv, run);
-  // round 151: a DEF read at its old size, so it stops the same share of a blow as before the rework (a duel keeps the Arena's numbers)
-  const guard151 = (def, side) => (DUEL127?.on ? def : fairDef151(def, side));
+
   let uid = 0, busy = false, run = runOf("raid", "shade"), live = false, countdown = 0, paused = false;
   /* the moving lines of the first pull, kept across fights: drawn only while the fight is on screen */
   const lines = document.createElement("canvas");
@@ -28909,19 +28939,20 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     if (isTrue(m)) p.push("×3 True form");
     return p.join(" · ");
   };
-  /** A heroine's hit on an enemy before the dice: the number, and every multiplier that made it. */
+  /** A hero's hit on an enemy (dmg204, then the single factors): the number, and every multiplier that made it. */
   const hitMath = (m, e, pct, o = {}) => {
     const parts = [], atk = o.atkStat ?? atkOf(m);
     let k = m.relic && m.id === "rin" ? 1.5 : btMult(m.h.attr, e.attr);
     if ((o.superEff || m.buffs.some((b) => b.superEff) || (isReo(m) && m.form === "buio") || (isOreh(m) && (m.relic || m.nadir > 0)) || periOn172(m)) && k < 1.5) k = 1.5;
     if (k !== 1) parts.push([`×${k} ${k > 1 ? "type" : "resisted"}`, k > 1 ? "gold" : ""]);
     const pierce = (m.id === "ana" && m.ice?.t > 0 ? 1 + 1.5 * m.ice.n : 1) * (o.pierceX ?? 1);
-    let d = (atk * pct) / 100 * k * btGuard(o.rage89 || o.astral172 ? 0 : guard151(foeDef(e) / pierce, "foe"), m.lv) * (o.bonus ?? 1);
+    const def = o.rage89 || o.astral172 ? 0 : foeDef(e) / pierce;
+    let d = dmg204(atk, def, pct / 100) * k * (o.bonus ?? 1);
     if (DUEL127?.on && m.duel127 != null) { const k127 = duelAtkMul127(m); if (k127 !== 1) { d *= k127; parts.push([`×${k127.toFixed(2)} its own states`, ""]); } }
     if (o.rage89) parts.push(["Raging Fire: no DEF, no damage reduction", "hot"]);
     if (pierce > 1) parts.push([`Pierce +${Math.round((pierce - 1) * 100)}%`, "hot"]);
     if ((o.bonus ?? 1) !== 1) parts.push([`×${o.bonus.toFixed(2)} ${o.bonusLabel ?? "card"}`, "hot"]);
-    if (o.pierce) { d += 0.45 * e.def; parts.push(["+45% of its DEF pierce", ""]); }
+
     if (o.inferno && e.flame) { d *= 1 + 0.4 * e.flame; parts.push([`×${(1 + 0.4 * e.flame).toFixed(1)} Inferno`, "hot"]); }
     if (e.flame) { d *= 1 + 0.35 * e.flame; parts.push([`×${(1 + 0.35 * e.flame).toFixed(2)} Eternal Flame`, "hot"]); }
     if (e.sword) { d *= 1 + 0.075 * e.sword; parts.push([`×${(1 + 0.075 * e.sword).toFixed(3)} Black Swords`, ""]); }
@@ -28947,7 +28978,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     d = hitMul118(m, e, d, parts);
     d = hitMul194(m, e, d, parts);
     d = hitMul202(m, e, d, parts);
-    return { d, k, parts, atk };
+    return { d, k, parts, atk, gd: dmgDef204(atk, def) };
   };
   const critChance = (m, e, o = {}) => {
     if (o.noCrit) return 0;
@@ -28997,13 +29028,13 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       ${m.relic ? `<p class="ins-h">relic</p><div class="ins-txt fx85"><p class="fx-l"><b>${h.relic.passive.name}</b></p>${fxHTML85(h.relic.passive.effect)}</div>` : ""}`;
   };
   const beatenBy = (attr) => Object.keys(TYPE_BEATS).find((k) => TYPE_BEATS[k] === attr);
-  /** An enemy's blow on one heroine before the dice. */
+  /** An enemy's blow on one hero (dmg204, then the single factors): `raw` as it is, `d` rounded; `how` «n» or «u» a blow of its turn. */
   const foeHitMath = (e, m, how = null) => {
-    const k = (isReo(m) && m.form === "luce") || (isOreh(m) && m.relic) ? Math.min(0.75, btMult(e.attr, m.h.attr)) : btMult(e.attr, m.h.attr), gd = btGuard(guard151(defOf(m) * (e.pierce194 ? 0.5 : 1), "hero"), e.level), bits = [`${fmt(e.atk)} ATK`];
+    const k = (isReo(m) && m.form === "luce") || (isOreh(m) && m.relic) ? Math.min(0.75, btMult(e.attr, m.h.attr)) : btMult(e.attr, m.h.attr), gd = dmgDef204(e.atk, defOf(m) * (e.pierce194 ? 0.5 : 1)), bits = [`${fmt(e.atk)} ATK`];
     if (k !== 1) bits.push(`× ${k} type`);
     bits.push(`× ${gd.toFixed(2)} defence`);
     let d = e.atk * k * gd;
-    { const h192 = how ? HIT192.blow(e, m, run, how, d, k, F) : null; if (h192) { d = h192.d; bits.push(...h192.say); } }
+    { const a = how ? HIT192.anger(F, run, e) : 0; if (a > 0) { d *= 1 + a; bits.push(`× ${(1 + a).toFixed(1)} the fight drags on`); } }
     const mul = (v, label) => { d *= v; bits.push(`× ${+v.toFixed(2)} ${label}`); };
     if (e.rage) mul(1 + e.ragePower, "rage");
     if (e.weaken) mul(0.7, "weakened");
@@ -29031,7 +29062,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     foe65(e, m, mul);
     foe194(e, m, mul);
     foe202(e, m, mul);
-    return { d: Math.round(d), bits };
+    return { d: Math.round(d), raw: d, bits };
   };
   /* round 62 · the stage's rule and goals, and the bosses who fight with their heads */
   const ELEM62 = STORY62.ELEM;
@@ -29140,7 +29171,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     const rows = [], states = foeStates(e).map(([, , label]) => label);
     rows.push(["level", `${e.level}<small>${e.rarity}${e.boss ? " · boss" : ""}</small>`]);
     rows.push(["atk", `${fmt(e.atk)}<small>${e.weaken ? "weakened, deals 30% less · " : ""}${e.poison ? "poisoned, −9% · " : ""}${e.flame ? `${e.flame} Eternal Flame, deals ${Math.round((1 - Math.pow(0.65, e.flame)) * 100)}% less · ` : ""}${e.rage ? "enraged, +10%" : ""}</small>`]);
-    rows.push(["def", `${fmt(foeDef(e))}<small>stops about ${Math.round((1 - btGuard(guard151(foeDef(e), "foe"), F.team[0]?.lv ?? 1)) * 100)}% of your hits</small>`]);
+    rows.push(["def", `${fmt(foeDef(e))}<small>stops about ${Math.round((1 - dmgDef204(alive().reduce((t, m) => t + atkOf(m), 0) / Math.max(1, alive().length), foeDef(e))) * 100)}% of your hits</small>`]);
     rows.push(["hp", `${fmt(e.max)}${e.bars106 > 1 ? `<small>${e.bars106} bars of ${fmt(Math.round(e.max / e.bars106))} · a blow empties at most the bar it lands in</small>` : ""}`]);
     rows.push(["items", e.items?.length ? `${e.items.length}<small>${e.items.map((i) => `${i.name} +${i.pct}% ${ITEM_STAT[i.stat].label}`).join(" · ")}</small>` : "none<small>enemies wear items from Lv 10</small>"]);
     rows.push(["type", `${ATTRIBUTES[e.attr].label}<small>${typeLine(e.attr)}</small>`]);
@@ -29162,7 +29193,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       const note = vow && m !== vow ? "cannot be hit while the Vow burns" : block && m.id === "tachibana" ? "single-target attacks cannot reach her: The Queen's Will" : `about ${fmt(hit)} a blow${e.rage ? " · twice this turn" : ""} · down in ${kos} blow${kos === 1 ? "" : "s"}${m === vow ? " · she counters" : ""}`;
       return `<li><b>${m.h.name}</b> · ${note}<br><small>her type on it ×${m.relic && m.id === "rin" ? 1.5 : btMult(m.h.attr, e.attr)} · its type on her ×${btMult(e.attr, m.h.attr)}</small></li>`;
     }).join("");
-    return `<p class="ins-who">its blow, before the dice, on each hero standing</p><ul class="ins-list ins-list--vs">${items}</ul>
+    return `<p class="ins-who">its blow of 100% on each hero standing</p><ul class="ins-list ins-list--vs">${items}</ul>
       <p class="ins-h">your cards on it</p><p class="ins-txt">Hold a card in your hand to see its hit on the enemy you aim at.</p>`;
   };
   let insp = null;
@@ -30197,7 +30228,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     // the Labyrinth: from halfway up floor 1 its enemies are 30% stronger, and an elite has half again its HP
     const used = new Set();
     const pick = (t) => { if (!t.startsWith("?")) return t; const opts = t.slice(1).split(","), free = opts.filter((k) => !used.has(k)), k = btPick(free.length ? free : opts); used.add(k); return `${k}:${FOE_KINDS[k].faces[0].rarity}`; };
-    F.foes = run.waves[F.wave].map(pick).map((t0) => { const t = t0.replace(/[!^]$/, ""), e = { uid: ++uid, ...spawnFoe(t, run.level) }; if (t0.endsWith("!")) { e.mini = true; if (!isFin189(e)) { e.max = Math.round(e.max * 2); e.atk = Math.round(e.atk * 1.5); } } else if (t0.endsWith("^")) e.mini = true; if (run.statMul) { e.atk = Math.round(e.atk * run.statMul); e.def = Math.round(e.def * run.statMul); e.max = Math.round(e.max * run.statMul); } if (run.hpMul) e.max = Math.round(e.max * run.hpMul); if (!diffPut189(e, run) && run.ch112) { e.max = Math.round(e.max * run.ch112.hp); e.atk = Math.round(e.atk * run.ch112.atk); if (run.ch112.def) e.def = Math.round(e.def * run.ch112.def); } if ((e.kind === "ashfang" || FOE_KINDS[e.kind]?.made === "ashfang") && fang76() && fang76Run(run)) { const k = fang76K(); e.max = Math.round(e.max * k); e.atk = Math.round(e.atk * k); e.def = Math.round(e.def * k); e.fang76 = fang76(); } if (run.back94) e.max = Math.max(1, Math.round(e.max / 2)); e.hp = e.max; return e; });
+    F.foes = run.waves[F.wave].map(pick).map((t0) => { const t = t0.replace(/[!^]$/, ""), e = { uid: ++uid, ...spawnFoe(t, run.level) }; if (t0.endsWith("!")) { e.mini = true; if (!isFin189(e)) { e.max = Math.round(e.max * 2); e.atk = Math.round(e.atk * mini204(e.kind, e.level)); } } else if (t0.endsWith("^")) e.mini = true; if (run.statMul) { e.atk = Math.round(e.atk * run.statMul); e.def = Math.round(e.def * run.statMul); e.max = Math.round(e.max * run.statMul); } if (run.hpMul) e.max = Math.round(e.max * run.hpMul); if (!diffPut189(e, run) && run.ch112) { e.max = Math.round(e.max * run.ch112.hp); e.atk = Math.round(e.atk * run.ch112.atk); if (run.ch112.def) e.def = Math.round(e.def * run.ch112.def); } if ((e.kind === "ashfang" || FOE_KINDS[e.kind]?.made === "ashfang") && fang76() && fang76Run(run)) { const k = fang76K(); e.max = Math.round(e.max * k); e.atk = Math.round(e.atk * k); e.def = Math.round(e.def * k); e.fang76 = fang76(); } if (run.back94) e.max = Math.max(1, Math.round(e.max / 2)); e.hp = e.max; return e; });
     // round 118: a random elite takes its place before the map sets the wave up, so it gets its own HP bars, the map's bite and its
     // ability's start (it came after: in the Gilded Steppe an elite had one bar, no +20% and a Cog Knight no plating)
     const EL = run.stage?.elites;
@@ -30416,7 +30447,7 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
       else toast(`Tyrant's Scepter: Clea's stats +${15 * by.kills}%`);
     }
   };
-  /** A heroine's hit on an enemy: the numbers, the crit, the dice. */
+  /** A hero's hit on an enemy: the numbers, the crit, rounded once. */
   const strike = (m, e, pct, o = {}) => {
     if (!e || e.dead) return { dmg: 0, killed: false, over: 0, crit: false };
     if (m?.charm > 0 && F.team.includes(m) && (e.regal || e.royal)) {
@@ -30437,15 +30468,15 @@ const createBattle = (host, { onLeave, onWin, onMaze, device }) => {
     const r = hitMath(m, e, pct, o);
     let d = r.d * mulOut156(m);
     if (o.noCrit) d *= 1 + critOf(m) / 100; // Cleave
-    const crit = rng127() * 100 < critChance(m, e, o), cm = critMultOf(m, o), dice = 0.95 + rng127() * 0.1;
+    const crit = rng127() * 100 < critChance(m, e, o), cm = critMultOf(m, o);
     if (crit) { d *= cm; arrogantUp(m); }
     if (crit && F.pr112 && e.uid === F.pr112.uid) F.crit112 = true;
     // Killing Edge: every crit Iris lands is a stack of ATK +7%, for 4 turns
     if (crit && m.id === "iris") { (m.edge ??= []).push(lasts(4)); logIt("buff", "Iris: Killing Edge", `a crit · ATK +${Math.round(edgeK(m) * 100 * m.edge.length)}% · ${m.edge.length} stack${m.edge.length === 1 ? "" : "s"}`); }
-    d = Math.round(d * dice);
+    d = Math.round(d);
     // the log: every number that made the blow, in the order it was counted
     const x2 = (t) => (t.startsWith("×") ? `× ${t.slice(1)}` : t);
-    logIt("you", `${F.acting ?? m.h.name} → ${e.name}`, [`${fmt(r.atk)} ${o.statLabel ? `ATK ${o.statLabel}` : "ATK"}`, `× ${pct}%${o.weakSpot ? " weak spot" : ""}`, ...r.parts.map(([t]) => x2(t)), `× ${btGuard(o.rage89 || o.astral172 ? 0 : guard151(foeDef(e), "foe"), m.lv).toFixed(2)} defence`, o.noCrit && `× ${(1 + critOf(m) / 100).toFixed(2)} Cleave`, crit && `× ${cm} crit`, `× ${dice.toFixed(2)} dice`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d) + (crit ? " crit" : ""));
+    logIt("you", `${F.acting ?? m.h.name} → ${e.name}`, [`${fmt(r.atk)} ${o.statLabel ? `ATK ${o.statLabel}` : "ATK"}`, `× ${pct}%${o.weakSpot ? " weak spot" : ""}`, ...r.parts.map(([t]) => x2(t)), `× ${r.gd.toFixed(2)} defence`, mulOut156(m) !== 1 && `× ${mulOut156(m)} Snowball`, o.noCrit && `× ${(1 + critOf(m) / 100).toFixed(2)} Cleave`, crit && `× ${cm} crit`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d) + (crit ? " crit" : ""));
     d = soak194(e, d);
     const over = d - e.hp, hp0106 = e.hp;
     e.hp = DUEL127?.on && e.duel127 != null ? duelHurt127(m, e, d) : floor78(e, Math.max(0, e.hp - d));
@@ -33779,7 +33810,7 @@ void main(){
   const before201 = (e, m) => { m.had201 = m.hp; };
   /** The HP the blow took from this hero (d is already past the shields). */
   const lost201 = (m, d) => Math.max(0, Math.min(d, m.had201 ?? d));
-  /** Severance: six quick blows on everyone who stood when it began, shields first, each with its own dice and crit; then the Burn, who falls, who answers. */
+  /** Severance: six quick blows on everyone who stood when it began, shields first, each with its own crit; then the Burn, who falls, who answers. */
   const sever201 = async (e, c) => {
     const to = heroes118().map(({ m }) => m), fm = new Map(), sum = new Map(to.map((m) => [m, 0])), COL = "#ff3d2e";
     logIt("foe", `${e.name}: Severance`, "its ultimate · six blows of 50% ATK on every hero · Burn: 6% of max HP a turn, 2 turns");
@@ -33793,7 +33824,7 @@ void main(){
         const i = F.team.indexOf(m), p = memPos(i);
         if (m.evade > 0 && !ign106(e)) { number(p.cx, p.cy, "miss", "is-resist", "evasion"); continue; }
         const crit = Math.random() < (e.critChance ?? 0);
-        let d = cap172(m, Math.round(fm.get(m).d * 0.5 * (0.9 + Math.random() * 0.2) * (crit ? critK201(e) : 1)));
+        let d = cap172(m, Math.round(fm.get(m).raw * 0.5 * (crit ? critK201(e) : 1)));
         const black = Math.min(m.black ?? 0, d);
         if (black) { m.black -= black; d -= black; if (m.black <= 0) { m.fury = lasts(2); logIt("buff", `${m.h.name}: Dark Fury`, "her Black Shield broke · ATK +300% · 2 turns"); } }
         const soaked = Math.min(m.shield ?? 0, d);
@@ -34532,7 +34563,7 @@ void main(){
     if (!m || m.ko || m.hp <= 0 || !F.team.includes(m)) return 0;
     const i = F.team.indexOf(m), p = memAt(m);
     if (m.evade > 0 && !ign106(e)) { number(p.cx, p.cy, "miss", "is-resist", "evasion"); logIt("foe", `${e.name}: ${label} → ${m.h.name}`, "Evasion: the blow misses", "miss"); return 0; }
-    let d = raw ?? Math.round(((foeHitMath(e, m, how194).d * pct) / 100) * (0.9 + Math.random() * 0.2));
+    let d = raw ?? Math.round((foeHitMath(e, m, how194).raw * pct) / 100);
     d = cap172(m, d);
     const black = Math.min(m.black ?? 0, d);
     if (black) { m.black -= black; d -= black; }
@@ -36656,7 +36687,7 @@ void main() {
     if (!m || m.ko || i < 0) return;
     const p = memPos(i);
     if (m.evade > 0 && !ign106(e)) { number(p.cx, p.cy, "miss", "is-resist", "evasion"); logIt("foe", `${e.name} → ${m.h.name}`, `${label}: Evasion, it misses`, "miss"); await hold(260); return; }
-    let d = Math.round(foeHitMath(e, m).d * (0.9 + Math.random() * 0.2) * (pct / 100) * k);
+    let d = Math.round(foeHitMath(e, m).raw * (pct / 100) * k);
     d = cap172(m, d);
     const black = Math.min(m.black ?? 0, d); m.black -= black; d -= black;
     const soaked = Math.min(m.shield ?? 0, d); m.shield -= soaked; d -= soaked;
@@ -36869,7 +36900,7 @@ void main() {
     const p = memPos(i);
     // round 144: the Phoenix's blows are never dodged (ign106), the Firebird's are
     if (o.dodge !== false && m.evade > 0 && !ign106(e)) { number(p.cx, p.cy, "miss", "is-resist", "evasion"); logIt("foe", `${e.name} → ${m.h.name}`, `${o.label}: Evasion, it misses`, "miss"); await hold(260); return -1; }
-    let d = o.flat ?? Math.round(foeHitMath(e, m).d * (0.9 + Math.random() * 0.2) * (o.pct / 100));
+    let d = o.flat ?? Math.round(foeHitMath(e, m).raw * (o.pct / 100));
     d = cap172(m, d);
     const black = Math.min(m.black ?? 0, d); m.black -= black; d -= black;
     const soaked = Math.min(m.shield ?? 0, d); m.shield -= soaked; d -= soaked;
@@ -37320,14 +37351,14 @@ void main() {
     const p = memPos(i);
     if (isReo(m) && m.taunt > 0) { await reoCounter(m, e, true); if (e.dead) return -1; }
     if (m.evade > 0 && !ign106(e)) { number(p.cx, p.cy, "miss", "is-resist", "evasion"); logIt("foe", `${e.name} → ${m.h.name}`, `${o.label}: Evasion, it misses`, "miss"); await hold(260); return -1; }
-    const fm = foeHitMath(e, m), dice = 0.9 + Math.random() * 0.2, mul = o.mul ?? 1;
-    let d = Math.round(fm.d * dice * (o.pct / 100) * mul);
+    const fm = foeHitMath(e, m), mul = o.mul ?? 1;
+    let d = Math.round(fm.raw * (o.pct / 100) * mul);
     d = cap172(m, d);
     const black = Math.min(m.black ?? 0, d); m.black -= black; d -= black;
     const soaked = Math.min(m.shield ?? 0, d); m.shield -= soaked; d -= soaked;
     m.hp = Math.max(0, m.hp - d);
     if (isOreh(m) && d > 0) m.took78 = true;
-    logIt("foe", `${e.name} → ${m.h.name}`, [...fm.bits, `× ${dice.toFixed(2)} dice`, `× ${o.pct / 100} ${o.label}`, o.mulLabel, black && `− ${fmt(black)} Black Shield`, soaked && `− ${fmt(soaked)} shield`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d));
+    logIt("foe", `${e.name} → ${m.h.name}`, [...fm.bits, `× ${o.pct / 100} ${o.label}`, o.mulLabel, black && `− ${fmt(black)} Black Shield`, soaked && `− ${fmt(soaked)} shield`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d));
     number(p.cx, p.cy, d, "is-hurt", black ? `${fmt(black)} black shield` : soaked ? `${fmt(soaked)} shielded` : mul >= 3 ? "×3" : o.label.toLowerCase());
     burst(p.cx, p.cy, FOE_KINDS[e.kind]?.tw147 === "moon" ? "#c7d3ff" : "#ffd76a");
     shake(memEl(i));
@@ -37752,26 +37783,23 @@ void main() {
         if (isReo(m) && m.taunt > 0) { await reoCounter(m, e, true); if (e.dead) { if (F.foes.every((x) => x.dead)) break; continue; } }
         if (m.evade > 0 && !ign106(e)) { logIt("foe", `${e.name} → ${m.h.name}`, "Evasion: the blow misses", "miss"); number(p.cx, p.cy, "miss", "is-resist", "evasion"); await hold(380); continue; }
         if (sk && m.id === "lilith") buff(m, { key: "spotless-atk", atk: 0.2, turns: 2, label: "Spotless", by: "lilith", kind: "passive" });
-        const fm = foeHitMath(e, m, sk || card?.ult || e.unleash62 ? "u" : "n"), dice = 0.9 + Math.random() * 0.2;
-        let d = Math.round(fm.d * dice);
-        if (sk) d = Math.round((d * skillPct(sk)) / 100);
-        if (card && !sk) d = Math.round((d * card.pct) / 100);
-        if (e.unleash62) d = Math.round(d * (e.m62?.power ?? 2));
-        d = Math.round(d * dmgMul118(e, m, card));
-        d = Math.round(d * dmgMul123(e, m, card));
-        d = Math.round(d * dmgMul156(e, m, card));
-        d = Math.round(d * dmgMul194(e, m, card, blow));
+        const fm = foeHitMath(e, m, sk || card?.ult || e.unleash62 ? "u" : "n");
+        let d = fm.raw;
+        if (sk) d *= skillPct(sk) / 100;
+        if (card && !sk) d *= card.pct / 100;
+        if (e.unleash62) { const q = e.m62?.power ?? 2; d *= q; fm.bits.push(`× ${q} unleashed`); }
+        for (const q of [dmgMul118(e, m, card), dmgMul123(e, m, card), dmgMul156(e, m, card), dmgMul194(e, m, card, blow)]) if (q !== 1) { d *= q; fm.bits.push(`× ${+q.toFixed(2)} its ability`); }
         if (onAim) d *= 3;
         const crit = onAim || (e.critChance > 0 && Math.random() < e.critChance);
-        if (crit) d = Math.round(d * critK201(e));
-        d = cap172(m, d);
+        if (crit) d *= critK201(e);
+        d = cap172(m, Math.round(d));
         const black = Math.min(m.black, d);
         m.black -= black;
         d -= black;
         const soaked = Math.min(m.shield, d);
         m.shield -= soaked;
         d -= soaked;
-        logIt("foe", `${e.name} → ${m.h.name}`, [...fm.bits, `× ${dice.toFixed(2)} dice`, sk && `× ${skillPct(sk) / 100} ${sk.name}`, card && !sk && `× ${card.pct / 100} ${card.name}`, onAim && "× 3 her mark", crit && `× ${critK201(e)} crit`, black && `− ${fmt(black)} Black Shield`, soaked && `− ${fmt(soaked)} shield`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d) + (crit ? " crit" : ""));
+        logIt("foe", `${e.name} → ${m.h.name}`, [...fm.bits, sk && `× ${skillPct(sk) / 100} ${sk.name}`, card && !sk && `× ${card.pct / 100} ${card.name}`, onAim && "× 3 her mark", crit && `× ${critK201(e)} crit`, black && `− ${fmt(black)} Black Shield`, soaked && `− ${fmt(soaked)} shield`, `= ${fmt(d)}`].filter(Boolean).join(" "), fmt(d) + (crit ? " crit" : ""));
         m.hp = Math.max(0, m.hp - d);
         if (isOreh(m) && d > 0) m.took78 = true;
         took65(e, m, d);
@@ -38562,7 +38590,7 @@ void main() {
     F.fortune = helaIn() ? 1 : 0;
     // Black Court: Clea's shields on her and on every Sacred Fox and Deity beside her
     // Black Court gives +15% to every stat for each of them: ATK and DEF live in upOf, the HP go on here
-    if (F.team.some((m) => m.id === "clea")) { const kin = F.team.filter((x) => has(x, FOX_KIN)); for (const m of kin) { m.max = Math.round(m.max * (1 + 0.15 * kin.length)); m.hp = m.max; m.black = Math.round(7 * defOf(m)); } }
+    if (F.team.some((m) => m.id === "clea")) { const kin = F.team.filter((x) => has(x, FOX_KIN)); for (const m of kin) { m.max = Math.round(m.max * (1 + 0.15 * kin.length)); m.hp = m.max; m.black = Math.round((DUEL127?.on ? 7 : 1.4) * defOf(m)); } }
   };
   /** Round 127: a battle's starting state (start's own, and each side's of a duel). */
   const freshF127 = (l) => ({ lineup: l, team: [], reserve: null, wave: 0, hand: [], moves: 3, turn: 1, phase: "deal", pending: [], plan: [], bonusNext: 0,
@@ -43574,7 +43602,7 @@ const ARCHIVE = (() => {
     const faces = [...K.faces].sort((a, b) => RANK_OF[a.rarity] - RANK_OF[b.rarity]), face = faces.at(-1), attrs = K.attr === "random" ? GOBLIN_TYPES : [].concat(K.attr), R = TRIBE_REGION[K.tribe];
     const cardOf = (f) => ({ id: `foe-${kind}`, name: K.name, epithet: K.tribe, rarity: f.rarity, attr: attrs[0], role: K.boss ? "Boss" : K.elite ? "Elite" : "Enemy", hair: R?.c ?? "#ff8a5a", shade: R?.d ?? "#2a0d0d", art: f.art, focus: f.focus,
       cards: [{ name: "Attack", art: f.art, focus: f.focus }, { name: "Rage", art: f.art, focus: f.focus }, ...(K.skills ?? []).map((s) => ({ name: s.name, art: s.art, focus: s.focus }))] });
-    const mult = FOE_RARITY[face.rarity] ?? 1, st = (v, k) => Math.round(v * mult * (k === "hp" ? K.hpBoost ?? 1 : 1) * (K.final182 ? 1 : foeK151(k))), pseudo = cardOf(face);
+    const at204 = (lv) => { const { atk, def, hp } = foeFight189(foeStatsAt(kind, face.rarity, lv), { gear: foeGear189(K, lv), lv, id: kind }); return { atk, def, hp }; }, pseudo = cardOf(face);
     // each move with its own picture where the user drew one (the Queen, Hrimna, Amaranth), else the enemy's portrait
     // the band never covers the chin: her short name under the move's, and the picture a little higher under a name of three lines
     const lines194 = (t) => t.split(" ").reduce(([n, w], x) => (w + x.length > 11 ? [n + 1, x.length + 1] : [n, w + x.length + 1]), [1, 0])[0];
@@ -43582,7 +43610,7 @@ const ARCHIVE = (() => {
       return { name, label, effect, rankable: false, art: () => p.art, html: () => skillCard({ ...pseudo, name: pseudo.name.split(",")[0], cards: [{ name, art: p.art, focus }] }, name, { rank: r }).replace('<span class="sc-band"><b>', `<span class="sc-band"><b${wide ? ' style="font-size:1.22em"' : ""}>`) }; };
     const moves = K.kit194 ? [...(K.blow194 ? [["b1", "normal blow · first"], ["b2", "normal blow · second"]].map(([k, label]) => own194(K.blow194[0], label, K.blow194[1], 1, K.pics194?.[k])) : []),
       ...[["1", "skill 1", 1], ["2", "skill 2", 2], ["u", "ultimate · at five orbs", 3]].map(([k, label, r]) => own194(K.kit194[k][0], label, K.kit194[k][1], r, K.pics194?.[k]))] : [
-      { name: "Attack", label: `its blow · ${K.hits > 1 ? `${K.hits} hits` : "one hero"}`, effect: `Hits one hero for 100% of its ATK${K.hits > 1 ? `, ${K.hits} times` : ""}.\nThe damage changes a little each time, and the hero's DEF takes part of it away.`, rankable: true, art: () => face.art, html: (r = 1) => skillCard(pseudo, "Attack", { rank: r }) },
+      { name: "Attack", label: `its blow · ${K.hits > 1 ? `${K.hits} hits` : "one hero"}`, effect: `Hits one hero for 100% of its ATK${K.hits > 1 ? `, ${K.hits} times` : ""}.\nThe hero's DEF takes part of it away.`, rankable: true, art: () => face.art, html: (r = 1) => skillCard(pseudo, "Attack", { rank: r }) },
       ...(K.rage ? [{ name: "Rage", label: `boss · ${Math.round(K.rage * 100)}% a turn`, effect: `Each turn it has a ${Math.round(K.rage * 100)}% chance of Rage.\nRage: one more attack that turn, with +${Math.round((K.ragePower ?? 0.1) * 100)}% damage.`, rankable: true, art: () => face.art, html: (r = 3) => skillCard(pseudo, "Rage", { rank: r }) }] : []),
       ...(K.moves194 ?? []).map((s) => own194(s.name, s.label, s.effect, s.rank, s.pic)),
       ...(K.skills ?? []).map((s) => ({ name: s.name, label: `skill · ${s.pct}% ATK`, effect: s.charm ? `Deals ${s.pct}% of her ATK to one hero, with a ${Math.round(s.charm * 100)}% chance to charm them for 2 turns.\nCharmed: the hero cannot attack Altea or her guards.` : `Deals ${s.pct}% of her ATK to one hero, +${s.perGuard}% for each Royal Guard standing.`, rankable: true, art: () => s.art, html: (r = 2) => skillCard(pseudo, s.name, { rank: r }) })),
@@ -43594,7 +43622,7 @@ const ARCHIVE = (() => {
       { label: "passive", name: "Items", effect: K.boss ? "It wears six items, rarer as its level climbs." : "It wears three items, one for each stat, rarer as its level climbs." },
     ].filter(Boolean);
     return { key: `f-${kind}`, kind, type: "foe", K, card: pseudo, phases: faces.map((f) => ({ label: `${f.rarity} face`, h: cardOf(f) })), name: K.name, sub: K.tribe, rarity: face.rarity, attr: attrs[0], attrs, role: K.boss ? "Boss" : K.elite ? "Elite" : "Enemy",
-      tags: [], stats: { a: Object.fromEntries(["atk", "def", "hp"].map((k) => [k, st(K.lv1[k], k)])), b: Object.fromEntries(["atk", "def", "hp"].map((k) => [k, st(K.lv100[k], k)])) }, moves, extras, region: R };
+      tags: [], stats: { a: at204(1), b: at204(100) }, moves, extras, region: R };
   };
   let HEROES = null, FOES = null;
   const entries = () => {
@@ -45896,7 +45924,7 @@ const numField = ({ label, value, min = 0, max = 1e9, step = null, onInput, cls 
     const nid = `${id}n`, toNew = (v) => Math.round((+v || 0) * now151), toOld = (v) => clamp(Math.round((+v || 0) / now151), min, max);
     const row = qs(".g-num-row", w), pair = mk("div", "g-num-pair151");
     pair.innerHTML = `<div class="g-num-col151"><span class="g-num-cap151">Vecchia</span></div>
-      <div class="g-num-col151 is-new"><label class="g-num-cap151" for="${nid}" title="Il numero che il gioco mostra dal round 151. Eroi: HP ×0,315, ATK ×0,3, DEF ×0,1, e gli SR il 15% in più. Nemici e boss: HP ×0,315, ATK ×0,22, DEF ×0,2. Scrivi qui o nel campo vecchio: l'altro si aggiorna da solo.">Nuova, nel gioco</label>
+      <div class="g-num-col151 is-new"><label class="g-num-cap151" for="${nid}" title="Il numero che il gioco mostra e usa in battaglia: HP ×0,315, ATK ×0,3, DEF ×0,5, e gli SR il 15% in più. Scrivi qui o nel campo vecchio: l'altro si aggiorna da solo.">Nuova, nel gioco</label>
       <div class="g-num-row"><button type="button" class="g-num-b" data-n="-1" aria-label="Meno ${label} nuova">${ic("minus")}</button>
       <input id="${nid}" type="number" inputmode="numeric" min="0" value="${toNew(inp.value)}"><button type="button" class="g-num-b" data-n="1" aria-label="Più ${label} nuova">${ic("plus")}</button></div></div>`;
     pair.firstElementChild.append(row);
@@ -45947,15 +45975,16 @@ const LV189 = { lv1: 1, lv100: 100 };
 /** Quanto pesano i suoi oggetti su ogni statistica, in %: un nemico del gioco (K) o uno nuovo della bozza. */
 const gearE189 = (e, lv) => foeGear189(e.isNew ? {} : e.K ?? {}, LV189[lv]);
 /** I numeri tenuti nella bozza → quelli in battaglia. */
-const show189 = (e, lv, s) => foeFight189(s, { gear: gearE189(e, lv) });
+const show189 = (e, lv, s) => foeFight189(s, { gear: gearE189(e, lv), lv: LV189[lv], id: e.kindKey ?? null });
 /** Il numero da tenere per averne `v` in battaglia, esatto. */
-const keep189 = (k, v, gear) => {
-  const f = (x) => foeFight189({ hp: 0, atk: 0, def: 0, [k]: x }, { gear })[k], x0 = Math.max(0, Math.round(v / foeK151(k) / (1 + gear / 100)));
-  for (const d of [0, -1, 1, -2, 2, -3, 3]) if (x0 + d >= 0 && f(x0 + d) === v) return x0 + d;
-  return x0;
+const keep189 = (k, v, gear, lv, id) => {
+  const f = (x) => foeFight189({ hp: 0, atk: 0, def: 0, [k]: x }, { gear, lv, id })[k], x0 = Math.max(0, Math.round(foeOwn204(k, v, lv, id) / (1 + gear / 100)));
+  let best = x0, off = Infinity; // il più vicino: una DEF alta con gli oggetti può saltare un numero ogni tanto
+  for (let d = 0; d <= 12 && off; d++) for (const x of d ? [x0 - d, x0 + d] : [x0]) if (x >= 0 && Math.abs(f(x) - v) < off) { best = x; off = Math.abs(f(x) - v); }
+  return best;
 };
 /** Solo le statistiche che ci sono, dalla battaglia a quelle da tenere. */
-const keepSome189 = (e, lv, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k in STAT151.foe ? keep189(k, v, gearE189(e, lv)) : v]));
+const keepSome189 = (e, lv, o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, k in STAT151.foe ? keep189(k, v, gearE189(e, lv), LV189[lv], e.kindKey ?? null) : v]));
 /** Quanto colpiscono più forte i nemici di una regione (pagina Nemici: «Danno dei nemici», e i comuni di Frostspine), in %. */
 const bite189 = (reg, K, mini = false) => {
   if (reg == null) return 0;
@@ -45967,7 +45996,7 @@ const bite189 = (reg, K, mini = false) => {
 const unitStats = (u, lv, reg = null, mini = false) => {
   if (u.f189) return { hp: u.hp, atk: u.atk, def: u.def };
   const K = kindG(u.k), L = u.lv ?? lv, s = foeNowAt(u.k, u.r, L), own = ["hp", "atk", "def"].some((k) => u[k] != null), KK = K?.draft ? {} : K;
-  return foeFight189({ hp: u.hp ?? s.hp, atk: u.atk ?? s.atk, def: u.def ?? s.def }, { gear: foeGear189(KK, L), mini: mini === "map" ? !own : mini, bite: bite189(reg, KK, !!mini) });
+  return foeFight189({ hp: u.hp ?? s.hp, atk: u.atk ?? s.atk, def: u.def ?? s.def }, { gear: foeGear189(KK, L), mini: mini === "map" ? !own : mini, bite: bite189(reg, KK, !!mini), lv: L, id: u.k, boss: !!KK?.boss });
 };
 /** Un numero scritto a mano rende suoi tutti e tre, quelli che si leggono in quel momento: da lì in poi combatte con quelli, esatti. */
 const ownUnit189 = (u, s, k, v) => { if (!u.f189) Object.assign(u, s, { f189: 1 }); u[k] = v; };
@@ -45984,7 +46013,7 @@ const foeEntriesG = () => FOE_LIST.flatMap(([k, K]) => [...new Set(K.faces.map((
   const role = K.boss ? "Boss" : K.elite ? "Elite" : "Enemy", name = ORIG.kinds[k]?.name ?? K.name;
   return {
     key: `f-${k}-${rar}`, kind: "foe", id: `foe-${k}`, kindKey: k, K, name, sub: K.tribe, rarity: rar, attr, role, region: R, faces: K.faces.filter((x) => (x.rarity ?? "N") === rar).length,
-    lv1: foeFight189(foeBaseAt(K, rar, 1), { gear: foeGear189(K, 1) }), lv100: foeFight189(foeBaseAt(K, rar, 100), { gear: foeGear189(K, 100) }), rage: K.rage ?? 0, hits: K.hits ?? 1, art: f.art, focus: f.focus,
+    lv1: foeFight189(foeBaseAt(K, rar, 1), { gear: foeGear189(K, 1), lv: 1, id: k }), lv100: foeFight189(foeBaseAt(K, rar, 100), { gear: foeGear189(K, 100), lv: 100, id: k }), rage: K.rage ?? 0, hits: K.hits ?? 1, art: f.art, focus: f.focus,
     base: { id: `foe-${k}`, name, epithet: K.tribe, rarity: rar, attr, role, hair: R?.c ?? "#ff8a5a", shade: R?.d ?? "#2a0d0d", art: f.art, focus: f.focus, cards: [] },
   };
 }));
@@ -46526,22 +46555,22 @@ const bossesNow = () => {
   const out = [], rest = (K) => ({ hits: K.hits ?? 1, rage: Math.round((K.rage ?? 0) * 100), ragePower: Math.round((K.ragePower ?? 0.1) * 100), crit: 0 });
   /** Una modifica salvata prima del round 189 (senza f182) tiene ancora i numeri di prima: qui diventano quelli che ha oggi in battaglia. */
   const old = (x, o) => (x.f182 || x.hp == null ? {} : foeFight189({ hp: o.mini ? x.hp / 2 : x.hp, atk: o.mini ? x.atk / 1.5 : x.atk, def: x.def }, o));
-  const put = (b, o) => { const x = D.edits[b.key] ?? {}; return { ...b, ...x, ...old(x, { ...o, gear: foeGear189({ ...o.K, boss: !o.mini }, x.level ?? b.level) }), f182: 1 }; };
+  const put = (b, o) => { const x = D.edits[b.key] ?? {}; return { ...b, ...x, ...old(x, { ...o, gear: foeGear189({ ...o.K, boss: !o.mini }, x.level ?? b.level), lv: x.level ?? b.level, boss: !o.mini }), f182: 1 }; };
   for (let r = 0; r < STORY_OPEN; r++) {
-    const i = r * 25 + 24, st = STORY.stages[i], tok = ORIG.stages[i].waves.at(-1).find((t) => FOE_KINDS[t.split(":")[0]]?.boss) ?? ORIG.stages[i].waves.at(-1)[0], [k, rar] = tok.split(":"), K = FOE_KINDS[k], f = K.faces.find((x) => x.rarity === rar) ?? K.faces[0], lv = stageLv189(i), bite = bite189(r, K);
-    out.push(put({ key: `rb-${r}`, group: "region", where: "region", region: r, name: ORIG.kinds[k]?.name ?? K.name, rarity: rar, attr: attrOfKind(K), art: f.art, focus: f.focus, level: lv, ...foeFight189(foeNowAt(k, rar, lv), { gear: foeGear189(K, lv), bite }), ...rest(K), note: `Storia ${st.id}, ${ORIG.stages[i].name}`, fixedPlace: true }, { K, bite }));
+    const i = r * 25 + 24, st = STORY.stages[i], w204 = ORIG.stages[i].waves.at(-1), tok = w204[Math.max(0, bossAt91(w204))], [k, rar] = tok.split(":"), K = FOE_KINDS[k], f = K.faces.find((x) => x.rarity === rar) ?? K.faces[0], lv = stageLv189(i), bite = bite189(r, K);
+    out.push(put({ key: `rb-${r}`, group: "region", where: "region", region: r, name: ORIG.kinds[k]?.name ?? K.name, rarity: rar, attr: attrOfKind(K), art: f.art, focus: f.focus, level: lv, ...foeFight189(foeNowAt(k, rar, lv), { gear: foeGear189(K, lv), bite, lv, id: k }), ...rest(K), note: `Storia ${st.id}, ${ORIG.stages[i].name}`, fixedPlace: true }, { K, bite, id: k }));
   }
   ORIG.minis.forEach((row, r) => {
     if (r >= STORY_OPEN) return;
     row.forEach((tok, i) => {
       const [k, rar] = tok.split(":"), K = FOE_KINDS[k], f = K.faces.find((x) => x.rarity === rar) ?? K.faces[0], lv = miniLv189(r, i), bite = bite189(r, K, true);
-      out.push(put({ key: `mb-${r}-${i}`, group: "mini", where: "mini", region: r, slot: i, name: ORIG.kinds[k]?.name ?? K.name, rarity: rar, attr: attrOfKind(K), art: f.art, focus: f.focus, level: lv, ...foeFight189(foeNowAt(k, rar, lv), { gear: foeGear189(K, lv), mini: true, bite }), ...rest(K), ragePower: 10, note: `Mini-boss ${i + 1} di ${STORY_REGIONS[r].name}`, fixedPlace: true }, { K, bite, mini: true }));
+      out.push(put({ key: `mb-${r}-${i}`, group: "mini", where: "mini", region: r, slot: i, name: ORIG.kinds[k]?.name ?? K.name, rarity: rar, attr: attrOfKind(K), art: f.art, focus: f.focus, level: lv, ...foeFight189(foeNowAt(k, rar, lv), { gear: foeGear189(K, lv), mini: true, bite, lv, id: k }), ...rest(K), ragePower: 10, note: `Mini-boss ${i + 1} di ${STORY_REGIONS[r].name}`, fixedPlace: true }, { K, bite, mini: true, id: k }));
     });
   });
   for (const B of BOSSES) {
     const key = `bm-${B.id}`, [k, rar] = B.token.split(":"), K = FOE_KINDS[k], f = K.faces?.[0], x = D.edits[key] ?? {}, lv = x.level ?? ORIG.kinds?.[k]?.level ?? K.level ?? 60;
     // i due vecchi boss (Shade e Re Goblin) indossano oggetti: in battaglia contano anche quelli
-    const now = (s, kind, fin) => ({ ...s, ...(fin ? { hp: Math.round(s.hp * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)), atk: Math.round(s.atk * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)), def: Math.round(s.def * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)) } : foeFight189(s, { gear: foeGear189(FOE_KINDS[kind], lv) })) });
+    const now = (s, kind, fin) => ({ ...s, ...(fin ? { hp: Math.round(s.hp * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)), atk: Math.round(s.atk * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)), def: Math.round(s.def * (1 + foeGear189(FOE_KINDS[kind], lv) / 100)) } : foeFight189(s, { gear: foeGear189(FOE_KINDS[kind], lv), lv, id: kind })) });
     const normal = { self: { level: lv, ...now({ ...built189(k), ...only189(x) }, k, x.f182 && x.hp != null) } };
     if (P2_142[key]) normal[P2_142[key]] = now({ ...built189(P2_142[key]), ...only189(x.p2) }, P2_142[key], x.f182 && x.p2?.hp != null);
     for (const [t] of TW147_DB[key] ?? []) normal[t] = now({ ...built189(t), ...only189(x.tw147?.[t]) }, t, x.f182 && x.tw147?.[t]?.hp != null);
@@ -46553,13 +46582,13 @@ const bossesNow = () => {
     if (!ev.boss) continue;
     const key = `eb-${ev.key}`, K = FOE_KINDS[ev.boss.kind], f = K.faces[0], x = D.edits[key] ?? {}, d189 = Object.fromEntries(DIFF189.map(([d]) => {
       const lv = EV189_LV[ev.key][d];
-      return [d, { self: { level: lv, ...foeFight189(foeNowAt(ev.boss.kind, f.rarity, lv), { gear: foeGear189(K, lv) }), ...only189(x.d189?.[d]?.self) } }];
+      return [d, { self: { level: lv, ...foeFight189(foeNowAt(ev.boss.kind, f.rarity, lv), { gear: foeGear189(K, lv), lv, id: ev.boss.kind }), ...only189(x.d189?.[d]?.self) } }];
     }));
     out.push({ key, group: "event", where: "event", event: ev.name, name: ev.boss.name, rarity: f.rarity, attr: attrOfKind(K), art: f.art, focus: f.focus, note: ev.name, fixedPlace: true, fixedLook: true, fixedName: true, f182: 1, d189, ...d189.normal.self });
   }
   return out.concat(D.bosses.map((x) => {
     const b = { ...x, group: x.where }, o = x.where === "mode" ? { K: { noItems: true } } : { K: {}, mini: x.where === "mini", bite: bite189(x.region ?? 0, { boss: true }, x.where === "mini") };
-    Object.assign(b, old(x, { ...o, gear: foeGear189({ ...o.K, boss: !o.mini }, x.level) }), { f182: 1 });
+    Object.assign(b, old(x, { ...o, gear: foeGear189({ ...o.K, boss: !o.mini }, x.level), lv: x.level, boss: !o.mini }), { f182: 1 });
     if (b.where === "mode") { b.d189 = fillDiff189(b, { self: only189(b) }, x.d189); Object.assign(b, b.d189.normal.self); }
     return b;
   })).filter((b) => !b.gone);
@@ -46719,7 +46748,7 @@ const viewBosses = (host) => {
   };
   const forge = (b0, fromEl) => {
     const isNew = !b0, mine = isNew || D.bosses.some((x) => x.key === b0.key);
-    const b = b0 ? structuredClone(b0) : { key: `nb${Date.now().toString(36)}`, where: "mode", name: "New boss", rarity: "UR", attr: "dark", art: FACES_ALL[0].art, focus: FACES_ALL[0].focus, level: 100, hp: 1500000, atk: 18000, def: 3500, hits: 1, rage: 25, ragePower: 10, crit: 0, region: 0, slot: 0, f182: 1 };
+    const b = b0 ? structuredClone(b0) : { key: `nb${Date.now().toString(36)}`, where: "mode", name: "New boss", rarity: "UR", attr: "dark", art: FACES_ALL[0].art, focus: FACES_ALL[0].focus, level: 100, hp: 1500000, atk: 18000, def: 20000, hits: 1, rage: 25, ragePower: 10, crit: 0, region: 0, slot: 0, f182: 1 };
     if (hasDiff189(b) && !b.d189) b.d189 = fillDiff189(b, { self: only189(b) });
     F.hidden = false;
     F.innerHTML = `<div class="g-forge2-scrim" data-close></div>
@@ -51359,37 +51388,39 @@ const viewMaze191 = (host) => {
   root.api191 = { get W() { return W; } }; // for the tests
   return () => document.removeEventListener("keydown", esc191);
 };
-/* ══ round 192 · la pagina Colpi del Database (l'utente, 20 dicembre: «Gli auto attacchi o attacchi normali dei nemici non fanno un cavolo di
-   danno. Dobbiamo buffarli»). Le regole dei colpi normali dei nemici, per tutto il gioco tranne Challenge e Arena: quanto sono più forti, quanto
-   tolgono almeno della vita di un eroe, e la rabbia quando lo scontro va per le lunghe. Nella bozza in D.hits, letta da colpi192.js. ══ */
+/* ══ round 192, poi 204 · la pagina Colpi del Database: la formula del danno, una sola per tutti (l'utente, 29 dicembre 2026), da provare con i
+   propri numeri, e la rabbia dei nemici quando un'ondata dura troppo. Il minimo in % della vita e i moltiplicatori nascosti non ci sono più: un
+   nemico colpisce più forte solo se il suo ATK è più alto. Nella bozza in D.hits, letta da colpi204.js. ══ */
 ICON.blow ??= '<path d="M13.5 2.5L5 13.5H11L9.5 21.5L19 9.5H12.5Z"/>';
 const viewColpi192 = (host) => {
-  const load = () => HIT192.cfg(D.hits ?? null); let W = load();
-  const save = (key, text, from) => { D.hits = JSON.parse(JSON.stringify(W)); change("Colpi", `hits-${key}`, `Colpi dei nemici: ${text}`, from); back(); sum(); };
+  const load = () => HIT192.cfg(D.hits ?? null), T = { atk: 150, def: 20, pct: 100, crit: 150 }; let W = load();
+  const dots = (v) => String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g, ".");
+  const save = (key, text, from) => { D.hits = JSON.parse(JSON.stringify(W)); change("Colpi", `hits-${key}`, `Colpi dei nemici: ${text}`, from); back(); };
   host.innerHTML = `<div class="g166 g192" data-lenis-prevent><div class="g166-in">
-    <section class="g166-head"><div class="g166-title"><h1>Colpi dei nemici</h1><p class="g191-lede" style="margin:0">Valgono per gli attacchi normali di mappe, mini-boss, vene, eventi e Labirinto. La Challenge e l'Arena restano come sono. L'ATK che scrivi nelle altre pagine non cambia: qui decidi quanto pesa.</p></div><button type="button" class="g166-btn" data-back192 hidden><span>Torna com'era</span></button></section>
-    <section class="g166-band"><h2>Quanto tolgono almeno <small>% della vita massima dell'eroe, con qualunque difesa</small></h2><div class="g192-grid" data-fl></div><p class="g191-say">È il minimo di un colpo al 100% di ATK: le carte più forti del nemico (130%, 170%) tolgono di più. Scudi, schivate e riduzioni del danno degli eroi valgono ancora. Se l'eroe è di livello molto più alto del nemico, il minimo scende in proporzione.</p></section>
-    <section class="g166-band"><h2>Nel Labirinto <small>lì conta la casella, non la rarità</small></h2><div class="g192-mz" data-mz></div></section>
-    <section class="g166-band"><h2>Quanto sono più forti <small>l'ATK del nemico per questo numero, in %</small></h2><div class="g192-grid" data-k></div></section>
-    <section class="g166-band"><h2>La rabbia <small>ogni ondata che dura troppo</small></h2><div class="g192-grid" data-rage></div></section>
-    <p class="g191-say" data-sum></p></div></div>`;
+    <section class="g166-head"><div class="g166-title"><h1>Colpi</h1><p class="g191-lede" style="margin:0">Una formula sola per eroi, nemici, mini-boss, boss, Labirinto e Arena. Non c'è nessun danno minimo: se un nemico colpisce poco, si alza il suo ATK.</p></div><button type="button" class="g166-btn" data-back192 hidden><span>Torna com'era</span></button></section>
+    <section class="g166-band"><h2>La formula <small>prova con i tuoi numeri</small></h2>
+      <p class="g204-f"><b>ATK</b> × <b>abilità</b> × <b>ATK</b> ÷ (<b>ATK</b> + <b>DEF</b>) × <b>critico</b></p>
+      <div class="g192-grid" data-try></div>
+      <div class="g204-out"><p><span>Danno normale</span><b data-out></b></p><p><span>Se è critico</span><b data-outc></b></p><p><span>La DEF ferma</span><b data-stop></b></p></div>
+      <p class="g191-say">ATK e DEF sono quelli di quel momento, con potenziamenti e malus già dentro. Elementi, stati, passive e scudi si contano dopo, una volta sola.</p></section>
+    <section class="g166-band"><h2>La rabbia <small>quando un'ondata dura troppo, i colpi dei nemici crescono</small></h2><div class="g192-grid" data-rage></div><p class="g191-say">Vale per mappe, mini-boss, eventi e Labirinto. Nella Challenge e nell'Arena non c'è.</p></section></div></div>`;
   const root = qs(".g192", host);
   const back = () => { qs("[data-back192]", root).hidden = !(D.hits && Object.keys(D.hits).length); };
-  const add = (box, label, get, set, key, { min = 0, max = 100, step = 1, unit = "%" } = {}) => box.append(numField({ label, value: get(), min, max, step, unit, onInput: (v) => { if (v === get()) return; set(v); save(key, `${label.toLowerCase()} ${v}${unit}`, box); } }));
-  const paint = () => {
-    const fl = qs("[data-fl]", root), k = qs("[data-k]", root), r = qs("[data-rage]", root), mz = qs("[data-mz]", root);
-    for (const x of [fl, k, r, mz]) x.replaceChildren();
-    for (const [id, t] of [["N", "Nemico N"], ["R", "Nemico R"], ["SR", "Nemico SR"], ["SSR", "Nemico SSR"], ["UR", "Nemico UR"], ["LR", "Nemico LR"], ["mini", "Mini-boss"], ["boss", "Boss"]]) add(fl, t, () => W.fl[id], (v) => { W.fl[id] = v; }, `fl-${id}`);
-    [0, 1, 2].forEach((i) => { const c = mk("div", "g192-fl", `<h3>Piano ${i + 1}</h3><div></div>`); mz.append(c); ["Prime caselle", "Ultime caselle", "Boss"].forEach((t, j) => add(qs("div", c), t, () => W.mz[i][j], (v) => { W.mz[i][j] = v; }, `mz-${i}-${j}`)); });
-    for (const [id, t] of [["k1", "Nemici al livello 1"], ["k100", "Nemici dal livello 100"], ["b1", "Boss al livello 1"], ["b100", "Boss dal livello 100"], ["u", "Ultimate e abilità dei boss"]]) add(k, t, () => Math.round(W[id] * 100), (v) => { W[id] = v / 100; }, id, { min: 10, max: 2000, step: 10 });
-    add(r, "Comincia dal turno", () => W.from, (v) => { W.from = v; }, "from", { min: 2, max: 99, unit: "" }); add(r, "I boss cominciano dal turno", () => W.fromB, (v) => { W.fromB = v; }, "fromB", { min: 2, max: 99, unit: "" }); add(r, "Danno in più a ogni turno", () => W.up, (v) => { W.up = v; }, "up"); add(r, "Al massimo", () => W.cap, (v) => { W.cap = v; }, "cap", { max: 1000, step: 10 });
-    back(); sum();
+  const out = () => {
+    qs("[data-out]", root).textContent = dots(finalDmg204(T.atk, T.def, T.pct / 100)); qs("[data-outc]", root).textContent = dots(finalDmg204(T.atk, T.def, T.pct / 100, T.crit / 100));
+    qs("[data-stop]", root).textContent = `${Math.round((1 - dmgDef204(T.atk, T.def)) * 100)}% del colpo`;
   };
-  const sum = () => { qs("[data-sum]", root).innerHTML = `Un esempio: un eroe con 10.000 HP, colpito da un nemico SSR del suo livello con una carta da 170%, perde almeno <b>${String(Math.round(10000 * (W.fl.SSR / 100) * 1.7)).replace(/\B(?=(\d{3})+$)/g, ".")}</b> HP, prima di scudi e riduzioni.`; };
+  const add = (label, get, set, key, { min = 0, max = 100, step = 1, unit = "%" } = {}) => { const box = qs("[data-rage]", root); box.append(numField({ label, value: get(), min, max, step, unit, onInput: (v) => { if (v === get()) return; set(v); save(key, `${label.toLowerCase()} ${v}${unit}`, box); } })); };
+  const paint = () => {
+    const t = qs("[data-try]", root); t.replaceChildren(); qs("[data-rage]", root).replaceChildren();
+    for (const [k, label, max, step, unit] of [["atk", "ATK di chi colpisce", 9999999, 10, ""], ["def", "DEF di chi subisce", 9999999, 10, ""], ["pct", "Abilità", 5000, 10, "%"], ["crit", "Danno critico", 2000, 10, "%"]]) t.append(numField({ label, value: T[k], min: 0, max, step, unit, onInput: (v) => { T[k] = v; out(); } }));
+    add("Comincia dal turno", () => W.from, (v) => { W.from = v; }, "from", { min: 2, max: 99, unit: "" }); add("I boss cominciano dal turno", () => W.fromB, (v) => { W.fromB = v; }, "fromB", { min: 2, max: 99, unit: "" }); add("Danno in più a ogni turno", () => W.up, (v) => { W.up = v; }, "up"); add("Al massimo", () => W.cap, (v) => { W.cap = v; }, "cap", { max: 1000, step: 10 });
+    back(); out();
+  };
   root.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-back192]"); if (!b) return;
     if (b.dataset.sure !== "1") { b.dataset.sure = "1"; qs("span", b).textContent = "Sicuro? Tocca ancora"; setTimeout(() => { if (b.isConnected) { b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; } }, 4000); return; }
-    b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; delete D.hits; change("Colpi", "hits-all", "Colpi dei nemici: com'erano", b); toast("I colpi dei nemici tornano com'erano."); W = load(); paint();
+    b.dataset.sure = ""; qs("span", b).textContent = "Torna com'era"; delete D.hits; change("Colpi", "hits-all", "Colpi dei nemici: com'erano", b); toast("La rabbia dei nemici torna com'era."); W = load(); paint();
   });
   paint();
 };
@@ -55789,6 +55820,12 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-12-29-damage204", date: "29 December", title: "One rule for every blow", heroes: [], items: [
+      { t: "The same formula for everyone", s: "Heroes, enemies and bosses, in the story and in the Arena: ATK × ability × ATK ÷ (ATK + DEF), then the crit. Attacks no longer have a minimum damage.", ic: "bolt" },
+      { t: "DEF does its job", s: "A hero with as much DEF as the enemy has ATK takes half the blow; with twice as much, a third. The DEF you read is now the DEF the fight uses, so every hero's number is five times as big.", ic: "team" },
+      { t: "No more lucky numbers", s: "The small random swing is gone: the same blow always deals the same damage, unless it crits.", ic: "arena" },
+      { t: "Enemies rebalanced", s: "Their ATK and DEF were set again, level by level, so every map stays about as hard as it was. Their HP are the same, but for the last boss: she has 60% more.", ic: "story" },
+    ] },
     { id: "2026-12-25-lastthrone203", date: "25 December", title: "The Last Throne, the end of the story", heroes: [], items: [
       { t: "25 new stages", s: "Beat Queen Ysmere and take the marble road, from 36-1 to the Last Throne at 40-5.", ic: "story" },
       { t: "The Herald", s: "The last boss, in two phases. She has no normal attack: every turn is a skill or her ultimate. Read her passive, because it changes with her.", ic: "boss" },
@@ -68958,7 +68995,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-27-1026";
+const BUILD = "2026-12-29-0948";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
