@@ -14000,6 +14000,7 @@ img.elem-sym { display: block; object-fit: contain; pointer-events: none; user-s
 .k8-bundles .gr8 { grid-template-columns: minmax(0, 1fr); }
 .k8-bundles .w8-b { flex-wrap: wrap; } .k8-bundles .pt8 { flex: 1; }
 .w8-pcs.is-col { position: absolute; z-index: 2; left: 18px; top: 60px; grid-template-columns: repeat(2, auto); gap: 6px; } .w8-pcs.is-col .it { font-size: min(calc(100cqw / 46), 18px); }
+.nt8.is-shut { flex: 1; margin-left: 26px; } .w8.is-gain .w8-t h4 { font-size: 34px; } .gm[data-pc208] .s8 .w8.is-gain .by8 { flex: 1; justify-content: center; }
 /* few bundles: a wide card, the words on the left and the whole hero on the right */
 .w8.is-wide .w8-v { position: absolute; inset: 0; } .w8.is-wide .w8-t { margin-top: auto; max-width: 44%; } .w8.is-wide .w8-t h4 { font-size: 46px; } .w8.is-wide .w8-t p { font-size: 17px; }
 .w8.is-bundle.is-wide::before { inset: 0; background: linear-gradient(90deg, rgb(var(--ink8) / 0.9), rgb(var(--ink8) / 0.68) 36%, transparent 60%), linear-gradient(transparent 62%, rgb(var(--ink8) / 0.6)); }
@@ -14108,7 +14109,8 @@ img.elem-sym { display: block; object-fit: contain; pointer-events: none; user-s
 .gm[data-pc208] .on208 .sm56-dots > span { text-wrap: balance; }
 .gm[data-pc208] .on208 .sm56-dots { margin: 0 12px; padding: 0 12px; box-sizing: border-box; background: rgb(8 9 14 / 0.94); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14); }
 /* ── the Database's page Shop, its tab «Patreon» ── */
-.g208-how { max-width: 92ch; margin: 0 0 22px; font-size: 15px; line-height: 1.5; }
+.g208-open { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 24px; padding: 14px 18px; border: 1px solid var(--g-line2); background: var(--g-raise); } .g208-open .g-note { margin: 0; font-size: 15px; }
+.g208-how { max-width: 92ch; margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
 .g103-acts [data-new][hidden] { display: none; }
 .g208-card .sh102-pack .sh102-card { flex: none; }
 .g208-buy { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 10px; padding: 10px 14px; background: #fff; color: #0c0d13; font: 700 15px/1.1 var(--font-sans); }
@@ -26433,7 +26435,7 @@ const packLate = (P) => {
   CODES86.list = Array.isArray(P.codes) ? P.codes : [];
   // round 102: the shops as the Database sends them, and the coins' names
   { const S = P.shop102 && typeof P.shop102 === "object" ? P.shop102 : {}; SHOP102.base = S.base && typeof S.base === "object" ? S.base : {}; SHOP102.items = Array.isArray(S.items) ? S.items.filter((x) => x && typeof x === "object" && x.id) : [];
-    SHOP102.packs = Array.isArray(S.packs) ? S.packs.filter((x) => x && typeof x === "object" && x.id && x.give && typeof x.give === "object") : [];
+    SHOP102.packs = Array.isArray(S.packs) ? S.packs.filter((x) => x && typeof x === "object" && x.id && x.give && typeof x.give === "object") : []; SHOP102.packsOpen = S.packsOpen === true;
     for (const k of COIN_KEYS102) { const nm = coinPick104(k, S.names?.[k]); COIN_NAMES102[k] = nm; CODE_ITEMS86[k] = nm; } }
   // round 106: from which map the HP bars and the harder bite, and how much (the Database, page Nemici)
   bal106Read(P.bal106);
@@ -50269,7 +50271,7 @@ const store208 = (f, from) => {
   if (i >= 0) L[i] = x; else L.push(x);
   if (x.month) for (const y of L) if (y !== x) delete y.month; // l'abbonamento è uno solo
   change("Shop", `shop-pack-${x.id}`, `Patreon, ${kind208(x).toLowerCase()}: ${say208(x)}${x.off ? " (spento)" : ""}`, from);
-  toast(`${x.name} salvato: arriva ai giocatori con Manda online.`);
+  toast(S103().packsOpen ? `${x.name} salvato: arriva ai giocatori con Manda online.` : `${x.name} salvato. Il negozio Patreon è chiuso: dopo Manda online lo vedi solo tu, da Admin.`);
   return { ...x, shop: "patreon" };
 };
 const drop208 = (x, from) => { const L = packs208(), i = L.findIndex((y) => y.id === x.id); if (i < 0) return; L.splice(i, 1); change("Shop", `shop-pack-${x.id}`, `Tolto da Patreon nello Shop: ${say208(x)}`, from); toast(`${x.name || "Il pacchetto"} tolto dallo Shop.`); };
@@ -50337,7 +50339,7 @@ const viewShop103 = (page) => {
     { const w = qs('.g103-acts [data-new="ware"]', root), b = qs('.g103-acts [data-new="bundle"] span', root); if (w) w.hidden = shop === "patreon"; if (b) b.textContent = shop === "patreon" ? "Nuovo pacchetto" : "Nuovo bundle"; }
     if (shop === "patreon") {
       const L = packs208(), kinds = [["Abbonamento", "La carta grande a sinistra, in Gems. Uno solo"], ["Gemme", "Le carte coi cristalli, in Gems: ci vanno i pacchetti che danno solo gemme"], ["Bundle", "La scheda Bundles: eroi, equipaggiamento, oro, pozioni, anche mischiati"]];
-      body.innerHTML = `<p class="g-note g208-how">Un pacchetto è una vetrina: sul PC il giocatore vede cosa dà e quanto costa, il pulsante lo porta su Patreon, e il codice che trova nel tuo post gli dà le cose. Il codice lo crei nella pagina Codici. Finché qui non c’è niente di acceso, lo Shop dice che i pacchetti stanno arrivando.</p>`
+      body.innerHTML = `<p class="g-note g208-how">Un pacchetto è una vetrina: sul PC il giocatore vede cosa dà e quanto costa, il pulsante lo porta su Patreon, e il codice che trova nel tuo post gli dà le cose. Il codice lo crei nella pagina Codici. </p><div class="g208-open"><label class="g-check g103-switch"><input type="checkbox" data-packs-open${S103().packsOpen ? " checked" : ""}><span>Aperto a tutti i giocatori</span></label><p class="g-note">${S103().packsOpen ? "Aperto: i giocatori vedono i pacchetti accesi, sul PC." : "Chiuso: i pacchetti li vedi solo tu, nel gioco sul PC, dopo l’accesso come Admin."} Vale dopo Manda online.</p></div>`
         + kinds.map(([k, h]) => shelf(k === "Bundle" ? "Bundle" : k, h, L.filter((x) => kind208(x) === k).map((x) => tile(card208(x), `data-pack="${esc(x.id)}" aria-label="Cambia ${esc(x.name)}"`, x.off, "Spento")).join("") + `<button type="button" class="g103-add is-bundle" data-new="${k}">${ic("plus")}<b>${k === "Abbonamento" ? "Nuovo abbonamento" : k === "Gemme" ? "Nuovo pacchetto di gemme" : "Nuovo bundle"}</b><small>su Patreon</small></button>`, true)).join("");
       return;
     }
@@ -50364,6 +50366,7 @@ const viewShop103 = (page) => {
   };
   root.addEventListener("click", (ev) => {
     const t = ev.target.closest("[data-shop]"); if (t) { shop = shopTab103 = t.dataset.shop; paint(); return; }
+    const po = ev.target.closest("[data-packs-open]"); if (po) { if (po.checked) S103().packsOpen = true; else delete S103().packsOpen; change("Shop", "shop-packs-open", po.checked ? "Patreon nello Shop: aperto a tutti i giocatori" : "Patreon nello Shop: chiuso, lo vede solo l’Admin", po); paint(); return; }
     const n = ev.target.closest("[data-new]"); if (n && shop === "patreon") { forge208(page, { ...blank208(), month: n.dataset.new === "Abbonamento" }, again); return; }
     if (n) { forge103(page, blank103(shop, n.dataset.new), again, { focus: true }); return; }
     const c = ev.target.closest(".g103-c"); if (c) open(c);
@@ -54799,7 +54802,12 @@ const initGame = () => {
      * in them, goes there, and types the code; gold and coins buy the rest as before ══ */
     /** What the user sells there (Database, Shop, «Patreon»; the pack’s shop102.packs): only gems stand as crystals, the monthly tier has a card of its own, the rest are bundles. */
     const soloGems = (x) => +x.give?.gems > 0 && !+x.give.gold && !Object.keys(x.give.items ?? {}).length && !(x.give.heroes ?? []).length;
-    const PACKS = { get all() { return (SHOP102.packs ?? []).filter((x) => x && !x.off && x.price); }, get month() { return this.all.find((x) => x.month) ?? null; }, get gems() { return this.all.filter((x) => !x.month && soloGems(x)).sort((a, b) => a.give.gems - b.give.gems); }, get bundles() { return this.all.filter((x) => !x.month && !soloGems(x)); } };
+    /** The part sold for real money is closed (30 Dec 2026): only the Admin sees it, until the Database opens it to everyone (Shop, «Patreon»; shop102.packsOpen). */
+    const OPEN8 = () => SHOP102.packsOpen === true;
+    /** While it is closed and empty, the Admin sees how it looks with these; nobody else ever does. */
+    const EX8 = [["Monthly membership", "$4.99", "", { gems: 300, gold: 60000, items: { l: 6, star: 5 } }], ["", "$0.99", "", { gems: 30 }], ["", "$2.99", "", { gems: 95 }], ["", "$5.99", "", { gems: 200 }], ["", "$11.99", "", { gems: 450 }], ["First steps", "$2.99", "rin", { gems: 60, gold: 40000, items: { m: 10 } }], ["Kaori joins you", "$9.99", "kaori", { gems: 90, items: { l: 4 }, heroes: ["kaori"] }], ["Training hoard", "$4.99", "tachibana", { gold: 120000, items: { l: 12, star: 8 } }]]
+      .map(([name, price, hero, give], i) => ({ id: `ex${i}`, name, price, hero, tag: "Example", say: "", link: "", month: !i, give: { gems: 0, gold: 0, items: {}, heroes: [], ...give } }));
+    const PACKS = { get all() { if (!OPEN8() && !isAdmin()) return []; const l = (SHOP102.packs ?? []).filter((x) => x && !x.off && x.price); return l.length || OPEN8() ? l : EX8; }, get month() { return this.all.find((x) => x.month) ?? null; }, get gems() { return this.all.filter((x) => !x.month && soloGems(x)).sort((a, b) => a.give.gems - b.give.gems); }, get bundles() { return this.all.filter((x) => !x.month && !soloGems(x)); } };
     const shop8 = { tab: "gems", busy: false, say: "" };
     const HIC = { gems: "Gems", bundles: "Bundles", offers: "Offers", items: "Items", coins: "Coin Shop", skins: "Skins" };
     const toPat = (label = "Get it on Patreon", link = "") => `<a class="pt8" href="${esc(/^https:\/\//.test(link) ? link : PAT8())}" target="_blank" rel="noopener"><span>${label}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2H12V10M12 2L2 12"/></svg></a>`;
@@ -54819,11 +54827,11 @@ const initGame = () => {
     const earn8 = () => {
       const L = [["login", "Every day", "The log-in gives gems, gold and potions, one reward a day.", "Open the log-in", heroineById(LOGIN_HERO64)], ["missions", "Missions", "Three wins a day give 5 gems, all the day’s missions 10 more, twenty wins a week 30.", "See the missions", null],
         ["pass", "Season Pass", "Thirty levels of rewards, climbed by playing.", "Open the pass", heroineById(SKINS165[0]?.hero)], ["story", "The story", "The first win in every place pays gems, a mini boss and a boss more.", "Continue the story", leader]].filter(([k]) => k === "story" || (src(k) && !src(k).hidden));
-      const n = L.length, r = n > 3 ? 2 : 1, cw = ((W() - 58) * 6) / 8.4 / Math.ceil(n / r), ch = (Math.max(578, H() - 272) - (r - 1) * 10) / r;
-      return [card({ kind: "month", bg: bg8(room8("month")), vis: '<canvas data-heap="8"></canvas>', name: "Gem packs are coming to Patreon", say: "Each post there will hold a code: type it below and what it gives is yours at once.", buy: toPat("Visit the Patreon page") }),
-        ...L.map(([k, name, say, go, h]) => card({ kind: "earn", bg: h ? bg8(ground(h), { s: true }) : undefined, vis: h ? `<span class="w8-her">${fig8(k === "pass" ? skinLook165(h, SKINS165[0]) : h, cw * 0.6, ch, { wide: 118, cx: 46, cy: 38, m: 0.06, sky: true })}</span>` : '<canvas data-heap="5"></canvas>', name, say, buy: `<button type="button" class="by8" ${k === "story" ? 'data-gm-route="story"' : `data-d208="${k}"`}><span>${go}</span></button>` }))];
+      const n = L.length, tall = !OPEN8(), r = !tall && n > 3 ? 2 : 1, cw = tall ? (W() - 48 - 10 * (n - 1)) / n : ((W() - 58) * 6) / 8.4 / Math.ceil(n / r), ch = tall ? Math.max(578, H() - 272) - 170 : (Math.max(578, H() - 272) - (r - 1) * 10) / r;
+      return [...(OPEN8() ? [card({ kind: "month", bg: bg8(room8("month")), vis: '<canvas data-heap="8"></canvas>', name: "Gem packs are coming to Patreon", say: "Each post there will hold a code: type it below and what it gives is yours at once.", buy: toPat("Visit the Patreon page") })] : []),
+        ...L.map(([k, name, say, go, h]) => card({ kind: tall ? "bundle is-gain" : "earn", bg: h ? bg8(ground(h), { s: !tall }) : undefined, vis: h ? `<span class="w8-her">${fig8(k === "pass" ? skinLook165(h, SKINS165[0]) : h, ...(tall ? [cw, ch, { pw: Math.max(cw * 1.04, ch / ART_ASPECT), cx: 50, cy: 34, m: 0.05 }] : [cw * 0.6, ch, { wide: 118, cx: 46, cy: 38, m: 0.06, sky: true }]))}</span>` : '<canvas data-heap="5"></canvas>', name, say, buy: `<button type="button" class="by8" ${k === "story" ? 'data-gm-route="story"' : `data-d208="${k}"`}><span>${go}</span></button>` }))];
     };
-    const code8 = () => `<form class="cd8" data-cd8><label for="cd8-in"><b>Have a code?</b><span>Type it as it is in the Patreon post: what it gives is yours at once.</span></label><input id="cd8-in" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Your code"><button type="submit">Redeem</button><p role="status" aria-live="polite" data-cd8-say>${shop8.say}</p></form>`;
+    const code8 = () => `<form class="cd8" data-cd8><label for="cd8-in"><b>Have a code?</b><span>${OPEN8() || isAdmin() ? "Type it as it is in the Patreon post" : "Type it as it was given to you"}: what it gives is yours at once.</span></label><input id="cd8-in" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="Your code"><button type="submit">Redeem</button><p role="status" aria-live="polite" data-cd8-say>${shop8.say}</p></form>`;
     /** Each kind of ware as the same few cards; how they stand is each look's own. */
     const goods = (K, G) => {
       const buy = (attrs, price, off, label = "Buy", ic = G.COIN()) => `<button type="button" class="by8" ${attrs} ${off ? "disabled" : ""}><span>${label}</span><span>${ic}${G.nf(price)}</span></button>`;
@@ -54848,11 +54856,11 @@ const initGame = () => {
       : K === "coins" ? `<div class="cn8">${G.COIN_KEYS102.map((k) => `<span>${G.coinIcon102(k)}<b>${G.nf(PLAYER.player.items?.[k] ?? 0)}</b></span>`).join("")}</div>`
       : K === "offers" ? `<p class="nt8">New offers in ${UNTIL64(NEXT_DAY64())}.</p>` : K === "bundles" ? '<p class="nt8">Each bundle’s code gives everything written on it, once per account.</p>' : "");
     const emptyK = (K) => `<div class="em8">${bg8(room8(K))}<b>${K === "skins" ? "The next skins come with an update" : "Nothing here for now"}</b><p>${K === "skins" ? "A skin changes a hero’s main picture and skill pictures, and adds a small boost." : "New wares come with the next update."}</p></div>`;
-    const sect = (K, G) => { let i = 0; const g = goods(K, G).map((x) => x.replaceAll("\u0001", () => bg8(room8(K, i++)))); const lay = (l, per) => { let at = 0; return even8(l.length, per).map((n) => `<div class="rw8">${l.slice(at, at += n).join("")}</div>`).join(""); }, big = K === "gems" && (PACKS.month || !PACKS.gems.length);
-      const inner = K === "bundles" ? lay(g, PER8()) : K !== "gems" ? g.join("") : `${big ? g[0] : ""}${g.length > (big ? 1 : 0) ? `<div class="gq8">${lay(big ? g.slice(1) : g, g.length - (big ? 1 : 0) > 3 ? Math.max(2, Math.ceil((g.length - (big ? 1 : 0)) / 2)) : 3)}</div>` : ""}`;
+    const sect = (K, G) => { let i = 0; const g = goods(K, G).map((x) => x.replaceAll("\u0001", () => bg8(room8(K, i++)))); const lay = (l, per) => { let at = 0; return even8(l.length, per).map((n) => `<div class="rw8">${l.slice(at, at += n).join("")}</div>`).join(""); }, big = K === "gems" && (PACKS.month || (OPEN8() && !PACKS.gems.length));
+      const inner = K === "bundles" ? lay(g, PER8()) : K !== "gems" ? g.join("") : `${big ? g[0] : ""}${g.length > (big ? 1 : 0) ? `<div class="gq8">${lay(big ? g.slice(1) : g, !PACKS.gems.length && !OPEN8() ? 4 : g.length - (big ? 1 : 0) > 3 ? Math.max(2, Math.ceil((g.length - (big ? 1 : 0)) / 2)) : 3)}</div>` : ""}`;
       return `<section class="sc8 k8-${K}" data-k8="${K}" data-n="${g.length}" style="--c:${g.length}" aria-label="${HIC[K]}"><header><h3>${HIC[K]}</h3>${headK(K, G)}</header>${g.length ? `<div class="gr8${big && g.length > 1 ? " is-duo" : ""}">${inner}</div>` : emptyK(K)}</section>`; };
     const back = () => { S.gl = [{ id: "shop", ...room8(shop8.tab === "gems" ? "month" : shop8.tab), dim: shop8.tab === "coins" ? 0.12 : 0.2 }]; };
-    const SHOP = (G) => { back(); return `<div class="s8c"><header class="s8c-h"><h2>Shop</h2><nav class="s8-tabs" aria-label="Shop">${kinds(G).map((k) => `<button type="button" data-s208="${k}" aria-pressed="${k === shop8.tab}">${HIC[k]}</button>`).join("")}</nav></header><div class="s8c-sc" data-sc8><div class="s8c-in">${sect("gems", G)}<div class="c8-code">${code8()}</div>${kinds(G).filter((k) => k !== "gems").map((k) => sect(k, G)).join("")}</div></div></div>`; };
+    const SHOP = (G) => { back(); return `<div class="s8c"><header class="s8c-h"><h2>Shop</h2>${isAdmin() && !OPEN8() ? '<p class="nt8 is-shut">Gems and Bundles are closed: only you, the Admin, see them.</p>' : ""}<nav class="s8-tabs" aria-label="Shop">${kinds(G).map((k) => `<button type="button" data-s208="${k}" aria-pressed="${k === shop8.tab}">${HIC[k]}</button>`).join("")}</nav></header><div class="s8c-sc" data-sc8><div class="s8c-in">${sect("gems", G)}<div class="c8-code">${code8()}</div>${kinds(G).filter((k) => k !== "gems").map((k) => sect(k, G)).join("")}</div></div></div>`; };
     /** The tab follows the scroll, and with it the place behind the page. */
     const spy8 = (sc) => { let q = 0; sc.addEventListener("scroll", () => { if (q || sc._go > performance.now()) return; q = requestAnimationFrame(() => { q = 0; const top = sc.getBoundingClientRect().top + sc.clientHeight * 0.35, all = $$("[data-k8]", sc), k = ([...all].filter((x) => x.getBoundingClientRect().top <= top).at(-1) ?? all[0])?.dataset.k8; if (k && k !== shop8.tab) tab8(k); }); }, { passive: true }); };
     const tab8 = (k) => { shop8.tab = k; for (const b of $$(".s8c [data-s208]", stage)) b.setAttribute("aria-pressed", String(b.dataset.s208 === k)); back(); light(); };
@@ -70282,7 +70290,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-30-1559";
+const BUILD = "2026-12-30-1646";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
