@@ -14117,6 +14117,53 @@ img.elem-sym { display: block; object-fit: contain; pointer-events: none; user-s
 .g208-card .g208-buy :is(b, small, span) { color: inherit; } .g208-card .g208-buy b { font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums; } .g208-card .g208-buy b small { font: 500 13px/1 var(--font-sans); }
 .is-208 select { min-height: 44px; }
 @media (max-width: 760px) { .g103-tabs button { flex: 1 1 auto; min-width: 0; gap: 4px; padding-inline: 4px; font-size: 15px; } .g103-tabs :is(.c102, svg, .g103-trio) { display: none; } }
+/* round 209 (31 Dec 2026) · the PC’s draw, one result a page: what stands over the 3D page (who it is, how many are left, where to press, the captions of
+   the end), and the game’s own bars that step aside while you draw. The page itself is art/summon209.js. */
+.t9 { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #08090d; opacity: 0; transition: opacity 160ms linear; --o9: cubic-bezier(0.16, 1, 0.3, 1); }
+.t9.is-on { opacity: 1; }
+.t9-gl { position: absolute; left: 0; top: 0; display: block; }
+.t9-caps { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: opacity 180ms linear, visibility 0s; }
+.t9-caps.is-away { opacity: 0; visibility: hidden; transition: opacity 90ms linear, visibility 0s 90ms; }
+.sm8-c.t9-p { position: absolute; display: block; transform: none; transform-style: flat; background: none; font-size: var(--fs); }
+.sm8-c.t9-p:focus-visible { outline: none; } .sm8-c.t9-p:focus-visible::after { content: ""; position: absolute; inset: 0; background: rgb(47 107 255 / 0.32); }
+/* the caption: a small box of paper in the panel's corner, as a manga letters a place or a name */
+.t9-cap { position: absolute; display: flex; align-items: center; gap: 0.4em; opacity: 0; transform: translateY(30%); transition: opacity 200ms linear, transform 320ms var(--o9); pointer-events: none; }
+.t9-cap b { min-width: 0; padding: 0.24em 0.55em 0.3em; background: #fbfbfd; color: #0b0c11; font: 700 1em/1.05 var(--font-display); text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; box-shadow: inset 0 0 0 0.09em #0b0c11; }
+.t9-cap img { height: 1.7em; width: auto; flex: none; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.55)); }
+.t9-p.is-star .t9-cap { font-size: 1.25em; }
+.t9-cap b { white-space: normal; text-wrap: balance; text-align: left; }
+.t9-p.is-said .t9-cap { opacity: 1; transform: none; }
+.gm[data-pc208] .on208 .t9-p .sm8-chip { left: auto; right: var(--cr); top: auto; bottom: var(--cb); translate: none; font-size: calc(17px * var(--k9, 1)); height: calc(30px * var(--k9, 1)); padding: 0 calc(12px * var(--k9, 1)); clip-path: none; }
+.gm[data-pc208] .on208 .t9-p .sm8-chip.is-up9 { right: auto; left: var(--cl); bottom: calc(var(--cb) + var(--ch) + 6px); }
+/* the draw takes the whole screen; the counters and the bar come back with the finished page */
+.gm-hud, .gm-nav { transition: opacity 200ms linear; }
+html:is([data-t9="draw"], [data-t9="star"]) .gm :is(.gm-hud, .gm-nav) { opacity: 0; visibility: hidden; pointer-events: none; }
+.sm8.is-t9 .sm8-rig { pointer-events: none; }
+.gm[data-pc208] .on208.is-t9 .sm8-take { left: 50%; translate: -50% 0; top: 14px; }
+.u9-key { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; } .u9-key[hidden] { display: none; }
+.u9-key span { position: absolute; right: max(150px, 9.4%); bottom: max(18px, 2.2%); padding: 0.42em 0.85em 0.5em; background: #0b0c11; font: 600 clamp(16px, 0.95vw, 24px)/1.15 var(--font-display); opacity: 0; transform: translateX(14px); transition: opacity 180ms linear, transform 300ms var(--o9); }
+.u9-key.is-on span { opacity: 1; transform: none; transition-delay: 260ms; } .u9-key span:empty { visibility: hidden; }
+.u9-key:focus-visible { outline: none; } .u9-key:focus-visible span { outline: 3px solid #fff; outline-offset: 3px; }
+.u9-no { position: absolute; z-index: 2; left: 2.4%; top: max(18px, 2.4%); margin: 0; padding: 0.24em 0.62em 0.32em; background: #0b0c11; color: #fff; font: 700 clamp(17px, 1.05vw, 27px)/1.15 var(--font-display); font-variant-numeric: tabular-nums; pointer-events: none; } .u9-no:empty { display: none; }
+.u9-live { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.u9-who { position: absolute; z-index: 2; inset: 0; pointer-events: none; opacity: 0; transition: opacity 90ms linear; } .u9-who.is-on { opacity: 1; }
+.u9-who p { position: absolute; margin: 0; display: flex; align-items: center; gap: 8px 14px; color: #fff; font: 600 clamp(16px, 1.02vw, 26px)/1.2 var(--font-display); }
+.u9-l { left: 2.4%; bottom: max(18px, 2.4%); } .u9-who .u9-r { left: 2.2%; bottom: calc(var(--nt) + 0.6%); }
+.u9-who span { display: inline-flex; align-items: center; gap: 0.4em; padding: 0.3em 0.75em 0.36em; background: #0b0c11; }
+.u9-r img { height: min(15vh, 190px); width: auto; filter: drop-shadow(0 5px 12px rgb(0 0 0 / 0.5)); }
+.u9-who .u9-t { background: #fbfbfd; color: #0b0c11; font-weight: 700; } .u9-who.is-gear .u9-l { left: 0; right: 0; justify-content: center; }
+.u9-who .t9-w-e img { width: 1.35em; height: 1.35em; filter: none; }
+/* Auto and Skip stand at the top while the pages are turned: the bottom corner belongs to the page */
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip, .sm8-acts) { top: max(18px, 2.4cqh); bottom: auto; visibility: visible; }
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) .sm8-acts { width: auto; right: 168px; } html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) .sm8-acts .gm-btn { flex: none; min-width: 128px; }
+.on208.is-u9 .sm8-hint { display: none; }
+.t9.u9.is-done .u9-key { display: none; }
+@media (max-width: 1500px) { .u9-key span { right: 150px; } }
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip, .sm8-acts .gm-btn) { min-height: 48px; padding: 0 26px; border: 0; clip-path: none; box-shadow: none; background: #0b0c11; color: #fff; font: 700 17px/1 var(--font-sans); letter-spacing: 0; text-transform: none; transition: background-color 140ms linear, color 140ms linear, transform 120ms ease-out; }
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) .sm8-acts .gm-btn::first-letter { text-transform: uppercase; }
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip:hover, .sm8-acts .gm-btn:hover, .sm8-acts .gm-btn:not(.gm-btn--ghost)) { background: #fff; color: #0b0c11; }
+html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip, .sm8-acts .gm-btn):active { transform: scale(0.97); }
+.on208.is-fit9 { background: #08090d; }
 </style>
 </head>
 <body>
@@ -43565,6 +43612,7 @@ const SUMMON = (() => {
       const L = api.banners?.() ?? [], key = api.cur?.() ?? "starter", b = L.find((x) => x.key === key)?.b ?? null, it = L.find((x) => x.key === key), cb = it?.b ?? it?.cv ?? null;
       root.classList.toggle("has-car", L.length > 1);
       window.T208?.hub(root); // round 208: on a PC the cover is as large as the page, on the menu’s own ground
+      if (window.T208?.on) window.T208.draw9();
       tabs.hidden = true;
       tabs.innerHTML = "" && L.map((x) => `<button type="button" role="tab" class="sm55-tab" data-sm-tab="${x.key}" aria-selected="${x.key === key}" style="--tc:${x.tc}"><span class="sm55-ti"><img src="${x.thumb}" alt="" draggable="false"></span><span>${x.name}<small>${x.when}</small></span></button>`).join("");
       mos.hidden = !!cb;
@@ -43582,6 +43630,7 @@ const SUMMON = (() => {
     };
     const idle = () => {
       playing = false;
+      window.UNO209?.close();
       delete document.documentElement.dataset.smPlaying;
       ctx.calm();
       ctx.scene.innerHTML = "";
@@ -43666,9 +43715,25 @@ const SUMMON = (() => {
       acts(ctx, []);
       if (!menu.hidden) { showMenu(false); await ctx.wait(320); }
       menu.hidden = true;
-      const slots = await deal(ctx, list);
+      // round 209 · on a PC what you drew is read like a manga, one result a page (the user, 31 Dec 2026: «mostrati uno ad uno cosi la suspance rimane»)
+      let slots = null;
+      window.UNO209?.close();
+      const D9 = window.T208?.on ? await Promise.race([window.T208.draw9(), ctx.wait(4000)]) : null;
       if (!live(id)) return;
-      const dusty = slots.filter((el) => el._x.dust); // (round 208: the gear too waits to be turned, the user, 30 Dec 2026)
+      if (D9?.on() && D9.ok()) {
+        const off9 = () => { $("[data-sm-skip]", root).hidden = true; };
+        slots = await D9.open(ctx, list, {
+          acts: (l) => acts(ctx, l), skipOff: off9, element: attrName,
+          said: (el) => { const x = el._x; if (x.admin || x.it) return; if (x.dust) { chip(el, x.dust, "dust"); addDust(ctx, x.dust, ctx.at(el)); } else if (x.isNew) chip(el, 0); else if (x.copy) chip(el, 0, "copy"); else if (x.coin) chip(el, 0, `coin:${x.coin}`); else { chip(el, x.gold); addGold(ctx, x.gold, ctx.at(el)); } },
+        }).catch((e) => { console.warn("draw209", e); return null; });
+        if (!live(id)) return;
+        if (slots) { if (list.length > 1) { acts(ctx, slots.acts); $("[data-sm-skip]", root).hidden = false; } if ((await D9.hand(ctx, slots)) === "lost") slots = null; }
+        if (!live(id)) return;
+        if (!slots) { D9.close(); ctx.flow = {}; ctx.calm(); acts(ctx, []); off9(); }
+      }
+      slots ??= await deal(ctx, list);
+      if (!live(id)) return;
+      const dusty = slots.t209 ? [] : slots.filter((el) => el._x.dust); // (round 208: the gear too waits to be turned, the user, 30 Dec 2026)
       dusty.forEach((el, i) => ctx.wait(i * 110).then(() => { if (live(id)) turnDust(ctx, el); }));
       if (dusty.length) await ctx.wait(dusty.length * 110 + 420);
       if (!live(id)) return;
@@ -43680,7 +43745,7 @@ const SUMMON = (() => {
         await byHand(ctx, slots, (el) => reveal(ctx, el));
       }
       if (!live(id)) return;
-      bake(slots);
+      if (!slots.t209) bake(slots);
       GLX?.reset();
       ctx.flow = {};
       hint(ctx, "");
@@ -43764,7 +43829,7 @@ const SUMMON = (() => {
       /** The page goes: a draw on its way stops (what it gave is already yours), and the menu waits for the next visit. */
       leave() {
         if (!ctx) return;
-        if (playing || $(".sm8-end", root)) { runNo++; playing = false; delete document.documentElement.dataset.smPlaying; ctx.flow = {}; ctx.scene.innerHTML = ""; ctx.fx.innerHTML = ""; ctx.over.innerHTML = ""; $(".sm8-end", root)?.remove(); ctx.calm(); ctx = null; api.paintGems?.(); }
+        if (playing || $(".sm8-end", root)) { runNo++; playing = false; window.UNO209?.close(); delete document.documentElement.dataset.smPlaying; ctx.flow = {}; ctx.scene.innerHTML = ""; ctx.fx.innerHTML = ""; ctx.over.innerHTML = ""; $(".sm8-end", root)?.remove(); ctx.calm(); ctx = null; api.paintGems?.(); }
       },
       pity() { $("[data-sm-pity]", root).innerHTML = api.pity(); },
     };
@@ -54952,6 +55017,11 @@ const initGame = () => {
     /** Escape in «Your team» goes back to the heroes, as its own arrow does. */
     const escape = () => { if (!on() || current !== "team" || L.view !== "team") return false; L.view = "list"; tb.tab = "team"; paintTeam("fresh8"); return true; };
     const api = { hub: hub8, cards: cards8, get on() { return on(); }, home: paintHome, paintTeam: () => { const r = paintTeam($("[data-bd8]", tb3Host) && !S.fresh ? "body" : "fresh"); if (r) S.fresh = false; return r; }, tab: () => (on() ? paintTeam("body") : false), where, led, escape, shop: paintShop, L, /** The ground of a place in «Your team»: its hero’s own, or for an empty one a corner of the throne room. */ room: (h, k) => bg8(h ? ground(h) : ground(leader), { s: true, y: h ? 45 : 20 + k * 20, cls: h ? "" : "is-none" }), enterTeam: () => { S.fresh = true; if (tb.tab === "team") { L.view = "list"; if (!L.keep) L.open = L.open && !!L.id; } } };
+    /* round 209 · the PC’s draw, a page for each result (art/summon209.js, over the 3D’s own script): asked for as the summons open, so the first
+       draw finds it there. Without it, or without a graphics chip that can draw it, the cards of before. */
+    let ask9 = null;
+    api._ = { headOf, metaOf, art8 };
+    api.draw9 = () => (ask9 ??= need8().then(() => (!window.THREE || page.dataset.noGl ? null : new Promise((ok) => { const s = document.createElement("script"); s.src = "art/summon209.js"; s.onload = () => ok(window.UNO209 ?? null); s.onerror = () => { s.remove(); ok(null); }; document.head.append(s); }))).then((u) => { if (u) u.warm(); else ask9 = null; return u; }));
     window.T208 = api;
     return api;
   })();
@@ -70290,7 +70360,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-30-1646";
+const BUILD = "2026-12-31-1138";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
