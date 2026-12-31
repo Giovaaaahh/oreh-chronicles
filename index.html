@@ -21331,10 +21331,10 @@ const root204 = (id) => { let k = id; while (typeof FOE_KINDS[k]?.made === "stri
 const heavy204 = (lv, id, boss) => (!boss ? 1.4 : CHAL204.has(root204(id)) ? 1 : 1 + 0.1 * Math.min(1, (Math.max(1, lv) - 1) / 99));
 const bite204 = (id, lv) => { const b = BITE204[root204(id)] ?? 1; return Array.isArray(b) ? line204(b, lv) : b; };
 /** Round 205 (29 Dec 2026, the user on map 2: «dobbiamo aumentare l’attacco dei nemici … mi fanno 60»; asked how much, they picked +300%, bosses +20%): players’
- *  teams run well ahead of the level of the maps they are on. Every enemy’s ATK × 4, a boss’s and a mini boss’s × 1.2; up to level 10 nothing changes, for
+ *  teams run well ahead of the level of the maps they are on. Every enemy’s ATK × 2.75 (it was × 4 until round 210, 31 Dec: «sto venendo one shottato … invece del 300% facciamo un 175%»), a boss’s and a mini boss’s × 1.2; up to level 10 nothing changes, for
  *  who begins, and it is whole from level 25 (map 2). The Challenge’s bosses and the last one stay as they were; the Labyrinth (which follows the
  *  team’s level) has its own line, mz191-data.js. */
-const RAISE205 = { foe: [[10, 1], [25, 4]], boss: [[10, 1], [25, 1.2]] };
+const RAISE205 = { foe: [[10, 1], [25, 2.75]], boss: [[10, 1], [25, 1.2]] };
 const STILL205 = new Set([...CHAL204, "stag", "herald", "herald2"]);
 const raise204 = (id, lv, boss) => (STILL205.has(root204(id)) ? 1 : line204(boss ? RAISE205.boss : RAISE205.foe, lv));
 /** A mini boss’s ATK (it has half as much again): made from a boss’s kind it never needed the bite, so that goes; its raise is a boss’s. */
@@ -57155,6 +57155,11 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2026-12-31-attack210", date: "31 December", title: "Enemies hit less hard", heroes: [], items: [
+      { t: "About a third less ATK", s: "Too many heroes were falling to a single blow. From map 2 on, every normal enemy now has 31% less ATK than yesterday; on map 1 the cut grows little by little from level 10.", ic: "bolt" },
+      { t: "Bosses stay the same", s: "Bosses, mini bosses, the Challenge and the Labyrinth have not changed.", ic: "boss" },
+      { t: "Missed the last note?", s: "Fizz and Penny are the new R heroes. Nana, Elian, Robin and Julie have left, and a letter in your Mail brings 150 gems.", ic: "gem" },
+    ] },
     { id: "2026-12-29-cast207", date: "29 December", title: "Fizz, Penny and the new summons", heroes: ["fizz", "penny"], items: [
       { t: "Two new R heroes", s: "Fizz sells fireworks: the more your enemies burn, the harder she hits. Penny sells blessings: every ally she heals hits harder.", pic: "art/fizz.webp" },
       { t: "Four heroes leave", s: "Nana, Elian, Robin and Julie are gone. Their gear is back in your bag, their copies are SR Coins, and the potions, stars and ore you spent on them came back. Ektor stays with you, and is an R hero now.", ic: "exit" },
@@ -70360,7 +70365,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2026-12-31-1138";
+const BUILD = "2026-12-31-1740";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
