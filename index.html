@@ -13341,7 +13341,7 @@ img.no196 { visibility: hidden !important; }
 .hc-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .hc-tiles .cv199 { width: 100%; height: var(--tile, 86px); }
 .hc-tiles .cv199-t small { -webkit-line-clamp: 1; }
-.hc-day { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.hc-day { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .hc-day .d199 { min-height: 56px; flex-direction: column; gap: 5px; background: rgb(0 0 0 / 0.34); font-size: 12.5px; }
 
 /* ══ the heroes, «Strisce» ══ */
@@ -14164,6 +14164,163 @@ html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is
 html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip:hover, .sm8-acts .gm-btn:hover, .sm8-acts .gm-btn:not(.gm-btn--ghost)) { background: #fff; color: #0b0c11; }
 html:is([data-t9="draw"], [data-t9="star"]) .gm[data-pc208] .on208.is-u9:not(.is-hub208) :is(.sm8-skip, .sm8-acts .gm-btn):active { transform: scale(0.97); }
 .on208.is-fit9 { background: #08090d; }
+
+/* ══ round 212 ══ the PC’s summon bar whole again, the Inventory, the sale of gear, «take off» (1 Jan 2027; bag212.js) ══ */
+
+/* ── 1 · the summon page’s lower bar on a PC: three boxes of one height, every word inside its own; the count’s bar as wide as its box.
+   --dw the middle box (which summon one is in), --aw the two buttons, the rest the odds and the count ── */
+.gm[data-pc208] .on208 { --band: 208px; --dw: 300px; --aw: 31cqw; --gp: 12px; }
+.gm[data-pc208] .on208.is-hub208 .sm8-info { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: 11px; width: calc(100cqw - 2 * var(--mx) - var(--aw) - var(--dw) - 2 * var(--gp)); padding: 0 26px; overflow: hidden; }
+.gm[data-pc208] .on208.is-hub208:not(.has-car) .sm8-info { width: calc(100cqw - 2 * var(--mx) - var(--aw) - var(--gp)); }
+.gm[data-pc208] .on208.is-hub208 .sm8-acts { width: var(--aw); }
+.gm[data-pc208] .on208 .sm56-dots { left: auto; right: calc(var(--mx) + var(--aw) + var(--gp)); width: var(--dw); margin: 0; }
+.gm[data-pc208] .on208 .sm8-info > * { min-width: 0; margin: 0; }
+.gm[data-pc208] .on208 .sm8-rates { flex-wrap: nowrap; white-space: nowrap; }
+.gm[data-pc208] .on208 .sm8-info p { text-wrap: pretty; }
+.gm[data-pc208] .on208 .sm31-pity { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; min-width: 0; }
+.gm[data-pc208] .on208 .sm31-pity > * { min-width: 0; margin: 0; }
+.gm[data-pc208] .on208 .sm100 { width: 100%; gap: 18px; }
+.gm[data-pc208] .on208 .sm100 small { font: 600 13.5px/1.1 var(--font-sans); letter-spacing: 0; text-transform: none; color: #e6e9f1; }
+.gm[data-pc208] .on208 .sm100-n { gap: 9px; } .gm[data-pc208] .on208 .sm100-n b { font-size: 46px; min-width: 0; }
+.gm[data-pc208] .on208 .sm100-track { min-width: 220px; gap: 6px; } .gm[data-pc208] .on208 .sm100-track i { height: 24px; background: linear-gradient(90deg, var(--c) calc(var(--f) * 100%), rgb(255 255 255 / 0.2) 0); }
+.gm[data-pc208] .on208 .sm100-goal { display: flex; align-items: center; gap: 9px; padding: 8px 16px; }
+.gm[data-pc208] .on208 .sm100-goal b { font-size: 26px; } .gm[data-pc208] .on208 .sm100-goal span { font-size: 18px; letter-spacing: 0.01em; }
+.gm[data-pc208] .on208 .sm8-info .sm100-line { margin: 0; font-size: 15px; line-height: 1.35; color: #e6e9f1; }
+/* the summons counted by multis: the same bar, one piece for each ×11, the sure one at its end */
+.gm[data-pc208] .on208 .sm31-pips { width: 100%; gap: 6px; }
+.gm[data-pc208] .on208 .sm31-pips i { flex: 1; width: auto; height: 24px; rotate: none; background: rgb(255 255 255 / 0.2); box-shadow: none; clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.gm[data-pc208] .on208 .sm31-pips i.is-on { background: var(--accent); }
+.gm[data-pc208] .on208 .sm31-pips b { flex: none; width: 40px; height: 40px; margin-left: 4px; font-size: 19px; background: #c9a24a; } .gm[data-pc208] .on208 .sm31-pips b.is-on { background: #ffd25a; }
+@media (max-width: 2200px) {
+  .gm[data-pc208] .on208 { --band: 184px; --dw: 220px; --aw: 30cqw; --gp: 10px; }
+  .gm[data-pc208] .on208.is-hub208 .sm8-info { gap: 8px; padding: 0 20px; }
+  .gm[data-pc208] .on208 .sm31-pity { gap: 7px; }
+  .gm[data-pc208] .on208 .sm100 { gap: 14px; } .gm[data-pc208] .on208 .sm100-n b { font-size: 36px; } .gm[data-pc208] .on208 :is(.sm100-track, .sm31-pips) i { height: 19px; }
+  .gm[data-pc208] .on208 .sm100-goal { padding: 6px 13px; } .gm[data-pc208] .on208 .sm100-goal b { font-size: 21px; } .gm[data-pc208] .on208 .sm100-goal span { font-size: 15px; }
+  .gm[data-pc208] .on208 .sm8-info .sm100-line { font-size: 13.5px; } .gm[data-pc208] .on208 .sm31-pips b { width: 34px; height: 34px; font-size: 16px; }
+}
+
+/* ── 2 · the game’s bar has nine places ── */
+.gm-nav, .gm[data-pc208][data-pc208][data-device] .gm-nav { grid-template-columns: repeat(9, minmax(0, 1fr)); }
+.gm.gm.gm.gm:not([data-pc208])[data-where="home"][data-device="pc"] .gm-nav { grid-template-columns: repeat(4, minmax(0, 1fr)) 420px repeat(5, minmax(0, 1fr)); }
+.gm .gm-nav .bg212 { top: 8px; right: auto; left: calc(50% + 11px); min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; clip-path: none; background: #c9283f; color: #fff; font: 700 12.5px/1 var(--font-sans); font-variant-numeric: tabular-nums; }
+.gm .gm-nav .bg212[hidden] { display: none; }
+.gm:not([data-tel199]) .gm-side [data-gm-route="bag"] { display: none; }
+
+/* ── 3 · what a hero takes off ── */
+.sw212 { position: relative; display: grid; min-width: 0; }
+.gm .x212 { position: absolute; z-index: 2; top: 0; right: 0; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer; opacity: 0.8; transition: opacity 140ms, transform 140ms; }
+.x212 svg { box-sizing: content-box; width: 12px; height: 12px; padding: 6px; background: rgb(8 9 14 / 0.72); fill: none; stroke: currentColor; stroke-width: 2.2; }
+.x212:hover { opacity: 1; } .x212:hover svg { background: #fff; color: #0b0c12; } .x212:active { transform: scale(0.92); }
+.x212:focus-visible { outline: 2px solid #fff; outline-offset: -4px; opacity: 1; }
+.t154 .sw212 > .t154-slot.is-full { padding-right: 34px; }
+.mp .sw212 > .t154-slot.is-full { padding-right: 6px; } .mp .x212 { width: 38px; height: 38px; }
+.t154-item .off212 { color: #ffb4a8; }
+.t154-eq .is-off212:disabled { opacity: 0.45; cursor: default; }
+.mp .t154-acts.t154-eq .is-off212 { grid-column: 1 / -1; }
+.td-eqh85 .is-off212 { margin-left: 8px; }
+
+/* ── 4 · the Inventory ── the Shop’s own shell on a PC (round208.css); on a phone a page that scrolls ── */
+.gm[data-pc208] .gm-sub[data-gm-sub="bag"]:not([hidden]) { display: block; padding: 0; overflow: hidden; background: none; -webkit-mask-image: none; mask-image: none; scrollbar-gutter: auto; }
+.gm[data-pc208] [data-gm-sub="bag"] > .gm-sub-head { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+.gm[data-pc208] [data-gm-sub="bag"] > [data-bag212] { position: absolute; inset: 0; }
+.b212 { color: #fff; font-family: var(--font-sans); }
+.b212 h3 { margin: 0; font: 700 46px/0.95 var(--font-display); text-transform: uppercase; }
+.b212 :is(p, ul, figure) { margin: 0; padding: 0; } .b212 ul { list-style: none; }
+.b212 .bg8 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.b212 .ic212, .op212 .ic212 { display: grid; place-items: center; width: 100%; height: 100%; } .b212 .ic212 .gm-ic { width: 62%; height: 62%; }
+.top212 { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr); gap: 10px; height: max(440px, calc(100vh - 300px)); }
+.p212 { position: relative; display: flex; flex-direction: column; gap: 18px; min-width: 0; min-height: 0; padding: 28px 26px 22px; overflow: hidden; border-radius: 18px; }
+.p212::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(rgb(8 9 14 / 0.84), rgb(8 9 14 / 0.5) 34%, rgb(8 9 14 / 0.16) 70%, rgb(8 9 14 / 0.4)); pointer-events: none; }
+.p212 > :not(.bg8) { position: relative; z-index: 2; }
+.p212 > header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; } .p212 > header p { flex: 1; font-size: 17px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.7); }
+.p212-none { max-width: 42ch; font-size: 17px; line-height: 1.5; text-shadow: 0 1px 10px #000, 0 0 3px rgb(0 0 0 / 0.8); text-wrap: pretty; }
+.p212 > ul { display: grid; align-content: start; gap: 6px; min-height: 0; overflow-y: auto; margin-right: -14px; padding-right: 14px; scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / 0.4) transparent; }
+.r212 { display: grid; grid-template-columns: 68px minmax(0, 1fr) auto auto; align-items: center; gap: 14px; min-height: 86px; padding: 6px 14px 6px 12px; border-radius: 14px; background: rgb(8 9 14 / 0.8); box-sizing: border-box; }
+.r212-p { display: grid; place-items: center; width: 68px; height: 74px; } .r212-p > img { width: 100%; height: 100%; object-fit: contain; } .r212-p .it { font-size: 10.6px; } .r212-p .gch189 { font-size: 7.6px; } .r212-p .ch8-seal { width: 64px; font-size: 9.4px; }
+.r212-t { display: grid; gap: 4px; min-width: 0; } .r212-t b { font: 700 21px/1.05 var(--font-display); text-transform: uppercase; overflow-wrap: anywhere; } .r212-t small { font-size: 14.5px; line-height: 1.35; color: #e6e9f1; }
+.r212-n { font: 700 27px/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.gm[data-pc208] .s8.b212 .by8 { flex: none; min-height: 50px; padding: 0 20px; justify-content: center; border-radius: 27px; }
+.mg212 { display: grid; grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 10px; }
+.gm.gm.gm.gm .m212 { position: relative; display: grid; grid-template-rows: 108px auto 1fr auto; gap: 8px; min-width: 0; min-height: 268px; padding: 18px 20px 16px; overflow: hidden; border: 0; border-radius: 18px; background: #0d0e15; color: #fff; font: inherit; text-align: left; cursor: pointer; }
+.m212 > .bg8 { transition: transform 900ms cubic-bezier(0.23, 1, 0.32, 1); filter: brightness(0.62); } .m212:hover > .bg8 { transform: scale(1.06); }
+.m212::before { content: ""; position: absolute; z-index: 1; inset: 22% 0 0; background: linear-gradient(transparent, rgb(8 9 14 / 0.74) 40%, rgb(8 9 14 / 0.94)); pointer-events: none; }
+.m212 > :not(.bg8) { position: relative; z-index: 2; }
+.m212-p { display: grid; place-items: center start; height: 108px; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); } .m212:hover .m212-p { transform: translateY(-4px) scale(1.04); }
+.m212-p > :is(img, .pot64, .sh102-mat, .ic212) { width: 96px; height: 96px; object-fit: contain; } .m212-p .c102 { width: 84px; height: 84px; font-size: 42px; } .m212-p .ic212 { background: rgb(8 9 14 / 0.6); border-radius: 50%; }
+.b212 .m212-n { position: absolute; right: 20px; top: 20px; font: 700 42px/1 var(--font-display); font-variant-numeric: tabular-nums; text-shadow: 0 2px 14px #000; }
+.b212 .m212-n.is-l { top: 26px; font-size: 31px; } .b212 .m212-n.is-xl { top: 28px; font-size: 25px; }
+.m212-t { display: grid; align-content: start; gap: 5px; text-shadow: 0 1px 8px rgb(0 0 0 / 0.7); } .m212-t b { font: 700 22px/1.05 var(--font-display); text-transform: uppercase; } .m212-t small { font-size: 14.5px; line-height: 1.35; color: #eceef5; }
+.m212-go { display: inline-flex; align-items: center; gap: 9px; align-self: end; font: 700 15.5px/1 var(--font-sans); } .ch212 { width: 7px; height: 12px; fill: none; stroke: currentColor; stroke-width: 2; transition: transform 180ms; } .m212:hover .ch212 { transform: translateX(4px); }
+.m212:focus-visible { outline: 3px solid #fff; outline-offset: -3px; } .m212:active { transform: scale(0.985); }
+.b212 .none212, .s212 .none212 { margin: 0; font-size: 16px; line-height: 1.5; color: #eceef5; text-shadow: 0 1px 8px rgb(0 0 0 / 0.8); }
+.rl212 { display: grid; grid-template-columns: repeat(auto-fill, minmax(178px, 1fr)); gap: 20px 12px; justify-items: center; } .rl212 figure { display: grid; justify-items: center; gap: 9px; font-size: 16.5px; } .rl212 figcaption { font-size: 14.5px; text-shadow: 0 1px 6px #000; }
+.nr212 { position: relative; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; min-height: 240px; padding: 26px; box-sizing: border-box; overflow: hidden; border-radius: 18px; }
+.nr212 > .bg8 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.6); } .nr212 > :not(.bg8) { position: relative; } .nr212 p { margin: 0; font-size: 18px; line-height: 1.5; text-shadow: 0 1px 10px #000; }
+.gh212 { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.gg212 { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 8px; }
+.g212 { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 15px; min-width: 0; padding: 11px 18px 11px 11px; border-radius: 14px; background: rgb(8 9 14 / 0.8); } .g212 .it { font-size: 12px; }
+.g212 > div { display: grid; gap: 4px; min-width: 0; } .g212 b:first-child { font: 700 19px/1.05 var(--font-display); text-transform: uppercase; } .g212 small { font-size: 14.5px; line-height: 1.3; } .g212-w { color: #ccd2df; }
+
+/* (each tile has its piece's name written beside it: the small one inside is left out) */
+:is(.b212, .s212, .op212) .it-name { display: none; }
+
+/* ── 5 · many chests at once ── */
+.op212 { position: absolute; z-index: 80; inset: 0; display: grid; place-items: center; padding: 24px; box-sizing: border-box; overflow: hidden; background: #08090e; color: #fff; }
+.op212 > .bg8 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.42); }
+.op212-in { position: relative; display: grid; justify-items: center; gap: 22px; width: 100%; max-height: 100%; } .op212 h3 { margin: 0; font: 700 clamp(34px, 5vw, 72px)/0.95 var(--font-display); text-transform: uppercase; text-align: center; } .op212 p { margin: 0; font-size: 18px; }
+.op212-g { display: flex; align-items: center; gap: 10px; } .op212-g b { font: 700 40px/1 var(--font-display); font-variant-numeric: tabular-nums; } .op212-g .gm-ic { width: 40px; height: 40px; }
+.op212-l { display: flex; flex-wrap: wrap; justify-content: center; align-content: start; gap: 18px 14px; width: 100%; max-width: 1500px; max-height: 58vh; overflow-y: auto; padding: 6px 0; scrollbar-width: thin; } .op212-l:empty { display: none; }
+.op212-l figure { display: grid; justify-items: center; gap: 8px; width: 132px; margin: 0; } .op212-l .it { font-size: 16px; } .op212-l figcaption { display: grid; gap: 3px; font: 600 14px/1.2 var(--font-sans); text-align: center; } .op212-l small { font-size: 13px; color: #dfe3ec; }
+.op212 .by8 { min-width: 200px; min-height: 56px; border: 0; border-radius: 28px; background: #fff; color: #0c0d13; font: 700 18px/1 var(--font-sans); cursor: pointer; } .op212 .by8:hover { background: #ffd983; } .op212 .by8:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* a chest from the Inventory has one answer only: its button as wide as the one above it */
+.sh9-acts > div > :only-child { grid-column: 1 / -1; }
+
+/* ── 6 · the sale ── */
+.s212 { display: grid; gap: 14px; }
+.sl212-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; } .rr212 { display: flex; flex-wrap: wrap; gap: 6px; }
+.gm.gm.gm.gm .rr212 button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 0; border-radius: 26px; background: rgb(8 9 14 / 0.8); color: #fff; font: 600 16px/1 var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; transition: background-color 160ms; } .rr212 .tier-text { font-size: 19px; }
+.gm.gm.gm.gm .rr212 button:hover { background: rgb(60 64 80 / 0.9); } .gm.gm.gm.gm .rr212 button[aria-pressed="true"] { box-shadow: inset 0 0 0 3px #fff; }
+.sl212-g8 { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px; }
+.c212 { position: relative; display: grid; min-width: 0; border-radius: 14px; background: rgb(8 9 14 / 0.8); transition: background-color 160ms; } .c212:hover { background: rgb(30 33 46 / 0.92); } .c212.is-on { background: #eef0f6; color: #0c0d13; }
+.gm.gm.gm.gm .c212-b { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 102px; padding: 10px 14px 10px 11px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .c212-b .it { font-size: 12px; color: #fff; } .c212-b:focus-visible { outline: 3px solid #fff; outline-offset: -3px; } .is-on .c212-b:focus-visible { outline-color: #3657d6; }
+.c212-t { display: grid; gap: 4px; padding-right: 54px; } .c212-t > b { font: 700 18px/1.05 var(--font-display); text-transform: uppercase; } .c212-t small { font-size: 14px; }
+.c212-p { display: inline-flex; align-items: center; gap: 6px; font: 700 18px/1 var(--font-display); font-variant-numeric: tabular-nums; } .c212-p .gm-ic { width: 20px; height: 20px; margin: 0; } .c212-p small { font: 500 13px/1 var(--font-sans); }
+.c212-q { position: absolute; right: 14px; top: 13px; font: 700 17px/1 var(--font-display); font-style: normal; font-variant-numeric: tabular-nums; }
+.c212-s { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 2px; } .gm.gm.gm.gm .c212-s button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0 0 3px; border: 0; border-radius: 50%; background: rgb(128 134 152 / 0.24); color: inherit; font: 500 23px/1 var(--font-sans); cursor: pointer; } .c212-s button:hover:enabled { background: rgb(128 134 152 / 0.5); } .c212-s button:disabled { opacity: 0.35; cursor: default; }
+.sl212-bar { position: sticky; z-index: 3; bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; min-height: 76px; padding: 11px 12px 11px 28px; box-sizing: border-box; border-radius: 38px; background: #f3f4f8; color: #0c0d13; box-shadow: 0 10px 34px rgb(0 0 0 / 0.5); }
+.sl212-bar p { flex: 1; min-width: 200px; margin: 0; font-size: 17px; line-height: 1.35; } .sl212-bar b { font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums; } .sl212-g { display: inline-flex; align-items: center; gap: 6px; vertical-align: -3px; } .sl212-bar .gm-ic { width: 24px; height: 24px; margin: 0; }
+.gm.gm.gm.gm .sl212-bar .by8 { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 27px; background: #0c0d13; color: #fff; font: 700 17px/1 var(--font-sans); cursor: pointer; } .gm.gm.gm.gm .sl212-bar .by8:hover:enabled { background: #333a50; } .gm.gm.gm.gm .sl212-bar .by8.is-clear { background: none; color: #0c0d13; box-shadow: inset 0 0 0 2px rgb(12 13 19 / 0.4); } .gm.gm.gm.gm .sl212-bar .by8.is-clear:hover { background: #dde0ea; } .sl212-bar .by8 > span { display: inline-flex; align-items: center; gap: 7px; } .sl212-bar .by8:focus-visible { outline: 3px solid #3657d6; outline-offset: 2px; }
+.gm.gm.gm.gm:not([data-pc208]) :is(.b212, .s212) .sk8 { display: flex; gap: 4px; } .gm.gm.gm.gm:not([data-pc208]) :is(.b212, .s212) .sk8 button { min-height: 44px; padding: 0 15px; border: 0; border-radius: 22px; background: rgb(255 255 255 / 0.1); color: #fff; font: 700 15px/1 var(--font-display); text-transform: uppercase; cursor: pointer; } .gm.gm.gm.gm:not([data-pc208]) :is(.b212, .s212) .sk8 button[aria-pressed="true"] { background: #fff; color: #0c0d13; }
+
+/* ── 7 · the same on a phone (held upright, on its side, and the PC’s «Passa al telefono» column): one column, no shell, the page scrolls ── */
+.gm.gm.gm.gm:not([data-pc208]) .b212 { position: static; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 > .bg8 { display: none; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 h2 { display: none; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 h3 { font-size: 32px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .s8c-h, .gm.gm.gm.gm:not([data-pc208]) .b212 .s8c, .gm.gm.gm.gm:not([data-pc208]) .b212 .s8c-sc { position: static; inset: auto; height: auto; padding: 0; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .s8-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; padding: 4px; box-sizing: border-box; border-radius: 26px; background: rgb(255 255 255 / 0.08); }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .s8-tabs button { min-height: 44px; padding: 0 4px; border: 0; border-radius: 22px; background: none; color: #fff; font: 700 15px/1 var(--font-display); text-transform: uppercase; } .gm.gm.gm.gm:not([data-pc208]) .b212 .s8-tabs button[aria-pressed="true"] { background: #fff; color: #0c0d13; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .s8c-in { gap: 26px; padding: 14px 0 0; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .sc8 { gap: 14px; min-height: 0; } .gm.gm.gm.gm:not([data-pc208]) .b212 .sc8 > header { gap: 10px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .top212 { grid-template-columns: minmax(0, 1fr); height: auto; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .p212 { min-height: 210px; padding: 20px 14px 14px; gap: 14px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .p212 > ul { margin: 0; padding: 0; overflow: visible; } .gm.gm.gm.gm:not([data-pc208]) .b212 .p212-none { font-size: 16px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .r212 { grid-template-columns: 60px minmax(0, 1fr) auto; gap: 4px 12px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .r212-p { width: 60px; height: 66px; grid-row: span 2; } .gm.gm.gm.gm:not([data-pc208]) .b212 .r212-p .it { font-size: 9.6px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .r212-p .gch189 { font-size: 6.6px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .r212-p .ch8-seal { width: 58px; font-size: 8.6px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .r212 .by8 { grid-column: 2 / -1; justify-self: start; } .gm.gm.gm.gm:not([data-pc208]) .b212 .r212-t b { font-size: 18px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .by8 { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: #fff; color: #0c0d13; font: 700 15.5px/1 var(--font-sans); }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .mg212 { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 8px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .m212 { grid-template-rows: 68px auto 1fr auto; min-height: 206px; padding: 13px 14px 14px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-p { height: 68px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-p > :is(img, .pot64, .sh102-mat, .ic212) { width: 62px; height: 62px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-p .c102 { width: 56px; height: 56px; font-size: 28px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .m212-n { right: 14px; top: 16px; font-size: 29px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-n.is-l { font-size: 22px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-n.is-xl { font-size: 17px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-t b { font-size: 18px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .m212-t small { font-size: 13.5px; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .rl212 { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 16px 8px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .rl212 figure { font-size: 10.2px; } .gm.gm.gm.gm:not([data-pc208]) .b212 .rl212 figcaption { font-size: 13px; text-align: center; }
+.gm.gm.gm.gm:not([data-pc208]) .b212 .gg212 { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); } .gm.gm.gm.gm:not([data-pc208]) .b212 .g212 { background: rgb(255 255 255 / 0.07); }
+.gm.gm.gm.gm:not([data-pc208]) :is(.s212, .sh64-tabs) { scroll-margin-top: 150px; }
+.gm.gm.gm.gm:not([data-pc208]) .s212 { color: #fff; font-family: var(--font-sans); } .gm.gm.gm.gm:not([data-pc208]) .c212:not(.is-on) { background: rgb(255 255 255 / 0.07); } .gm.gm.gm.gm:not([data-pc208]) .rr212 button { min-height: 44px; padding: 0 14px; font-size: 14.5px; background: rgb(255 255 255 / 0.1); }
+.gm.gm.gm.gm:not([data-pc208]) .sl212-g8 { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.gm.gm.gm.gm:not([data-pc208]) .sl212-bar { bottom: -8px; min-height: 0; padding: 12px; gap: 8px; border-radius: 20px; } .gm.gm.gm.gm:not([data-pc208]) .sl212-bar p { flex: 1 1 100%; padding: 0 6px; font-size: 15px; } .gm.gm.gm.gm:not([data-pc208]) .sl212-bar .by8 { flex: 1; min-height: 48px; padding: 0 12px; }
+@media (prefers-reduced-motion: reduce) { .m212 > .bg8, .m212-p, .ch212, .x212 { transition: none; } }
+/* (the old shop’s frame hid what stands out of it, and so held the sale’s bar at the end of its list: «clip» hides the same and lets it stay in view) */
+.gm .sh8:has(.s212) { overflow: clip; }
 </style>
 </head>
 <body>
@@ -22679,8 +22836,8 @@ const RELIC180 = (() => {
     const sp = R.specialOf(s);
     if (!sp) return "";
     const c = state().count, n = c.left, done = 100 - n, segs = Array.from({ length: 10 }, (_, k) => `<i style="--f:${Math.max(0, Math.min(1, (done - k * 10) / 10))}"></i>`).join(""), pl = n === 1 ? "" : "s";
-    return `<div class="sm100 r180-count${c.spec ? " is-sure" : ""}" role="img" aria-label="${n} relic pulls of 100 left, then ${c.spec ? "100%" : "a 50% chance of"} ${e(sp.name)}"><div class="sm100-n"><b>${n}</b><small>pull${pl}<br>left</small></div><div class="sm100-track">${segs}</div><div class="sm100-goal"><small>at 0</small><b>${c.spec ? 100 : 50}%</b><span>${e(sp.name)}</span></div></div>
-      <p class="sm100-line">${c.spec ? `${n} more pull${pl}, then ${e(sp.name)} at 100%: you lost the last 50/50.` : `${n} more pull${pl}, then a 50% chance of ${e(sp.name)}. Lose it and an SSR relic comes instead, and the next 0 is ${e(sp.name)} at 100%.`} The relic count is its own, apart from the heroes'.</p>`;
+    return `<div class="sm100 r180-count${c.spec ? " is-sure" : ""}" role="img" aria-label="${n} relic pulls of 100 left, then ${c.spec ? "100%" : "a 50% chance of"} ${e(sp.name)}"><div class="sm100-n"><b>${n}</b><small>pull${pl}<br>left</small></div><div class="sm100-track">${segs}</div><div class="sm100-goal"><small>then</small><b>${c.spec ? 100 : 50}%</b><span>${e(sp.name)}</span></div></div>
+      <p class="sm100-line">${c.spec ? `${n} more pull${pl}, then ${e(sp.name)} for sure: you lost the last 50/50.` : `${n} more pull${pl}, then a 50% chance of ${e(sp.name)}. If you miss it an SSR relic comes, and the next time it is ${e(sp.name)} for sure.`} Relics have a count of their own.</p>`;
   };
   const coinsLine = (R) => { const C = R.coins; return `A relic you hold already gives coins: ${["R", "SR", "SSR"].map((r) => `${r} ${C[r]} ${coinName102(COIN_OF102[r], C[r])}`).join(" · ")}.`; };
   /** Draws here (the Admin, for show; a run that does not count online): the same rules, Math.random. */
@@ -26152,8 +26309,37 @@ const codeNorm86 = (s) => String(s ?? "").toUpperCase().replace(/[^A-Z0-9]/g, ""
 const codeHash86 = async (s) => { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`oreh-code:${codeNorm86(s)}`)); return [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join(""); };
 /** What can be given that is not a piece of gear. */
 const CODE_ITEMS86 = { s: "Potion S", m: "Potion M", l: "Potion L", dust: "Star dust", star: "Star", rainbow: "Rainbow star", zstar: "Z Star", dshard: "Dragon Heart shard", dheart: "Black Dragon Heart", mirror: "Mirror Shard" };
-/** Gives what a code gives; it says what in a list. A hero you already hold comes as a copy, or as gold once they have all six. */
-const codeGive86 = (c) => {
+/* ── round 212 · the chests not opened yet (the user, 1 Jan 2027: «casse non aperte»): what codes, the log-in, the pass, the events and the Challenge give
+ * is kept closed in the save (sealed212: { key: how many }) and opened from the Inventory; what one buys in the shops, and the chests at the end of a
+ * fight, open at once as before. Keys: the codes' own («chest-SR-atk», «goldchest-R») and «shop-<id>» for the shop's Bronze, Silver and Golden. The
+ * Admin sees a few, for show. ── */
+const SEAL_ADMIN212 = { "shop-gold": 2, "chest-SSR-any": 1, "goldchest-SSR": 3 };
+const seals212 = () => { if (isAdmin()) return SEAL_ADMIN212; const p = PLAYER.player; return p.sealed212 && typeof p.sealed212 === "object" ? p.sealed212 : (p.sealed212 = {}); };
+const sealOf212 = (k) => {
+  const g = goldKey106(k), c = chestKey104(k), b = String(k).startsWith("shop-") ? SHOP_CHESTS.find((x) => x.id === k.slice(5)) : null;
+  return g ? { k, gold: true, r: g, metal: g, name: `${g} Gold Chest`, say: goldSay106(g) }
+    : c ? { k, r: c.r, s: c.s, metal: c.r, name: chestName104(c.r), say: c.s === "any" ? `One ${c.r} piece of any kind` : `One ${c.r} ${ITEM_STAT[c.s].label} piece` }
+    : b ? { k, r: b.metal, s: "any", metal: b.metal, name: b.name, say: "One piece of any kind", shop: b } : null;
+};
+/** Keeps n closed chests; the line that says so. */
+const sealKeep212 = (k, n = 1) => { const s = seals212(); s[k] = (s[k] ?? 0) + n; dispatchEvent(new Event("seal212")); return `${sealOf212(k)?.name ?? "Chest"}${n > 1 ? ` ×${n}` : ""}, closed in your Inventory`; };
+/** Opens one: what it held is the player's at once. Null when there is none. */
+const sealOpen212 = (k) => {
+  const c = sealOf212(k), s = seals212(), p = PLAYER.player, adm = isAdmin();
+  if (!c || !(s[k] > 0)) return null;
+  if (!adm) { s[k] -= 1; if (!(s[k] > 0)) delete s[k]; }
+  if (c.gold) { const n = goldRoll106(c.r); if (!adm) p.gold = (p.gold ?? 0) + n; return { ...c, n }; }
+  const it = c.shop ? ev156Chest(c.shop) : chestOpen104(c);
+  if (!adm) { const bag = (p.bag ??= {}); bag[it.id] = (bag[it.id] ?? 0) + 1; }
+  return { ...c, r: it.rarity, s: it.stat, it };
+};
+/** What the Shop pays for a piece nobody wears: by rarity, up to a fifth more for a better roll (a chest's piece brings back under a fifth of the
+ *  chest's price). Nothing for a special or a story piece: they are not sold. */
+const SELL212 = { N: 50, R: 150, SR: 450, SSR: 1200, UR: 3000, LR: 6000 };
+const sellPrice212 = (it) => (!it || it.special || it.story || !SELL212[it.rarity] ? 0 : Math.round((SELL212[it.rarity] * (1 + 0.2 * (it.rolled ? itemRoll(it) : 0) + 0.1 * (it.temper ?? 0))) / 10) * 10);
+/** Gives what a code gives; it says what in a list. A hero you already hold comes as a copy, or as gold once they have all six. `closed`: a gift, whose
+ *  chests stay closed (round 212). */
+const codeGive86 = (c, closed = false) => {
   const p = PLAYER.player, got = [], nf = (n) => Math.round(n).toLocaleString("en-US");
   const gems = pnum(c.gems, 0, 1e6, 0), gold = pnum(c.gold, 0, 1e8, 0);
   if (gems) { p.gems = (p.gems ?? 0) + gems; got.push(`+${nf(gems)} gems`); }
@@ -26162,6 +26348,7 @@ const codeGive86 = (c) => {
     const q = pnum(v, 0, 9999, 0);
     if (!q) continue;
     // round 106: a gold chest opens as it comes: its gold, rolled in its range (the shop shows it open)
+    if (closed && (goldKey106(k) || chestKey104(k))) { got.push(sealKeep212(k, q)); continue; }
     const g106 = goldKey106(k);
     if (g106) { for (let i = 0; i < q; i += 1) { const n = goldRoll106(g106); p.gold = (p.gold ?? 0) + n; GOLD106.push({ r: g106, n }); got.push(`${g106} Gold Chest: +${nf(n)} gold`); } continue; }
     if (CODE_ITEMS86[k]) { p.items[k] = (p.items[k] ?? 0) + q; got.push(`${CODE_ITEMS86[k]} ×${q}`); continue; }
@@ -26426,7 +26613,7 @@ const codeRedeem86 = async (raw) => {
   }
   if (!c) return { bad: asked || !SB.ok() ? "This code does not exist. Check it and try again." : "This code was not found. Check your connection and try again." };
   if (c.end && Date.now() > Date.parse(c.end)) return { bad: "This code has expired." };
-  const got = window.ECON126 ? window.ECON126.as(`code:${c.k}`, () => codeGive86(c)) : codeGive86(c);
+  const got = window.ECON126 ? window.ECON126.as(`code:${c.k}`, () => codeGive86(c, true)) : codeGive86(c, true);
   p.codes86[k] = Date.now();
   savePlayer();
   return { got };
@@ -26936,8 +27123,8 @@ const ev156Buy = (ev, id) => {
   s.b[id] = (s.b[id] ?? 0) + 1;
   const p = PLAYER.player;
   let said;
-  if (w.chest) { const one = ev156Chest(w.chest); (p.bag ??= {})[one.id] = (p.bag[one.id] ?? 0) + 1; said = [`${w.chest.name}: ${one.name}${one.pct ? ` +${one.pct}%` : ""}`]; }
-  else said = codeGive86(w.give);
+  if (w.chest) said = [sealKeep212(`shop-${w.chest.id}`)];
+  else said = codeGive86(w.give, true);
   savePlayer();
   return { ok: true, said };
 };
@@ -27131,11 +27318,11 @@ const pass160Give = (r) => {
   if (r.k === "chest") {
     const c = SHOP_CHESTS.find((x) => x.id === r.c), p = PLAYER.player, out = [];
     if (!c) return out;
-    for (let i = 0; i < (r.n ?? 1); i += 1) { const one = ev156Chest(c); (p.bag ??= {})[one.id] = (p.bag[one.id] ?? 0) + 1; out.push(`${c.name}: ${one.name}${one.pct ? ` +${one.pct}%` : ""}`); }
+    out.push(sealKeep212(`shop-${c.id}`, r.n ?? 1));
     return out;
   }
   if (r.k === "gems") return codeGive86({ gems: r.n });
-  if (r.k === "item") return codeGive86({ items: { [r.id]: r.n ?? 1 } });
+  if (r.k === "item") return codeGive86({ items: { [r.id]: r.n ?? 1 } }, true);
   if (r.k === "skin") return skinGive165(r.id);
   if (r.k === "gold") return codeGive86({ gold: r.n });
   const key = { pot: r.p, stam: "stam94", dust: "dust", mirror: "mirror", rainbow: "rainbow", star: "star", coin: r.c }[r.k];
@@ -38890,7 +39077,7 @@ void main() {
       xp = 40;
       if (g112 && (!ch112Empty(g112.first) || !ch112Empty(g112.every))) {
         const gift = first112 && !ch112Empty(g112.first) ? g112.first : g112.every;
-        if (!ch112Empty(gift)) got.push(...codeGive86(gift));
+        if (!ch112Empty(gift)) got.push(...codeGive86(gift, true));
         if (F.dust) got.push(`+${F.dust} star dust`);
       } else {
         const prize = (b.shards[0] + Math.floor(Math.random() * (b.shards[1] - b.shards[0] + 1))) * DUST_PER_SHARD;
@@ -40153,6 +40340,7 @@ const GAME_ICON = {
   pc: '<path d="M3 4.5H21V16H3Z M8.5 20H15.5 M12 16V20"/>',
   phone: '<path d="M7.5 2.5H16.5V21.5H7.5Z M11 18.5H13"/>',
   bolt: '<path d="M13.5 2L5 13.4H11.2L10.2 22L19 10.2H12.8Z"/>',
+  bag: '<path d="M5 21V10.5C5 7 8 5 12 5C16 5 19 7 19 10.5V21Z M9.5 5.2V3H14.5V5.2 M5 13.5H19 M10 12V16H14V12 M8.5 8.8H15.5"/>',
   coin: '<path d="M12 3.5A8.5 8.5 0 1 0 12.01 3.5Z M12 8L16 12L12 16L8 12Z"/>',
   gem: '<path d="M12 2.5L21.5 12L12 21.5L2.5 12Z"/>',
   arrow: '<path d="M3 12H20 M14 6L20 12L14 18"/>',
@@ -40174,6 +40362,7 @@ const GAME_MENU = [
   { id: "team", label: "Team", icon: "team" },
   { id: "pull", label: "Pull", icon: "pull" },
   { id: "shop", label: "Shop", icon: "shop" },
+  { id: "bag", label: "Inventory", icon: "bag" },
   { id: "archive", label: "Archive", icon: "archive" },
 ];
 /** What a leader says when tapped, after her own line. Heroines without a written quote use these alone. */
@@ -41422,7 +41611,7 @@ const init = (api) => {
     // round 191: kept as soon as it is given, so leaving the page here loses nothing and gives nothing twice
     const gift = run.gift191 === run.floor ? null : MAZE191.give(run.floor);
     run.gift191 = run.floor; save();
-    if (gift) await sheet({ type: "boss", col: TILE.boss.col, kicker: `floor ${run.floor + 1} cleared`, title: "This week’s reward", body: `<ul class="mz3-gift">${gift.rw.map((r, i) => `<li style="--i:${i}">${PASS160.ric(r, "is-xl")}<b>${PASS160.say(r)}</b></li>`).join("")}</ul>${gift.lines.some((l) => /chest: /i.test(l)) ? `<p class="mz-gain mz3-inside">${gift.lines.filter((l) => /chest: /i.test(l)).join("<br>")}</p>` : ""}<p class="mz-gain">${gift.admin ? "The Admin sees it: the players keep it." : "It is yours, whatever happens next in the run."} This floor gives it again from Monday.</p>` });
+    if (gift) await sheet({ type: "boss", col: TILE.boss.col, kicker: `floor ${run.floor + 1} cleared`, title: "This week’s reward", body: `<ul class="mz3-gift">${gift.rw.map((r, i) => `<li style="--i:${i}">${PASS160.ric(r, "is-xl")}<b>${PASS160.say(r)}</b></li>`).join("")}</ul>${gift.lines.some((l) => /chest: |Inventory$/i.test(l)) ? `<p class="mz-gain mz3-inside">${gift.lines.filter((l) => /chest: |Inventory$/i.test(l)).join("<br>")}</p>` : ""}<p class="mz-gain">${gift.admin ? "The Admin sees it: the players keep it." : "It is yours, whatever happens next in the run."} This floor gives it again from Monday.</p>` });
     if (left.length && !last) {
       const k = await sheet({ type: "boss", col: TILE.boss.col, kicker: `floor ${run.floor + 1} cleared`, title: "Choose a passive", body: `<p class="mz-gain">It lasts for the rest of the run.</p><div class="mz-passives">${left.map((p, i) => `<button type="button" class="mz-passive" data-k="${i}"><b>${p.name}</b><small>${p.text}</small></button>`).join("")}</div>`, actions: [] });
       run.passives.push(left[k].id);
@@ -43957,6 +44146,7 @@ const GOLD_SHOP = (() => {
     };
     /** Round 104: the chests one buy opened, after the first: each opens when the one before is closed. */
     const q104 = [];
+    let then212 = null; // (round 212: who opened a chest from outside the shop)
     /* ── round 102 · the Database's own wares and bundles, and the Coin Shop ── */
     /** A ware's look: what it gives, up to three things side by side (a hero as her whole card, a potion, a piece, a coin). */
     const vis102 = (g = {}) => {
@@ -44047,9 +44237,9 @@ const GOLD_SHOP = (() => {
     const paint64 = () => {
       shopBase102();
       if (window.T208?.on) { window.T208.shop(box, { COIN, nf, can, q64, stat: () => stat, sealHTML, chestOdds, OFFERS64, taken64, shopItems102, vis102, giveSay102, soloSay103, pieceSay104, esc102, was102, limit102, until102, left102, buy102btn, goldWares106, gold106On, COIN_KEYS102, coinIcon102 }); return; }
-      const tabs = [["potions", "Potions"], ["chests", "Chests"], ...(shopItems102("gold", "ware").length ? [["wares", "Wares"]] : []), ["coins", "Coin Shop"], ["skins", "Skins"]];
+      const tabs = [["potions", "Potions"], ["chests", "Chests"], ...(shopItems102("gold", "ware").length ? [["wares", "Wares"]] : []), ["coins", "Coin Shop"], ["sell", "Sell gear"], ["skins", "Skins"]];
       if (!tabs.some(([k]) => k === tab)) tab = "potions";
-      const body = tab === "coins" ? coinTab102() : tab === "wares" ? waresTab102() : tab === "potions" ? `<div class="sh64-grid">${["s", "m", "l"].filter((k) => !SHOP102.base[k]?.off).map(potWare64).join("")}${SHOP102.base.stam?.off ? "" : stamWare94()}</div>`
+      const body = tab === "sell" ? `<div class="s212" data-sell212>${window.BAG212?.sellHTML() ?? ""}</div>` : tab === "coins" ? coinTab102() : tab === "wares" ? waresTab102() : tab === "potions" ? `<div class="sh64-grid">${["s", "m", "l"].filter((k) => !SHOP102.base[k]?.off).map(potWare64).join("")}${SHOP102.base.stam?.off ? "" : stamWare94()}</div>`
         : tab === "chests" ? `<div class="sh8-chips sh9-stats" role="group" aria-label="The kind of piece">${["hp", "atk", "def"].map((k) => `<button type="button" data-sh-stat="${k}" aria-pressed="${k === stat}" style="--sc:${ITEM_STAT[k].c}">${ITEM_STAT[k].label}</button>`).join("")}</div>
             <div class="sh64-grid">${SHOP_CHESTS.filter((c) => !SHOP102.base[`chest-${c.id}`]?.off).map(chestWare64).join("")}</div>
             <p class="sh3-note">SSR can come out of every chest, UR of the Silver and Golden ones. Every piece rolls its %: N ${ITEM_ROLL.N.join("–")}%, R ${ITEM_ROLL.R.join("–")}%, SR ${ITEM_ROLL.SR.join("–")}%, SSR ${ITEM_ROLL.SSR.join("–")}%. A piece goes on a hero in her file.${isAdmin() ? " Admin: chests are free and only for show." : ""}</p>`
@@ -44231,7 +44421,7 @@ const GOLD_SHOP = (() => {
           ${pre104 ? "" : `<button type="button" class="sh9-btn is-again" data-open-again ${can(c.price) && !c.once ? "" : "disabled"}>another ${isAdmin() ? "· free" : `${COIN()}${nf(c.price)}`}</button>`}</div></div>`;
       $(".sh9-hint", ov).hidden = true;
       res.animate([{ opacity: 0, transform: "translateY(16px)" }, { opacity: 1, transform: "none" }], { duration: 420, easing: EXPO, fill: "both" });
-      const close = () => { ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" }).onfinish = () => ov.remove(); setTimeout(() => ov.remove(), 260); opening = false; GLX?.reset(); paint(); if (q104.length) setTimeout(() => { const n = q104.shift(); openChest(n.c, n.pre); }, 320); };
+      const close = () => { ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: "both" }).onfinish = () => ov.remove(); setTimeout(() => ov.remove(), 260); opening = false; GLX?.reset(); if (then212) { const f = then212; then212 = null; f(); } else paint(); if (q104.length) setTimeout(() => { const n = q104.shift(); openChest(n.c, n.pre); }, 320); };
       res.addEventListener("click", (e) => {
         e.stopPropagation();
         const w = e.target.closest("[data-open-who]");
@@ -44374,7 +44564,10 @@ const GOLD_SHOP = (() => {
         $(".s3-her", box)?.animate([{ filter: "brightness(1.8) drop-shadow(0 0 18px #22d17c)" }, { filter: "none" }], { duration: 700, easing: "ease-out" });
       }
     });
-    return { enter() { paint(); }, leave() { closeSheet(); } };
+    return { enter() { paint(); }, leave() { closeSheet(); },
+      /** Round 212: a chest from the Inventory (sealOpen212's answer), with the shop's own scene; `done` when it closes. */
+      open212(r, done) { if (r.gold) goldShow106({ r: r.r, n: r.n }).then(done); else if (opening) done(); else { then212 = done; openChest({ id: r.k, name: r.name, metal: r.metal, price: 0, once: true }, { r: r.r, s: r.s, it: r.it }); } },
+      tab212(k) { if (["sell", "coins", "skins", "chests", "potions", "wares"].includes(k)) tab = k; } };
   };
   return { mount };
 })();
@@ -52523,6 +52716,7 @@ const initGame = () => {
         <button type="button" data-gm-route="missions"><span class="sq">${gameIcon("missions")}</span>missions<i class="gm-badge" data-mi64-badge hidden></i></button>
         <button type="button" data-gm-route="login" data-lg64-btn hidden><span class="sq">${gameIcon("week")}</span>7 days<i class="gm-badge gm-badge--dot" hidden></i></button>
         <button type="button" data-gm-route="mail"><span class="sq">${gameIcon("mail")}</span>mail<i class="gm-badge gm-badge--dot" data-gm-mailbadge></i></button>
+        <button type="button" data-gm-route="bag"><span class="sq">${gameIcon("bag")}</span>inventory<i class="gm-badge" data-bag212-badge hidden></i></button>
         <button type="button" data-gm-route="events"><span class="sq">${gameIcon("events")}</span>events</button><button type="button" data-tut174 aria-label="Play the tutorial"><span class="sq">${gameIcon("tutorial")}</span>tutorial<i class="gm-badge gm-badge--dot" data-t175-badge hidden></i></button>${pass160HomeBtn()}
         <button type="button" class="gm-side-exit" data-gm-leave><span class="sq">${gameIcon("exit")}</span>site</button>
       </div>
@@ -52569,6 +52763,7 @@ const initGame = () => {
       <div data-sm-host></div>
     </section>
     <section class="gm-sub gm-sub--shop" data-gm-sub="shop" hidden aria-label="Shop">${subHead("Shop")}<div data-sh-host></div></section>
+    <section class="gm-sub gm-sub--bag" data-gm-sub="bag" hidden aria-label="Inventory">${subHead("Inventory")}<div data-bag212></div></section>
     <section class="gm-sub gm-sub--archive" data-gm-sub="archive" hidden aria-label="Archive">${subHead("Archive")}<div data-ar-host></div></section>
     <div class="hs" data-hs hidden></div>
     <header class="gm-hud">
@@ -52580,7 +52775,7 @@ const initGame = () => {
         <button class="gm-pill" type="button" data-gm-soon="The gem shop opens at launch. Clear stages and bosses for gems." aria-label="Gems">${gameIcon("gem", "gm-ic--fill gm-gem")}<span data-gm-gems>∞</span><span class="gm-plus" aria-hidden="true">+</span></button>
       </div>
     </header>
-    <nav class="gm-nav" aria-label="Game menu">${GAME_MENU.map((m) => `<button type="button" data-gm-nav="${m.id}">${gameIcon(m.icon)}<span>${m.label}</span>${m.id === "pull" ? '<i class="gm-new">new</i>' : ""}</button>`).join("")}</nav>
+    <nav class="gm-nav" aria-label="Game menu">${GAME_MENU.map((m) => `<button type="button" data-gm-nav="${m.id}">${gameIcon(m.icon)}<span>${m.label}</span>${m.id === "pull" ? '<i class="gm-new">new</i>' : m.id === "bag" ? '<i class="gm-badge bg212" data-bag212-badge hidden></i>' : ""}</button>`).join("")}</nav>
     <p class="gm-toast" data-gm-toast role="status" aria-live="polite"></p>
     <section class="bt" data-bt hidden aria-label="The fight"></section>`;
   // round 196: on a phone these pages, drawn again at each tap, change only what is different (on a PC nothing happens here)
@@ -53140,7 +53335,7 @@ const initGame = () => {
           ${levelBlock(h)}
           <dl class="td-stats">${["atk", "def", "hp"].map(statCell).join("")}<div><dt>crit</dt><dd>${s.crit}%</dd><small>at lv ${progOf(h.id).lv}${progOf(h.id).stars ? ` · +${AWAKEN_CRIT[progOf(h.id).stars]}% stars` : ""}</small></div></dl>
           ${s.relic && s.allies.length ? `<p class="td-note">${h.relic.name}: +${25 * s.allies.length}% from ${s.allies.map((a) => a.name).join(", ")} (${h.relic.boost.join(" / ")}) in the team.</p>` : ""}
-          <p class="gm-sub-h td-eqh85">items<button class="gm-btn gm-btn--ghost" type="button" data-eq85="${h.id}">auto equip</button></p>
+          <p class="gm-sub-h td-eqh85">items<button class="gm-btn gm-btn--ghost" type="button" data-eq85="${h.id}">auto equip</button><button class="gm-btn gm-btn--ghost is-off212" type="button" data-off212="all:${h.id}"${ITEM_SLOTS.some((x) => loadout(h.id)[x.id]) || loadout(h.id).rl180 ? "" : " disabled"}>take off everything</button></p>
           <div class="eq" style="--attr:${attrColour(h.attr)}"><div class="eq-col">${ITEM_SLOTS.filter((s) => s.n === "I").map(eqSlot).join("")}</div>
             <div class="eq-her"><img src="${h.art}" alt="" draggable="false" style="left:${her.x}%;top:${her.y}%;width:${her.w}%"></div>
             <div class="eq-col">${ITEM_SLOTS.filter((s) => s.n === "II").map(eqSlot).join("")}</div></div>
@@ -53841,18 +54036,18 @@ const initGame = () => {
       const l = loadout(h.id), s = statsOf(h, lineupIds()), base = baseStats(h);
       if (!ITEM_SLOTS.some((x) => x.id === P77.slot)) P77.slot = (ITEM_SLOTS.find((x) => !l[x.id]) ?? ITEM_SLOTS[0]).id;
       const sl = ITEM_SLOTS.find((x) => x.id === P77.slot), now = ITEM_BY_ID[l[sl.id]], list = slotItems(sl.id);
-      const slot = (x) => { const it = ITEM_BY_ID[l[x.id]], xs = it ? ITEM_STAT[it.stat] : null; return `<button type="button" class="t154-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs ? xs.c : "var(--slot184)"}" aria-pressed="${x.id === sl.id}" aria-label="${slotSay184(x)}, any piece: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : '<span class="t154-slot-e">+</span>'}<span><b>${it ? it.type : `Slot ${SLOT184[x.id]}`}</b><small>${it ? `+${it.pct}% ${xs.label}` : "any piece · empty"}</small></span></button>`; };
+      const slot = (x) => { const it = ITEM_BY_ID[l[x.id]], xs = it ? ITEM_STAT[it.stat] : null, off = it ? `<button type="button" class="x212" data-off212="${x.id}:${h.id}" aria-label="Take off ${it.name}" title="Take off"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2L12 12M12 2L2 12"/></svg></button>` : ""; return `<span class="sw212"><button type="button" class="t154-slot${it ? " is-full" : ""}${x.id === sl.id ? " is-on" : ""}" data-p77-slot="${x.id}" style="--sc:${xs ? xs.c : "var(--slot184)"}" aria-pressed="${x.id === sl.id}" aria-label="${slotSay184(x)}, any piece: ${it ? `${it.name}, +${it.pct}% ${xs.label}` : "empty"}">${it ? itemTile(it, wornLv104(h.id, x.id, it)) : '<span class="t154-slot-e">+</span>'}<span><b>${it ? it.type : `Slot ${SLOT184[x.id]}`}</b><small>${it ? `+${it.pct}% ${xs.label}` : "any piece · empty"}</small></span></button>${off}</span>`; };
       const bag = list.map((it) => {
         const isOn = now?.id === it.id, free = itemFree(it.id, h.id, sl.id), sw = swap184(it, now, base), its = ITEM_STAT[it.stat];
-        return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${it.id}"${!isOn && free < 1 ? " disabled" : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? "<em>equipped</em>" : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</button>`;
+        return `<button type="button" class="t154-item${isOn ? " is-on" : ""}" data-p77-item="${isOn ? "" : it.id}"${!isOn && free < 1 ? " disabled" : ""}${isOn ? ` aria-label="${it.name}, worn here. Take it off."` : ""}>${itemTile(it)}<span><b>${it.name}</b><small>+${it.pct}% ${its.label} · +${fmt(sw.add)}${it.fx ? ` · ${it.fx}` : ""}</small></span>${isOn ? '<em class="off212">take off</em>' : sw.say ? `<em class="${sw.cls}">${sw.say}</em>` : ""}</button>`;
       }).join("");
       const held = isAdmin() ? null : Object.values(PLAYER.player.bag ?? {}).reduce((t, n) => t + n, 0);
       const relic = RELIC180.slot(h, "t154-rl187", "data-p77-relic", { card: true });
       return `<div class="t154-blk t154-stats is-four" data-t154-in>${["atk", "def", "hp"].map((k) => stat(k, s[k])).join("")}<div><small>CRIT</small><b>${s.crit}%</b></div></div>
         <div class="t154-blk t154-slots" data-t154-in>${ITEM_SLOTS.map(slot).join("")}</div>
-        <div class="t154-blk t154-acts t154-eq" data-t154-in><button class="gm-btn" type="button" data-eq85="${h.id}">auto equip ${esc(h.name)}</button><button class="gm-btn gm-btn--ghost" type="button" data-eq85="team">${eqTeam120()}</button></div>
+        <div class="t154-blk t154-acts t154-eq" data-t154-in><button class="gm-btn" type="button" data-eq85="${h.id}">auto equip ${esc(h.name)}</button><button class="gm-btn gm-btn--ghost" type="button" data-eq85="team">${eqTeam120()}</button><button class="gm-btn gm-btn--ghost is-off212" type="button" data-off212="all:${h.id}"${ITEM_SLOTS.some((x) => l[x.id]) || l.rl180 ? "" : " disabled"}>take off everything</button></div>
         ${relic ? `<div class="t154-blk" data-t154-in>${relic}</div>` : ""}
-        <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${slotSay184(sl)} · any piece <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || '<p class="t154-note">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-p77-item="">take it off</button>' : ""}</div>`;
+        <div class="t154-blk t154-bag" data-t154-in><p class="t154-k">${slotSay184(sl)} · any piece <small>${isAdmin() ? "Admin: 999 of every item" : `you hold ${held} item${held === 1 ? "" : "s"}`}</small></p><div class="t154-bag-l">${bag || '<p class="t154-note">No items yet: the chests in the shop give them, and so do the chests in the story.</p>'}</div></div>`;
     };
     const page = (h) => {
       const all = heroes().length ? heroes() : ownedSorted85(), k = Math.max(0, all.findIndex((x) => x.id === h.id));
@@ -54151,9 +54346,9 @@ const initGame = () => {
     };
 
     /* ── the Home’s small buttons are the game’s own, which stand hidden behind: their pictures and marks are copied from them, a tap is passed on ── */
-    const SRC = { missions: ".gm-side [data-gm-route='missions']", mail: ".gm-side [data-gm-route='mail']", login: "[data-lg64-btn]", pass: ".gm-side [data-p159-open]", tutorial: ".gm-side [data-tut174]", device: ".gm-side [data-gm-device]", site: ".gm-side [data-gm-leave]" };
+    const SRC = { missions: ".gm-side [data-gm-route='missions']", mail: ".gm-side [data-gm-route='mail']", bag: ".gm-side [data-gm-route='bag']", login: "[data-lg64-btn]", pass: ".gm-side [data-p159-open]", tutorial: ".gm-side [data-tut174]", device: ".gm-side [data-gm-device]", site: ".gm-side [data-gm-leave]" };
     const src = (k) => (SRC[k] ? $(SRC[k], stage) : null);
-    const NAME = { missions: "Missions", mail: "Mail", login: "Log-in", pass: "Pass", tutorial: "Tutorial", device: "PC version", site: "Leave the game", more: "More" };
+    const NAME = { missions: "Missions", mail: "Mail", bag: "Inventory", login: "Log-in", pass: "Pass", tutorial: "Tutorial", device: "PC version", site: "Leave the game", more: "More" };
     const MORE = '<svg class="gm-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H20 M4 12H20 M4 17H20"/></svg>';
     const small = (k, cls = "") => `<button type="button" class="d199 ${cls}" data-d199="${k}"><span class="d199-i" aria-hidden="true"></span><span class="d199-t">${NAME[k]}</span><i class="b199" data-b199="${k}" hidden></i></button>`;
     const mark = (k) => {
@@ -54300,7 +54495,7 @@ const initGame = () => {
         <div class="hc-where" style="bottom:${HH - top + 14}px"><h2 style="font-size:${size.toFixed(1)}px"><span>${esc(one)}</span>${two ? `<span>${esc(two)}</span>` : ""}</h2>${mine.length ? `<p><i style="--f:${(done / mine.length).toFixed(3)}"></i>${done} of ${mine.length} places</p>` : ""}</div>
         <div class="hc-low" style="top:${top}px;--tile:${t}px"><button type="button" class="go199" data-gm-cta data-gm-route="story"><span><small>Continue the story</small><b>${esc(`${s.id} · ${s.name}`)}</b></span>${chev}</button>
           <div class="hc-tiles">${modes().map(tile).join("")}</div>
-          <div class="hc-day" role="group" aria-label="Today">${["missions", "mail", "pass", "more"].map((k) => small(k)).join("")}</div></div></div>`;
+          <div class="hc-day" role="group" aria-label="Today">${["missions", "mail", "bag", "pass", "more"].map((k) => small(k)).join("")}</div></div></div>`;
     };
     const paintHome = () => {
       const W = stage.clientWidth, HH = stage.clientHeight;
@@ -54685,7 +54880,12 @@ const initGame = () => {
     "offers": ["letters195","registry95","bellhollow","muster195","barque107","swords203"],
     "items": ["apothecary203","lighthouse95","kettle-in","tavern","goblin-cave-in","moon107","barque107"],
     "coins": ["sphinx107","bellhollow","barque107","registry95","cinderglass","letters195","vents","kolheim"],
-    "skins": ["nursery203"]
+    "skins": ["nursery203"],
+    "sell": ["muster195"],
+    "bag": ["lighthouse95"],
+    "bag-chests": ["goblin-cave-in"],
+    "bag-events": ["kolheim"],
+    "bag-story": ["tavern"]
   },
   "PULL": "talk-last-throne"
 }, AIR = { fire: 1, water: 2, grass: 3, light: 4, dark: 5 };
@@ -54876,7 +55076,7 @@ const initGame = () => {
       .map(([name, price, hero, give], i) => ({ id: `ex${i}`, name, price, hero, tag: "Example", say: "", link: "", month: !i, give: { gems: 0, gold: 0, items: {}, heroes: [], ...give } }));
     const PACKS = { get all() { if (!OPEN8() && !isAdmin()) return []; const l = (SHOP102.packs ?? []).filter((x) => x && !x.off && x.price); return l.length || OPEN8() ? l : EX8; }, get month() { return this.all.find((x) => x.month) ?? null; }, get gems() { return this.all.filter((x) => !x.month && soloGems(x)).sort((a, b) => a.give.gems - b.give.gems); }, get bundles() { return this.all.filter((x) => !x.month && !soloGems(x)); } };
     const shop8 = { tab: "gems", busy: false, say: "" };
-    const HIC = { gems: "Gems", bundles: "Bundles", offers: "Offers", items: "Items", coins: "Coin Shop", skins: "Skins" };
+    const HIC = { gems: "Gems", bundles: "Bundles", offers: "Offers", items: "Items", coins: "Coin Shop", sell: "Sell gear", skins: "Skins" };
     const toPat = (label = "Get it on Patreon", link = "") => `<a class="pt8" href="${esc(/^https:\/\//.test(link) ? link : PAT8())}" target="_blank" rel="noopener"><span>${label}</span><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2H12V10M12 2L2 12"/></svg></a>`;
     const it8 = (k, n) => `<span class="gv8"><span class="gv8-i">${k === "gems" ? gameIcon("gem", "gm-gem") : k === "gold" ? '<img src="art/items/gold.webp" alt="" draggable="false">' : ["s", "m", "l"].includes(k) ? POT64(k) : k === "star" ? '<img src="art/items/star.webp" alt="" draggable="false">' : k === "mirror" ? '<img src="art/items/mirror-shard.webp" alt="" draggable="false">' : COIN_KEYS102.includes(k) ? coinIcon102(k) : k === "stam94" ? POT64("m", "pot94") : shopG?.vis102?.({ items: { [k]: 1 } }) ?? ""}</span><b>${(+n).toLocaleString("en-US")}</b><small>${esc(k === "gems" || k === "gold" ? k : CODE_ITEMS86[k] ?? k)}</small></span>`;
     const card = (o) => `<article class="w8 is-${o.kind}${o.big ? " is-big" : ""}${o.off ? " is-off" : ""}" data-hot>${o.bg ?? "\u0001"}${o.tag ? `<em class="w8-tag">${o.tag}</em>` : ""}<div class="w8-v" aria-hidden="true">${o.vis}</div><div class="w8-t"><h4>${o.name}</h4>${o.say && o.say !== o.name ? `<p>${o.say}</p>` : ""}${o.more ?? ""}</div><div class="w8-b">${o.buy}</div></article>`;
@@ -54923,7 +55123,7 @@ const initGame = () => {
       : K === "coins" ? `<div class="cn8">${G.COIN_KEYS102.map((k) => `<span>${G.coinIcon102(k)}<b>${G.nf(PLAYER.player.items?.[k] ?? 0)}</b></span>`).join("")}</div>`
       : K === "offers" ? `<p class="nt8">New offers in ${UNTIL64(NEXT_DAY64())}.</p>` : K === "bundles" ? '<p class="nt8">Each bundle’s code gives everything written on it, once per account.</p>' : "");
     const emptyK = (K) => `<div class="em8">${bg8(room8(K))}<b>${K === "skins" ? "The next skins come with an update" : "Nothing here for now"}</b><p>${K === "skins" ? "A skin changes a hero’s main picture and skill pictures, and adds a small boost." : "New wares come with the next update."}</p></div>`;
-    const sect = (K, G) => { let i = 0; const g = goods(K, G).map((x) => x.replaceAll("\u0001", () => bg8(room8(K, i++)))); const lay = (l, per) => { let at = 0; return even8(l.length, per).map((n) => `<div class="rw8">${l.slice(at, at += n).join("")}</div>`).join(""); }, big = K === "gems" && (PACKS.month || (OPEN8() && !PACKS.gems.length));
+    const sect = (K, G) => { if (K === "sell") return `<section class="sc8 k8-sell" data-k8="sell" aria-label="Sell gear"><header><h3>Sell gear</h3></header><div class="s212" data-sell212>${window.BAG212?.sellHTML() ?? ""}</div></section>`; let i = 0; const g = goods(K, G).map((x) => x.replaceAll("\u0001", () => bg8(room8(K, i++)))); const lay = (l, per) => { let at = 0; return even8(l.length, per).map((n) => `<div class="rw8">${l.slice(at, at += n).join("")}</div>`).join(""); }, big = K === "gems" && (PACKS.month || (OPEN8() && !PACKS.gems.length));
       const inner = K === "bundles" ? lay(g, PER8()) : K !== "gems" ? g.join("") : `${big ? g[0] : ""}${g.length > (big ? 1 : 0) ? `<div class="gq8">${lay(big ? g.slice(1) : g, !PACKS.gems.length && !OPEN8() ? 4 : g.length - (big ? 1 : 0) > 3 ? Math.max(2, Math.ceil((g.length - (big ? 1 : 0)) / 2)) : 3)}</div>` : ""}`;
       return `<section class="sc8 k8-${K}" data-k8="${K}" data-n="${g.length}" style="--c:${g.length}" aria-label="${HIC[K]}"><header><h3>${HIC[K]}</h3>${headK(K, G)}</header>${g.length ? `<div class="gr8${big && g.length > 1 ? " is-duo" : ""}">${inner}</div>` : emptyK(K)}</section>`; };
     const back = () => { S.gl = [{ id: "shop", ...room8(shop8.tab === "gems" ? "month" : shop8.tab), dim: shop8.tab === "coins" ? 0.12 : 0.2 }]; };
@@ -54988,6 +55188,7 @@ const initGame = () => {
       if (current === "home") paintHome();
       else if (current === "pull") hub8();
       else if (current === "shop") paintShop(null, null, true);
+      else if (current === "bag") { S.gl = [{ id: "bag", ...room8("bag"), dim: 0.2 }]; light(); }
       else if (current !== "team") GL?.hide();
     };
     // the switch between the PC’s version and the phone’s is pressed on an open page: the look goes with it at once
@@ -55018,13 +55219,233 @@ const initGame = () => {
     };
     /** Escape in «Your team» goes back to the heroes, as its own arrow does. */
     const escape = () => { if (!on() || current !== "team" || L.view !== "team") return false; L.view = "list"; tb.tab = "team"; paintTeam("fresh8"); return true; };
-    const api = { hub: hub8, cards: cards8, get on() { return on(); }, home: paintHome, paintTeam: () => { const r = paintTeam($("[data-bd8]", tb3Host) && !S.fresh ? "body" : "fresh"); if (r) S.fresh = false; return r; }, tab: () => (on() ? paintTeam("body") : false), where, led, escape, shop: paintShop, L, /** The ground of a place in «Your team»: its hero’s own, or for an empty one a corner of the throne room. */ room: (h, k) => bg8(h ? ground(h) : ground(leader), { s: true, y: h ? 45 : 20 + k * 20, cls: h ? "" : "is-none" }), enterTeam: () => { S.fresh = true; if (tb.tab === "team") { L.view = "list"; if (!L.keep) L.open = L.open && !!L.id; } } };
+    const api = { /** For the pages that stand beside these (the Inventory, round 212). */ kit212: { bg8, room8, still8, up, play, esc }, pics: () => pics8(stage), /** The Shop opens on this part of its wall. */ shopAt: (k) => { if (HIC[k]) shop8.tab = k; }, hub: hub8, cards: cards8, get on() { return on(); }, home: paintHome, paintTeam: () => { const r = paintTeam($("[data-bd8]", tb3Host) && !S.fresh ? "body" : "fresh"); if (r) S.fresh = false; return r; }, tab: () => (on() ? paintTeam("body") : false), where, led, escape, shop: paintShop, L, /** The ground of a place in «Your team»: its hero’s own, or for an empty one a corner of the throne room. */ room: (h, k) => bg8(h ? ground(h) : ground(leader), { s: true, y: h ? 45 : 20 + k * 20, cls: h ? "" : "is-none" }), enterTeam: () => { S.fresh = true; if (tb.tab === "team") { L.view = "list"; if (!L.keep) L.open = L.open && !!L.id; } } };
     /* round 209 · the PC’s draw, a page for each result (art/summon209.js, over the 3D’s own script): asked for as the summons open, so the first
        draw finds it there. Without it, or without a graphics chip that can draw it, the cards of before. */
     let ask9 = null;
     api._ = { headOf, metaOf, art8 };
     api.draw9 = () => (ask9 ??= need8().then(() => (!window.THREE || page.dataset.noGl ? null : new Promise((ok) => { const s = document.createElement("script"); s.src = "art/summon209.js"; s.onload = () => ok(window.UNO209 ?? null); s.onerror = () => { s.remove(); ok(null); }; document.head.append(s); }))).then((u) => { if (u) u.warm(); else ask9 = null; return u; }));
     window.T208 = api;
+    return api;
+  })();
+  /* ══ round 212 · the Inventory, the sale of gear, what a hero takes off ══ the user, 1 Jan 2027: «mi manca il tasto di unequip sia singolo che di
+   * tutto il set … nello shop si potranno vendere gli equip per ricevere oro. Mi serve proprio che crei un ulteriore menù con la stessa grafica degli
+   * altri dove fai vedere l’inventario del player. Li ci sono tutti gli item importanti, item della storia, casse non aperte, ticket eventi non usati».
+   * One page for the PC and the phone (#/play/bag): what waits to be used first (chests, event tokens, the story’s things), then materials and coins,
+   * relics, gear. Gifts’ chests stay closed here until the player opens them (sealed212 in the save, sealOpen212). The sale stands in the Shop: pieces
+   * nobody wears, never a special or a story one; its prices are far under the chests’ (sellPrice212), and the last sale can be taken back.
+   * Test: strumenti/round212-test.cjs ══ */
+  const BAG212 = (() => {
+    const { bg8, room8, still8, up, play, esc } = T208.kit212;
+    const host = $("[data-bag212]", stage), nf = (n) => Math.round(n).toLocaleString("en-US"), many = (n, one, more = `${one}s`) => `${nf(n)} ${n === 1 ? one : more}`;
+    const P = () => (isAdmin() ? PLAYER.admin : PLAYER.player), held = (k) => (isAdmin() ? 999 : PLAYER.player.items?.[k] ?? 0), num = (n) => (isAdmin() ? "∞" : nf(n));
+    const COIN = () => gameIcon("coin", "gm-coin"), chev = '<svg class="ch212" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1L7 7L1 13"/></svg>';
+    const S = { at: "special", gear: "all" };
+    /** A small place of the story behind a tile (never a flat colour). */
+    const wallOf = (place, y = 45) => `<img class="bg8" src="art/bg208/s/${place}.webp" alt="" draggable="false" loading="lazy" decoding="async" style="object-position:50% ${y}%">`;
+
+    /* ── what waits to be used ── */
+    const chestRow = (k, n) => { const c = sealOf212(k); return c ? `<li class="r212"><span class="r212-p" aria-hidden="true">${c.gold ? goldSeal106(c.r) : seal104(c.r, c.s, c.name)}</span><span class="r212-t"><b>${esc(c.name)}</b><small>${esc(c.say)}</small></span><b class="r212-n">×${nf(n)}</b><button type="button" class="by8" data-open212="${k}"><span>Open${n > 1 ? " one" : ""}</span></button></li>` : ""; };
+    const chests = () => Object.entries(seals212()).filter(([k, n]) => n > 0 && sealOf212(k));
+    const tokens = () => ev156All().map((ev) => {
+      const t = ev156Save(ev.key).t ?? 0, now = Date.now(), end = ev.end + ev.shopDays * 864e5, open = ev.on && now >= ev.start && now < end;
+      if (!t && !open) return "";
+      const d = Math.ceil((end - now) / 864e5), say = open ? `${ev.name}. The stall closes ${d <= 1 ? "today" : `in ${d} days`}.` : now < ev.start ? `${ev.name}. It has not begun yet.` : `${ev.name} is over: they are a keepsake now.`;
+      return `<li class="r212"><span class="r212-p" aria-hidden="true">${ev.token.art ? `<img src="${ev.token.art}" alt="" draggable="false">` : `<span class="ic212">${gameIcon("events")}</span>`}</span><span class="r212-t"><b>${esc(ev.token.many)}</b><small>${esc(say)}</small></span><b class="r212-n">×${nf(t)}</b>${open ? `<button type="button" class="by8" data-go212="events"><span>${t ? "Spend" : "See event"}</span></button>` : ""}</li>`;
+    }).filter(Boolean);
+    /** Only things in hand now: what the story gave and was spent at once (gold, gems, potions) is in the journal of its map. */
+    const keeps = () => {
+      const v = P().s69 ?? {}, out = [], one = (pic, name, say) => out.push(`<li class="r212"><span class="r212-p" aria-hidden="true">${pic}</span><span class="r212-t"><b>${esc(name)}</b><small>${esc(say)}</small></span></li>`), ic = (k) => `<span class="ic212">${gameIcon(k)}</span>`;
+      if (v.gruk === 2) one('<img src="art/items/gruk-head.webp" alt="" draggable="false">', "Gruk's Head", "In a sack, for Grumbold at the Tipsy Wyvern. Do not open.");
+      if (isAdmin() || PLAYER.player.bag?.["st-horde"] > 0) { const it = ITEM_BY_ID["st-horde"], w = isAdmin() ? null : wornBy(it.id)[0]; one(itemTile(it), it.name, `From the Horde King's own chest: +${it.pct}% ${ITEM_STAT[it.stat].label}${w ? `. ${w} wears it` : ""}.`); }
+      if (v.low105?.met) { one(ic("home"), "Room Seven's key", "Brass, with a wooden tag: SEVEN. Well. Half of it."); one(ic("mail"), "The Bureau's voucher", "Room Seven, the Double Anchor. PAID. Twice."); }
+      if (v.noon107?.page113) one(ic("story"), "Page 113", "Badulan's last page of the contract. Crumpled, damp, still very official.");
+      return out;
+    };
+    const panel = (id, title, sub, rows, empty, act = "") => `<section class="p212 is-${id}" aria-label="${title}">${bg8(room8(`bag-${id}`))}<header><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ""}${act}</header>${rows.length ? `<ul>${rows.join("")}</ul>` : `<p class="p212-none">${empty}</p>`}</section>`;
+    const special = () => {
+      const c = chests(), n = c.reduce((t, [, q]) => t + q, 0), t = tokens(), k = keeps();
+      return `<div class="top212" data-b212="special">${panel("chests", "Chests", n ? `${many(n, "chest")} still closed` : "", c.map(([x, q]) => chestRow(x, q)), "No chest is waiting. The ones you get from codes, the log-in, the pass, the events and the Challenge stay here until you open them.", n > 1 ? `<button type="button" class="by8 is-all" data-open212="*"><span>Open all ${nf(n)}</span></button>` : "")}
+        ${panel("events", "Event tokens", "", t, "No event tokens now. Each event has its own, to spend at its stall before it closes.")}
+        ${panel("story", "Story items", "", k, "Nothing yet. What people hand you along the way stays here.")}</div>`;
+    };
+
+    /* ── materials and coins: what each is for, a tap goes where it is used ── */
+    const MATS = () => [
+      ...["s", "m", "l"].map((k) => [k, `+${nf(POTIONS[k].xp)} XP to one hero`, "team/training", "Training", "hearth"]),
+      ["stam94", `+${STAM94.back} stamina`, "stamina", "Drink", "fernwatch"],
+      ["dust", `${nf(DUST_STAR)} forge a star, ${nf(DUST_RAINBOW)} a rainbow star`, "team/awaken", "Awaken", "borrowed-night"], ["star", "Awakens a hero by one star", "team/awaken", "Awaken", "moonwell130"],
+      ["rainbow", "For a hero's seventh star", "team/awaken", "Awaken", "heart119"], ["zstar", "+30% HP, ATK or DEF, after the story", "team/awaken", "Awaken", "talk-last-throne"],
+      ["dshard", "Pieces of a Black Dragon Heart", "team/awaken", "Awaken", "mouth119"], ["dheart", "For the super awakening, after the story", "team/awaken", "Awaken", "hall119"],
+      ["mirror", "Counts as a copy of any hero", "team/copies", "Copies", "sphinx107"], ["ore", "Tempers gear at Ignara's forge", "forge", "Forge", "vents"],
+      ...Object.values(CORE_KEYS122).map((k) => [k, "For the last stars of some heroes", "deep", "Under the island", "goblin-cave"]),
+    ].filter(([k]) => CODE_ITEMS86[k]);
+    const matPic = (k) => (["s", "m", "l"].includes(k) ? POT64(k) : k === "stam94" ? POT64("m", "pot94") : k === "mirror" ? '<img src="art/items/mirror-shard.webp" alt="" draggable="false">' : k === "star" ? '<img src="art/items/star.webp" alt="" draggable="false">' : k === "rainbow" ? '<img src="art/items/star-rainbow.webp" alt="" draggable="false">' : k === "dust" ? '<img src="art/items/star-dust.webp" alt="" draggable="false">' : matPic122(k) ?? `<span class="sh102-mat is-${k}"><i></i></span>`);
+    const tile = (pic, n, name, say, go, word, place) => `<button type="button" class="m212" data-go212="${go}">${wallOf(place)}<span class="m212-p" aria-hidden="true">${pic}</span><b class="m212-n${n.length > 8 ? " is-xl" : n.length > 5 ? " is-l" : ""}">${n}</b><span class="m212-t"><b>${esc(name)}</b><small>${esc(say)}</small></span><span class="m212-go">${esc(word)}${chev}</span></button>`;
+    const materials = () => {
+      const all = MATS(), have = all.filter(([k]) => held(k) > 0), none = all.filter(([k]) => !(held(k) > 0));
+      const coins = COIN_KEYS102.filter((k) => held(k) > 0).map((k) => tile(coinIcon102(k), num(held(k)), coinName102(k, 2), `From copies of ${COIN_RAR104[k] ?? "SSR"} heroes`, "shop/coins", "Coin Shop", "barque107"));
+      const pp = pass160Acc().pp ?? 0, money = [tile('<img src="art/items/gold.webp" alt="" draggable="false">', num(PLAYER.player.gold ?? 0), "Gold", "For the shop, and for tempering", "shop", "Shop", "talk-gilded-steppe"), tile('<img src="art/items/gem.webp" alt="" draggable="false">', num(PLAYER.player.gems ?? 0), "Gems", "For the summons", "pull", "Summon", "talk-last-throne"), ...(pp ? [tile(`<span class="ic212">${gameIcon("week")}</span>`, num(pp), "Pass points", "They buy the next Season Passes", "pass", "Season Pass", "noonfall")] : [])];
+      return `<section class="sc8 b212-s" data-b212="materials" aria-label="Materials and coins"><header><h3>Materials and coins</h3></header><div class="mg212">${[...money, ...coins, ...have.map(([k, say, go, word, place]) => tile(matPic(k), num(held(k)), CODE_ITEMS86[k], say, go, word, place))].join("")}</div>${none.length ? `<p class="none212">Not yours yet: ${none.map(([k]) => esc(CODE_ITEMS86[k])).join(", ")}.</p>` : ""}</section>`;
+    };
+
+    /* ── relics and gear ── */
+    const wornBy = (id) => Object.entries(gearStore()).flatMap(([h, l]) => ITEM_SLOTS.filter((s) => l?.[s.id] === id).map(() => heroineById(h)?.name)).filter(Boolean);
+    const relics = () => {
+      const L = RELIC180.list().filter((r) => RELIC180.owns(r.id)).sort((a, b) => ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity)), on = (r) => heroineById(Object.entries(gearStore()).find(([, l]) => l?.rl180 === r.id)?.[0]);
+      return `<section class="sc8 b212-s" data-b212="relics" aria-label="Relics"><header><h3>Relics</h3>${L.length ? `<p class="nt8">${many(L.length, "relic")}</p>` : ""}</header>${L.length ? `<div class="rl212">${L.map((r) => { const h = on(r); return `<figure>${RELIC180.card(r)}<figcaption>${h ? `${esc(h.name)} wears it` : "nobody wears it"}</figcaption></figure>`; }).join("")}</div>` : `<div class="nr212">${wallOf("lighthouse95", 40)}<p>No relics yet: they come from the Relic Summons.</p><button type="button" class="by8" data-go212="pull"><span>Summon</span></button></div>`}</section>`;
+    };
+    /** Every piece held: how many, who wears it. Best first. */
+    const pieces = () => (isAdmin() ? [...SPECIAL_ITEMS, ...STORY_ITEMS76, ...ITEMS].map((it) => [it, 3]) : Object.entries(PLAYER.player.bag ?? {}).filter(([id, n]) => n > 0 && ITEM_BY_ID[id]).map(([id, n]) => [ITEM_BY_ID[id], n]))
+      .map(([it, n]) => { const w = wornBy(it.id); return { it, n, w, free: Math.max(0, n - w.length) }; }).sort((a, b) => ITEM_RARITIES.indexOf(b.it.rarity) - ITEM_RARITIES.indexOf(a.it.rarity) || b.it.pct - a.it.pct || a.it.slot.localeCompare(b.it.slot));
+    const gearBody = () => {
+      const all = pieces(), L = all.filter((x) => (S.gear === "worn" ? x.w.length : S.gear === "spare" ? x.free : true));
+      return L.length ? L.map(({ it, n, w, free }) => `<article class="g212">${itemTile(it)}<div><b>${esc(it.name)}</b><small>+${it.pct}% ${ITEM_STAT[it.stat].label}${it.fx ? `, ${esc(it.fx)}` : ""}</small><small class="g212-w">${w.length ? `On ${esc([...new Set(w)].slice(0, 3).join(", "))}${new Set(w).size > 3 ? ` and ${new Set(w).size - 3} more` : ""}` : "Nobody wears it"}${w.length && free ? `, ${free} spare` : ""}</small></div>${n > 1 ? `<b class="r212-n">×${n}</b>` : ""}</article>`).join("") : `<p class="none212">${all.length ? (S.gear === "worn" ? "Nobody wears anything now." : "Every piece you hold is worn.") : "No gear yet: the chests in the shop give it, and so do the ones in the story."}</p>`;
+    };
+    const gear = () => {
+      const all = pieces(), n = all.reduce((t, x) => t + x.n, 0), f = all.reduce((t, x) => t + x.free, 0);
+      return `<section class="sc8 b212-s" data-b212="gear" aria-label="Gear"><header><h3>Gear</h3><div class="gh212"><div class="sk8" role="group" aria-label="Which pieces">${[["all", `All ${nf(n)}`], ["worn", `Worn ${nf(n - f)}`], ["spare", `Spare ${nf(f)}`]].map(([k, t]) => `<button type="button" data-g212="${k}" aria-pressed="${S.gear === k}">${t}</button>`).join("")}</div><button type="button" class="by8 is-sell" data-go212="shop/sell"><span>Sell gear</span></button></div></header><div class="gg212" data-gg212>${gearBody()}</div></section>`;
+    };
+
+    /* ── the page ── */
+    const TABS = [["special", "To use"], ["materials", "Materials"], ["relics", "Relics"], ["gear", "Gear"]];
+    const html = () => `<div class="s8 b212">${still8(room8("bag"))}<div class="s8c"><header class="s8c-h"><h2>Inventory</h2><nav class="s8-tabs" aria-label="Inventory">${TABS.map(([k, n]) => `<button type="button" data-t212="${k}" aria-pressed="${k === S.at}">${n}</button>`).join("")}</nav></header><div class="s8c-sc" data-sc212><div class="s8c-in">${special()}${materials()}${relics()}${gear()}</div></div></div></div>`;
+    const scroller = () => { const a = $("[data-sc212]", host); return a && a.scrollHeight > a.clientHeight + 2 && getComputedStyle(a).overflowY !== "visible" ? a : host.closest(".gm-sub"); };
+    let quiet = 0;
+    const mark = (k) => { S.at = k; for (const b of $$("[data-t212]", host)) b.setAttribute("aria-pressed", String(b.dataset.t212 === k)); };
+    const spy = (e) => { if (e.target !== scroller() || performance.now() < quiet) return; const t = e.target, top = t.getBoundingClientRect().top + t.clientHeight * 0.35, all = $$("[data-b212]", host), end = t.scrollTop + t.clientHeight > t.scrollHeight - 8, k = (end ? all.at(-1) : all.filter((x) => x.getBoundingClientRect().top <= top).at(-1) ?? all[0])?.dataset.b212; if (k && k !== S.at) mark(k); };
+    host.closest(".gm-sub").addEventListener("scroll", spy, { capture: true, passive: true });
+    const paint = () => { if (current !== "bag") return; const sc = scroller(), top = sc?.scrollTop ?? 0; host.innerHTML = html(); T208.pics(); const s2 = scroller(); if (s2) s2.scrollTop = top; badge(); };
+    const enter = () => { S.at = "special"; host.innerHTML = html(); badge(); up($$(".p212", host), { gap: 70, d: 560, from: "translateY(54px)" }); up($$(".m212", host).slice(0, 12), { at: 240, gap: 32, d: 440 }); };
+    /** How many chests wait, on the Home’s button and on the game’s bar. */
+    const badge = () => { const n = isAdmin() ? 0 : chests().reduce((t, [, q]) => t + q, 0); for (const b of $$("[data-bag212-badge]", stage)) { b.hidden = !n; if (b.textContent !== String(n)) b.textContent = n; } };
+
+    /* ── a chest opened from here: the shop’s own scene; many at once: one page with all they held ── */
+    let busy = false;
+    const openOne = (k) => { if (busy) return; const r = sealOpen212(k); if (!r) { paint(); return; } busy = true; if (!isAdmin()) savePlayer(); shop.open212(r, () => { busy = false; paintGems(); paint(); }); };
+    const openAll = () => {
+      if (busy) return;
+      const got = [];
+      for (const [k, n] of chests()) for (let i = 0; i < n; i++) { const r = sealOpen212(k); if (r) got.push(r); }
+      if (!got.length) return;
+      busy = true;
+      if (!isAdmin()) savePlayer();
+      const gold = got.reduce((t, r) => t + (r.gold ? r.n : 0), 0), its = got.filter((r) => r.it).map((r) => r.it).sort((a, b) => ITEM_RARITIES.indexOf(b.rarity) - ITEM_RARITIES.indexOf(a.rarity) || b.pct - a.pct), from = document.activeElement;
+      const d = document.createElement("div");
+      d.className = "op212"; d.setAttribute("role", "dialog"); d.setAttribute("aria-modal", "true"); d.setAttribute("aria-label", `${many(got.length, "chest")} opened`);
+      d.innerHTML = `${wallOf("goblin-cave", 50)}<div class="op212-in"><h3>${many(got.length, "chest")} opened</h3>${gold ? `<p class="op212-g">${COIN()}<b>+${nf(gold)}</b> gold</p>` : ""}<div class="op212-l">${its.map((it) => `<figure>${itemTile(it)}<figcaption>${esc(it.name)}<small>+${it.pct}% ${ITEM_STAT[it.stat].label}</small></figcaption></figure>`).join("")}</div>${isAdmin() ? "<p>Admin: only for show.</p>" : ""}<button type="button" class="by8" data-op212-x><span>Done</span></button></div>`;
+      const end = () => { removeEventListener("keydown", key, true); d.remove(); busy = false; paintGems(); paint(); ($("[data-open212]", host) ?? (from?.isConnected ? from : $("h2", host)))?.focus?.({ preventScroll: true }); };
+      const key = (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); end(); } else if (e.key === "Tab") { e.preventDefault(); $("[data-op212-x]", d).focus(); } };
+      d.addEventListener("click", (e) => { e.stopPropagation(); if (e.target.closest("[data-op212-x]")) end(); });
+      addEventListener("keydown", key, true);
+      page.append(d);
+      play(d, [{ opacity: 0 }, { opacity: 1 }], { duration: 200 });
+      $$("figure", d).forEach((f, i) => play(f, [{ transform: "translateY(-46px) scale(0.7)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 420, delay: 120 + Math.min(i * 45, 1400) }));
+      $("[data-op212-x]", d).focus({ preventScroll: true });
+    };
+
+    /* ══ the sale ══ in the Shop, on the PC a part of its wall, on the phone a tab: tap the pieces (all the spare ones of that kind at once; less with −),
+     * or a whole rarity; one question with what goes; what was sold can be taken back until the next pick or another page ══ */
+    const sel = new Map();
+    let kind = "all", sold = null;
+    const offers = () => pieces().map((x) => ({ ...x, p: sellPrice212(x.it) })).filter((x) => x.free > 0 && x.p > 0).reverse();
+    const shown = () => offers().filter((x) => kind === "all" || x.it.stat === kind);
+    const prune = () => { const by = new Map(offers().map((x) => [x.it.id, x.free])); for (const [id, n] of sel) { const f = by.get(id) ?? 0; if (!f) sel.delete(id); else if (n > f) sel.set(id, f); } };
+    const sum = () => { let n = 0, g = 0; for (const [id, q] of sel) { n += q; g += q * sellPrice212(ITEM_BY_ID[id]); } return { n, g }; };
+    const rarRow = (L) => ITEM_RARITIES.map((r) => { const l = L.filter((x) => x.it.rarity === r), n = l.reduce((t, x) => t + x.free, 0); return n ? `<button type="button" data-s212="rar:${r}" aria-pressed="${l.every((x) => sel.get(x.it.id) === x.free)}"><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span><span>all ${nf(n)}</span></button>` : ""; }).join("");
+    const bar = () => { const { n, g } = sum(); return n ? `<p><b>${many(n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(g)}</b></p><button type="button" class="by8 is-clear" data-s212="clear"><span>Clear</span></button><button type="button" class="by8 is-go" data-s212="sell"><span>Sell</span><span>${COIN()}${nf(g)}</span></button>` : sold ? `<p>Sold <b>${many(sold.n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(sold.g)}</b></p><button type="button" class="by8 is-clear" data-s212="undo"><span>Take them back</span></button>` : "<p>Tap the pieces you do not need, or a whole rarity. What your heroes wear is not here.</p>"; };
+    const cell = ({ it, free, p }) => { const q = sel.get(it.id) ?? 0; return `<div class="c212${q ? " is-on" : ""}" data-c212="${esc(it.id)}"><button type="button" class="c212-b" data-s212="pick:${esc(it.id)}" aria-pressed="${!!q}" aria-label="${esc(it.name)}, +${it.pct}% ${ITEM_STAT[it.stat].label}, ${free} spare, ${nf(p)} gold each">${itemTile(it)}<span class="c212-t"><b>${esc(it.name)}</b><small>+${it.pct}% ${ITEM_STAT[it.stat].label}</small><span class="c212-p">${COIN()}${nf(p)}${free > 1 ? "<small>each</small>" : ""}</span></span><i class="c212-q">${q ? (free > 1 ? `${q} of ${free}` : "sell") : free > 1 ? `×${free}` : ""}</i></button>${free > 1 ? `<span class="c212-s"><button type="button" data-s212="less:${esc(it.id)}" aria-label="One less"${q ? "" : " disabled"}>−</button><button type="button" data-s212="more:${esc(it.id)}" aria-label="One more"${q < free ? "" : " disabled"}>+</button></span>` : ""}</div>`; };
+    const sellHTML = () => {
+      prune();
+      const all = offers(), L = shown();
+      if (!all.length) return `<div class="nr212">${wallOf("muster195", 40)}<p>${sold ? "Nothing spare is left." : "Nothing to sell: every piece you hold is worn, or special."}</p></div>${sold ? `<div class="sl212-bar">${bar()}</div>` : ""}`;
+      return `<div class="sl212-top"><div class="rr212" role="group" aria-label="Pick a whole rarity">${rarRow(L)}</div><div class="sk8" role="group" aria-label="The kind of piece">${[["all", "All"], ["hp", "HP"], ["atk", "ATK"], ["def", "DEF"]].map(([k, n]) => `<button type="button" data-s212="kind:${k}" aria-pressed="${kind === k}">${n}</button>`).join("")}</div></div>${L.length ? `<div class="sl212-g8">${L.map(cell).join("")}</div>` : '<p class="none212">No spare piece of this kind.</p>'}<div class="sl212-bar" aria-live="polite">${bar()}</div>`;
+    };
+    const paintSell = () => { for (const b of $$("[data-sell212]", stage)) b.innerHTML = sellHTML(); };
+    /** A tap changes only what it touches: the page, its scroll and the keyboard stay where they are. */
+    const sync = () => {
+      const L = shown(), by = new Map(L.map((x) => [x.it.id, x]));
+      for (const b of $$("[data-sell212]", stage)) {
+        for (const c of $$("[data-c212]", b)) { const x = by.get(c.dataset.c212), q = sel.get(c.dataset.c212) ?? 0; if (!x) continue; c.classList.toggle("is-on", !!q); $(".c212-b", c).setAttribute("aria-pressed", String(!!q)); $(".c212-q", c).textContent = q ? (x.free > 1 ? `${q} of ${x.free}` : "sell") : x.free > 1 ? `×${x.free}` : ""; const [m, p] = $$(".c212-s button", c); if (m) { m.disabled = !q; p.disabled = q >= x.free; } }
+        for (const r of $$('[data-s212^="rar:"]', b)) r.setAttribute("aria-pressed", String(L.filter((x) => `rar:${x.it.rarity}` === r.dataset.s212).every((x) => sel.get(x.it.id) === x.free)));
+        const at = $(".sl212-bar", b); if (at) at.innerHTML = bar();
+      }
+    };
+    const sell = async () => {
+      prune();
+      const { n, g } = sum();
+      if (!n) return;
+      const by = {}; for (const [id, q] of sel) { const r = ITEM_BY_ID[id].rarity; by[r] = (by[r] ?? 0) + q; }
+      const say = ITEM_RARITIES.filter((r) => by[r]).map((r) => `${by[r]} ${r}`).join(", "), top = ["SSR", "UR", "LR"].filter((r) => by[r]);
+      if (!(await confirm98(`Sell ${many(n, "piece")} for ${nf(g)} gold? They are ${say}.${top.length ? ` Careful: ${top.map((r) => `${by[r]} ${r}`).join(" and ")} among them.` : ""}`, `Sell for ${nf(g)}`, "Keep them", "Sell gear"))) return;
+      if (isAdmin()) { toast("Admin: the sale is only for show."); sel.clear(); sync(); return; }
+      const p = PLAYER.player, gone = [...sel];
+      // (what is worn is never sold, whatever changed while the question was open)
+      for (const [id, q] of gone) { const f = Math.min(q, itemFree(id, null)); if (f < q) { toast("Something has changed: look at the pieces again."); prune(); paintSell(); return; } }
+      for (const [id, q] of gone) { p.bag[id] -= q; if (!(p.bag[id] > 0)) delete p.bag[id]; }
+      p.gold = (p.gold ?? 0) + g;
+      sold = { ids: gone, n, g }; sel.clear();
+      savePlayer(); paintGems();
+      toast(`${many(n, "piece")} sold: +${nf(g)} gold`);
+      play($("[data-gm-gold]", stage), [{ transform: "scale(1.35)", color: "#ffd983" }, { transform: "none" }], { duration: 480 });
+      const out = $$(".c212.is-on", stage).slice(0, 60);
+      if (!REDUCED && out.length) await Promise.all(out.map((c, i) => c.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-26px) scale(0.86)", opacity: 0 }], { duration: 220, delay: Math.min(i * 12, 240), easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" }).finished.catch(() => 0)));
+      paintSell();
+    };
+    const undo = () => {
+      if (!sold) return;
+      const p = PLAYER.player;
+      if ((p.gold ?? 0) < sold.g) { toast(`The gold is already spent: it takes ${nf(sold.g)} to have them back.`); return; }
+      p.gold -= sold.g; p.bag ??= {};
+      for (const [id, q] of sold.ids) p.bag[id] = (p.bag[id] ?? 0) + q;
+      toast(`${many(sold.n, "piece")} back in your bag`); sold = null;
+      savePlayer(); paintGems(); paintSell();
+    };
+
+    /* ── what a hero takes off: one piece, or everything she or he wears ── */
+    const takeOff = (what) => {
+      const [slot, id] = what.split(":"), h = heroineById(id), l = h && loadout(id);
+      if (!h) return;
+      if (slot === "all") {
+        const n = ITEM_SLOTS.filter((s) => l[s.id]).length, rl = !!l.rl180;
+        if (!n && !rl) return;
+        for (const s of ITEM_SLOTS) l[s.id] = null;
+        if (rl) RELIC180.wear(id, null);
+        saveGear();
+        toast(`${h.name} takes off ${[n ? many(n, "piece") : "", rl ? "the relic" : ""].filter(Boolean).join(" and ")}`);
+      } else { const it = ITEM_BY_ID[l[slot]]; if (!it) return; equip(id, slot, null); P77.slot = slot; toast(`${h.name} takes off ${it.name}`); }
+      if (current === "team") renderItems(); else if (current === "file") renderFile();
+    };
+
+    const go = (to) => {
+      if (to === "stamina") { $("[data-gm-stam]", stage)?.click(); return; }
+      if (to === "pass") { $(".gm-side [data-p159-open]", stage)?.click(); return; }
+      if (to === "forge" && !smithBeaten66()) { toast("Ignara's forge opens once you beat her, at her camp in the Crimson Reach."); return; }
+      if (to.startsWith("shop/")) { T208.shopAt(to.slice(5)); shop.tab212?.(to.slice(5)); location.hash = "#/play/shop"; if (!stage.closest("[data-pc208]") && !page.hasAttribute("data-pc208")) setTimeout(() => $$("[data-sell212], .sh64-tabs", stage).find((x) => x.getClientRects().length && (to !== "shop/sell" || x.matches("[data-sell212]")))?.scrollIntoView({ block: "start", behavior: REDUCED ? "auto" : "smooth" }), 420); return; }
+      location.hash = `#/play/${to}`;
+    };
+    stage.addEventListener("click", (e) => {
+      const t = e.target, off = t.closest("[data-off212]"), g = t.closest("[data-go212]"), o = t.closest("[data-open212]"), tb = t.closest("[data-t212]"), f = t.closest("[data-g212]"), s = t.closest("[data-s212]");
+      if (off) { if (!off.disabled) takeOff(off.dataset.off212); return; }
+      if (g) { go(g.dataset.go212); return; }
+      if (o) { if (o.dataset.open212 === "*") openAll(); else openOne(o.dataset.open212); return; }
+      if (tb) { const sc = scroller(), x = $(`[data-b212="${tb.dataset.t212}"]`, host); if (!sc || !x) return; quiet = performance.now() + 900; mark(tb.dataset.t212); const head = sc === host.closest(".gm-sub") ? $(".s8c-h", host)?.offsetHeight ?? 0 : 0; sc.scrollTo({ top: sc.scrollTop + x.getBoundingClientRect().top - sc.getBoundingClientRect().top - 12 - head - (parseFloat(getComputedStyle(sc).getPropertyValue("--top212")) || 0), behavior: REDUCED ? "auto" : "smooth" }); return; }
+      if (f) { S.gear = f.dataset.g212; for (const b of $$("[data-g212]", host)) b.setAttribute("aria-pressed", String(b === f)); const gg = $("[data-gg212]", host); gg.innerHTML = gearBody(); up([...gg.children].slice(0, 16), { gap: 18, d: 300, at: 0, from: "translateY(14px)" }); return; }
+      if (!s || s.disabled) return;
+      const [a, ...rest] = s.dataset.s212.split(":"), v = rest.join(":");
+      if (a === "sell") { sell(); return; }
+      if (a === "undo") { undo(); return; }
+      if (a === "kind") { kind = v; paintSell(); return; }
+      sold = null;
+      if (a === "clear") sel.clear();
+      else if (a === "rar") { const l = shown().filter((x) => x.it.rarity === v), on = l.every((x) => sel.get(x.it.id) === x.free); for (const x of l) if (on) sel.delete(x.it.id); else sel.set(x.it.id, x.free); }
+      else { const x = offers().find((y) => y.it.id === v), q = sel.get(v) ?? 0; if (!x) return; const n = a === "pick" ? (q ? 0 : x.free) : Math.max(0, Math.min(x.free, q + (a === "more" ? 1 : -1))); if (n) sel.set(v, n); else sel.delete(v); }
+      sync();
+    });
+    addEventListener("hashchange", () => { if (current !== "shop") { sold = null; sel.clear(); } });
+    addEventListener("seal212", () => { badge(); paint(); });
+    const api = { enter, paint, badge, sellHTML, paintSell, get n() { return offers().length; } };
+    window.BAG212 = api;
     return api;
   })();
 
@@ -55777,11 +56198,11 @@ const initGame = () => {
     const nh = nh93(b), c = count93(), s = c.left === 1 ? "" : "s";
     // round 100: ten notches of ten pulls fill towards the 0; the plate says what the 0 brings (the user's pick A, lab 99)
     const done = 100 - c.left, segs = Array.from({ length: 10 }, (_, k) => `<i style="--f:${Math.max(0, Math.min(1, (done - k * 10) / 10))}"></i>`).join("");
-    return `<div class="sm100${c.spec ? " is-sure" : ""}" role="img" aria-label="${c.left} pulls of 100 left, then ${c.spec ? "100%" : "a 50% chance of"} ${nh.name}"><div class="sm100-n"><b>${c.left}</b><small>pull${s}<br>left</small></div><div class="sm100-track">${segs}</div><div class="sm100-goal"><small>at 0</small><b>${c.spec ? 100 : 50}%</b><span>${nh.name}</span></div></div>
-      <p class="sm100-line">${c.spec ? `${c.left} more pull${s}, then ${nh.name} at 100%: you lost the last 50/50.` : `${c.left} more pull${s}, then a 50% chance of ${nh.name}. Lose it, and the next 0 is ${nh.name} at 100%.`} A pull counts 1, a ×11 counts 10.</p>`;
+    return `<div class="sm100${c.spec ? " is-sure" : ""}" role="img" aria-label="${c.left} pulls of 100 left, then ${c.spec ? "100%" : "a 50% chance of"} ${nh.name}"><div class="sm100-n"><b>${c.left}</b><small>pull${s}<br>left</small></div><div class="sm100-track">${segs}</div><div class="sm100-goal"><small>then</small><b>${c.spec ? 100 : 50}%</b><span>${nh.name}</span></div></div>
+      <p class="sm100-line">${c.spec ? `${c.left} more pull${s}, then ${nh.name} for sure: you lost the last 50/50.` : `${c.left} more pull${s}, then a 50% chance of ${nh.name}. If you miss it, the next time it is ${nh.name} for sure.`} A pull counts 1, a ×11 counts 10.</p>`;
   };
   /** The rule, for «who's inside». */
-  const rule93 = (b) => { const nh = nh93(b), c = count93(), s = c.left === 1 ? "" : "s"; return `<b class="sm99-now${c.spec ? " is-sure" : ""}">${c.spec ? `Your next 0: ${nh.name} at 100%, ${c.left} more pull${s} away. You lost the last 50/50.` : `Your next 0: a 50% chance of ${nh.name}, ${c.left} more pull${s} away.`}</b>Every summon with a new hero shares one count from 100 to 0: a pull counts 1, a ×11 counts 10 (its 11th card is a gift). At 0 it is ${nh.name} with a 50% chance, otherwise ${other135(b, nh)} of this summon, and then the next 0 is ${nh.name} for sure, at 100%. If ${nh.name} comes sooner, the count starts again from 100.`; };
+  const rule93 = (b) => { const nh = nh93(b), c = count93(), s = c.left === 1 ? "" : "s"; return `<b class="sm99-now${c.spec ? " is-sure" : ""}">${c.spec ? `In ${c.left} more pull${s}: ${nh.name} for sure. You lost the last 50/50.` : `In ${c.left} more pull${s}: a 50% chance of ${nh.name}.`}</b>Every summon with a new hero shares one count of 100 pulls: a pull counts 1, a ×11 counts 10 (its 11th card is a gift). When it ends it is ${nh.name} with a 50% chance, otherwise ${other135(b, nh)} of this summon, and then the next count ends with ${nh.name} for sure. If ${nh.name} comes sooner, the count starts again.`; };
   const banPityText = (b) => {
     const at = banAt(b);
     if (at < 1) return "";
@@ -56188,7 +56609,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     const sec120 = () => $(`[data-lg113="${CSS.escape(id)}"]`, loginHost), at120 = sec120()?.getBoundingClientRect().top;
     st.n += 1;
     st.last = DAY64();
-    const got = window.ECON126 ? window.ECON126.as("login", () => codeGive86(r)) : codeGive86(r);
+    const got = window.ECON126 ? window.ECON126.as("login", () => codeGive86(r, true)) : codeGive86(r, true);
     toast(`${L.name || "Log-in"}, day ${st.n}: ${got.join(" · ") || "claimed"}`);
     savePlayer(); paintGems(); renderLogin64(); paintBadges64();
     const sub120 = loginHost.closest(".gm-sub"), now120 = sec120()?.getBoundingClientRect().top;
@@ -57157,6 +57578,13 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2027-01-01-bag212", date: "1 January", title: "Inventory and sales", heroes: [], items: [
+      { t: "The Inventory", s: "A new menu with all you hold: unopened chests, event tokens, story items, materials, relics and gear.", ic: "story" },
+      { t: "Chests stay closed", s: "Chests from codes, the log-in, the pass, events and the Challenge now wait in the Inventory. Open them one by one, or all together.", ic: "gem" },
+      { t: "Sell your spare gear", s: "In the Shop, under Sell gear: pick the pieces, or a whole rarity, and get gold. What your heroes wear is never on the list.", ic: "team" },
+      { t: "Take it off", s: "In a hero's Items every piece has its own button to come off, and one more takes off everything.", ic: "exit" },
+      { t: "The summon count", s: "On a PC the bar that counts your pulls is back in full, with its words in place.", ic: "pull" },
+    ] },
     { id: "2027-01-01-lumina211", date: "1 January", title: "Ashfang and Lumina", heroes: ["lumina"], items: [
       { t: "Ashfang's Lava hide", s: "Striking him burns the hero for 3% of his max HP, and he has a lot of it. Now it never takes more than 5,000 for each card.", ic: "boss" },
       { t: "Lumina's Constellation", s: "It no longer takes 40% of the enemy's max HP. Now every hit of her cards and ultimates lands again for 40% of the damage it just dealt, on one enemy or on all of them.", pic: "art/lumina.webp" },
@@ -57507,6 +57935,7 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
     if (where === "maze") maze.enter();
     if (where === "pull") { RELIC180.enter(); summon.enter(); } else summon.leave();
     if (where === "shop") shop.enter(); else shop.leave();
+    if (where === "bag") BAG212.enter(); else if (where === "home") BAG212.badge();
     if (where === "archive") archive.enter(); else archive.leave();
     // round 120: the stamina's sheet can be open over a place's: both close
     for (const x of $$(".sm25-sheet", stage)) x.remove();
@@ -70373,7 +70802,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2027-01-01-1044";
+const BUILD = "2027-01-01-2246";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
