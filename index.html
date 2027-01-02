@@ -13720,32 +13720,7 @@ img.elem-sym { display: block; object-fit: contain; pointer-events: none; user-s
 .tl8-t small { overflow: hidden; color: var(--mut8); font-size: 14.5px; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
 .say8 { position: absolute; z-index: 9; max-width: 360px; margin: 0; padding: 16px 20px; background: #fff; color: #101218; font-size: 18px; line-height: 1.35; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%); }
 
-/* Home · the voyage */
-.h8a::before { content: ""; position: absolute; left: 0; bottom: 0; width: calc(var(--cut) + var(--top)); height: 74%; clip-path: polygon(0 0, calc(var(--cut) + var(--top) * 0.48) 0, calc(var(--cut) - var(--top)) 100%, 0 100%); background: linear-gradient(transparent, rgb(var(--ink8) / 0.84) 78%); }
-.gm[data-pc208] .h8 .a8-pane { position: absolute; top: 0; height: 100%; transition: transform 160ms var(--o8); }
-.a8-in { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(calc(var(--sl) + 1px) 0, 100% 0, calc(100% - var(--sl)) 100%, 1px 100%); }
-.h8a .a8-pane:last-of-type .a8-in { clip-path: polygon(calc(var(--sl) + 1px) 0, 100% 0, 100% 100%, 1px 100%); }
-.a8-in::after { content: ""; position: absolute; inset: 58% 0 0; background: linear-gradient(transparent, rgb(var(--ink8) / 0.86) 82%); }
-.a8-fig { position: absolute; top: 0; bottom: 0; transition: transform 620ms var(--o8); filter: drop-shadow(0 0 34px rgb(0 0 0 / 0.5)); }
-.a8-pane:hover .a8-fig { transform: translateX(-14px) scale(1.02); }
-.a8-nm { position: absolute; left: 40px; bottom: 96px; display: grid; gap: 9px; }
-.a8-nm b { font-family: var(--font-display); font-weight: 700; line-height: 0.92; text-transform: uppercase; white-space: nowrap; }
-.a8-nm small { display: flex; align-items: center; gap: 8px; font-size: 16px; }
-.a8-pane.is-lead .a8-nm { left: 58px; }
-.a8-left { position: absolute; left: 0; bottom: 72px; display: grid; gap: 24px; padding: 0 0 30px 56px; box-sizing: border-box; }
-.a8-left h2 { line-height: 0.88; }
-.a8-left h2 span { display: block; white-space: nowrap; }
-.a8-row { display: flex; align-items: stretch; gap: 14px; }
-.a8-row .go8 { flex: 1 1 340px; min-width: 0; }
-.a8-day { display: flex; gap: 6px; }
-.h8a.is-tight .a8-row { flex-wrap: wrap; }
-.h8a.is-tight .a8-row .go8 { flex: 1 1 100%; }
-.h8a.is-tight .a8-day { flex: 1; } .gm[data-pc208] .h8a.is-tight .day8 { flex: 1; min-width: 0; min-height: 74px; }
-.h8a.is-tight .a8-left { gap: 16px; } .h8a.is-tight .a8-left h2 { zoom: 0.86; }
-.a8-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-left: -10px; }
-.gm[data-pc208] .h8 .a8-tiles .tl8 { height: clamp(150px, 17.5vh, 232px); margin-right: -26px; clip-path: polygon(34px 0, 100% 0, calc(100% - 34px) 100%, 0 100%); }
-.a8-tiles .tl8:last-child { margin-right: 0; }
-.a8-tiles .tl8-t { padding-left: 24px; padding-right: 36px; } .a8-tiles .tl8-t small { white-space: normal; } .a8-tiles .tl8-t b.is-lng { font-size: 18px; line-height: 1.06; }
+/* (Home: round214.css) */
 
 /* ══ the heroes ══ */
 .gm[data-pc208] .gm-sub:is([data-gm-sub="team"], [data-gm-sub="pull"], [data-gm-sub="shop"]):not([hidden]) { display: block; padding: 0; overflow: hidden; background: none; -webkit-mask-image: none; mask-image: none; scrollbar-gutter: auto; }
@@ -14458,6 +14433,67 @@ html[data-t9="end"] .gm.gm[data-tel199] .is-tel9 .sm8-end { position: absolute; 
 
 /* the Inventory’s titles: how many, beside them, in two short lines at most */
 .gm.gm[data-tel199] .b212 .p212 header p { font-size: 14px; line-height: 1.3; }
+
+/* ══ round 214 · the PC's Home, a manga's cover ══ ground: always a drawing in ink; words on the neutral dark; --l/--d a hero's own light and its ink */
+.gm.gm[data-pc208] .h214 { position: absolute; inset: 0 0 72px; overflow: hidden; background: #07080c; color: #fff; }
+.h214 .in214 { position: absolute; inset: 0; z-index: 0; display: block; overflow: hidden; }
+.h214 .px214 { position: absolute; inset: 0; display: block; will-change: transform; } .h214 .px214.is-ink { inset: -16px; }
+.h214 .br214 { position: absolute; inset: 0; display: block; transform-origin: 50% 100%; transition: transform 620ms var(--o8); }
+.h214 :is(.pn214, .ln214) { position: absolute; inset: 0; display: block; } .h214 .ln214 { background: #f3f4f8; }
+.h214 .cv214 { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.h214 .is-ink .bg8 { transition: transform 900ms var(--o8); } @keyframes ink214 { from { opacity: 0; } } .h214 .is-ink .bg8[src] { animation: ink214 520ms var(--o8); }
+.gm.gm.gm[data-pc208] .h214 button { display: block; padding: 0; color: #fff; -webkit-tap-highlight-color: transparent; }
+.gm.gm.gm[data-pc208] .h214 button:focus-visible { outline: 4px solid #2f6bff; outline-offset: -8px; }
+.h214 small { display: flex; align-items: center; gap: 8px; }
+.h214 .sh214 { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 7 11 / 0.72), rgb(6 7 11 / 0.1) 42%, rgb(6 7 11 / 0.1) 58%, rgb(6 7 11 / 0.66)), linear-gradient(transparent 46%, rgb(6 7 11 / 0.8)); }
+.gm.gm[data-pc208] .h214 .nm214 { position: absolute; left: 0; right: 0; margin: 0; line-height: 0.95; color: #f3f4f8; } .h214 .nm214 span { position: absolute; top: 0; white-space: nowrap; } .h214 .nm214 i { display: block; font-style: normal; will-change: transform; }
+.gm.gm.gm[data-pc208] .h214 .hr214 { position: absolute; top: 0; bottom: 0; }
+.h214 :is(.lf214, .rt214) { position: absolute; bottom: 30px; width: var(--cw); display: grid; } .h214 .lf214 { left: 40px; gap: 12px; } .h214 .rt214 { right: 40px; gap: 14px; }
+.h214 .rw214 { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; } .h214 .ms214 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gm.gm.gm[data-pc208] .h214 .t214 { position: relative; overflow: hidden; background: #0a0b10; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%); transition: transform 160ms var(--o8); }
+.h214 .tt214 { position: absolute; z-index: 1; inset: auto 0 0; display: grid; gap: 5px; padding: 40px 16px 14px; background: linear-gradient(transparent, rgb(6 7 11 / 0.9) 66%); text-align: left; }
+.h214 .tt214 b { font-family: var(--font-display); font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap; } .h214 .tt214 small { font-size: 14.5px; line-height: 1.15; }
+.h214 .rw214 .tt214 { inset: 0; align-content: end; padding-top: 0; background: linear-gradient(90deg, rgb(6 7 11 / 0.92), rgb(6 7 11 / 0.5) 46%, transparent 70%); } .h214 .rw214 .tt214 small { max-width: 56%; text-wrap: balance; }
+.h214 .bd214 { position: absolute; z-index: 2; top: 12px; right: 12px; display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 7px; box-sizing: border-box; border-radius: 13px; background: #e5282d; color: #fff; font: 700 15px/1 var(--font-sans); font-variant-numeric: tabular-nums; } .h214 .bd214[hidden] { display: none; } .h214 .bd214.is-dot { min-width: 14px; width: 14px; height: 14px; padding: 0; }
+
+.h214 .is-free214 > svg { position: absolute; left: 50%; top: 46%; width: 44px; height: 44px; margin: -22px 0 0 -22px; fill: none; stroke: #fff; stroke-width: 2; } .h214 .is-free214 .tt214 { justify-items: center; }
+
+/* the summons: the new hero's own poster, and under it the one coloured button of the page */
+.gm.gm.gm[data-pc208] .h214 .is-sum214 { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%); }
+.h214 .is-sum214 .in214 { bottom: var(--sh); } .h214 .is-sum214 .in214::after { content: ""; position: absolute; inset: 52% 0 0; background: linear-gradient(transparent, rgb(6 7 11 / 0.86) 88%); } .h214 .is-sum214.is-low .in214::after { inset: 0; background: linear-gradient(90deg, rgb(6 7 11 / 0.9), rgb(6 7 11 / 0.5) 34%, transparent 52%); }
+.h214 .who214 { position: absolute; z-index: 1; left: 26px; bottom: calc(var(--sh) + 18px); display: grid; gap: 8px; text-align: left; } .h214 .who214 b { font-family: var(--font-display); font-weight: 700; line-height: 0.95; text-transform: uppercase; white-space: nowrap; } .h214 .who214 small { font-size: 17px; line-height: 1.1; }
+.h214 .go214 { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 18px; height: var(--sh); padding: 0 30px 0 26px; box-sizing: border-box; background: var(--l); color: var(--d); transition: filter 160ms; }
+.h214 .go214 b { font: 700 calc(var(--sh) * 0.58)/1 var(--font-display); text-transform: uppercase; } .h214 .go214 small { flex: 1; font-size: 16px; line-height: 1.15; } .h214 .go214 .ch199 { width: 11px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+
+.h214 .dy214 { display: flex; gap: 6px; } .gm.gm.gm[data-pc208] .h214 .day8 { display: grid; flex: 1 1 0; min-width: 0; min-height: 78px; padding: 0 4px; font-size: 13.5px; } .gm.gm.gm[data-pc208] .h214 .day8[hidden] { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .h214 .t214:hover .br214 { transform: scale(1.045); } .h214 .t214:hover .is-ink .bg8 { transform: scale(1.05); } .h214 .hr214:hover .br214 { transform: scale(1.015); } .h214 .is-sum214:hover .go214 { filter: brightness(1.1); }
+}
+.h214 .t214:active .br214 { transform: scale(0.99); }
+@media (prefers-reduced-motion: reduce) { .h214 *, .h214 *::before, .h214 *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; } }
+
+/* ══ the sale of gear: whole rarities with one button; Max on each piece ══ */
+.wp212 { display: grid; grid-template-columns: minmax(230px, auto) minmax(0, 1fr) auto; align-items: center; gap: 14px 30px; padding: 18px 18px 18px 24px; border-radius: 20px; background: rgb(8 9 14 / 0.86); }
+.wp212-t { display: grid; gap: 6px; } .gm.gm .wp212-t h4 { margin: 0; color: #fff; font: 700 25px/1 var(--font-display); letter-spacing: 0; text-transform: uppercase; } .gm.gm .wp212-t p { margin: 0; color: #d3d6e2; font: 400 15px/1.3 var(--font-sans); }
+.gm.gm.gm.gm.gm .wp212 .rr212 button { min-height: 52px; gap: 11px; padding: 0 18px 0 12px; background: rgb(128 134 152 / 0.22); } .gm.gm.gm.gm.gm .wp212 .rr212 button:hover { background: rgb(128 134 152 / 0.4); } .gm.gm.gm.gm.gm .wp212 .rr212 button[aria-checked="true"] { background: rgb(128 134 152 / 0.4); box-shadow: inset 0 0 0 2px #fff; } .rr212 button:focus-visible { outline: 3px solid #7ea0ff; outline-offset: 2px; }
+.ck212 { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; box-shadow: inset 0 0 0 2px #c3c7d4; } .ck212 svg { width: 18px; height: 18px; fill: none; stroke: #0c0d13; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(0.6); transition: opacity 120ms, transform 160ms cubic-bezier(0.23, 1, 0.32, 1); }
+[aria-checked="true"] > .ck212 { background: #fff; box-shadow: none; } [aria-checked="true"] > .ck212 svg { opacity: 1; transform: none; }
+.gm.gm.gm.gm.gm .wp212-go .by8 { display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-width: 250px; min-height: 58px; padding: 0 26px; border: 0; border-radius: 29px; background: #fff; color: #0c0d13; font: 700 18px/1 var(--font-sans); font-variant-numeric: tabular-nums; cursor: pointer; clip-path: none; transition: background-color 160ms, transform 140ms cubic-bezier(0.23, 1, 0.32, 1); } .wp212-go .by8 > span { display: inline-flex; align-items: center; gap: 7px; } .wp212-go .gm-ic { width: 24px; height: 24px; margin: 0; }
+.gm.gm.gm.gm.gm .wp212-go .by8:hover:enabled { background: #dfe3f0; } .gm.gm.gm.gm.gm .wp212-go .by8:active:enabled { transform: scale(0.98); } .gm.gm.gm.gm.gm .wp212-go .by8:disabled { background: rgb(128 134 152 / 0.22); color: #c3c7d4; cursor: default; } .wp212-go .by8:focus-visible { outline: 3px solid #7ea0ff; outline-offset: 2px; }
+.sl212-top { margin-top: 10px; padding-left: 24px; } .sl212-bar[hidden] { display: none; }
+.sl212-g8 { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+.gm.gm.gm.gm .c212-s button.is-max { width: auto; min-width: 58px; padding: 0 13px; border-radius: 20px; font: 700 15px/1 var(--font-sans); } .is-on .c212-s button.is-max:disabled { opacity: 1; background: #0c0d13; color: #fff; }
+
+/* …on the phone */
+.gm:not([data-pc208]) .wp212 { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; border-radius: 18px; background: rgb(13 14 20 / 0.9); } .gm.gm:not([data-pc208]) .wp212-t h4 { font-size: 22px; } .gm.gm:not([data-pc208]) .wp212-t p { font-size: 14.5px; }
+.gm.gm.gm.gm.gm:not([data-pc208]) .wp212 .rr212 button { min-height: 46px; gap: 9px; padding: 0 14px 0 10px; } .gm.gm.gm.gm.gm:not([data-pc208]) .wp212-go .by8 { width: 100%; min-width: 0; min-height: 52px; }
+.gm:not([data-pc208]) .sl212-top { padding-left: 2px; } .gm.gm.gm.gm:not([data-pc208]) .sl212-g8 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.gm.gm.gm.gm.gm[data-tel199] .c212-s button.is-max { width: auto; min-width: 56px; }
+.s212 { container-type: inline-size; } @container (max-width: 372px) { .c212-p small { display: none; } .gm.gm.gm.gm.gm[data-tel199] .c212-s button.is-max { min-width: 50px; padding: 0 10px; } .gm.gm.gm.gm .c212-b { gap: 11px; } } /* (a small phone: the price and the three buttons on one line) */
+/* (the phone's summons: «Summon» is longer than «Pull» was, so the title takes the room that the two buttons beside it leave) */
+.gm.gm.gm[data-tel199] .gm-sub-head:has(> .r180-sw) .gm-sub-title { flex: 0 1 auto; min-width: 0; font-size: clamp(24px, calc((100cqw - 252px) / 3.9), 46px); } .gm.gm.gm[data-tel199] .gm-sub-head > .r180-sw { flex: 0 0 134px; width: 134px; } .gm.gm.gm[data-tel199] .gm-sub-head > .r180-sw button { padding-inline: 0; letter-spacing: 0.04em; }
+@media (max-width: 380px) { .gm.gm.gm[data-tel199] .sm42-who.sm42-who { padding-inline: 12px; font-size: 12.5px; } .gm.gm.gm[data-tel199] .sm42-who.sm42-who > svg { display: none; } } /* (a small phone: the summon's name beside it stays whole) */
 </style>
 </head>
 <body>
@@ -22913,7 +22949,7 @@ const RELIC180 = (() => {
     el.setAttribute("aria-modal", "true");
     el.setAttribute("aria-label", `Relics for ${h.name}`);
     el.innerHTML = `<div class="r180-pk-in" style="--hc:${attrColour(h.attr)}"><header><p><small>relic</small><b>${e(h.name)}</b></p><button type="button" class="r180-pk-x" data-r180-x aria-label="Close">×</button></header>
-      <p class="r180-pk-say">${mine.length ? "A relic gives the hero who wears it a share of their own numbers. You hold one of each: put it on another hero and it moves." : "No relics yet. Relic Summons on the Pull page give them."}${sp && !owns(sp.id) ? ` ${e(h.name)}'s own, ${e(sp.name)}, comes from Relic Summons.` : ""}</p>
+      <p class="r180-pk-say">${mine.length ? "A relic gives the hero who wears it a share of their own numbers. You hold one of each: put it on another hero and it moves." : "No relics yet. Relic Summons on the Summon page give them."}${sp && !owns(sp.id) ? ` ${e(h.name)}'s own, ${e(sp.name)}, comes from Relic Summons.` : ""}</p>
       ${mine.length ? `<div class="r180-pk-l">${mine.map(tile).join("")}</div>` : ""}
       <footer>${now ? '<button type="button" class="gm-btn gm-btn--ghost" data-r180-off>take it off</button>' : ""}<button type="button" class="gm-btn" data-r180-go>relic summons</button></footer></div>`;
     host.append(el);
@@ -40497,7 +40533,7 @@ const GAME_MENU = [
   { id: "boss", label: "Challenge", icon: "boss" },
   { id: "arena", label: "Arena", icon: "arena" },
   { id: "team", label: "Team", icon: "team" },
-  { id: "pull", label: "Pull", icon: "pull" },
+  { id: "pull", label: "Summon", icon: "pull" },
   { id: "shop", label: "Shop", icon: "shop" },
   { id: "bag", label: "Inventory", icon: "bag" },
   { id: "archive", label: "Archive", icon: "archive" },
@@ -48908,7 +48944,7 @@ const coverHTML = (b) => {
 const viewSummon = (host) => {
   // round 68: the editor sits on the page, not inside the list that scrolls, so it opens whole wherever the list is
   host.innerHTML = `<div class="g-sum">
-    <div class="g-pagehead"><div><h2 class="g-h2">Summon</h2><p class="g-hint">Le summon che i giocatori vedono nella pagina Pull. Tocca una summon per cambiarla: la copertina (otto modi di disporla), gli eroi in copertina e l'immagine di ognuno, chi è in Rate Up e con quale quota. Ogni summon accesa compare nella pagina Pull accanto allo Starter banner, dal suo inizio alla sua fine.</p></div>
+    <div class="g-pagehead"><div><h2 class="g-h2">Summon</h2><p class="g-hint">Le summon che i giocatori vedono nella pagina Summon. Tocca una summon per cambiarla: la copertina (otto modi di disporla), gli eroi in copertina e l'immagine di ognuno, chi è in Rate Up e con quale quota. Ogni summon accesa compare nella pagina Pull accanto allo Starter banner, dal suo inizio alla sua fine.</p></div>
       <button type="button" class="g-btn g-btn--acc" data-newb>${ic("plus")}<span>Nuova summon</span></button></div>
     <div class="g-bans" data-list></div>
   </div>
@@ -52225,7 +52261,7 @@ const rl180Put = (L, S, C) => {
 const rl180Say = (r) => RELIC180.line(r);
 const viewRelics180 = (host) => {
   host.innerHTML = `<div class="g86 g180">
-    <div class="g-pagehead"><div><h2 class="g-h2">Reliquie</h2><p class="g-hint">Le reliquie escono dalle summon delle reliquie (pagina Pull del gioco, «Relics»). Ognuna dà all'eroe che la porta una parte dei suoi numeri: HP, ATK e DEF in %, il critico in punti. Un giocatore ne ha una per tipo: un doppione diventa monete. Le speciali sono quelle degli eroi e si portano solo sul loro eroe.</p></div></div>
+    <div class="g-pagehead"><div><h2 class="g-h2">Reliquie</h2><p class="g-hint">Le reliquie escono dalle summon delle reliquie (pagina Summon del gioco, «Relics»). Ognuna dà all'eroe che la porta una parte dei suoi numeri: HP, ATK e DEF in %, il critico in punti. Un giocatore ne ha una per tipo: un doppione diventa monete. Le speciali sono quelle degli eroi e si portano solo sul loro eroe.</p></div></div>
     <section class="g180-sec"><div class="g180-h"><p class="g-lnc-k">Le reliquie</p><button type="button" class="g-btn g-btn--ghost" data-add>${ic("plus")}<span>Aggiungi una reliquia</span></button></div><div class="g180-grid" data-list></div></section>
     <section class="g180-sec"><div class="g180-h"><p class="g-lnc-k">Le summon delle reliquie</p><button type="button" class="g-btn g-btn--ghost" data-sadd>${ic("plus")}<span>Aggiungi una summon</span></button></div>
       <p class="g-hint">Costano gemme come quelle degli eroi. La reliquia speciale non esce mai a caso: esce solo quando il contatore delle reliquie (uno per tutte le summon delle reliquie, diverso da quello degli eroi) arriva a 0, al 50%; persa, la volta dopo è sicura. Una ×11 conta 10.</p><div class="g180-sums" data-sums></div></section>
@@ -52896,7 +52932,7 @@ const initGame = () => {
       <div class="st-acts"><button class="gm-btn" type="button" data-st-go disabled>choose one</button><button class="gm-btn gm-btn--ghost" type="button" data-st-admin>play as Admin instead</button></div>
     </section>
     <section class="gm-sub gm-sub--file" data-gm-sub="file" hidden aria-label="Hero file"><div data-gm-filebox></div></section>
-    <section class="gm-sub" data-gm-sub="pull" hidden aria-label="Pull">${subHead("Pull")}
+    <section class="gm-sub" data-gm-sub="pull" hidden aria-label="Summon">${subHead("Summon")}
       <div data-sm-host></div>
     </section>
     <section class="gm-sub gm-sub--shop" data-gm-sub="shop" hidden aria-label="Shop">${subHead("Shop")}<div data-sh-host></div></section>
@@ -54530,7 +54566,7 @@ const initGame = () => {
     const tile = (m) => `<button type="button" class="cv199" data-gm-route="${m.id}" aria-label="${m.name}: ${esc(m.line)}"><img src="${COVER.sized(m.pic, 200)}" alt="" draggable="false" style="object-position:${m.at}"><span class="cv199-t"><b>${m.name}</b><small>${esc(m.line)}</small></span></button>`;
 
     /* ── the bar: five places, the summons in the middle ── */
-    const NAV = [["home", "Home"], ["team", "Heroes"], ["pull", "Pull"], ["shop", "Shop"], ["archive", "Archive"]];
+    const NAV = [["home", "Home"], ["team", "Heroes"], ["pull", "Summon"], ["shop", "Shop"], ["archive", "Archive"]];
     const nav = document.createElement("nav");
     nav.className = "n199";
     nav.setAttribute("aria-label", "Game menu");
@@ -55066,21 +55102,16 @@ const initGame = () => {
         $(".day8-i", b).innerHTML = k === "pass" ? passIc(s) : gameIcon({ login: "week", device: "phone", site: "exit" }[k] ?? k);
         m.hidden = n == null; m.textContent = n ?? ""; m.classList.toggle("is-dot", n === "");
       }
+      H214.marks(hostH);
     };
     /** What the missions of the day say, for the pages that have room for it. */
     const missions = () => { try { const t = isAdmin() ? null : TRACK64.get(), l = MIS64.daily; return { pts: t ? t.got.d.length * 20 : 0, rows: l.map((m) => ({ t: m.t, a: t ? misHave64("daily", m) : 0, n: m.n, got: t ? misGot64("d", m) : false })) }; } catch { return { pts: 0, rows: [] }; } };
 
     /* ── what the Home knows ── */
     const now = () => {
-      const s = currentStage(), r = regOf(s), web = STORY_WEB[r]?.nodes ?? [], mine = web.map((_, i) => i).filter((i) => web[i].s != null), done = mine.filter((i) => nodeDone(r, i)).length;
-      const name = String(STORY_REGIONS[r]?.name ?? "The story").replace(/^The /, ""), ids = slotsNow(), team = ids.map((id) => heroineById(id)).filter(Boolean), L = liveBans(), b = L[0] ?? null;
-      return { h: leader, mates: team.filter((x) => x.id !== leader.id).slice(0, 3), s, r, name, lines: name.split(" "), done, all: mine.length, tint: TINT[r], modes: modes(), ban: b, bh: b ? COVER.heroOf(b) ?? COVER.castOf(b)[0] : null, bans: L.length };
+      const team = slotsNow().map((id) => heroineById(id)).filter(Boolean), L = liveBans(), b = L[0] ?? null;
+      return { h: leader, mates: team.filter((x) => x.id !== leader.id).slice(0, 3), modes: modes(), ban: b, bh: b ? COVER.heroOf(b) ?? COVER.castOf(b)[0] : null, bans: L.length };
     };
-    const banner1 = (d) => (d.bh ? { id: "pull", name: d.ban.name && !(W() < 1840 && d.ban.name.length > 18) ? d.ban.name : "Summon", line: d.bans === 1 ? "1 summon open" : `${d.bans} summons open`, hero: d.bh } : { id: "pull", name: "Summon", line: "heroes and relics", hero: leader });
-    /** A place one can go to, with its picture (or the summon's hero) behind its name. */
-    const tile = (m, w, h, cls = "") => `<button type="button" class="tl8 ${cls}" data-gm-route="${m.id}" aria-label="${esc(m.name)}: ${esc(m.line)}"><span class="tl8-p" aria-hidden="true">${m.hero ? bg8(ground(m.hero), { s: true }) + port8(m.hero, w, h, { k: 0.8, cx: 0.55 }) : `<img src="${m.pic}" alt="" draggable="false" style="object-position:${m.at}">`}</span><span class="tl8-t"><b${m.name.length > 18 ? ' class="is-lng"' : ""}>${esc(m.name)}</b><small>${esc(m.line)}</small></span></button>`;
-    const go = (d, cls = "") => `<button type="button" class="go8 ${cls}" data-gm-cta data-gm-route="story"><span><small>Continue the story</small><b>${esc(`${d.s.id} · ${d.s.name}`)}</b></span>${chev}</button>`;
-    const prog = (d) => (d.all ? `<p class="pr8"><i style="--f:${(d.done / d.all).toFixed(3)}"></i><b>${d.done}</b> of ${d.all} places</p>` : "");
     const hostH = document.createElement("div");
     hostH.className = "h8";
     hostH.addEventListener("click", (e) => { if (!e.target.closest("button")) e.stopPropagation(); });
@@ -55094,33 +55125,91 @@ const initGame = () => {
       clearTimeout(S.quiet); S.quiet = setTimeout(() => p.remove(), 3000);
     };
 
-    /** Where the eye goes in each region's picture (the arch, the river of fire, the tower…), across. */
-    const ATR = [62, 57, 60, 58, 64, 70, 77];
-    /** Where the story is at the left, the four of the team in slanted light at the right, every other place under the region. */
-    const HOME = (d, w, h) => {
-        const natW = d.r === 5 ? 2456 : d.r > 5 ? 1672 : 2048, natH = d.r === 5 ? 1328 : d.r > 5 ? 941 : 1112, sl = 0.176, top = h * 0.5 * sl, ph = Math.min(h * 0.86, (natH * 1.12) / DPR()), pw = Math.min(w * 0.60, (natW * 1.12) / DPR()), cut = clamp(pw - top, w * 0.40, w * 0.43);
-        const rest = w - cut, lw = Math.round(rest * 0.4), mw = Math.round((rest - lw) / 3 + 8), hh = h - 72;
-        const long = Math.max(...d.lines.map(wid8)), size = Math.min(h * 0.2, (cut - top - 70) / long), at = (i) => cut + (i ? lw + (i - 1) * (rest - lw) / 3 : 0);
-        S.gl = [{ id: "region", key: `r-${REGPIC[d.r]}`, at: ATR[d.r] ?? 50, x1: cut, b0: 0, b1: cut + top, yb: ph, air: 4 }, ...[d.h, ...d.mates].map((x, i, l) => ({ id: `p${i}`, ...ground(x), x0: at(i), x1: i < l.length - 1 ? at(i + 1) : 99999, b1: i < l.length - 1 ? undefined : w, dim: 0.8 }))];
-        const pane = (x, i, pwid) => `<button type="button" class="a8-pane${i ? "" : " is-lead"}" ${i ? `data-t208-hero="${x.id}"` : "data-hc-talk"} style="${tone(x)};left:${Math.round(at(i) - top)}px;width:${Math.round(pwid + top * 2)}px;--sl:${Math.round(top * 2)}px" aria-label="${esc(x.name)}${i ? ": open the hero" : ", your leader. Click to talk."}"><span class="a8-in">${still8(ground(x))}<span class="a8-fig" style="left:${Math.round(top * 0.6)}px;width:${Math.round(pwid + top)}px">${fig8(x, pwid + top, hh, { wide: 100, cx: ((top * (i === d.mates.length ? -0.1 : 0.75) + pwid / 2) / (pwid + top)) * 100, cy: i ? 36 : 33, m: 0.075, sky: true })}</span></span><span class="a8-nm"><b style="font-size:${fit(x.name, i ? pwid - 34 : pwid * 0.62, i ? 44 : 104)}px">${esc(x.name)}</b><small>Lv ${progOf(x.id).lv} ${rar(x)}</small></span></button>`;
-        return `<div class="h8a${cut - top < 900 ? " is-tight" : ""}" style="--l:${d.tint[2]};--d:${d.tint[3]};--cut:${Math.round(cut)}px;--top:${Math.round(top)}px">${still8({ key: `r-${REGPIC[d.r]}`, at: ATR[d.r] ?? 50 }, "is-reg", `width:${Math.round(cut + top)}px;height:${Math.round(ph)}px`)}
-          ${[d.h, ...d.mates].map((x, i) => pane(x, i, i ? mw : lw)).join("")}
-          <section class="a8-left" style="width:${Math.round(cut - top + 6)}px"><h2 style="font-size:${size.toFixed(0)}px">${d.lines.map((t) => `<span>${esc(t)}</span>`).join("")}</h2>${prog(d)}
-            <div class="a8-row">${go(d)}<div class="a8-day" role="group" aria-label="Today">${day()}</div></div>
-            <div class="a8-tiles">${[banner1(d), ...d.modes].map((m) => tile(m, (cut - top) / 5 + 10, clamp(h * 0.175, 150, 232))).join("")}</div></section></div>`;
-    };
     /** The 3D behind the pages: its file is asked for the first time a page needs it; without it (or without the card for it) the same pictures, still. */
     let GL = null, ask8 = null;
     const need8 = () => (ask8 ??= new Promise((done) => { const s = document.createElement("script"); s.src = "art/pc208-3d.js"; s.onload = () => done(window.GL208 ?? null); s.onerror = () => { s.remove(); done(null); }; document.head.append(s); }).then((G) => { if (G?.boot(stage)) { GL = G; if (shopG?.box) GL.gems.light(shopG.box); } else page.dataset.noGl = "1"; light(); }));
-    const light = () => { if (!on()) { GL?.hide(); if (tel()) pics8(stage); return; } if (!GL && !page.dataset.noGl) { need8(); return; } if (GL) GL.show("living", { panes: S.gl ?? [] }); pics8(stage); };
-    const enterHome = (r) => { $$(".a8-pane", r).forEach((x, i) => play($(".a8-fig", x), [{ transform: "translateX(120px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 760, delay: i * 80, easing: GLIDE })); $$(".a8-nm", r).forEach((x, i) => play(x, [{ transform: "translateX(50px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 520, delay: 160 + i * 80 })); $$(".a8-left h2 span", r).forEach((x, i) => play(x, [{ transform: "translateX(-80px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 640, delay: 120 + i * 80 })); up($$(".pr8, .go8, .day8, .tl8", r), { at: 240, gap: 35 }); };
+    const light = () => { if (!on()) { GL?.hide(); if (tel()) pics8(stage); return; } if (!GL && !page.dataset.noGl) { need8(); return; } if (current === "home") { GL?.hide(); pics8(stage); return; } /* (the Home is drawn: round 214) */ if (GL) GL.show("living", { panes: S.gl ?? [] }); pics8(stage); };
+    /* ══ round 214 · the PC's Home as a manga's cover (the user, 2 Jan 2027: «Scelgo B … se un nome è corto fallo stare tutto da un lato … il menu delle
+     * summon deve chiamarsi come tale e deve essere facile da individuare … a sinistra resta il pulsante delle pull con il nuovo PG in copertina, il Pass
+     * viene messo lì e anche gli eventi, il resto lo teniamo nella barra sotto senza un doppio pulsante»). The leader stands in the middle on their own
+     * page of manga; at the left the summons, the pass and the events; at the right the three who fight with them, and the day's small places, which the
+     * bar does not have. Ink comes first, colour floods in after. Everything moves by transform only. ══ */
+    const H214 = (() => {
+      const A = ART_ASPECT;
+      const img = (src, iw, x, y, st = "") => `<img class="p199" src="${src}" alt="" draggable="false" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;width:${iw.toFixed(1)}px;${st}">`;
+      /** A hero placed by the head: `iw` wide at most, the head's middle at `cx` of the frame, the top of it `top` px down; the whole head always in the
+       *  frame, never past the drawing's own pixels. With `panel` a figure that its own file cuts at the right ends as a panel does: on a slanted white line. */
+      const byHead = (h, w, hh, { iw = 900, cx = 0.5, top = 60, panel = false } = {}) => {
+        const [x0, y0, x1] = headOf(h), [, le, re, te] = metaOf(h), m = 6, i = Math.min(iw, PX8(), (w - m * 2) / (x1 - x0)), ih = i * A, x = clamp(cx * w - ((x0 + x1) / 2 * 0.72 + 0.14) * i, m - x0 * i, w - m - x1 * i);
+        let y = top - y0 * ih; if (y0 < 0.015 && te > 0.03) y = Math.min(y, 0);
+        const edge = panel && re > 0.012, xr = x + i, pic1 = img(pic(h, i), i, x, y, fade(x > 0.5 && le > 0.012, !edge && xr < w - 0.5 && re > 0.012, y > 0.5 && te > 0.03, y + ih < hh - 1)), at = (Y) => (xr - 2 - (Y + 24) * 0.176).toFixed(1);
+        return { html: edge ? `<span class="pn214" style="clip-path:polygon(-60px -24px, ${at(-24)}px -24px, ${at(hh + 24)}px ${hh + 24}px, -60px ${hh + 24}px)">${pic1}</span><span class="ln214" style="clip-path:polygon(${at(-24)}px -24px, ${(xr + 4).toFixed(1)}px -24px, ${(+at(hh + 24) + 6).toFixed(1)}px ${hh + 24}px, ${at(hh + 24)}px ${hh + 24}px)"></span>` : pic1, x0: x, x1: xr, cutL: le > 0.012, cutR: re > 0.012 };
+      };
+      const layer = (k, html, cls = "") => `<span class="px214 ${cls}" data-px="${k}">${html}</span>`;
+      const ink = (key, s = false) => layer(-12, bg8(typeof key === "string" ? { key, at: 50 } : key, { s: s && typeof key !== "string" }).replace('loading="lazy"', 'loading="eager"'), "is-ink");
+      const body = (k, html) => layer(k, `<span class="br214">${html}</span>`, "is-fig");
+      const mark = (x) => `<small>Lv ${progOf(x.id).lv} ${rar(x)}</small>`;
+      const face = (k) => { const K = FOE_KINDS[k], f = K?.faces?.[0]; return f ? { art: f.art, focus: f.focus } : null; };
+      const foe = (f, w, h, cx) => { const [fx, fy] = f.focus ?? [0.5, 0.25], i = Math.min(PX8(), (h * 0.97) / ((fy + 0.13) * A)), x = cx * w - fx * i; return body(12, img(COVER.sized(f.art, i), i, x, 0, fade(x > 0.5, x + i < w - 0.5, false, i * A < h - 1))); };
+
+      /* ── the pass: who wears its skin stands on it; how far one is, and what waits to be taken ── */
+      const passHero = () => { const r = pass160Now()?.rw?.find((x) => x.k === "skin"), s = r && skinById165(r.id), h = s && heroineById(s.hero); return h ? skinLook165(h, s) : ownedSorted85().find((x) => x.id !== leader.id) ?? leader; };
+      const passSay = () => { const st = window.PASS160?.state?.(); return st ? (st.lv >= 30 ? "Level 30, the last one" : `Level ${st.lv} of 30`) : "rewards every level"; };
+
+      const html = (d, w, h) => {
+        const ph = h - 72, m = 40, cw = Math.round(clamp(w * 0.285, 440, 720)), gap = 12, rowH = Math.round(ph * 0.2), dayH = 78, least = ph * 0.31, iw = Math.min(PX8(), (ph * 1.16) / A), fw = iw * 1.1, fx0 = (w - fw) / 2, top = ph * 0.1;
+        const fig = byHead(d.h, fw, ph, { iw, cx: 0.5, top: ph * 0.035, panel: true }), xl = fx0 + fig.x0 + (fig.cutL ? -14 : iw * 0.17), xr = fx0 + fig.x1 + (fig.cutR ? 24 - top * 0.176 : -iw * 0.17);
+        /* the name: whole at the right of the figure, a name of two words on two lines; only a long word is cut in two by the figure */
+        const n = d.h.name.toUpperCase(), c = Math.ceil(n.length / 2), a = n.slice(0, c), b = n.slice(c), high = (ph - 30 - dayH - 14 - least - top - 26) / 0.95, room = w - xr - m;
+        const ls = n.split(" "), one = Math.min(high / ls.length, room / (Math.max(...ls.map(wid8)) + 0.02)), two = Math.min(high, (xl - m) / (wid8(a) + 0.02), room / (wid8(b) + 0.02)), cut = ls.length === 1 && n.length > 7 && one < two * 0.8, fs = cut ? two : one, mateH = Math.round(clamp(ph - 30 - dayH - 14 - top - fs * (cut ? 1 : ls.length) - ph * 0.06, least, ph * 0.42));
+        const word = (t, st) => `<span aria-hidden="true" style="${st}"><i data-px="-26">${t.split(" ").map(esc).join("<br>")}</i></span>`;
+        /* the summons: the cover as tall as the name leaves it */
+        const pTop = Math.round(cut ? top + fs * 0.98 + 30 : Math.max(92, top - 22)), pH = ph - 30 - rowH - gap - pTop, sh = Math.round(clamp(pH * 0.19, 74, 116)), S0 = d.bh ?? d.h, P = passHero(), ps = src("pass"), hasPass = !!ps && !ps.hidden, ev = d.modes.find((x) => x.id === "events"), now8 = ev156All().find((e) => ev156Live(e)), ef = now8 ? face("grumblesack") ?? face("krampling") : null, tw = hasPass ? (cw - gap) / 2 : cw;
+        const [, , , sCh] = headOf(S0), low = pH <= cw * 0.9, sIw = low ? Math.min(cw * 0.98, (pH - sh) * 0.8 / (sCh * A)) : Math.min(Math.max(cw * 0.98, (pH - sh) * 0.92 / (sCh * A)), (pH * 1.1) / A * (pH > cw ? 1 : 1.7)), sf = byHead(S0, cw, pH, { iw: sIw, cx: low ? 0.68 : 0.52, top: low ? 8 : Math.max(10, pH * 0.035) });
+        const small = (attr, cls, name, line, inner) => `<button type="button" class="t214 ${cls}" ${attr} aria-label="${esc(name)}: ${esc(line)}"><span class="in214">${inner}</span><span class="tt214"><b style="font-size:${fit(name.split(" ").reduce((a, b) => b.length > a.length ? b : a), tw * 0.4, 34)}px">${name.split(" ").map(esc).join("<br>")}</b><small>${esc(line)}</small></span>${cls === "is-pass214" ? '<i class="bd214" data-b214="pass" hidden></i>' : ""}</button>`;
+        return `<div class="h214${cut ? " is-cut" : ""}" style="${tone(d.h)};--cw:${cw}px"><span class="in214 is-page">${ink(ground(d.h))}</span><span class="sh214" aria-hidden="true"></span>
+          <h2 class="nm214" aria-label="${esc(d.h.name)}" style="font-size:${fs.toFixed(0)}px;top:${top.toFixed(0)}px">${cut ? word(a, `right:${(w - xl).toFixed(0)}px`) + word(b, `left:${xr.toFixed(0)}px`) : word(n, `left:${xr.toFixed(0)}px`)}</h2>
+          <button type="button" class="hr214" data-hc-talk aria-label="${esc(d.h.name)}, your leader. Click to talk." style="left:${fx0.toFixed(0)}px;width:${fw.toFixed(0)}px;clip-path:polygon(-60px 0, calc(100% + 60px) 0, calc(100% + 60px) 100%, ${(m + cw - fx0).toFixed(0)}px 100%, ${(m + cw - fx0).toFixed(0)}px ${cut ? pTop : 0}px, -60px ${cut ? pTop : 0}px)">${body(20, fig.html)}</button>
+          <section class="lf214" style="grid-template-rows:${pH}px ${rowH}px"><button type="button" class="t214 is-sum214${low ? " is-low" : ""}" data-gm-route="pull" style="${tone(S0)};--sh:${sh}px" aria-label="Summon: ${esc(d.bh ? `${d.bh.name}, in ${d.ban.name}` : "heroes and relics")}"><span class="in214">${ink(ground(S0))}${body(16, sf.html)}</span>
+              ${d.bh ? `<span class="who214"><b style="font-size:${fit(d.bh.name, cw * (pH > cw * 0.9 ? 0.62 : 0.4), clamp(pH * 0.13, 34, 76))}px">${esc(d.bh.name)}</b><small>${rar(d.bh)} ${esc(d.ban.name)}</small></span>` : ""}
+              <span class="go214"><b>Summon</b><small>${esc(d.bans ? `${d.bans} summon${d.bans === 1 ? "" : "s"} open` : "heroes and relics")}</small>${chev}</span></button>
+            <div class="rw214">${hasPass ? small('data-d208="pass"', "is-pass214", "Season Pass", passSay(), ink(ground(P), true) + body(10, port8(P, tw, rowH, { k: 0.94, cx: 0.79, lazy: false }))) : ""}${small('data-gm-route="events"', "is-ev214", ev.name, ev.line, ink("kolheim") + (ef ? foe(ef, tw, rowH, hasPass ? 0.76 : 0.8) : layer(10, `<img class="cv214" src="${ev.pic}" alt="" draggable="false">`, "is-fig")))}</div></section>
+          <section class="rt214"><div class="ms214" style="height:${mateH}px">${[0, 1, 2].map((i) => { const x = d.mates[i], mw = (cw - gap * 2) / 3; return !x ? `<button type="button" class="t214 is-mate214 is-free214" data-gm-route="team" aria-label="A free place: add a hero"><span class="in214">${ink(ground([d.h, ...d.mates][i % (d.mates.length + 1)]), true)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4V20M4 12H20"/></svg><span class="tt214"><small>Add a hero</small></span></button>` : `<button type="button" class="t214 is-mate214" data-t208-hero="${x.id}" aria-label="${esc(x.name)}: open the hero"><span class="in214">${ink(ground(x), true)}${body(8, port8(x, mw, mateH, { k: clamp(1 - 62 / mateH, 0.5, 0.74), cx: 0.5, lazy: false }))}</span><span class="tt214"><b style="font-size:${fit(x.name, mw - 28, 27)}px">${esc(x.name)}</b>${mark(x)}</span></button>`; }).join("")}</div>
+            <div class="dy214" role="group" aria-label="Today">${day(["missions", "login", "mail", "tutorial", "device"])}</div></section></div>`;
+      };
+
+      /* ── motion ── */
+      const M = { x: 0, y: 0, tx: 0, ty: 0, raf: 0, els: [], root: null };
+      const step = () => {
+        M.raf = 0; if (!M.root?.isConnected || current !== "home" || document.hidden) return;
+        M.x += (M.tx - M.x) * 0.075; M.y += (M.ty - M.y) * 0.075;
+        for (const [e, k] of M.els) e.style.transform = `translate3d(${(M.x * k).toFixed(2)}px,${(M.y * k * 0.5).toFixed(2)}px,0)`;
+        if (Math.abs(M.tx - M.x) + Math.abs(M.ty - M.y) > 0.002) M.raf = requestAnimationFrame(step);
+      };
+      addEventListener("pointermove", (e) => { if (REDUCED || !M.root?.isConnected || current !== "home") return; M.tx = (e.clientX / innerWidth) * -2 + 1; M.ty = (e.clientY / innerHeight) * -2 + 1; if (!M.raf) M.raf = requestAnimationFrame(step); }, { passive: true });
+      const flood = (els, at, gap, d = 760) => [...els].forEach((x, i) => play(x, [{ filter: "grayscale(1) contrast(1.25) brightness(0.72)" }, { filter: "grayscale(1) contrast(1.25) brightness(0.72)", offset: 0.35 }, { filter: "grayscale(0) contrast(1) brightness(1)" }], { duration: d, delay: at + i * gap, easing: "linear" }));
+      const enter = (r) => {
+        play($(".is-page", r), [{ transform: "scale(1.05)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 700 });
+        const W2 = $$(".nm214 > span", r); W2.forEach((x, i) => play(x, [{ transform: `translateX(${i || W2.length === 1 ? 180 : -180}px)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 760, delay: 120, easing: GLIDE }));
+        play($(".hr214", r), [{ transform: "translateY(70px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 760, delay: 60, easing: GLIDE }); flood($$(".hr214 .br214", r), 120, 0, 900);
+        play($(".is-sum214", r), [{ transform: "translateX(-90px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 680, delay: 180, easing: GLIDE });
+        up($$(".rw214 .t214, .ms214 .t214, .dy214 .day8", r), { at: 300, gap: 45 }); flood($$(".t214 .br214", r), 360, 60);
+      };
+      return {
+        html, /** What waits on the pass: the same number its own button carries. */
+        marks: (root) => { for (const b of $$("[data-b214]", root)) { const g = $(".gm-badge", src(b.dataset.b214) ?? b), n = g && !g.hidden ? g.textContent.trim() : null; b.hidden = n == null; b.textContent = n ?? ""; b.classList.toggle("is-dot", n === ""); } for (const x of $$(".is-pass214 small", root)) { const t = passSay(); if (x.textContent !== t) x.textContent = t; } },
+        after: (host, fresh) => { const r = $(".h214", host); M.root = r; M.els = $$("[data-px]", r).map((e) => [e, +e.dataset.px]); if (!REDUCED) M.raf ||= requestAnimationFrame(step); pics8(stage); GL?.hide(); if (fresh) enter(r); },
+      };
+    })();
+    /* (the bar's Story, pressed from the Home, opens the map where one is, with the stage ready: what «Continue the story» did) */
+    stage.addEventListener("click", (e) => { if (on() && current === "home" && e.target.closest('.gm-nav [data-gm-nav="story"]')) Object.assign(MAP_FOCUS, { at: placeOf(currentStage()), sheet: true, go: true }); }, true);
     const paintHome = (fresh = true) => {
       page.toggleAttribute("data-pc208", on());
       if (!on() || !leader || !W()) { hostH.replaceChildren(); if (current === "home") GL?.hide(); return; }
       const d = now();
-      hostH.innerHTML = HOME(d, W(), H());
+      hostH.innerHTML = H214.html(d, W(), H());
       marks(); light();
-      if (fresh) enterHome(hostH);
+      H214.after(hostH, fresh);
     };
 
     /* ══ the heroes: the phone's way, in one screen: everybody at hand, one tap opens a hero, its six menus one tap from there ══ */
@@ -55495,51 +55584,57 @@ const initGame = () => {
       $("[data-op212-x]", d).focus({ preventScroll: true });
     };
 
-    /* ══ the sale ══ in the Shop, on the PC a part of its wall, on the phone a tab: tap the pieces (all the spare ones of that kind at once; less with −),
-     * or a whole rarity; one question with what goes; what was sold can be taken back until the next pick or another page ══ */
+    /* ══ the sale ══ in the Shop, on the PC a part of its wall, on the phone a tab. Two ways (round 214): whole rarities, ticked and sold with one button,
+     * every spare piece of theirs whatever its kind; or piece by piece, one at a tap, − and + for one, Max for all there are. One question with what goes;
+     * what was sold can be taken back until the next pick or another page ══ */
     const sel = new Map();
+    const wipe = new Set();
     let kind = "all", sold = null;
     const offers = () => pieces().map((x) => ({ ...x, p: sellPrice212(x.it) })).filter((x) => x.free > 0 && x.p > 0).reverse();
     const shown = () => offers().filter((x) => kind === "all" || x.it.stat === kind);
     const prune = () => { const by = new Map(offers().map((x) => [x.it.id, x.free])); for (const [id, n] of sel) { const f = by.get(id) ?? 0; if (!f) sel.delete(id); else if (n > f) sel.set(id, f); } };
-    const sum = () => { let n = 0, g = 0; for (const [id, q] of sel) { n += q; g += q * sellPrice212(ITEM_BY_ID[id]); } return { n, g }; };
-    const rarRow = (L) => ITEM_RARITIES.map((r) => { const l = L.filter((x) => x.it.rarity === r), n = l.reduce((t, x) => t + x.free, 0); return n ? `<button type="button" data-s212="rar:${r}" aria-pressed="${l.every((x) => sel.get(x.it.id) === x.free)}"><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span><span>all ${nf(n)}</span></button>` : ""; }).join("");
-    const bar = () => { const { n, g } = sum(); return n ? `<p><b>${many(n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(g)}</b></p><button type="button" class="by8 is-clear" data-s212="clear"><span>Clear</span></button><button type="button" class="by8 is-go" data-s212="sell"><span>Sell</span><span>${COIN()}${nf(g)}</span></button>` : sold ? `<p>Sold <b>${many(sold.n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(sold.g)}</b></p><button type="button" class="by8 is-clear" data-s212="undo"><span>Take them back</span></button>` : "<p>Tap the pieces you do not need, or a whole rarity. What your heroes wear is not here.</p>"; };
-    const cell = ({ it, free, p }) => { const q = sel.get(it.id) ?? 0; return `<div class="c212${q ? " is-on" : ""}" data-c212="${esc(it.id)}"><button type="button" class="c212-b" data-s212="pick:${esc(it.id)}" aria-pressed="${!!q}" aria-label="${esc(it.name)}, +${it.pct}% ${ITEM_STAT[it.stat].label}, ${free} spare, ${nf(p)} gold each">${itemTile(it)}<span class="c212-t"><b>${esc(it.name)}</b><small>+${it.pct}% ${ITEM_STAT[it.stat].label}</small><span class="c212-p">${COIN()}${nf(p)}${free > 1 ? "<small>each</small>" : ""}</span></span><i class="c212-q">${q ? (free > 1 ? `${q} of ${free}` : "sell") : free > 1 ? `×${free}` : ""}</i></button>${free > 1 ? `<span class="c212-s"><button type="button" data-s212="less:${esc(it.id)}" aria-label="One less"${q ? "" : " disabled"}>−</button><button type="button" data-s212="more:${esc(it.id)}" aria-label="One more"${q < free ? "" : " disabled"}>+</button></span>` : ""}</div>`; };
+    const sum = (m = sel) => { let n = 0, g = 0; for (const [id, q] of m) { n += q; g += q * sellPrice212(ITEM_BY_ID[id]); } return { n, g }; };
+    const wiped = () => new Map(offers().filter((x) => wipe.has(x.it.rarity)).map((x) => [x.it.id, x.free]));
+    const rarRow = () => { const L = offers(); return ITEM_RARITIES.map((r) => { const n = L.reduce((t, x) => t + (x.it.rarity === r ? x.free : 0), 0); if (!n) wipe.delete(r); return n ? `<button type="button" role="checkbox" data-s212="rar:${r}" aria-checked="${wipe.has(r)}" aria-label="${r}, ${many(n, "spare piece")}"><i class="ck212" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5L6.5 12L13 4.5"/></svg></i><span class="tier-${RARITY_LEVEL[r]}"><span class="tier-text">${lrTxt(r)}</span></span><span>×${nf(n)}</span></button>` : ""; }).join(""); };
+    const wipeGo = () => { const { n, g } = sum(wiped()); return `<button type="button" class="by8 is-wipe" data-s212="wipe"${n ? "" : " disabled"}>${n ? `<span>Sell ${n === 1 ? "1 piece" : `all ${nf(n)}`}</span><span>${COIN()}${nf(g)}</span>` : "<span>Tick a rarity first</span>"}</button>`; };
+    const bar = () => { const { n, g } = sum(); return n ? `<p><b>${many(n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(g)}</b></p><button type="button" class="by8 is-clear" data-s212="clear"><span>Clear</span></button><button type="button" class="by8 is-go" data-s212="sell"><span>Sell</span><span>${COIN()}${nf(g)}</span></button>` : sold ? `<p>Sold <b>${many(sold.n, "piece")}</b> for <b class="sl212-g">${COIN()}${nf(sold.g)}</b></p><button type="button" class="by8 is-clear" data-s212="undo"><span>Take them back</span></button>` : ""; };
+    const barBox = () => { const t = bar(); return `<div class="sl212-bar" aria-live="polite"${t ? "" : " hidden"}>${t}</div>`; };
+    const cell = ({ it, free, p }) => { const q = sel.get(it.id) ?? 0; return `<div class="c212${q ? " is-on" : ""}" data-c212="${esc(it.id)}"><button type="button" class="c212-b" data-s212="pick:${esc(it.id)}" aria-pressed="${!!q}" aria-label="${esc(it.name)}, +${it.pct}% ${ITEM_STAT[it.stat].label}, ${free} spare, ${nf(p)} gold each">${itemTile(it)}<span class="c212-t"><b>${esc(it.name)}</b><small>+${it.pct}% ${ITEM_STAT[it.stat].label}</small><span class="c212-p">${COIN()}${nf(p)}${free > 1 ? "<small>each</small>" : ""}</span></span><i class="c212-q">${q ? (free > 1 ? `${q} of ${free}` : "sell") : free > 1 ? `×${free}` : ""}</i></button>${free > 1 ? `<span class="c212-s"><button type="button" data-s212="less:${esc(it.id)}" aria-label="One less"${q ? "" : " disabled"}>−</button><button type="button" data-s212="more:${esc(it.id)}" aria-label="One more"${q < free ? "" : " disabled"}>+</button><button type="button" class="is-max" data-s212="max:${esc(it.id)}" aria-label="All ${free} of them"${q < free ? "" : " disabled"}>Max</button></span>` : ""}</div>`; };
     const sellHTML = () => {
       prune();
       const all = offers(), L = shown();
-      if (!all.length) return `<div class="nr212">${wallOf("muster195", 40)}<p>${sold ? "Nothing spare is left." : "Nothing to sell: every piece you hold is worn, or special."}</p></div>${sold ? `<div class="sl212-bar">${bar()}</div>` : ""}`;
-      return `<div class="sl212-top"><div class="rr212" role="group" aria-label="Pick a whole rarity">${rarRow(L)}</div><div class="sk8" role="group" aria-label="The kind of piece">${[["all", "All"], ["hp", "HP"], ["atk", "ATK"], ["def", "DEF"]].map(([k, n]) => `<button type="button" data-s212="kind:${k}" aria-pressed="${kind === k}">${n}</button>`).join("")}</div></div>${L.length ? `<div class="sl212-g8">${L.map(cell).join("")}</div>` : '<p class="none212">No spare piece of this kind.</p>'}<div class="sl212-bar" aria-live="polite">${bar()}</div>`;
+      if (!all.length) return `<div class="nr212">${wallOf("muster195", 40)}<p>${sold ? "Nothing spare is left." : "Nothing to sell: every piece you hold is worn, or special."}</p></div>${barBox()}`;
+      return `<div class="wp212"><div class="wp212-t"><h4>Sell by rarity</h4><p>Tick one or more: every spare piece goes at once.</p></div><div class="rr212" role="group" aria-label="Rarities to sell">${rarRow()}</div><div class="wp212-go">${wipeGo()}</div></div><div class="sl212-top"><div class="wp212-t"><h4>Or piece by piece</h4><p>What your heroes wear is not here.</p></div><div class="sk8" role="group" aria-label="The kind of piece">${[["all", "All"], ["hp", "HP"], ["atk", "ATK"], ["def", "DEF"]].map(([k, n]) => `<button type="button" data-s212="kind:${k}" aria-pressed="${kind === k}">${n}</button>`).join("")}</div></div>${L.length ? `<div class="sl212-g8">${L.map(cell).join("")}</div>` : '<p class="none212">No spare piece of this kind.</p>'}${barBox()}`;
     };
     const paintSell = () => { for (const b of $$("[data-sell212]", stage)) b.innerHTML = sellHTML(); };
     /** A tap changes only what it touches: the page, its scroll and the keyboard stay where they are. */
     const sync = () => {
       const L = shown(), by = new Map(L.map((x) => [x.it.id, x]));
       for (const b of $$("[data-sell212]", stage)) {
-        for (const c of $$("[data-c212]", b)) { const x = by.get(c.dataset.c212), q = sel.get(c.dataset.c212) ?? 0; if (!x) continue; c.classList.toggle("is-on", !!q); $(".c212-b", c).setAttribute("aria-pressed", String(!!q)); $(".c212-q", c).textContent = q ? (x.free > 1 ? `${q} of ${x.free}` : "sell") : x.free > 1 ? `×${x.free}` : ""; const [m, p] = $$(".c212-s button", c); if (m) { m.disabled = !q; p.disabled = q >= x.free; } }
-        for (const r of $$('[data-s212^="rar:"]', b)) r.setAttribute("aria-pressed", String(L.filter((x) => `rar:${x.it.rarity}` === r.dataset.s212).every((x) => sel.get(x.it.id) === x.free)));
-        const at = $(".sl212-bar", b); if (at) at.innerHTML = bar();
+        for (const c of $$("[data-c212]", b)) { const x = by.get(c.dataset.c212), q = sel.get(c.dataset.c212) ?? 0; if (!x) continue; c.classList.toggle("is-on", !!q); $(".c212-b", c).setAttribute("aria-pressed", String(!!q)); $(".c212-q", c).textContent = q ? (x.free > 1 ? `${q} of ${x.free}` : "sell") : x.free > 1 ? `×${x.free}` : ""; const [m, p, a] = $$(".c212-s button", c); if (m) { m.disabled = !q; p.disabled = a.disabled = q >= x.free; } }
+        for (const r of $$('[data-s212^="rar:"]', b)) r.setAttribute("aria-checked", String(wipe.has(r.dataset.s212.slice(4))));
+        const go = $(".wp212-go", b), t = wipeGo(); if (go && go.innerHTML !== t) go.innerHTML = t;
+        const at = $(".sl212-bar", b); if (at) { at.innerHTML = bar(); at.hidden = !at.innerHTML; }
       }
     };
-    const sell = async () => {
+    const sell = async (all = false) => {
       prune();
-      const { n, g } = sum();
+      const L = all ? wiped() : new Map(sel), { n, g } = sum(L);
       if (!n) return;
-      const by = {}; for (const [id, q] of sel) { const r = ITEM_BY_ID[id].rarity; by[r] = (by[r] ?? 0) + q; }
+      const by = {}; for (const [id, q] of L) { const r = ITEM_BY_ID[id].rarity; by[r] = (by[r] ?? 0) + q; }
       const say = ITEM_RARITIES.filter((r) => by[r]).map((r) => `${by[r]} ${r}`).join(", "), top = ["SSR", "UR", "LR"].filter((r) => by[r]);
       if (!(await confirm98(`Sell ${many(n, "piece")} for ${nf(g)} gold? They are ${say}.${top.length ? ` Careful: ${top.map((r) => `${by[r]} ${r}`).join(" and ")} among them.` : ""}`, `Sell for ${nf(g)}`, "Keep them", "Sell gear"))) return;
-      if (isAdmin()) { toast("Admin: the sale is only for show."); sel.clear(); sync(); return; }
-      const p = PLAYER.player, gone = [...sel];
+      if (isAdmin()) { toast("Admin: the sale is only for show."); wipe.clear(); sel.clear(); sync(); return; }
+      const p = PLAYER.player, gone = [...L];
       // (what is worn is never sold, whatever changed while the question was open)
       for (const [id, q] of gone) { const f = Math.min(q, itemFree(id, null)); if (f < q) { toast("Something has changed: look at the pieces again."); prune(); paintSell(); return; } }
       for (const [id, q] of gone) { p.bag[id] -= q; if (!(p.bag[id] > 0)) delete p.bag[id]; }
       p.gold = (p.gold ?? 0) + g;
-      sold = { ids: gone, n, g }; sel.clear();
+      sold = { ids: gone, n, g }; if (all) wipe.clear(); else sel.clear(); prune();
       savePlayer(); paintGems();
       toast(`${many(n, "piece")} sold: +${nf(g)} gold`);
       play($("[data-gm-gold]", stage), [{ transform: "scale(1.35)", color: "#ffd983" }, { transform: "none" }], { duration: 480 });
-      const out = $$(".c212.is-on", stage).slice(0, 60);
+      const ids = new Set(gone.map(([id]) => id)), out = $$("[data-c212]", stage).filter((c) => ids.has(c.dataset.c212)).slice(0, 60);
       if (!REDUCED && out.length) await Promise.all(out.map((c, i) => c.animate([{ transform: "none", opacity: 1 }, { transform: "translateY(-26px) scale(0.86)", opacity: 0 }], { duration: 220, delay: Math.min(i * 12, 240), easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "forwards" }).finished.catch(() => 0)));
       paintSell();
     };
@@ -55585,15 +55680,16 @@ const initGame = () => {
       if (!s || s.disabled) return;
       const [a, ...rest] = s.dataset.s212.split(":"), v = rest.join(":");
       if (a === "sell") { sell(); return; }
+      if (a === "wipe") { sell(true); return; }
       if (a === "undo") { undo(); return; }
       if (a === "kind") { kind = v; paintSell(); return; }
       sold = null;
       if (a === "clear") sel.clear();
-      else if (a === "rar") { const l = shown().filter((x) => x.it.rarity === v), on = l.every((x) => sel.get(x.it.id) === x.free); for (const x of l) if (on) sel.delete(x.it.id); else sel.set(x.it.id, x.free); }
-      else { const x = offers().find((y) => y.it.id === v), q = sel.get(v) ?? 0; if (!x) return; const n = a === "pick" ? (q ? 0 : x.free) : Math.max(0, Math.min(x.free, q + (a === "more" ? 1 : -1))); if (n) sel.set(v, n); else sel.delete(v); }
+      else if (a === "rar") { if (!wipe.delete(v)) wipe.add(v); }
+      else { const x = offers().find((y) => y.it.id === v), q = sel.get(v) ?? 0; if (!x) return; const n = a === "pick" ? (q ? 0 : 1) : a === "max" ? x.free : Math.max(0, Math.min(x.free, q + (a === "more" ? 1 : -1))); if (n) sel.set(v, n); else sel.delete(v); }
       sync();
     });
-    addEventListener("hashchange", () => { if (current !== "shop") { sold = null; sel.clear(); } });
+    addEventListener("hashchange", () => { if (current !== "shop") { sold = null; sel.clear(); wipe.clear(); } });
     addEventListener("seal212", () => { badge(); paint(); });
     const api = { enter, paint, badge, sellHTML, paintSell, get n() { return offers().length; } };
     window.BAG212 = api;
@@ -57729,6 +57825,12 @@ const summon = SUMMON.mount($("[data-sm-host]", stage), RELIC180.api({
    *  (round 68). A new player, who has nothing to compare with, never sees it;
    *  the day's log-in waits until it is closed. ══ */
   const NEWS66 = [
+    { id: "2027-01-02-cover214", date: "2 January", title: window.__ph196 ? "Selling gear made quick" : "A new Home", heroes: [], items: [
+      ...(window.__ph196 ? [] : [{ t: "The Home is a manga cover", s: "Your leader in the middle, on a page of their own. Summon, Season Pass and events on the left, your team on the right; everything else is in the bar below.", ic: "story" }]),
+      { t: "Pull is now Summon", s: "The same menu, called by its name.", ic: "pull" },
+      { t: "Sell by rarity", s: "In the Shop, under Sell gear: tick N, R, SR or any other, and one button sells every spare piece of them.", ic: "gem" },
+      { t: "Max", s: "Dozens of the same piece? Max takes them all at one tap.", ic: "team" },
+    ] },
     ...(window.__ph196 ? [{ id: "2027-01-02-phone213", date: "2 January", title: "Manga summons on your phone", heroes: [], items: [
       { t: "One page at a time", s: "Every pull is a manga page that fills the screen. Tap to turn it. From SSR up the hero's moves come first, drawn in black and white.", ic: "pull" },
       { t: "All of them at the end", s: "A ×11 closes on one page with everything you found. Skip stops at every SSR and better, Auto turns the pages for you.", ic: "gem" },
@@ -69464,7 +69566,7 @@ const TUT174 = (() => {
   const STEPS = [
     { id: "hello", part: "pull", t: null, kind: "next", mood: "smug", say: () => (replaying() ? "Back for a refresher? Fine. I'll walk you through it again, slowly. I'm paid by the hour." : "Oh good, you survived the village. Now the paperwork: you can't fight goblins with your bare face.") },
     { id: "gems", part: "pull", t: () => pick("[data-gm-gems]", "[data-gm-soon]"), kind: "next", say: () => `See the purple rocks up there? Gems. They buy heroes. Not friends. Heroes.${replaying() ? " Clear stages and bosses for more." : " You've got thirty."}` },
-    { id: "to-pull", part: "pull", entry: true, goto: "#/play/pull", t: () => pick('[data-gm-nav="pull"]'), kind: "tap", done: () => hash().startsWith("#/play/pull"), say: "Tap PULL. Go on. I'll wait. I'm dead, I have all the time in the world." },
+    { id: "to-pull", part: "pull", entry: true, goto: "#/play/pull", t: () => pick('[data-gm-nav="pull"]'), kind: "tap", done: () => hash().startsWith("#/play/pull"), say: "Tap SUMMON. Go on. I'll wait. I'm dead, I have all the time in the world." },
     { id: "starter", part: "pull", at: "#/play/pull", t: () => pick("[data-sm-cv]:not([hidden])", "[data-sm-win]"), kind: "next", mood: "smug", say: "The Starter Banner. Always open, like a bar that never learned to close. Every hero lives in it, except the UR and LR ones." },
     { id: "rarity", part: "pull", at: "#/play/pull", t: () => pick(".sm8-rates") ?? below(".sm8-rates"), kind: "next", say: "R, SR, SSR, then UR and LR. Rarer means stronger. The odds are written right there, so don't come crying to me." },
     { id: "one", part: "pull", at: "#/play/pull", t: () => pick('[data-sm-act="one"]') ?? below('[data-sm-act="one"]'), kind: "next", say: "×1: one hero for three gems. For cowards and people with a plan." },
@@ -69510,7 +69612,7 @@ const TUT174 = (() => {
     { id: "close", part: "team", look: "old", at: "#/play/team", t: () => pick("[data-hs-close]"), kind: "tap", done: () => !pick(".hs-sheet"), skip: () => !pick(".hs-sheet"), skipTap: true, say: "Close her file. She needs her beauty sleep." },
     { id: "to-home", part: "fight", entry: true, goto: "#/play", t: () => pick('.ph196 .gm-home85', '[data-gm-go="home"]'), kind: () => (replaying() ? "next" : "tap"), done: () => hash() === "#/play" || hash() === "#/play/",
       say: () => (replaying() ? "That's the shopping. The next time you fight, I'll be there to explain the brawling. Lucky you." : "Enough shopping. Tap HOME.") },
-    { id: "cta", part: "fight", here: () => hash() === "#/play" || hash() === "#/play/", t: () => pick("[data-gm-cta]"), kind: "tap", done: () => inPlan() || !!$('.sm25-go[data-gm-route^="battle/"]')?.getClientRects().length, skip: () => replaying(), say: "Now tap CONTINUE THE STORY and go hit a goblin." },
+    { id: "cta", part: "fight", here: () => hash() === "#/play" || hash() === "#/play/", t: () => (window.T208?.on ? pick('.gm-nav [data-gm-nav="story"]') : pick("[data-gm-cta]")), kind: "tap", done: () => inPlan() || !!$('.sm25-go[data-gm-route^="battle/"]')?.getClientRects().length, skip: () => replaying(), say: () => (window.T208?.on ? "Now tap STORY, down there, and go hit a goblin." : "Now tap CONTINUE THE STORY and go hit a goblin.") },
     { id: "go", part: "fight", need: () => hash().startsWith("#/play/story"), t: () => pick('.sm25-go[data-gm-route^="battle/"]') ?? reveal('.sm25-go[data-gm-route^="battle/"]'), kind: "tap", done: () => inPlan(), skip: () => replaying(), mood: "smug",
       say: "Stage 1-1: two goblins. Three stars to earn: win, win fast, lose nobody. The first win pays gems. Tap FIGHT." },
     { id: "turns", part: "fight", fight: true, t: null, kind: "next", say: "Fights go in turns. You plan, you hit, they hit back. Repeat until someone is a stain." },
@@ -70959,7 +71061,7 @@ setTimeout(() => window.ARENA136?.start(), 6000);
  * page), a game built before that version stops at a full-screen note (B · Sigillo: the OC diamond in light) that says
  * where to get the new one: the PC download on Patreon, or a reload on the web. It cannot be closed: the game waits
  * for the new version. Progress is kept either way (it lives in the browser's storage). ── */
-const BUILD = "2027-01-02-1010";
+const BUILD = "2027-01-02-1102";
 const PATREON_URL = "https://www.patreon.com/c/OrehAi?redirect=true";
 /** Only https links are followed. */
 const safeUrl = (u) => { try { const x = new URL(String(u ?? "")); return x.protocol === "https:" ? x.href : ""; } catch { return ""; } };
