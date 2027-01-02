@@ -170,7 +170,9 @@ void main(){float aa=fwidth(vP.x)*.8+.01,d=quad(vP),in0=smoothstep(aa,-aa,d);vec
    prima mi appaiono una alla volta le sue spell che creano lo sfondo una alla volta e poi la sua main»), PC only.
    What you drew is read like a manga: one result, one page, and what counts is always behind the page you turn. White pages for the common ones; a black
    page from SSR up: its empty frames are lit, the hero's moves slam into them one by one in black and white, and in the place left empty the paper is
-   torn from below and the hero comes out in colour. While you wait, the corner of the page lifts by itself: under it is white, violet or black. */
+   torn from below and the hero comes out in colour. While you wait, the corner of the page lifts by itself: under it is white, violet or black.
+   Since round 213 (1 Jan 2027, «anche sul telefono porta le modifiche alle summon con le animazioni in stile manga») the same on a phone held upright, with a
+   page of its own (S.tall): a strip with the moves at the top, under it a whole page for the best one, and the hero tears that one. */
 window.UNO209 = (() => {
   const g = TV9GL;
   if (!g?.mSpell) return null;
@@ -214,7 +216,7 @@ window.UNO209 = (() => {
   const inner = (q) => { const l = Math.max(q[0][0], q[3][0]), r = Math.min(q[1][0], q[2][0]), t = Math.max(q[0][1], q[1][1]), b = Math.min(q[2][1], q[3][1]); return { l, r, t, b, w: r - l, h: b - t, x: (l + r) / 2, y: (t + b) / 2 }; };
   const outer = (q) => { const l = Math.min(q[0][0], q[3][0]), r = Math.max(q[1][0], q[2][0]), t = Math.min(q[0][1], q[1][1]), b = Math.max(q[2][1], q[3][1]); return { l, r, t, b, w: r - l, h: b - t, x: (l + r) / 2, y: (t + b) / 2 }; };
   const boxQ = (w, h) => [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]];
-  const head = (h) => window.T208._.headOf(h), meta = (h) => window.T208._.metaOf(h), cap = (px = 1312) => (px * 1.03) / Math.min(window.devicePixelRatio || 1, 3), cutTop = (h) => meta(h)[3] > 0.012;
+  const head = (h) => window.T208._.headOf(h), meta = (h) => window.T208._.metaOf(h), cap = (px = 1312) => (px * 1.03) / (S?.tall ? Math.max(S.k, 1) : Math.min(window.devicePixelRatio || 1, 3)), cutTop = (h) => meta(h)[3] > 0.012;
   /* Where a picture is: online its own file; from the disk (the PC program) the graphics chip may read no file, so there each comes as data, a small script
      of its own in art/draw209 (strumenti/summon209-arte.cjs), as do the moves the game itself only has at half size. */
   const DISK = location.protocol === "file:", BIG = /^s-(rin|tachibana)-/, WAY = new Map(), ASK = new Map();
@@ -235,7 +237,14 @@ window.UNO209 = (() => {
     return l;
   };
   /** The page: in the middle the place of the hero, on the left their best move, on the right the others. With five moves two stand in the middle, and are torn. */
+  /** Upright: a strip at the top with the moves, under it one large panel: the place of a common hero, or from SSR up the best move, whole, which the hero tears. */
+  const TOP9 = 0.285, upright = (P, n) => {
+    const { W, H, u } = S, m = 13 * u, f = P.i % 2 ? 1 : -1, q = boxQ(W - 2 * m, H - 2 * m), hT = H - 2 * m, l = (9 * u * f) / hT, d = (6.5 * u) / hT, t = TOP9, k = Math.max(1, P.big ? n - 1 : n);
+    const row = [q[0], q[1], at(q[1], q[2], t - d + l), at(q[0], q[3], t - d - l)], slot = [at(q[0], q[3], t + d - l), at(q[1], q[2], t + d + l), q[2], q[3]], c = cutV(row, Array(k).fill(1), 13 * u, (i) => ((i + P.i) % 2 ? -1 : 1) * 13 * u), side = c.map((_, i) => (i < k / 2 ? -1 : 1));
+    return P.big ? { slot, q: n > 1 ? [...c, slot] : [slot], side: n > 1 ? [...side, 0] : [0] } : { slot, q: c, side };
+  };
   const frames = (P, n) => {
+    if (S.tall) return upright(P, n);
     const { W, H, u } = S, m = 20 * u, gap = 15 * u, f = P.i % 2 ? 1 : -1, cols = cutV(boxQ(W - 2 * m, H - 2 * m), P.big ? [0.315, 0.37, 0.315] : [0.3, 0.4, 0.3], gap, (i) => (i ? -1 : 1) * f * 40 * u), C = cutH(cols[1], gap, 20 * u * f), Rr = cutH(cols[2], gap, -20 * u * f);
     if (n >= 5) return { slot: cols[1], q: [C[0], C[1], Rr[0], Rr[1], cols[0]], side: [0, 0, 1, 1, -1] };
     return { slot: cols[1], q: [Rr[0], Rr[1], cols[0]], side: [1, 1, -1] };
@@ -247,7 +256,16 @@ window.UNO209 = (() => {
     return { x, y, w };
   };
   /** The hero in the middle, whole head, as large as the picture allows; a side the picture itself cuts ends behind the edge of the place. */
+  const poseUp = (P) => {
+    const { W, H, u } = S, h = P.h, [x0, y0, x1, y1] = head(h), [, le, re] = meta(h), lim = P.big ? 0.055 : 0.012, cl = le > lim, cr = re > lim, ct = cutTop(h), q = P.fr.slot, top = Math.min(q[0][1], q[1][1]), I = P.big ? { l: -W / 2, r: W / 2 } : outer(q), em = 12 * u, zf = 84 * u, D = S.Z, wide = I.r - I.l + (cl ? em : 0) + (cr ? em : 0);
+    // a picture that ends at the top in the middle of the hair is hung from the strip's own line; any other may put the head over it
+    let w = ct ? (H / 2 - top + 4) / A : Math.min((H / 2 - top + H * 0.05) / ((1 - y0) * A), W * 1.05); if (cl || cr) w = Math.max(w, wide); w = Math.max(Math.min(w, cap(P.fz?.[0]) * 0.98), cl && cr ? I.r - I.l + 4 : 0);
+    const mid = midOf(h); let x = clamp(-mid * w, I.l + 12 * u - x0 * w, Math.max(I.l + 12 * u - x0 * w, I.r - 12 * u - x1 * w)); if (cr) x = Math.max(x, I.r + Math.min(em, 2) - w); if (cl) x = Math.min(x, I.l - Math.min(em, 2));
+    const y = ct ? top - 3 : H / 2 - w * A + 2, zl = cl && !P.big ? 6 * u : zf, zr = cr && !P.big ? 6 * u : zf, hx = x + ((x0 + x1) / 2) * w, z = lerp(zl, zr, clamp((hx + 170 * u) / (340 * u), 0, 1)), k = (D - z) / D;
+    return { x: x * k, y: y * k, w: w * k, zl, zr, cl, cr, ct, mx: x + mid * w, h0: x + x0 * w, h1: x + x1 * w, hx, hy: y + ((y0 + y1) / 2) * w * A, hh: (y1 - y0) * w * A };
+  };
   const pose = (P) => {
+    if (S.tall) return poseUp(P);
     const { W, H, u } = S, h = P.h, [x0, y0, x1, y1] = head(h), [, le, re] = meta(h), cl = le > (P.big ? 0.055 : 0.012), cr = re > (P.big ? 0.055 : 0.012), I = P.big ? { l: -548 * u, r: 548 * u } : outer(P.fr.slot), most = cap(P.fz?.[0]) * 0.95, zc = -46 * u, zf = 84 * u, D = S.Z;
     let w = Math.min((H * 0.47) / ((y1 - y0) * A), most); w = Math.max(w, Math.min(most, (H * 0.97) / ((1 - y0) * A))); if (cl || cr) w = Math.max(w, Math.min(most, I.r - I.l + (cl && cr ? 150 : 90) * u));
     const mid = midOf(h), em = (P.big ? 40 : 14) * u; let x = clamp(-mid * w, I.l + 26 * u - x0 * w, Math.max(I.l + 26 * u - x0 * w, I.r - 26 * u - x1 * w)); if (cr) x = Math.max(x, I.r + em - w); if (cl) x = Math.min(x, I.l - em); if (cl && cr) x = clamp(x, I.r + em - w, I.l - em);
@@ -276,16 +294,16 @@ window.UNO209 = (() => {
   /** A graphics chip that cannot keep up draws fewer points, never fewer things. */
   const SLOW = { k: 1, n: 0 };
   const size = () => {
-    const d = Math.min(window.devicePixelRatio || 1, 2), k = Math.min(d, Math.sqrt((4.4e6 * SLOW.k) / (S.W * S.H))); S.k = k;
+    const d = Math.min(window.devicePixelRatio || 1, S.tall ? 3 : 2), most = S.tall ? (S.light ? 1.25e6 : 2.6e6) : 4.4e6, k = Math.min(d, Math.sqrt((most * SLOW.k) / (S.W * S.H))); S.k = k;
     R.setPixelRatio(1); R.setSize(Math.round(S.W * k), Math.round(S.H * k), false); cv.style.cssText = `width:${S.W}px;height:${S.H}px`;
-    rtA?.dispose(); rtA = new T.WebGLMultisampleRenderTarget(cv.width, cv.height, { format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); rtA.samples = 4;
+    rtA?.dispose(); rtA = new T.WebGLMultisampleRenderTarget(cv.width, cv.height, { format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); rtA.samples = S.light ? 2 : 4;
     cam = new T.PerspectiveCamera(33, S.W / S.H, 40, 16000); S.Z = S.H / 2 / Math.tan((33 * Math.PI) / 360);
   };
   const setR = (m, x, y, w, h) => m.uniforms.uR.value.set(x, y, w, h), setQ = (m, q) => { for (let i = 0; i < 4; i++) m.uniforms.uQ.value[i].set(q[i][0], q[i][1]); };
   /** A page of its own: its sheet can bend, be torn and turn without the others. */
   const base = (i, black) => {
     const P = { i, grp: new T.Group(), ms: [], keys: new Set(), sp: [], dz: 0, st: { bend: 0, cu: 0, cx: 0, cr: 60, ca: 0, pk: 0, hr: 0, hw: 0, sf: SF, bz: 2, flood: 0, dim: 0, zl: 3, zr: 3, fk: 1, fdy: 0, fpen: 0, fink: 0, fcol: 0, ghost: 0, figA: 1, sh: 0, gl: 0, la: 0, nk: 1, ray: 1 } };
-    P.gu = { uBend: { value: 0 }, uCurl: { value: V4(0, 200, 0, 0) }, uHole: { value: V4() }, uFl: { value: V4() }, uFl2: { value: 0 }, uSeen: { value: V4() }, uDim: { value: 0 }, uFall: { value: V4() }, uTear: { value: V3(HA, 46, 0.3) } };
+    P.gu = { uBend: { value: 0 }, uCurl: { value: V4(0, 200, 0, 0) }, uHole: { value: V4() }, uFl: { value: V4() }, uFl2: { value: 0 }, uSeen: { value: V4() }, uDim: { value: 0 }, uFall: { value: V4() }, uTear: { value: V3(S.ha, S.tall ? 31 : 46, 0.3) } };
     P.put = (m, role, geo = g.geo) => { Object.assign(m.uniforms, P.gu); const o = new T.Mesh(geo, m); o.frustumCulled = false; o.renderOrder = role; o.userData.role = role; P.grp.add(o); P.ms.push(o); return o; };
     P.sheet = g.mSheet(); P.sheet.uniforms.uBlk.value = black ? 1 : 0; P.sm = P.put(P.sheet, 0, g.fine); P.grp.visible = false; scene.add(P.grp); S.pages.add(P); return P;
   };
@@ -299,19 +317,20 @@ window.UNO209 = (() => {
       P.sp = K.slice(0, F.q.length).map((c, j) => { const q = F.q[j], O = outer(q); return { ...c, j, q, O, I: inner(q), side: F.side[j], ult: j === K.length - 1, tall: O.h > O.w * 1.2, kd: j === K.length - 1 ? 2 : (j + (j > 1 ? 1 : 0)) % 2, s: { ink: 0, glow: 0, lin: 0.4, slide: 0, push: 1, draw: P.big ? 0 : 1, hot: P.big ? 1 : 0, z: 2.4, la: 0, wk: 1, dim: 0 } }; });
       const fk = key9("h", h.art), got = await Promise.all([pic(fk), ...P.sp.map((c) => pic(c.key))]); P.sp.forEach((c, j) => { if (!got[j + 1] && got[0]) { got[j + 1] = got[0]; c.f = h.focus ?? [0.5, 0.3]; } }); // (a move whose picture did not come: the hero again)
       P.keys.add(fk); P.sp.forEach((c) => P.keys.add(c.key)); if (dead()) return P;
-      P.fz = got[0]?.sz; burst(P, r, P.big ? boxQ(1240 * u, H * 1.08) : F.slot, !P.big); if (P.big) P.burst.uniforms.uSpan.value = 830 * u;
+      P.fz = got[0]?.sz; burst(P, r, P.big ? (S.tall ? boxQ(W * 1.3, S.hr * 2.6).map(([a, b]) => [a, b + S.hy]) : boxQ(1240 * u, H * 1.08)) : F.slot, !P.big); if (P.big) P.burst.uniforms.uSpan.value = S.tall ? S.hr * 1.02 : 830 * u;
       P.sp.forEach((c, j) => {
-        const m = g.mSpell(), U = m.uniforms, O = c.O, t = got[j + 1]; c.p = fit(c, t?.sz ?? [1312, 2048]); U.t.value = t ?? blank; U.uLv.value = OPEN9[c.key] ?? 1; U.uC3.value = rgb(HUE[r]); U.uKd.value = c.kd; U.uAn.value = c.side < 0 ? -0.42 : 0.42; U.uSeed.value = i * 3.1 + j * 1.7 + 0.4; U.uBlk.value = P.big ? 1 : 0; U.uBw.value = (P.big ? 4.5 : 5) * u; U.uSpan.value = Math.hypot(O.w, O.h) / 2; U.uC.value.set(c.p.x + c.p.w * c.f[0], c.p.y + c.p.w * c.a * (c.f[1] + 0.05)); setQ(m, c.q); setR(m, O.l - 8 * u, O.t - 8 * u, O.w + 16 * u, O.h + 16 * u); c.m = m; c.o = P.put(m, 2 + j * 0.01);
+        const m = g.mSpell(), U = m.uniforms, O = c.O, t = got[j + 1]; c.p = fit(c, t?.sz ?? [1312, 2048]); U.t.value = t ?? blank; U.uLv.value = OPEN9[c.key] ?? 1; U.uC3.value = rgb(HUE[r]); U.uKd.value = c.kd; U.uAn.value = c.side < 0 ? -0.42 : 0.42; U.uSeed.value = i * 3.1 + j * 1.7 + 0.4; U.uBlk.value = P.big ? 1 : 0; U.uBw.value = (P.big ? 4.5 : 5) * u; U.uSpan.value = Math.hypot(O.w, O.h) / 2; U.uC.value.set(c.p.x + c.p.w * c.f[0], c.p.y + c.p.w * c.a * (c.f[1] + 0.05)); setQ(m, c.q); setR(m, O.l - 8 * u, O.t - 8 * u, O.w + 16 * u, O.h + 16 * u); c.m = m; c.o = P.put(m, 2 + j * 0.01); if (S.tall && P.big && c.side) m.uniforms.uKeep = { value: 1 }; // (upright the strip is never torn: the head stands against its line)
         if (P.big && c.name) { // the name of the move stands at the foot of the panel; where the face comes down to it, it goes on two lines beside the face, never on it
           const N9 = c.name.toUpperCase(), sp9 = N9.indexOf(" "), fx = c.p.x + c.p.w * c.f[0], fy = c.p.y + c.p.w * c.a * c.f[1], low = fy + c.p.w * 0.19 > c.I.b - (c.ult ? 210 : 165) * u, free = fx - c.p.w * 0.17 - c.I.l - 18 * u, w9 = N9.split(" "), L9 = low && w9.length > 2 ? w9.reduce((l, w) => { const k = l.at(-1); if (k && k.length + w.length < Math.max(...w9.map((q) => q.length)) + 3) l[l.length - 1] = `${k} ${w}`; else l.push(w); return l; }, []) : low && sp9 > 0 && N9.length < 12 ? [N9.slice(0, sp9), N9.slice(sp9 + 1)] : two(N9);
-          const t2 = word(L9.map((l) => [l, 1]), c.ult ? HUE[r] : "#5d6270", { size: 210, pad: 40 }), w = (c.w = letter(t2, 6 + j * 0.01, P)), lh = (c.ult ? 128 : 96) * u * (t2.sz[1] / 290), ww = Math.min(c.I.w * 0.86, lh / w.a, low ? Math.max(free, c.I.w * 0.37) : 1e5), hh = ww * w.a; c.wr = { x: c.I.l + 18 * u, y: c.I.b - hh - 22 * u, w: ww, h: hh }; }
+          const t2 = word(L9.map((l) => [l, 1]), c.ult ? HUE[r] : "#5d6270", { size: 210, pad: 40 }), w = (c.w = letter(t2, 6 + j * 0.01, P)), lh = (c.ult ? 128 : 96) * u * (t2.sz[1] / 290), ww = Math.min(c.I.w * 0.86, lh / w.a, low ? Math.max(free, c.I.w * 0.37) : 1e5), hh = ww * w.a; c.wr = { x: c.I.l + 18 * u, y: c.I.b - hh - 22 * u, w: ww, h: hh };
+          if (S.tall && !c.side) { const z = nearOf(c) * 1.035; c.wr.x = Math.max(c.wr.x, 12 - W / 2 / z); c.wr.y = Math.min(c.wr.y, O.y - O.h * 0.115 + (H / 2 - S.sb - 66) / z - hh); } } // (the best move is seen from near: its name stays on the screen, over the buttons)
       });
-      if (P.big && P.sp.length < 5) { const m = g.mSpell(), O = outer(F.slot); m.uniforms.uC3.value = rgb(HUE[r]); m.uniforms.uBlk.value = 1; m.uniforms.uHot.value = 1; m.uniforms.uBw.value = 4.5 * u; setQ(m, F.slot); setR(m, O.l - 8 * u, O.t - 8 * u, O.w + 16 * u, O.h + 16 * u); P.empty = m; P.st.draw = 0; P.put(m, 1.9); }
+      if (P.big && P.sp.length < 5 && !S.tall) { const m = g.mSpell(), O = outer(F.slot); m.uniforms.uC3.value = rgb(HUE[r]); m.uniforms.uBlk.value = 1; m.uniforms.uHot.value = 1; m.uniforms.uBw.value = 4.5 * u; setQ(m, F.slot); setR(m, O.l - 8 * u, O.t - 8 * u, O.w + 16 * u, O.h + 16 * u); P.empty = m; P.st.draw = 0; P.put(m, 1.9); }
       const m = g.mFig(), U = m.uniforms, f = (P.f = pose(P)), [x0, y0, x1, y1] = head(h); Object.assign(m, g.FRONT); U.t.value = got[0] ?? blank; if (got[0]) U.uSz.value.set(...got[0].sz); P.fa = got[0] ? got[0].sz[1] / got[0].sz[0] : A; U.uC3.value = rgb(HUE[r]); U.uOut.value = 1; U.uSeed.value = i * 1.9 + 0.7; U.uSpan.value = Math.hypot(W, H) * 0.3; U.uKeep = { value: 1 }; U.uTl = { value: V4(-170 * u, 170 * u, 0, 0) }; P.fc = [(x0 + x1) / 2, (y0 + y1) / 2]; U.uC.value.set(f.x + f.w * P.fc[0], f.y + f.w * P.fa * P.fc[1]); P.fig = m; P.fo = P.put(m, 5); P.noFig = !got[0]; side(P, true);
-      const nt = word([[h.name.toUpperCase(), 1]], HUE[r], { size: 460, pad: 80 }), w = (P.w = letter(nt, 8, P)), lw = Math.min(W * 0.34, (H * 0.18) / w.a), zk = (S.Z - 100 * u) / S.Z; P.wr = { x: (-W / 2 + W * 0.024) * zk, y: (H / 2 - H * 0.105 - lw * w.a) * zk, w: lw * zk, h: lw * w.a * zk };
+      const nt = word([[h.name.toUpperCase(), 1]], HUE[r], { size: 460, pad: 80 }), w = (P.w = letter(nt, 8, P)), lw = S.tall ? Math.min(W * 0.9, 104 / w.a) : Math.min(W * 0.34, (H * 0.18) / w.a), zk = (S.Z - 100 * u) / S.Z; P.wr = { x: (-W / 2 + W * (S.tall ? 0.018 : 0.024)) * zk, y: (H / 2 - (S.tall ? S.sb + 124 : H * 0.105) - lw * w.a) * zk, w: lw * zk, h: lw * w.a * zk };
     } else {
       const q = boxQ(W - 40 * u, H - 40 * u), it = x.it; burst(P, k ? r : "R", q, true); P.fr = { slot: q };
-      const t = it ? word([[STAT(it), 1], [`+${it.pct}%`, 0.66]], k ? HUE[r] : it.rarity === "R" ? "#c98a55" : "#9aa3b3", { size: 420, pad: 80 }) : word([["STAR DUST", 0.62], [`+${x.dust}`, 1]], "#e9b84c", { size: 420, pad: 80 }), w = (P.w = letter(t, 8, P)), lw = Math.min(W * 0.4, (H * 0.6) / w.a), zk = (S.Z - 100 * u) / S.Z; P.wr = { x: (-lw / 2) * zk, y: (-lw * w.a * 0.52) * zk, w: lw * zk, h: lw * w.a * zk };
+      const t = it ? word([[STAT(it), 1], [`+${it.pct}%`, 0.66]], k ? HUE[r] : it.rarity === "R" ? "#c98a55" : "#9aa3b3", { size: 420, pad: 80 }) : word([["STAR DUST", 0.62], [`+${x.dust}`, 1]], "#e9b84c", { size: 420, pad: 80 }), w = (P.w = letter(t, 8, P)), lw = Math.min(W * (S.tall ? 0.78 : 0.4), (H * 0.6) / w.a), zk = (S.Z - 100 * u) / S.Z; P.wr = { x: (-lw / 2) * zk, y: (-lw * w.a * 0.52) * zk, w: lw * zk, h: lw * w.a * zk };
     }
     if (dead()) return P;
     // the graphics chip takes the pictures one by one, so the page being looked at never waits
@@ -319,15 +338,17 @@ window.UNO209 = (() => {
     P.ok = true; return P;
   };
   /** Where the figure may be drawn: over the whole page, but not past the place's edge on a side its picture cuts. */
-  const side = (P, slot) => { const q = P.fr.slot, B = boxQ(S.W * SF, S.H * SF), f = P.f; setQ(P.fig, [slot && f.cl ? q[0] : B[0], slot && f.cr ? q[1] : B[1], slot && f.cr ? q[2] : B[2], slot && f.cl ? q[3] : B[3]]); };
+  const side = (P, slot) => { const q = P.fr.slot, B = boxQ(S.W * SF, S.H * SF), f = P.f;
+    if (S.tall) { const kz = (z) => (S.Z - z) / S.Z, m = (q[1][1] - q[0][1]) / (q[1][0] - q[0][0]), xl = slot && f.cl ? q[0][0] : B[0][0] * 1.1, xr = slot && f.cr ? q[1][0] : B[1][0] * 1.1, yt = (x) => (f.ct ? q[0][1] + (x - q[0][0]) * m : B[0][1] * 1.1), a = kz(f.zl), b = kz(f.zr); setQ(P.fig, [[xl * a, yt(xl) * a], [xr * b, yt(xr) * b], [xr, B[2][1] * 1.1], [xl, B[3][1] * 1.1]]); return; }
+    setQ(P.fig, [slot && f.cl ? q[0] : B[0], slot && f.cr ? q[1] : B[1], slot && f.cr ? q[2] : B[2], slot && f.cl ? q[3] : B[3]]); };
   const gone = (P) => { if (!P || P.gone) return; P.gone = true; S?.pages.delete(P); scene?.remove(P.grp); for (const o of P.ms) { const t = o.material.uniforms.t?.value; if (t?.isCanvasTexture) t.dispose(); o.material.dispose(); } for (const k of P.keys) if (!S || ![...S.pages].some((q) => q.keys.has(k)) && !S.want?.has(k)) { TX.get(k)?.then((t) => t?.dispose()); TX.delete(k); } };
 
   /** Everything the choreography changed on one page goes to its shaders. */
   const paint = (P, top) => {
     const s = P.st, { u } = S, D = S.Z, U = P.gu, cx = s.cx + (s.pk ? Math.sin(S.t / 620) * 9 * u * s.pk : 0); if (P.lay) { P.grp.position.set(P.lay.x, -P.lay.y, P.lay.z); P.grp.rotation.set(P.lay.rx, P.lay.ry, P.lay.rz); } else { P.grp.position.set(0, 0, -P.dz); P.grp.rotation.set(0, 0, 0); } P.grp.scale.setScalar((D + P.dz) / D);
-    U.uBend.value = s.bend; U.uCurl.value.set(cx, s.cr, s.ca, s.cu); U.uHole.value.set(0, 0, s.hr, s.hw); U.uFall.value.set(0, 0, 0, 0); P.sheet.uniforms.uRay.value = s.ray;
+    U.uBend.value = s.bend; U.uCurl.value.set(cx, s.cr, s.ca, s.cu); U.uHole.value.set(0, S.hy, s.hr, s.hw); U.uFall.value.set(0, 0, 0, 0); P.sheet.uniforms.uRay.value = s.ray;
     const pw = S.W * s.sf, ph = S.H * s.sf; setR(P.sheet, -pw / 2, -ph / 2, pw, ph); for (const o of P.ms) o.renderOrder = o.userData.role + (top ? 100 : 0);
-    if (P.burst) { P.burst.uniforms.uLift.value = s.bz; P.burst.uniforms.uFlood.value = s.flood; P.burst.uniforms.uC.value.set(P.f ? P.f.hx * 0.7 : 0, P.f ? P.f.hy * 0.5 : 0); P.bo.visible = !P.big || s.hw > 0.01 && s.bz < 0; }
+    if (P.burst) { P.burst.uniforms.uLift.value = s.bz; P.burst.uniforms.uFlood.value = s.flood; P.burst.uniforms.uC.value.set(P.f ? P.f.hx * 0.7 : 0, P.f ? (S.tall ? P.f.hy + P.f.hh * 0.3 : P.f.hy * 0.5) : 0); P.bo.visible = !P.big || s.hw > 0.01 && s.bz < 0; }
     if (P.empty) P.empty.uniforms.uDraw.value = s.draw * 1.02;
     for (const c of P.sp) { c.o.visible = !P.plain; const m = c.m.uniforms, q = c.s, w = c.p.w * q.push, fx = c.p.x + c.p.w * c.f[0], fy = c.p.y + c.p.w * c.a * c.f[1], a = c.kd === 1 ? m.uAn.value : -1.2, mx = S.mx * S.fx.look * 6 * u; const ix = fx - c.f[0] * w - Math.cos(a) * q.slide * 84 * u + mx; m.uI.value.set(c.flip ? ix + w : ix, fy - c.f[1] * w * c.a - Math.sin(a) * q.slide * 84 * u, c.flip ? -w : w, w * c.a); m.uInk.value = q.ink; m.uGlow.value = q.glow; m.uLin.value = q.lin; m.uDraw.value = q.draw * 1.02; m.uHot.value = q.hot; m.uLift.value = q.z; m.uDimP.value = Math.max(s.dim, q.dim);
       if (c.w) { const on = q.la > 0; c.w.o.visible = on; if (on) { const n = c.w.m.uniforms, r = c.wr, k = q.wk; n.uLift.value = 26 * u; n.uA.value = q.la; const X = r.x - r.w * (k - 1) * 0.3, Y = r.y - r.h * (k - 1) * 0.6; setR(c.w.m, X, Y, r.w * k, r.h * k); n.uI.value.set(X, Y, r.w * k, r.h * k); } } }
@@ -359,19 +380,29 @@ window.UNO209 = (() => {
   };
 
   /* ── the small pictures of the end, taken from the pages themselves ── */
+  const layoutUp = (list) => {
+    const { W, u } = S, n = list.length, rows = [], per = n < 5 ? Math.min(n, 2) : 3, rn = Math.ceil(n / per), gap = 13 * u, top = S.top - S.H / 2, hT = S.bot - S.top, rh = Math.min((hT - gap * (rn - 1)) / rn, W * 0.62), t0 = top + (hT - rh * rn - gap * (rn - 1)) / 2, out = new Array(n), wt = (x) => (x.h ? [0.98, 1.06, 1.22, 1.28, 1.34][RK[rar(x)]] : 0.88); let at0 = 0;
+    for (let i = 0; i < rn; i++) { const k = Math.ceil((n - at0) / (rn - i)); rows.push(Array.from({ length: k }, (_, j) => at0 + j)); at0 += k; }
+    rows.forEach((ids, j) => { const t = t0 + j * (rh + gap), l = -W / 2 + 10, q = [[l, t], [-l, t], [-l, t + rh], [l, t + rh]]; (ids.length > 1 ? cutV(q, ids.map((i) => wt(list[i])), gap, (i) => ((i + j) % 2 ? -1 : 1) * 11 * u) : [q]).forEach((c, k) => { out[ids[k]] = { q: c, O: outer(c), I: inner(c) }; }); });
+    return out;
+  };
   const layout = (list) => {
+    if (S.tall) return layoutUp(list);
     const { W, H, u } = S, n = list.length, top = Math.max(84, 96 * u + 4), bot = H - 72 - 100, box = [[-W / 2 + 56 * u, top - H / 2], [W / 2 - 56 * u, top - H / 2], [W / 2 - 56 * u, bot - H / 2], [-W / 2 + 56 * u, bot - H / 2]], gap = 16 * u, out = new Array(n), both = (h) => { const [, l, r] = meta(h); return l > 0.012 && r > 0.012; }, wt = (x) => (x.h ? (RK[rar(x)] < 2 && both(x.h) ? 0.9 : [0.96, 1.08, 1.34, 1.42, 1.5][RK[rar(x)]]) : 0.8); // (a picture cut on both sides gets a narrower place, which it can fill)
     const half = Math.ceil(n / 2), rows = n < 5 ? [[...Array(n).keys()]] : [[...Array(half).keys()], [...Array(n - half).keys()].map((i) => i + half)], hT = box[3][1] - box[0][1], rh = (hT - gap * (rows.length - 1)) / rows.length;
     rows.forEach((ids, j) => { const t = box[0][1] + j * (rh + gap), q = [[box[0][0], t], [box[1][0], t], [box[1][0], t + rh], [box[0][0], t + rh]]; cutV(q, ids.map((i) => wt(list[i])), gap, (i) => ((i + j) % 2 ? -1 : 1) * 15 * u).forEach((c, k) => { out[ids[k]] = { q: c, O: outer(c), I: inner(c) }; }); });
     return out;
   };
-  const fin = (P) => { const s = P.st, { u } = S; P.sp.forEach((c) => Object.assign(c.s, { ink: 1, glow: 0, lin: 0.25, slide: 0, push: 1, draw: 1, hot: 0, z: 2.4, la: 0 })); Object.assign(s, { flood: 1, fpen: 0, fink: 1, fcol: 1, ghost: 0, fk: 1, fdy: 0, figA: 1, sh: 1, la: 1, nk: 1, dim: P.big ? 0.22 : 0, sf: SF, draw: 1 }); if (P.f) { s.zl = P.f.zl; s.zr = P.f.zr; if (P.big) side(P, false); } if (P.big) Object.assign(s, { hr: 470 * u * HA, hw: 0.5, bz: -190 * u }); };
+  const fin = (P) => { const s = P.st, { u } = S; P.sp.forEach((c) => Object.assign(c.s, { ink: 1, glow: 0, lin: 0.25, slide: 0, push: 1, draw: 1, hot: 0, z: 2.4, la: 0 })); Object.assign(s, { flood: 1, fpen: 0, fink: 1, fcol: 1, ghost: 0, fk: 1, fdy: 0, figA: 1, sh: 1, la: 1, nk: 1, dim: P.big ? 0.22 : 0, sf: SF, draw: 1 }); if (P.f) { s.zl = P.f.zl; s.zr = P.f.zr; if (P.big) side(P, false); } if (P.big) Object.assign(s, { hr: S.hr, hw: 0.5, bz: -190 * u }); };
   const snap = (P) => {
     const c = S.L[P.i]; if (!c || !P.ok || P.gone || S.sn[P.i] || S.n === 1) return; const { W, H, k } = S, ar = c.O.w / c.O.h, s = P.st; let rw, rh, x = 0, y = 0;
-    if (P.h) { rh = Math.min(H, Math.max(P.f.hh * 1.75, H * 0.8)); rw = rh * ar; { const e = rw * 0.05, lo = P.f.h1 + e - rw / 2, hi = P.f.h0 - e + rw / 2, c = lo < hi ? clamp((P.f.mx + P.f.hx) / 2, lo, hi) : P.f.hx; x = clamp(c, -W / 2 + rw / 2, W / 2 - rw / 2) + W / 2 - rw / 2; } if (!P.big) { const z = (S.Z / (S.Z - P.f.zl)), a = P.f.x * z + W / 2, b = (P.f.x + P.f.w) * z + W / 2; { // a side the picture itself cuts stays outside the small panel, and the figure in its middle: a wide panel looks closer instead of showing where the picture ends
+    if (P.h && S.tall) { // upright: head and shoulders, as large as the panel is wide
+      rh = P.f.hh * 1.66; rw = rh * ar; if (rw > W * 0.97) { rw = W * 0.97; rh = rw / ar; } x = clamp((P.f.mx + P.f.hx) / 2 + W / 2 - rw / 2, 0, W - rw); y = clamp(P.f.hy + H / 2 - rh * 0.435, P.f.ct ? Math.max(P.fr.slot[0][1], P.fr.slot[1][1]) + H / 2 + 3 : 0, H - rh);
+      if (!P.big) { const q = boxQ(W * 1.3, H * 1.3); setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], W * 1.3, H * 1.3); P.burst.uniforms.uSpan.value = Math.hypot(rw, rh) * 0.72; setQ(P.fig, q); P.plain = true; }
+    } else if (P.h) { rh = Math.min(H, Math.max(P.f.hh * 1.75, H * 0.8)); rw = rh * ar; { const e = rw * 0.05, lo = P.f.h1 + e - rw / 2, hi = P.f.h0 - e + rw / 2, c = lo < hi ? clamp((P.f.mx + P.f.hx) / 2, lo, hi) : P.f.hx; x = clamp(c, -W / 2 + rw / 2, W / 2 - rw / 2) + W / 2 - rw / 2; } if (!P.big) { const z = (S.Z / (S.Z - P.f.zl)), a = P.f.x * z + W / 2, b = (P.f.x + P.f.w) * z + W / 2; { // a side the picture itself cuts stays outside the small panel, and the figure in its middle: a wide panel looks closer instead of showing where the picture ends
         const c0 = x + rw / 2, hh = P.f.hh, two = P.f.cl && P.f.cr; let mw = rw; if (P.f.cr) mw = Math.min(mw, 2 * (b - 8 - c0)); if (P.f.cl) mw = Math.min(mw, 2 * (c0 - a - 8)); mw = Math.max(mw, Math.min(rh, hh * 1.45) * ar); if (two) mw = Math.max(Math.min(mw, b - a - 16), Math.min(rh, hh * 1.16) * ar);
         if (mw < rw) { rw = mw; rh = rw / ar; x = c0 - rw / 2; y = clamp(P.f.hy + H / 2 - rh * 0.45, 0, H - rh); }
-        if (P.f.cr) x = Math.min(x, b - rw - 8); if (P.f.cl) x = Math.max(x, a + 8); } const q = boxQ(W * 1.3, H * 1.3); setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], W * 1.3, H * 1.3); P.burst.uniforms.uSpan.value = Math.hypot(rw, rh) * 0.72; setQ(P.fig, q); P.plain = true; } } else { rw = P.wr.w * 1.22; rh = rw / ar; if (rh < P.wr.h * 1.16) { rh = P.wr.h * 1.16; rw = rh * ar; } x = W / 2 - rw / 2; y = H / 2 - rh * 0.47; const q = boxQ(rw * 1.3, rh * 1.3); setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], rw * 1.3, rh * 1.3); P.burst.uniforms.uSpan.value = Math.hypot(rw, rh) * 0.62; s.sf = 2.4; }
+        if (P.f.cr) x = Math.min(x, b - rw - 8); if (P.f.cl) x = Math.max(x, a + 8); } const q = boxQ(W * 1.3, H * 1.3); setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], W * 1.3, H * 1.3); P.burst.uniforms.uSpan.value = Math.hypot(rw, rh) * 0.72; setQ(P.fig, q); P.plain = true; } } else { rw = P.wr.w * 1.22; rh = rw / ar; if (rh < P.wr.h * 1.16) { rh = P.wr.h * 1.16; rw = rh * ar; } x = W / 2 - rw / 2; y = H / 2 - rh * 0.47; if (S.tall) { rh = Math.max(rh, P.wr.h * 1.9); rw = rh * ar; x = W / 2 - rw / 2; y = H / 2 - rh * 0.355; } const q = boxQ(rw * 1.3, rh * 1.3); setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], rw * 1.3, rh * 1.3); P.burst.uniforms.uSpan.value = Math.hypot(rw, rh) * 0.62; s.sf = 2.4; }
     const t = new T.WebGLMultisampleRenderTarget(Math.round(c.O.w * k), Math.round(c.O.h * k), { format: T.RGBAFormat, minFilter: T.LinearFilter, magFilter: T.LinearFilter }); t.samples = 4;
     const keep = { mx: S.mx, my: S.my, la: s.la, cu: s.cu, dz: P.dz, v: [...S.pages].map((q) => [q, q.grp.visible]) }; S.mx = S.my = 0; if (P.h) s.la = 0; s.cu = 0; P.dz = 0; for (const q of S.pages) q.grp.visible = q === P; S.dm.visible = false; const p0 = P.grp.position.clone(); P.grp.position.set(0, 0, 0); paint(P, true); look(HOME); cam.setViewOffset(W, H, x, y, rw, rh); R.setRenderTarget(t); R.setClearColor(0x08090d, 1); R.clear(); R.render(scene, cam); R.setRenderTarget(null); cam.clearViewOffset(); if (P.plain) { P.plain = false; const O = outer(P.fr.slot); setQ(P.burst, P.fr.slot); setR(P.burst, O.l - 8 * S.u, O.t - 8 * S.u, O.w + 16 * S.u, O.h + 16 * S.u); P.burst.uniforms.uSpan.value = Math.hypot(O.w, O.h) / 2; side(P, true); }
     Object.assign(S, { mx: keep.mx, my: keep.my }); s.la = keep.la; s.cu = keep.cu; P.dz = keep.dz; P.grp.position.copy(p0); keep.v.forEach(([q, v]) => { q.grp.visible = v; }); S.dm.visible = true; S.sn[P.i] = t; S.sumP?.fill(P.i);
@@ -404,8 +435,10 @@ window.UNO209 = (() => {
   };
 
   /* ══ from SSR up ══ */
+  /** How near a move is seen: upright until it fills the screen; never past its picture's own pixels. */
+  const nearOf = (c) => Math.min(S.tall ? (c.side ? clamp((S.W * 0.86) / c.O.w, 1.3, 2.7) : 1.2) : c.ult ? (c.tall ? 1.3 : 1.42) : 1.56, (cap(c.px) / c.p.w) * 0.99);
   const beat = async (P, c, j) => {
-    const { u, c: C } = S, s = c.s, O = c.O, near = Math.min(c.ult ? (c.tall ? 1.3 : 1.42) : 1.56, (cap(c.px) / c.p.w) * 0.99), me = S, y0 = c.tall ? O.y + O.h * 0.1 : O.y + O.h * 0.05, y1 = c.tall ? O.y - O.h * 0.115 : O.y - O.h * 0.03, rz = [-0.045, 0.04, -0.035, 0.05, 0.02][j % 5];
+    const { u, c: C } = S, s = c.s, O = c.O, near = nearOf(c), me = S, up = S.tall && c.side ? Math.max(O.y, (S.H / near) * 0.4 - S.H / 2) : 0, y0 = up ? up + O.h * 0.06 : c.tall ? O.y + O.h * 0.1 : O.y + O.h * 0.05, y1 = up ? up - O.h * 0.04 : c.tall ? O.y - O.h * 0.115 : O.y - O.h * 0.03, rz = (S.tall ? 0.7 : 1) * [-0.045, 0.04, -0.035, 0.05, 0.02][j % 5];
     tw(C, { x: O.x * 0.97, y: y0, s: near, rz, ry: c.side * -0.07, rx: 0.03 }, j ? 340 : 520, IO); await wait(j ? 215 : 380); if (S !== me) return;
     // the blow: the panel falls on the page from above, ink runs over it
     P.sheet.uniforms.uRc.value.set(O.x, O.y, j * 5.3 + P.i, Math.hypot(S.W, S.H) * 0.62); wait(120).then(() => { if (S === me) { P.st.ray = 0; tw(P.st, { ray: 1 }, c.ult ? 900 : 640, LN); } });
@@ -426,8 +459,8 @@ window.UNO209 = (() => {
     s.sf = SF; s.hr = 2 * u; s.hw = 0.001; tw(s, { hw: 1.25 }, 190, EI); tw(fx, { quake: 9 * u }, 190, EI); await wait(190); if (!ok()) return;
     // 4 · the paper is torn from below, and they come out in colour
     ctx.calm(); S.fast = 1; side(P, false); P.sp.forEach((q) => { tw(q.s, { la: 0 }, 90, LN); q.s.lin = 1; tw(q.s, { lin: 0.25 }, 1400, EO); });
-    Object.assign(s, { ghost: 0, fpen: 0, fink: 1, fcol: 0, zl: -70 * u, zr: -70 * u, bz: -190 * u, flood: 1, fk: 0.86, sh: 0, hr: 120 * u, hw: 1 }); Object.assign(fx, { zx: clamp(0.5 + F.hx / S.W, 0.3, 0.7), zy: 0.36, zoom: 0.4, imp: 1 }); tw(fx, { zoom: 0 }, 520, EO); tw(fx, { imp: 0 }, 1, LN, 90); quake([0, 0, 20, 26, 34][P.k], 700);
-    const full = 470 * u * HA; tw(s, { hr: full * 0.78 }, 150, EX).then(() => ok() && tw(s, { hr: full }, 460, BK)); tw(c, { s: 1.09, rz: 0.012 }, 130, EO).then(() => ok() && tw(c, { ...HOME }, 820, IO)); await wait(130); if (!ok()) return;
+    Object.assign(s, { ghost: 0, fpen: 0, fink: 1, fcol: 0, zl: -70 * u, zr: -70 * u, bz: -190 * u, flood: 1, fk: 0.86, sh: 0, hr: 120 * u, hw: 1 }); Object.assign(fx, { zx: clamp(0.5 + F.hx / S.W, 0.3, 0.7), zy: S.tall ? clamp(0.5 + F.hy / S.H, 0.3, 0.6) : 0.36, zoom: 0.4, imp: 1 }); tw(fx, { zoom: 0 }, 520, EO); tw(fx, { imp: 0 }, 1, LN, 90); quake([0, 0, 20, 26, 34][P.k], 700);
+    const full = S.hr; tw(s, { hr: full * 0.78 }, 150, EX).then(() => ok() && tw(s, { hr: full }, 460, BK)); tw(c, { s: 1.09, rz: 0.012 }, 130, EO).then(() => ok() && tw(c, { ...HOME }, 820, IO)); await wait(130); if (!ok()) return;
     tw(s, { zl: F.zl, zr: F.zr }, 420, EO); tw(s, { fk: 1.035 }, 260, EX).then(() => ok() && tw(s, { fk: 1 }, 520, IO)); tw(s, { fcol: 1 }, 620, LN, 60); tw(s, { sh: 1 }, 300, LN, 200); tw(s, { hw: 0.5 }, 620, EO, 200); tw(s, { dim: 0.22 }, 700, LN, 160); tw(fx, { vig: 0.3 }, 700); await wait(470); if (!ok()) return;
     name(P, 13); await wait(620); if (!ok()) return; s.gl = 0.01; tw(s, { gl: 1 }, 760, LN).then(() => { s.gl = 0; }); tw(c, { s: 1.022 }, 7000, EO); await wait(240);
   };
@@ -454,7 +487,7 @@ window.UNO209 = (() => {
     for (;;) {
       // a page is finished: it waits for you (or, on Auto, for a while)
       const last = S.no >= S.n - 1; S.busy = false; if (S.jump == null) {
-        tw(S.fx, { look: 1 }, 600); if (!last) wait(S.no < 0 ? 60 : 420).then(() => { if (ok() && !S.busy) peek(); }); if (S.n > 1 || S.no < 0) say(last ? "Click to see them all" : "Click to turn the page");
+        tw(S.fx, { look: 1 }, 600); if (!last) wait(S.no < 0 ? 60 : 420).then(() => { if (ok() && !S.busy) peek(); }); if (S.n > 1 || S.no < 0) say(`${S.tall ? "Tap" : "Click"} ${last ? "to see them all" : "to turn the page"}`);
         await new Promise((go) => { S.go = go; if (S.auto || (last && S.n === 1)) wait(last && S.n === 1 ? 1500 : HOLD(S.cur.x ? S.cur : null)).then(() => { if (S === me && (S.auto || S.n === 1)) go(); }); }); if (!ok()) return; S.go = null;
       }
       S.busy = true; const j = S.jump ?? S.no + 1; S.jump = null; if (last && j >= S.n && S.n === 1) break;
@@ -483,16 +516,25 @@ window.UNO209 = (() => {
     const { W, H, u, list } = S, P = base(-1, false), best = Math.max(...list.map((x) => (x.h ? RK[rar(x)] : 0))), r = S.n > 1 && best >= 2 ? ["R", "SR", "SSR", "UR", "LR"][best] : "R", m = burst(P, "R", boxQ(W - 40 * u, H - 40 * u), true); P.ok = true; P.k = 0; P.fr = { slot: null }; P.tell = r;
     m.uniforms.uSpan.value = Math.hypot(W, H) * 0.4; m.uniforms.uSeed.value = 3.3; return P;
   };
+  /** The phone's «Light» version: the same pages with fewer points. */
+  const MODE9 = () => !!window.__light196;
   const open = async (ctx, list, o) => {
     if (S) close(); if (!start3()) return null;
-    const root = ctx.root, W = root.clientWidth, H = root.clientHeight;
-    S = { ctx, o, W, H, u: Math.min(W / 2540, H / 1318), list, n: list.length, tw: [], t: 0, drawn: 0, mx: 0, my: 0, tx: 0, ty: 0, c: { ...HOME }, pages: new Set(), sn: [], no: -1, passed: 0, cur: null, old: null, nxt: null, busy: true, auto: false, fx: { quake: 0, zoom: 0, zx: 0.5, zy: 0.5, imp: 0, vig: 0.22, sheet: 0, look: 0 } };
+    const root = ctx.root, tel = !window.T208?.on && !!window.TEL199?.on, box = tel ? root.closest(".gm-stage") : null, fit9 = () => { const b = box.getBoundingClientRect(); root.style.cssText = `--l9:${b.left}px;--t9:${b.top}px;--w9:${b.width}px;--h9:${b.height}px`; }, edge = { top: 0, bot: 0, sb: 0 };
+    if (tel) { // the whole screen of the phone; what its own edges and the game's two bars take is read from them
+      fit9(); root.classList.add("is-tel9"); const b = box.getBoundingClientRect(), hud = box.parentElement?.querySelector(".gm-hud"), nav = box.querySelector(".n199"), p = document.createElement("i"); p.className = "u9-edge"; root.append(p); edge.sb = parseFloat(getComputedStyle(p).paddingBottom) || 0; p.remove();
+      edge.top = Math.max(60, (hud?.getBoundingClientRect().bottom ?? 0) - b.top + 10); edge.bot = b.height - (nav?.offsetHeight || 66 + edge.sb) - (list.length > 1 ? (b.width < 428 ? 168 : 142) : 126);
+    }
+    const W = root.clientWidth, H = root.clientHeight, tall = tel && H > W * 1.2;
+    if (tel && !tall) { root.classList.remove("is-tel9"); root.style.cssText = ""; return null; }
+    const u9 = tall ? Math.min(W / 900, H / 1700) : Math.min(W / 2540, H / 1318), sh9 = (1 - TOP9) * (H - 26 * u9), hr9 = tall ? sh9 * 0.46 : 470 * u9 * HA;
+    S = { ctx, o, W, H, tall, tel, fit9, ...edge, light: tall && MODE9(), hy: tall ? H / 2 - 13 * u9 - sh9 * 0.455 : 0, hr: hr9, ha: tall ? hr9 / (W * 0.47) : HA, u: u9, list, n: list.length, tw: [], t: 0, drawn: 0, mx: 0, my: 0, tx: 0, ty: 0, c: { ...HOME }, pages: new Set(), sn: [], no: -1, passed: 0, cur: null, old: null, nxt: null, busy: true, auto: false, fx: { quake: 0, zoom: 0, zx: 0.5, zy: 0.5, imp: 0, vig: 0.22, sheet: 0, look: 0 } };
     scene = new T.Scene(); G.uK.value = S.u; G.uPg.value.set(W * SF, H * SF); const { u } = S, me = S;
     S.el = document.createElement("div"); S.el.className = "t9 u9"; S.caps = document.createElement("div"); S.caps.className = "t9-caps is-away"; S.who = document.createElement("div"); S.who.className = "u9-who";
     S.key = document.createElement("button"); S.key.type = "button"; S.key.className = "u9-key"; S.key.innerHTML = "<span></span>"; S.no9 = document.createElement("p"); S.no9.className = "u9-no"; S.live = document.createElement("p"); S.live.className = "u9-live"; S.live.setAttribute("aria-live", "polite");
     S.el.append(cv, S.caps, S.who, S.no9, S.key, S.live); root.append(S.el); root.classList.add("is-t9", "is-u9"); S.key.addEventListener("click", (e) => { e.stopPropagation(); S?.push?.(); });
     S.move = (e) => { if (!S) return; const r = S.el.getBoundingClientRect(); S.tx = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1); S.ty = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1); }; root.addEventListener("pointermove", S.move);
-    S.ro = new ResizeObserver(() => { if (S !== me) return; const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; const k = Math.min(w / W, h / H); S.el.style.cssText = w === W && h === H ? "" : `right:auto;bottom:auto;width:${W}px;height:${H}px;left:${((w - W * k) / 2).toFixed(1)}px;top:${((h - H * k) / 2).toFixed(1)}px;transform-origin:0 0;transform:scale(${k.toFixed(4)})`; root.classList.toggle("is-fit9", w !== W || h !== H); }); S.ro.observe(root);
+    S.ro = new ResizeObserver(() => { if (S !== me) return; if (S.tel) S.fit9(); const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return; const k = Math.min(w / W, h / H); S.el.style.cssText = w === W && h === H ? "" : `right:auto;bottom:auto;width:${W}px;height:${H}px;left:${((w - W * k) / 2).toFixed(1)}px;top:${((h - H * k) / 2).toFixed(1)}px;transform-origin:0 0;transform:scale(${k.toFixed(4)})`; root.classList.toggle("is-fit9", w !== W || h !== H); }); S.ro.observe(root); if (box) S.ro.observe(box);
     size(); S.L = layout(list); S.desk = g.mDesk(); setR(S.desk, -W * 1.5, -H * 1.5, W * 3, H * 3); Object.assign(S.desk.uniforms.uFlat, {}); S.desk.uniforms.uFlat = { value: 1 }; S.desk.uniforms.uLift.value = -330 * u; S.desk.uniforms.uR2.value.set(W * 3, H * 3); S.dm = new T.Mesh(g.geo, S.desk); S.dm.frustumCulled = false; scene.add(S.dm);
     const dk = await pic("desk"); if (S !== me) return null; if (dk) { S.desk.uniforms.t.value = dk; S.desk.uniforms.uA.value = dk.sz[0] / dk.sz[1]; }
     if (DISK) { const all = await Promise.all([...new Set(list.filter((x) => x.h).map((x) => key9("h", x.h.art)))].slice(0, 12).map((k) => (/^(data|blob):/.test(WAY.get(k)) ? "x" : has9(k)))); if (S !== me || all.includes(false)) return null; }
@@ -508,7 +550,7 @@ window.UNO209 = (() => {
     slots.t209 = true; slots.acts = S.n > 1 ? [["Auto", "all", "gm-btn--ghost"]] : []; if (S.n > 1) S.key.focus({ preventScroll: true }); return slots;
   };
   const buttons = () => S.list.map((x, i) => {
-    const b = document.createElement("button"), { O, I, q } = S.L[i], r = rar(x), { u } = S; b.type = "button"; b.className = `sm8-c t9-p u9-p${RK[r] >= 2 && x.h ? " is-star" : ""}`; b.style.cssText = `left:${O.l}px;top:${O.t}px;width:${O.w}px;height:${O.h}px;--rc:${HUE[r]};--fs:${(clamp(I.w * 0.066, 14, 32) * Math.min(1, 9.5 / Math.max(...(x.h?.name ?? x.it?.bname ?? x.it?.name ?? "dust").split(" ").map((w) => w.length)))).toFixed(1)}px;--k9:${clamp(u * 1.2, 0.84, 1.2).toFixed(3)};--cr:${(O.r - Math.min(q[1][0], q[2][0]) + 16 * u).toFixed(1)}px;--cb:${(16 * u).toFixed(1)}px;--cl:${(Math.max(q[3][0], q[0][0]) - O.l + 16 * u).toFixed(1)}px`;
+    const b = document.createElement("button"), { O, I, q } = S.L[i], r = rar(x), { u } = S; b.type = "button"; b.className = `sm8-c t9-p u9-p${RK[r] >= 2 && x.h ? " is-star" : ""}`; b.style.cssText = `left:${O.l}px;top:${O.t}px;width:${O.w}px;height:${O.h}px;--rc:${HUE[r]};--fs:${(S.tall ? clamp((I.w - 10) / (x.h ? ({ SSR: 4.6, SR: 3.7, R: 2.9 }[r] ?? 3.5) + 1.5 + 0.57 * Math.max(...x.h.name.split(" ").map((w) => w.length)) : 1.2 + 0.5 * (x.it?.bname ?? x.it?.name ?? "Star dust").length), x.h ? 9 : 10.5, 16) : clamp(I.w * 0.066, 14, 32) * Math.min(1, 9.5 / Math.max(...(x.h?.name ?? x.it?.bname ?? x.it?.name ?? "dust").split(" ").map((w) => w.length)))).toFixed(1)}px;--k9:${clamp(u * 1.2, 0.84, 1.2).toFixed(3)};--cr:${(O.r - Math.min(q[1][0], q[2][0]) + 16 * u).toFixed(1)}px;--cb:${(16 * u).toFixed(1)}px;--cl:${(Math.max(q[3][0], q[0][0]) - O.l + 16 * u).toFixed(1)}px`;
     b.style.clipPath = `polygon(${q.map(([a, c]) => `${(a - O.l).toFixed(1)}px ${(c - O.t).toFixed(1)}px`).join(",")})`;
     b.setAttribute("aria-label", x.h ? `${x.h.name}, ${x.h.rarity}${x.admin ? "" : x.isNew ? ", new" : x.copy ? ", a copy kept" : ", a copy"}` : `${x.it?.name ?? "Star dust"}, ${r}`);
     b.innerHTML = `<span class="t9-cap${x.h ? "" : " is-gear"}" style="left:${(Math.max(q[3][0], q[0][0]) - O.l + 16 * u).toFixed(1)}px;right:${(O.r - Math.min(q[1][0], q[2][0]) + 16 * u).toFixed(1)}px;bottom:${(16 * u).toFixed(1)}px">${x.h ? `${LOGO[r] ? `<img src="${LOGO[r]}-m.webp" alt="${r}">` : ""}<b>${esc(x.h.name)}</b>` : `<b>${esc(x.it?.bname ?? x.it?.name ?? "Star dust")}</b>`}</span>`;
@@ -518,17 +560,32 @@ window.UNO209 = (() => {
   /* ══ the end ══ */
   const finish = async () => {
     const me = S, { u, W, H } = S; S.over = true; S.ctx.flow = {}; say(""); S.o.acts([]); S.o.skipOff(); S.no9.textContent = ""; S.key.hidden = true;
-    if (S.n === 1) { const top = 96 * u + 4, bot = H - 72 - 96, s = Math.min((bot - top) / H, (W - 72) / W), P = S.cur; P.st.cu = 0; if (P.big) { const q = boxQ(1240 * u, H * SF - 4 * u); P.burst.uniforms.uPan.value = 1; P.burst.uniforms.uBw.value = 0; setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], 1240 * u, H * SF); tw(P.st, { bz: -5 * u }, 420); } S.who.classList.remove("is-on"); document.documentElement.dataset.t9 = "end"; tw(S.fx, { look: 0 }, 300); await tw(S.c, { x: 0, y: -((top + bot) / 2 - H / 2) / s, s }, 900, IO); if (S !== me) return; const b = S.caps.firstElementChild; b.style.cssText += `;left:${-W / 2}px;top:${-H / 2}px;width:${W}px;height:${H}px;clip-path:none;--fs:30px;--cr:36px;--cb:30px;--cl:36px`; b.querySelector(".t9-cap").style.visibility = "hidden"; S.caps.classList.remove("is-away"); b.dataset.up = "1"; b.classList.add("is-up", "is-said"); S.o.said(b); S.el.classList.add("is-done"); return; }
+    if (S.n === 1) { const top = S.tall ? S.top : 96 * u + 4, bot = S.tall ? S.bot : H - 72 - 96, s = Math.min((bot - top) / H, (W - (S.tall ? 24 : 72)) / W), P = S.cur; P.st.cu = 0; if (P.big && !S.tall) { const q = boxQ(1240 * u, H * SF - 4 * u); P.burst.uniforms.uPan.value = 1; P.burst.uniforms.uBw.value = 0; setQ(P.burst, q); setR(P.burst, q[0][0], q[0][1], 1240 * u, H * SF); tw(P.st, { bz: -5 * u }, 420); } if (P.big && S.tall) { const t = S.hy - S.hr * 1.3, q = [[13 * u - W / 2, t], [W / 2 - 13 * u, t], [W / 2 - 13 * u, H / 2 - 13 * u], [13 * u - W / 2, H / 2 - 13 * u]]; P.burst.uniforms.uPan.value = 1; P.burst.uniforms.uBw.value = 0; setQ(P.burst, q); setR(P.burst, q[0][0], t, W - 26 * u, q[2][1] - t); tw(P.st, { bz: -5 * u }, 420); } S.who.classList.remove("is-on"); document.documentElement.dataset.t9 = "end"; tw(S.fx, { look: 0 }, 300); await tw(S.c, { x: 0, y: -((top + bot) / 2 - H / 2) / s, s }, 900, IO); if (S !== me) return; const b = S.caps.firstElementChild; b.style.cssText += `;left:${-W / 2}px;top:${-H / 2}px;width:${W}px;height:${H}px;clip-path:none;--fs:30px;--cr:36px;--cb:30px;--cl:36px`; b.querySelector(".t9-cap").style.visibility = "hidden"; if (S.tall) b.classList.add("is-one9"); S.caps.classList.remove("is-away"); b.dataset.up = "1"; b.classList.add("is-up", "is-said"); S.o.said(b); S.el.classList.add("is-done"); return; }
     const P = S.cur; P.shown = true; P.cells.forEach((c, i) => { if (c.full) { c.s.z = 46 * u; tw(c.s, { z: 0 }, 460, BK, 90 + i * 34); } }); document.documentElement.dataset.t9 = "end"; await Promise.all([wait(420), work()]); if (S !== me) return; S.caps.classList.remove("is-away");
-    for (const b of S.caps.children) { b.dataset.up = "1"; b.classList.add("is-up"); wait(b._i * 45).then(() => { if (S !== me) return; b.classList.add("is-said"); S.o.said(b); const c = b.querySelector(".sm8-chip"), n = b.querySelector(".t9-cap"), O = S.L[b._i].O; if (c && n) { const l = n.lastElementChild; if (n.offsetLeft + l.offsetLeft + l.offsetWidth + 8 > O.w - parseFloat(b.style.getPropertyValue("--cr")) - c.offsetWidth) c.classList.add("is-up9"); b.style.setProperty("--ch", `${n.offsetHeight}px`); } }); }
+    for (const b of S.caps.children) { b.dataset.up = "1"; b.classList.add("is-up"); wait(b._i * 45).then(() => { if (S !== me) return; b.classList.add("is-said"); S.o.said(b); const c = b.querySelector(".sm8-chip"), n = b.querySelector(".t9-cap"), O = S.L[b._i].O; if (c && S.tall) { const h = S.list[b._i].h, t = h && head(h); c.classList.toggle("is-l9", !h || (t[0] + t[2]) / 2 >= midOf(h)); if (S.list[b._i].dust) c.style.display = "none"; } else if (c && n) { const l = n.lastElementChild; if (n.offsetLeft + l.offsetLeft + l.offsetWidth + 8 > O.w - parseFloat(b.style.getPropertyValue("--cr")) - c.offsetWidth) c.classList.add("is-up9"); b.style.setProperty("--ch", `${n.offsetHeight}px`); } }); }
     await wait(360); if (S !== me) return; S.el.classList.add("is-done");
   };
   const close = () => {
-    if (!S) return; const s = S; S = null; s.dead = true; cancelAnimationFrame(s.raf); delete document.documentElement.dataset.t9; s.ro?.disconnect(); s.ctx.root.classList.remove("is-t9", "is-u9", "is-fit9"); s.ctx.root.removeEventListener("pointermove", s.move);
+    if (!S) return; const s = S; S = null; s.dead = true; cancelAnimationFrame(s.raf); delete document.documentElement.dataset.t9; s.ro?.disconnect(); s.ctx.root.classList.remove("is-t9", "is-u9", "is-fit9", "is-tel9"); if (s.tel) s.ctx.root.style.cssText = ""; s.ctx.root.removeEventListener("pointermove", s.move);
     const el = s.el; el.classList.remove("is-on"); s.go?.(); for (const k of s.tw) k.ok(); setTimeout(() => { if (cv.parentNode === el) cv.remove(); el.remove(); }, 0);
     for (const P of [...s.pages]) { P.gone = true; for (const o of P.ms) { const t = o.material.uniforms.t?.value; if (t?.isCanvasTexture) t.dispose(); o.material.dispose(); } } for (const t of s.sn) t?.dispose(); for (const q of TX.values()) q.then((t) => t?.dispose()); TX.clear();
   };
-  return { open, hand, close, on: () => !!window.T208?.on, ok: () => start3(), warm: () => { if (!S) pic("desk"); },
+  /* On a phone the programs of the graphics chip are made while the player looks at the summon’s page. Made at the first tap they held the phone
+     still for a second. Each is handed to the chip and left alone until the chip says it is ready (asking sooner would stop everything and wait);
+     only then Three.js gets it, as if it had made it. One of each stays, or it would be made again. */
+  const KEPT = [], SKIP9 = ["compileShader", "attachShader", "bindAttribLocation", "linkProgram", "deleteProgram"]; let prep9 = null;
+  const prep = () => (prep9 ??= (async () => {
+    const rest = (ms = 30) => new Promise((ok) => (window.requestIdleCallback ? requestIdleCallback(() => setTimeout(ok, ms), { timeout: 900 }) : setTimeout(ok, ms + 110))); await rest(900); if (S || !start3()) return; /* (after the page’s own entrance) */
+    const gl = R.getContext(), par = gl.getExtension("KHR_parallel_shader_compile"), chk = R.debug.checkShaderErrors, one = (m) => { const sc = new T.Scene(); sc.add(new T.Mesh(g.geo, m)); R.compile(sc, qc); };
+    const as = (o, f) => { Object.assign(gl, o); R.debug.checkShaderErrors = false; try { f(); } finally { for (const k of Object.keys(o)) delete gl[k]; R.debug.checkShaderErrors = chk; } };
+    for (const mk of [g.mDesk, g.mSheet, g.mBurst, g.mSpell, () => Object.assign(g.mFig(), g.FRONT), g.mSnap, () => g.post.clone()]) {
+      await rest(); if (S || !R) return; let p = null; const no = () => {};
+      if (par) { as({ createProgram: () => (p = WebGL2RenderingContext.prototype.createProgram.call(gl)), getProgramParameter: () => 0, deleteProgram: no }, () => { const m = mk(); one(m); m.dispose(); });
+        for (let i = 0; i < 160 && !S && R && !gl.getProgramParameter(p, par.COMPLETION_STATUS_KHR); i++) await new Promise((ok) => setTimeout(ok, 50)); if (S || !R) return; }
+      const m = mk(); if (p) as({ createProgram: () => p, ...Object.fromEntries(SKIP9.map((k) => [k, no])) }, () => one(m)); else one(m); KEPT.push(m);
+    }
+  })().catch(() => {}));
+  return { open, hand, close, kept: () => KEPT.length, programs: () => R?.info.programs?.length ?? 0, on: () => !!(window.T208?.on || window.TEL199?.on), ok: () => start3(), warm: () => { if (!S) pic("desk"); if (!window.T208?.on && window.TEL199?.on) prep(); },
     /** One finished page at once, for the photos. */
     async still(i) { S.over = true; const P = await page(i); fin(P); if (S.nxt?.ok) gone(S.nxt); gone(S.cur); Object.assign(S, { old: null, nxt: null, cur: P, tw: [] }); S.c = { ...HOME }; say(""); document.documentElement.dataset.t9 = "star"; draw(); plate(P); },
     hold(on = true) { if (S) S.manual = on; }, step(ms) { for (let t = 0; t < ms; t += 16) step(Math.min(16, ms - t)); draw(); }, get s() { return S; } };
